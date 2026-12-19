@@ -1,0 +1,42 @@
+# Design review 1: Dhruv's feedback on wireframes + design v2
+
+Date: 2026-12-19 · Status: questions out to Dhruv (batch D1), changes queued.
+
+## North star for every screen (from Dhruv)
+1. **Looks first.** Premium, energetic, specific to each niche. No placeholder-grade guitars, avatars or badges.
+2. **No information overload.** One main thing per screen, one main number. No text under everything.
+3. **A dopamine hit on every visit.** Something small and new on each page, lesson and week, without
+   turning into a feature maze.
+4. **Ask before big moves.** MCQ batches before design decisions; no long solo runs.
+
+## What changes (agreed, no question needed)
+| # | Area | Change |
+|---|---|---|
+| 1 | Onboarding | Full art direction: themed backgrounds and motion per step, not low-fi |
+| 2 | Guitar pick | Visual picker: real-looking body shapes; the avatar preview updates live; pickups and selector shown on the guitar, in beginner words ("bright/single-coil" vs "thick/humbucker") |
+| 3 | Amp pick | Visual cards with an amp image for each type. **Model-name field removed** |
+| 4 | Listening setup | Shorter, with one line on why we listen |
+| 5 | Account | Sign in with Google / Apple. No email-and-password form |
+| 6 | Level | Ask beginner / intermediate / advanced in onboarding; allow jumping ahead. Lesson 1 = hands on guitar; lesson 2 adds a little theory |
+| 8 | Journey | Duolingo-*inspired* structure (not copied): phases → chapters → lessons, **song milestones as keystones**, a test-out to open later chapters |
+| 9 | 5-min lesson | Becomes **side quests** beside the journey: short, rotating, picked for the learner, keeps the streak |
+| 11 | Milestones | Famous songs people look forward to, each rated on a difficulty scale; lyrics later (licensing) |
+| 13 | Rig | Info buttons and a guided tour explaining each part |
+| 18 | Songs | Each song can be a **mini-course** with prerequisites, so learners can jump straight to a song they love |
+| 19–20 | Today | Radically simpler: one lesson, one number (24 min), one button. Drop section-by-section timings |
+| 21 | Playlist page | Familiar streaming-app layout (cover art, play-all, track list) in each world's skin |
+| 22 | Lesson player | One thin progress bar; everything fits on one screen; step instructions become a stepper, not a scrolling list |
+| 24 | Rig | Smooth knob rotation, a pickup selector that visibly changes the sound and highlights the active pickup; real guitar art (placeholders for now) |
+| 14 | Badges | Basic → premium tiers, variety across genres, hundreds over time (planned later) |
+
+## Later (logged)
+Tuner graphics plan (23), the /design intro (16), lyrics feature (11), badge catalogue (14).
+
+## Design-skill repos (skimmed lightly)
+| Repo | What it is | How we'd use it |
+|---|---|---|
+| taste-skill | Agent skill: picks layout and copy, checks the result in a browser | ui-craftsman's direction skill for every new screen |
+| web-design-guidelines (Vercel) | Rules-based UI review (file:line) | reviewer's audit, next to unslop |
+| ui-ux-pro-max | Searchable style, palette and font library + guidance | Picking tokens per genre world |
+| extract-design-system | Pulls tokens (colours, type, spacing) from a public site | Measuring reference apps for familiarity (e.g. streaming playlist layouts). Reference only, never copying brand |
+| Astryx (Meta) | A full React + StyleX design system | **Not adopting:** it would replace our Tailwind/shadcn base. Reference for component patterns only |
