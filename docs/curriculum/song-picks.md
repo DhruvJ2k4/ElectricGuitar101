@@ -1,6 +1,6 @@
 # Chapter song picks: Western and Hindi, checked against skills
 
-Date: 2026-12-19 · Status: **draft, pass 2 · batch S1 decided (all ★ picks, Dhruv 2026-12-19)** · Feeds section 3 of
+Date: 2026-12-19 · Status: **draft, pass 3 · S1 decided (all ★) · 2–3 choices per chapter (Dhruv, 2026-12-19)** · Feeds section 3 of
 `docs/plans/2026-12-19-journey-and-rewards.md`.
 
 Dhruv's J1 answer 6B: the learner picks **Western or Hindi** at each chapter where both are verified. This file
@@ -47,6 +47,54 @@ Cities are for art and mood only; nothing in a lesson depends on them.
 (S1 answer 1A). The second research pass (2A) filled Ch 8 with "Kabira". **Ch 6 (Em, Am only) and Ch 7 (E, A, D)
 still have no Hindi song**: every easy Bollywood list checked uses G, C, D, Em or adds F. Delhi and Mumbai appear more
 than once, at different neighbourhoods; they're India's rock cities and the design can play that up.
+
+## Chapter choices: 2–3 per chapter, the rest in the Library
+
+Dhruv, 2026-12-19: **each chapter offers 2–3 songs to pick from; everything else lives in the Library** to learn any
+time. The learner clears the chapter with **any one** of its choices. The original/PD fallback stays as a hidden
+safety net for licence-clean builds and isn't counted as a choice.
+
+| Ch | Choice 1 (Western) | Choice 2 (Hindi) | Choice 3 | Count |
+|---|---|---|---|---|
+| 1 | Seven Nation Army · 1 | Dhoom Machale hook · 1 | **"Another One Bites the Dust" bass line on the low E** (Queen) · Gain 1 · London, arena stomp | 3 |
+| 2 | Come As You Are · 2 | Pehla Nasha melody · 2 | **"Peter Gunn" theme** (Henry Mancini), E/A strings, low frets · Gain 2 · Los Angeles, 50s spy-noir | 3 |
+| 3 | Smoke on the Water · 2 | Saadda Haq intro · 2 | **"Seven Nation Army", power-chord version**: the Ch 1 riff with the new shape · Gain 2 · Detroit, now louder | 3 |
+| 4 | You Really Got Me · 3 | Rock On!! (standard tuning) · 3 | **"Blitzkrieg Bop"** (Ramones), A5/D5/E5 downstroke eighths · Gain 3 · New York, CBGB punk | 3 |
+| 5 | Iron Man · 3 | Dil Chahta Hai (power chords) · 3 | **"All the Small Things"** (Blink-182), C5/F5/G5, muted verse · Gain 3 · San Diego, skate-punk sun | 3 |
+| 6 | A Horse with No Name · 2 | gap | none found that uses only Em, Am and one easy shape | 1 (+ fallback) |
+| 7 | Wild Thing · 2 | gap | **"Louie Louie"** (The Kingsmen), A, D, Em · Gain 2 · Portland, frat-party garage | 2 |
+| 8 | Knockin' on Heaven's Door · 3 | Kabira · 3 | **"Tujh Mein Rab Dikhta Hai"** (Rab Ne Bana Di Jodi), G, D, Em, C, capo 1 · Gain 3 · Amritsar, golden-temple glow | 3 |
+| 9 | Bad Moon Rising · 3 | Pichle Saat Dinon Mein (open) · 3 | **"Pani Da Rang"** (Vicky Donor), Em, D, C · Gain 2 · Delhi, Lajpat Nagar rooftop evening | 3 |
+| 10 | Let It Be · 4 | Tum Se Hi (capo 6) · 3 | **"Give Me Some Sunshine"** (3 Idiots), C, F, G · Gain 3 · Shimla, hostel-roof singalong | 3 |
+| 11 | Sunshine of Your Love · 3 | Bhaag D.K. Bose solo line · 3 | **"Whole Lotta Love" riff** (Led Zeppelin), low-position pentatonic · Gain 3 · London, heavy blues | 3 |
+| 12 | Wish You Were Here licks · 4 | Bheegi Bheegi intro · 5 | **"Knockin' on Heaven's Door" with our own fills**: Ch 8 chords, now with bends (S1 option 3C) · Gain 4 · Santa Fe again | 3 |
+| 13 | Smells Like Teen Spirit · 5 | Saadda Haq · 5 | **"Seven Nation Army", full song**: riff, chorus, tone switch; Ch 1 comes full circle · Gain 4 · Detroit, packed hall | 3 |
+
+**11 of 13 chapters have three choices, Ch 7 has two, Ch 6 has one.** Ch 6 is the tight spot: only Em and Am are
+taught by then. If Dhruv agrees, Ch 6 can also accept "Pani Da Rang" once its D and C are taught as the
+lesson-5 "bonus shapes", but that bends the skill order, so it's not in the table. Choice 3s are unverified like the
+rest (community knowledge, ear check before build). On the two-route map, choice 3 can show as a side stop.
+
+### Library (learn any time; "ready after" = the chapter whose skills it needs)
+
+| Song | Notes | Ready after | Gain |
+|---|---|---|---|
+| "Sinbad the Sailor" (Rock On!!) | riff on A/D/G/B, frets 3–12 | Ch 11 | 4 |
+| "Dhoom" theme (Dhoom) | single notes on top strings, frets 7–10 | Ch 11 | 3 |
+| "Rock On!!" in Drop D | the real tuning, after the Drop D lesson | Phase 5 | 4 |
+| "Dhoom Pichak Dhoom" (Euphoria) | D, Dsus4, F, C, A♭, Am, Dm, A | Phase 5 (A♭ barre) | 5 |
+| "Sayonee" (Junoon) | guitar part unverified | check | – |
+| "Kun Faya Kun" (Rockstar) | C, G, F, Am, Em plus passing Gm/Cm, free-time parts | Ch 10 (simplified) | 5 |
+| "Pehla Nasha" chords | C, F, G, Am | Ch 10 | 3 |
+| "Ilahi", "Jeena Jeena", "Tera Ban Jaunga", "Kaise Hua", "Tum Hi Ho" | G, D, Em, C family per easy-chord lists | Ch 8 | 3 |
+| "Agar Tum Saath Ho", "Raabta", "Hawayein", "Iktara" | C, G, Am, F family | Ch 10 | 3–4 |
+| "Zara Zara", "Chura Liya Hai Tumne", "Gulabi Aankhen" | Am, G, F(maj7), E (or Dm) | Ch 10 | 4 |
+| "Bhaag D.K. Bose" full song | Bm, D, A, Em, G, F#; second solo with high bends | Phase 5 | 6 |
+| "Bheegi Bheegi" full song | riffs and solo up to fret 20 | Phase 5 | 6 |
+| "Knockin' on Heaven's Door", Guns N' Roses solo | harder than our fills | Phase 5 | 6 |
+| "Wonderwall" (Oasis) | capo, busy 16th strum | Ch 10, stretch | 4 |
+| "Paranoid" (Black Sabbath) | fast power chords with pull-offs | Ch 5, stretch | 4 |
+| "Sweet Home Alabama" (Lynyrd Skynyrd) | D, C, G with riff fills | Ch 11 | 4 |
 
 ## Chapter by chapter
 
