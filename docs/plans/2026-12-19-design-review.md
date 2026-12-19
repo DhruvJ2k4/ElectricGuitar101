@@ -82,3 +82,15 @@ place across phases, and which side quests rotate first.
 - Journey map is a **tour route, city to city**: each chapter's city matches its song and vibe (e.g. Delhi, New York).
   Venues grow with phases (Bedroom → Garage → Club → Stage → Arena, per the journey plan).
 - The pick reveal shows **only when something new is earned**, so there's something to work towards.
+
+## Design v4 pass (2026-12-19, ui-craftsman), applying D2
+- **Journey = tour route** (`/design/journey`): 13 city stops on a dark route map, one row per venue on laptop
+  (Bedroom → Garage → Club → Stage, rows grow; Arena teased at the end of the road), one zig-zag column on phone.
+  The travelled road glows in the guitar's colour and draws on load (static under reduced motion); the current
+  city pulses. Tapping a city opens a sheet: chapter, song (+ licence note), lesson dots, one main action
+  (Continue / Play again / Test out, with "Start from lesson 1" for ahead chapters, no locks). Side quests:
+  right rail at ≥1280 px, scroller below. Demo: the select at the bottom, or `?ch=7&open=8`.
+- **Cities are drafts** (`city` + `vibe` in `app/design/_data/journey.ts`, TODO pending the song-picks thread).
+  Drawn night scenes until art lands in `public/art/cities/<slug>.webp` (prompts: art-prompts.md section 8).
+- **Lesson end:** pick reveal only when something new is earned (`?earned=1`); otherwise a quiet "Lesson N done"
+  (playing minutes, XP at 10/min, up next, the next pick to work towards, Next). `?end=1` opens it directly.

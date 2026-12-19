@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { chime, pluck, stringFreq } from "../_lib/audio";
+import { audioUnlocked, chime, pluck, stringFreq } from "../_lib/audio";
 import { usePrefersReducedMotion } from "../_lib/hooks";
 import { PickBadge, PICK_TIERS, type PickTier } from "./pick-badge";
 import { cn } from "@/lib/utils";
 
 /**
  * The one celebration in a session: a pick turns to face you, light runs across
- * it once, one chord rings. No confetti, no stacked rewards. If this was the
- * learner's first lesson, the next screen asks them to save their progress.
+ * it once, one chord rings. No confetti, no stacked rewards. Shown ONLY when
+ * something new was earned (a new pick or tier, Dhruv D2); otherwise the lesson
+ * ends on LessonComplete. If this was the learner's first lesson, the next
+ * screen asks them to save their progress.
  */
 export function PickReveal({
   open,
@@ -40,6 +42,7 @@ export function PickReveal({
     if (!open) return;
     // Sound lands as the pick turns face-on.
     const id = window.setTimeout(() => {
+      if (!audioUnlocked() && !navigator.userActivation?.isActive) return;
       [
         [6, 0],
         [5, 2],
@@ -138,7 +141,7 @@ export function PickReveal({
                 </motion.div>
               </motion.div>
             ) : (
-              <SaveProgress key="save" doneHref={doneHref} onClose={onClose} />
+              <SaveProgress key="save" doneHref={doneHref} onClose={onClose} pick />
             )}
           </AnimatePresence>
         </motion.div>
@@ -148,7 +151,18 @@ export function PickReveal({
 }
 
 /** Sign-in after lesson 1: Apple or Google only, no email form. Demo buttons. */
-export function SaveProgress({ doneHref, onClose, className }: { doneHref: string; onClose?: () => void; className?: string }) {
+export function SaveProgress({
+  doneHref,
+  onClose,
+  className,
+  pick = false,
+}: {
+  doneHref: string;
+  onClose?: () => void;
+  className?: string;
+  /** A pick was earned this session (mention it). */
+  pick?: boolean;
+}) {
   const [note, setNote] = useState<string | null>(null);
   const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLHeadingElement>(null);
@@ -164,7 +178,7 @@ export function SaveProgress({ doneHref, onClose, className }: { doneHref: strin
       <h2 id="reveal-title" ref={ref} tabIndex={-1} className="t-display text-[40px] outline-none sm:text-[48px]">
         Save your progress
       </h2>
-      <p className="mt-3 text-[16px] text-(--c-muted)">So your pick, streak and lesson 2 are here tomorrow.</p>
+      <p className="mt-3 text-[16px] text-(--c-muted)">So your {pick ? "pick, streak" : "streak"} and lesson 2 are here tomorrow.</p>
       <div className="mt-7 flex w-full flex-col gap-3">
         <button
           type="button"

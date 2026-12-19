@@ -32,5 +32,11 @@ Self-taught beginner electric guitarists, guitar in hand, phone or laptop on a s
 - glow-shadow and status-dot (v3), where the glow is the object: amp pilot lights in the drawn onboarding scenes (`onboarding/backdrops.tsx`), the metronome beat light on Today's tool icons (`tool-icons.tsx`). Same date.
 - decorative-pulse (v3): the ring on today's node in `/design/journey` (replaces the journey strip; same meaning, `motion-safe` only). Same date.
 
+- v4 tour route (`journey/journey-screen.tsx`), Claude (ui-craftsman), 2026-12-19, pending Dhruv's review:
+  - glow-shadow: the travelled road's glow is the object (the route lit up to where you are); the screen's one hero effect, static under reduced motion.
+  - decorative-pulse: the ring on the current city (same meaning as the old today node), off under reduced motion.
+  - status-dot: the route's start marker (a map marker, aria-hidden) and the outlined licence dot that always sits beside its text.
+- focus-removed (v4): the `LessonComplete` heading (`tabIndex={-1}` programmatic focus target), same rule as the pick-reveal heading.
+
 ## Off limits
 - `/wireframes`: low-fi structure reference, kept as is.

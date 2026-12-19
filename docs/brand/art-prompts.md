@@ -89,3 +89,22 @@ Genre variants (later): the same tiers with a marigold (Bombay Fuzz), blood-red 
 5. `tune`: "Macro shot of a guitar tuning peg turning, a string catching light, [style block]"
 6. `rhythm`: "A metronome pendulum in motion, light trails, dark background, [style block]"
 7. `ready`: "A stage door opening onto bright light, haze, [style block]"
+
+## 8. Journey cities (tour route stops) · `art/cities/`
+One scene per chapter city, shown in the stop's circle and at the top of its sheet. Draft list: the cities follow
+the chapter songs and will change with the song-picks thread. Night, no people's faces, no landmarks shown so
+exactly that they read as a postcard, no album-cover or poster copies. Keep the **centre** of the frame strong:
+the map crops it to a circle. 16:9 plus optional 9:16.
+1. `detroit`: "A bare brick garage district at night, a single red work light over a roller door, white steam rising from a street grate, black and red only, raw and minimal, [style block]"
+2. `seattle`: "A rain-soaked city street at night, wet asphalt reflecting murky aqua and teal light, a tall thin tower blurred in mist far away, rain streaks, underwater feeling, [style block]"
+3. `montreux`: "A dark lake at night under steep mountains, an orange fire glow on the far shore with thick smoke drifting low across the water, reflections rippling, [style block]"
+4. `london-mod`: "A narrow 1960s city side street at night, wet cobblestones, sodium-yellow streetlights, a small club doorway glowing warm at the end, brick terraces, [style block]"
+5. `birmingham`: "An industrial skyline at night, tall brick chimneys and factory roofs, furnace-red glow from below, heavy grey smoke, steel and soot, [style block]"
+6. `phoenix`: "A desert highway at dusk, flat-topped mesas, a lone saguaro cactus in silhouette, amber haze over the horizon, first stars above, [style block]"
+7. `andover`: "A small English market-town high street at night in the 1960s, a dance hall's hot pink and red lamps spilling onto wet pavement, [style block]"
+8. `los-angeles`: "Low hills at dusk above a sprawling city, palm tree silhouettes, dusty gold sunset fading into deep blue, city lights starting to glow, [style block]"
+9. `mumbai`: "A sea-front promenade at night in the monsoon, a curve of streetlights along the bay, marigold neon and cyan reflections on the wet road, rain, [style block]"
+10. `delhi-nizamuddin`: "An old city lane at night leading to a white marble shrine courtyard, rows of candle and oil-lamp light, deep green shadows, quiet and devotional, no people's faces, [style block]"
+11. `london-psych`: "A late-1960s basement club at night, warm saffron and magenta liquid-light projections blurring across brick walls and haze, an empty small stage, [style block]"
+12. `new-york`: "A late-night avenue between tall steel-blue towers, sodium orange street light, steam rising from the street, empty crosswalk, [style block]"
+13. `delhi-homecoming`: "Rooftops of an old city at night, a small rooftop stage lit fiery red-orange, kites in the dark sky, strings of lights, the dense city below, [style block]"

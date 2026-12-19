@@ -14,7 +14,7 @@ import type { WorldId } from "./worlds";
  * per request in dev), so a new file shows up on the next build or reload.
  */
 
-export type ArtSection = "worlds" | "covers" | "guitars" | "amps" | "avatar" | "badges" | "onboarding";
+export type ArtSection = "worlds" | "covers" | "guitars" | "amps" | "avatar" | "badges" | "onboarding" | "cities";
 export type ArtShape = "wide" | "square" | "portrait";
 
 interface ArtSlot {
@@ -80,6 +80,24 @@ export type Outfit = (typeof OUTFITS)[number];
 
 export const BADGE_FILES = ["pick-t1-celluloid", "pick-t2-wood", "pick-t3-stone", "pick-t4-metal", "pick-t5-tube"] as const;
 
+/** One scene per journey city (chapter stop). Slugs match `city.slug` in _data/journey.ts. */
+export const CITY_FILES = [
+  "detroit",
+  "seattle",
+  "montreux",
+  "london-mod",
+  "birmingham",
+  "phoenix",
+  "andover",
+  "los-angeles",
+  "mumbai",
+  "delhi-nizamuddin",
+  "london-psych",
+  "new-york",
+  "delhi-homecoming",
+] as const;
+export type CityFile = (typeof CITY_FILES)[number];
+
 export const ONBOARDING_FILES = ["welcome", "guitar-pick", "amp-pick", "listen", "tune", "rhythm", "ready"] as const;
 export type OnboardingArt = (typeof ONBOARDING_FILES)[number];
 
@@ -93,7 +111,8 @@ export type ArtId =
   | `amps/${AmpType}`
   | `avatar/${Outfit}-${GuitarType}`
   | `badges/${(typeof BADGE_FILES)[number]}`
-  | `onboarding/${OnboardingArt}`;
+  | `onboarding/${OnboardingArt}`
+  | `cities/${CityFile}`;
 
 function buildRegistry(): Record<ArtId, ArtSlot> {
   const r: Partial<Record<ArtId, ArtSlot>> = {};
@@ -113,6 +132,7 @@ function buildRegistry(): Record<ArtId, ArtSlot> {
   }
   for (const file of BADGE_FILES) r[`badges/${file}`] = square("badges", file, "");
   for (const file of ONBOARDING_FILES) r[`onboarding/${file}`] = wide("onboarding", file);
+  for (const file of CITY_FILES) r[`cities/${file}`] = wide("cities", file);
   return r as Record<ArtId, ArtSlot>;
 }
 

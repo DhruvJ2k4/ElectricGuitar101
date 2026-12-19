@@ -21,9 +21,11 @@ import {
   XIcon,
 } from "lucide-react";
 import { Knob } from "../_components/knob";
+import { LessonComplete } from "../_components/lesson-complete";
 import { PickReveal } from "../_components/pick-reveal";
 import { Sheet } from "../_components/sheet";
 import { TabStaff, type TabHandle } from "../_components/tab-staff";
+import { CURRENT } from "../_data/journey";
 import { LESSON, SECTION_LABEL, exerciseFor, type Section } from "../_data/lesson";
 import { audioNow, click, pluck, stringFreq, tick } from "../_lib/audio";
 import { BeatClock } from "../_lib/clock";
@@ -32,6 +34,7 @@ import { usePrefersReducedMotion } from "../_lib/hooks";
 type Event = { time: number; spb: number; kind: "count"; n: number } | { time: number; spb: number; kind: "beat"; pos: number };
 
 const sections = LESSON.sections;
+const nextLesson = CURRENT.chapter.lessons[CURRENT.index + 1];
 /** Tab aspect (one 8-beat row) so the staff can be capped by viewport height. */
 const TAB_RATIO = 1098 / 298;
 
@@ -53,14 +56,17 @@ export function LessonPlayer() {
   const [count, setCount] = useState<number | null>(null);
   const [beatsPerRow, setBeatsPerRow] = useState(8);
   const [answers, setAnswers] = useState<(boolean | null)[]>([null, null, null]);
-  const [finished, setFinished] = useState(false);
+  const params = useSearchParams();
+  // Demo: ?end=1 opens the lesson end directly; ?earned=1 means this lesson earned a new pick.
+  const [finished, setFinished] = useState(() => params.get("end") === "1");
+  const earned = params.get("earned") === "1";
   const [log, setLog] = useState("");
   const [sub, setSub] = useState(0);
   const [question, setQuestion] = useState(0);
   const [rigOpen, setRigOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
   const reduced = usePrefersReducedMotion();
-  const firstLesson = useSearchParams().get("first") === "1";
+  const firstLesson = params.get("first") === "1";
 
   const section = sections[step];
   const exercise = exerciseFor(section);
@@ -617,11 +623,22 @@ export function LessonPlayer() {
         </Sheet>
       </div>
 
+      {/* Only a real unlock gets the reveal; every other lesson ends quietly. */}
       <PickReveal
-        open={finished}
+        open={finished && earned}
         tier={1}
         name="First frets"
         minutes={LESSON.playingMinutes}
+        firstLesson={firstLesson}
+        onClose={() => setFinished(false)}
+      />
+      <LessonComplete
+        open={finished && !earned}
+        lessonLabel={`Lesson ${CURRENT.index + 1}`}
+        minutes={LESSON.playingMinutes}
+        xp={LESSON.playingMinutes * 10}
+        next={nextLesson ? `Lesson ${CURRENT.index + 2}, ${nextLesson.title}` : `Song day, ${CURRENT.chapter.song.title}`}
+        nextPick={{ tier: 1, name: "First song", how: `play ${CURRENT.chapter.song.title} at Slow tempo` }}
         firstLesson={firstLesson}
         onClose={() => setFinished(false)}
       />
