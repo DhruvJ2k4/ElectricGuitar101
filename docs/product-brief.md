@@ -46,7 +46,8 @@ own rig, and specific listening feedback.
 3. Lessons L0 to L2 (days 1–30), each 15–25 min with at least 70% playing, plus the 5-minute variant.
 4. Listening checks for tuning, single notes and onsets; a self-check path everywhere.
 5. Two milestone stages: the riff song (~day 10) and the power-chord song (~day 30).
-6. The journey map, playing-only XP, a streak with a weekly freeze, a daily goal and a skill view.
+6. The journey map, playing-only XP, a streak with a weekly freeze, a daily goal, a skill view,
+   badges and a customisable guitarist avatar.
 7. "Your rig" panel: an interactive model of a generic amp and guitar controls, with suggested
    settings per lesson.
 8. Reminders through Web Push, with email as the backup.
@@ -75,9 +76,14 @@ uploading recordings without opt-in, shame-based reminders.
 
 Targets are set after the first 5–10 learner test, not invented now.
 
+## Decided 2026-12-19
+- A 5-minute day counts toward 12-of-30; full lessons are still recommended weekly, especially weekends.
+- The full F barre chord comes after day 90.
+- Clearing the Slow tier unlocks the next region.
+- Hindi song candidates: Claude picks, Dhruv checks (see the curriculum map).
+- The game layer adds badges and a customisable guitarist avatar, with a deliberately small feature set.
+- Look and feel: modern, dark, minimalist guitarist feel (not stark), with its own niche.
+
 ## Open questions for Dhruv
-1. Hindi songs per milestone: a shortlist beyond "Saadda Haq".
-2. Does a 5-minute day count toward the 12-of-30 goal? (Proposed: yes.)
-3. Leave the full F barre chord out of the first 90 days? (Proposed: yes.)
-4. Who checks real-song arrangements for accuracy and playability?
-5. Fill in `docs/gear.md` with your rig, so lessons can use it as the worked example.
+1. Who checks real-song arrangements for accuracy and playability?
+2. Fill in `docs/gear.md` with your rig, so lessons can use it as the worked example.

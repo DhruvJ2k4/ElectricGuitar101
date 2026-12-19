@@ -45,8 +45,9 @@ other than hands on the guitar, it's wrong. Curriculum timing comes from
 - **Breaking:** if the streak breaks, the copy is kind and specific ("12 days is real progress.
   Your fingers didn't forget. Start with 5 minutes?"). We show the **longest streak** too, so a
   break doesn't erase the record.
-- **Call (open question):** a 5-minute day counts toward the 30-day success goal of 12 practice
-  days, because it keeps the habit alive. It does not unlock map progress.
+- **Decided (Dhruv):** a 5-minute day counts toward the 30-day goal of 12 practice days. The app
+  still recommends at least a couple of full lessons each week, especially on weekends, and the
+  weekly summary nudges toward them ("2 full lessons this week. Saturday's free for one?").
 
 ## 4. Milestone songs (boss songs)
 - One per region gate: riff song (~day 10), power-chord song (~day 30), open-chord strum song
@@ -54,6 +55,7 @@ other than hands on the guitar, it's wrong. Curriculum timing comes from
 - A stage has 3 tiers: **Slow** (around 60% of target tempo), **Steady** (around 80%), **Stage**
   (full target tempo). Clearing *Slow* opens the next region. *Steady* and *Stage* are badges for
   later, so slow players aren't blocked.
+- **Decided (Dhruv):** clearing the Slow tier unlocks the next region.
 - Pass rule: the app listens for note and onset accuracy against the arrangement (thresholds set in
   the audio spike). There is always a self-check path: play it through, rate it honestly, and it's
   marked "self-checked" instead of "verified".
@@ -67,6 +69,18 @@ other than hands on the guitar, it's wrong. Curriculum timing comes from
   the click), rig (clean tone, crunch, noise control, pickup choice).
 - Each skill shows its last check result and when it's next due for review (from the spaced review).
   Faded = due for review, not "lost".
+
+## 5b. Badges, character and avatar (Dhruv's ask, to design in UX/brand)
+- **Badges:** earned for real things only: first tuning by ear, first riff verified, 7-day streak,
+  first stage cleared, 10 hours played, first clean palm-muted chug, fixed your hum. Each badge
+  records the date and the take or check behind it.
+- **Character/avatar:** a player profile with a guitarist avatar the learner customises (silhouette,
+  guitar body shape matching their real guitar, amp, stage outfit). Cosmetics unlock with
+  milestones and played minutes, never with purchases in the MVP.
+- **Rig as character:** their real guitar and amp from onboarding appear as the avatar's gear,
+  which ties the game layer to electric-specific teaching.
+- Guardrail: few features, each easy to find. Home shows today's lesson, the map, and the avatar;
+  everything else is one tap deeper.
 
 ## 6. Daily goal
 - Default: **15 minutes** of playing. Options at onboarding: 5 / 15 / 25.

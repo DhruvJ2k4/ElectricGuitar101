@@ -116,7 +116,7 @@ Skills are listed in the order the hands learn them. Theory comes in only when t
 - **Theory:** reading chord diagrams, major vs. minor *sound* (by ear, no formulas), 4/4 bars,
   strum patterns on an eighth-note grid, verse/chorus song form.
 - **F chord:** no full barre in the first 90 days. We teach a "mini F" (four strings) plus the
-  F power chord, and save the full barre for after day 90 (see Dhruv decisions).
+  F power chord, and save the full barre for after day 90 (Dhruv agreed 2026-12-19: bring it in later).
 - **Review:** power-chord song and palm muting once a week, so L2 skills don't fade during a long
   open-chord level.
 - **Closes with:** the **open-chord strum song** (day 45–60).
@@ -150,6 +150,9 @@ Skills are listed in the order the hands learn them. Theory comes in only when t
 
 ## 4. Song milestones (candidates)
 
+Hindi candidates were picked by Claude (Dhruv said "you pick") and are **unverified**: each needs a
+check of its guitar part for playability at that rung, and all are `unlicensed-dev-only`.
+
 Every rung has an **original or public-domain** option, so a beta or public build is never
 blocked by licensing. Real songs carry `licence: unlicensed-dev-only` in `content/` and are
 **candidates to verify**: someone checks the part, key and tempo against the recording before
@@ -158,9 +161,9 @@ for them.
 
 | Rung | Day | Licensed path | Real-song candidates (unlicensed-dev-only, verify) |
 |---|---|---|---|
-| Riff song | 7–10 | Original "Monsoon Riff" (extended); "Ode to Joy" (Beethoven, PD) on the low strings | "Seven Nation Army" (The White Stripes); "Smoke on the Water" (Deep Purple), single-note version. Hindi: Dhruv to shortlist |
-| Power-chord song | 21–30 | Original 3-chord rock tune with a palm-muted verse | "Iron Man" (Black Sabbath) main riff; "Smells Like Teen Spirit" (Nirvana), probably only slowed down. Hindi: Dhruv to shortlist |
-| Open-chord strum song | 45–60 | "Oh! Susanna" (Foster, PD), "Amazing Grace" (PD, 3/4 time), "Scarborough Fair" (traditional) | "Knockin' on Heaven's Door" (Bob Dylan); "A Horse with No Name" (America). Hindi: Dhruv to shortlist |
+| Riff song | 7–10 | Original "Monsoon Riff" (extended); "Ode to Joy" (Beethoven, PD) on the low strings | "Seven Nation Army" (The White Stripes); "Smoke on the Water" (Deep Purple), single-note version. Hindi candidates: "Dhoom Pichak Dhoom" (Euphoria) intro, "Sinbad the Sailor" (Rock On!!) riff |
+| Power-chord song | 21–30 | Original 3-chord rock tune with a palm-muted verse | "Iron Man" (Black Sabbath) main riff; "Smells Like Teen Spirit" (Nirvana), probably only slowed down. Hindi candidates: "Rock On!!" title track (Rock On!!), "Sayonee" (Junoon) |
+| Open-chord strum song | 45–60 | "Oh! Susanna" (Foster, PD), "Amazing Grace" (PD, 3/4 time), "Scarborough Fair" (traditional) | "Knockin' on Heaven's Door" (Bob Dylan); "A Horse with No Name" (America). Hindi candidates: "Kun Faya Kun" (Rockstar), "Tum Se Hi" (Jab We Met), "Pichle Saat Dinon Mein" (Rock On!!) |
 | Boss song | 75–90 | Original boss song combining riff, chords and a fill | **"Saadda Haq"** (Rockstar, A.R. Rahman) as the stretch goal. It needs verification: which parts fit a 90-day learner, and whether it needs a simplified arrangement |
 
 Pass rules for milestones follow each lesson's `check` (app listening) or the self-check path.
