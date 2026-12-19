@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://electricguitar101.dev/schema/lesson.schema.json",
+  "title": "ElectricGuitar101 lesson",
+  "description": "One daily lesson. Follows docs/curriculum/lesson-template.md. Rules JSON Schema cannot express (section minutes sum to durationMinutes; playingMinutes equals the sum of playing sections and is >= 70% of durationMinutes; reviewOf points at an existing earlier lesson) are enforced by a content test.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "level",
+    "day",
+    "title",
+    "status",
+    "durationMinutes",
+    "playingMinutes",
+    "newSkill",
+    "skills",
+    "reviewOf",
+    "sections",
+    "rigNotes",
+    "whatsNormal",
+    "check",
+    "noTimeVariant"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "#/$defs/lessonId" },
+    "level": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "day": { "type": "integer", "minimum": 1, "maximum": 120 },
+    "title": { "type": "string", "minLength": 3, "maxLength": 60 },
+    "summary": { "type": "string", "maxLength": 200 },
+    "status": { "enum": ["draft", "reviewed"] },
+    "reviewedBy": { "type": "string", "minLength": 1 },
+    "reviewedOn": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "durationMinutes": { "type": "number", "minimum": 15, "maximum": 25 },
+    "playingMinutes": { "type": "number", "minimum": 10.5, "maximum": 25 },
+    "newSkill": { "$ref": "#/$defs/skillId" },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/skillId" }
+    },
+    "reviewOf": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/reviewItem" }
+    },
+    "theory": {
+      "description": "Theory introduced because the hands need it today. Short lines.",
+      "type": "array",
+      "items": { "type": "string", "maxLength": 160 }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/$defs/section" },
+      "allOf": [
+        { "contains": { "$ref": "#/$defs/isWarmup" }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "$ref": "#/$defs/isNewSkill" }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "$ref": "#/$defs/isApply" }, "minContains": 1 },
+        { "contains": { "$ref": "#/$defs/isCheck" }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "$ref": "#/$defs/isLog" }, "minContains": 1, "maxContains": 1 }
+      ]
+    },
+    "rigNotes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/rigNote" }
+    },
+    "whatsNormal": { "$ref": "#/$defs/whatsNormal" },
+    "check": { "$ref": "#/$defs/check" },
+    "noTimeVariant": { "$ref": "#/$defs/noTimeVariant" },
+    "songs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/song" }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "Spaced review is required from day 2 on.",
+      "if": { "properties": { "day": { "minimum": 2 } }, "required": ["day"] },
+      "then": {
+        "properties": {
+          "reviewOf": { "minItems": 1 },
+          "sections": { "contains": { "$ref": "#/$defs/isReview" } }
+        }
+      }
+    },
+    {
+      "$comment": "Only Dhruv marks lessons reviewed; reviewer and date must be recorded.",
+      "if": { "properties": { "status": { "const": "reviewed" } }, "required": ["status"] },
+      "then": { "required": ["reviewedBy", "reviewedOn"] }
+    }
+  ],
+  "$defs": {
+    "lessonId": {
+      "type": "string",
+      "pattern": "^L[0-5]-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "skillId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "shortText": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "licence": { "enum": ["original", "public-domain", "unlicensed-dev-only"] },
+    "isWarmup": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "warmup" } }
+    },
+    "isReview": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "review" } }
+    },
+    "isNewSkill": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "new-skill" } }
+    },
+    "isApply": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "apply" } }
+    },
+    "isCheck": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "check" } }
+    },
+    "isLog": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "log" } }
+    },
+    "reviewItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "fromLesson", "daysSince"],
+      "properties": {
+        "skill": { "$ref": "#/$defs/skillId" },
+        "fromLesson": { "$ref": "#/$defs/lessonId" },
+        "daysSince": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "title", "minutes", "playing", "steps"],
+      "properties": {
+        "type": { "enum": ["warmup", "review", "new-skill", "apply", "check", "log"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "minutes": { "type": "number", "minimum": 0.5, "maximum": 10 },
+        "playing": { "type": "boolean" },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/shortText" }
+        },
+        "tempoBpm": { "type": "integer", "minimum": 30, "maximum": 240 },
+        "targetTempoBpm": { "type": "integer", "minimum": 30, "maximum": 240 },
+        "exercise": { "$ref": "#/$defs/exercise" },
+        "rigCallouts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/rigNote" }
+        },
+        "logPrompt": { "$ref": "#/$defs/shortText" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "warmup" } } },
+          "then": { "properties": { "minutes": { "minimum": 2, "maximum": 5 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "review" } } },
+          "then": { "properties": { "minutes": { "minimum": 3, "maximum": 6 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "new-skill" } } },
+          "then": { "properties": { "minutes": { "minimum": 6, "maximum": 10 }, "playing": { "const": true } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "apply" } } },
+          "then": { "properties": { "minutes": { "minimum": 3, "maximum": 8 }, "playing": { "const": true } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "check" } } },
+          "then": { "properties": { "minutes": { "minimum": 1, "maximum": 3 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "log" } } },
+          "then": {
+            "required": ["logPrompt"],
+            "properties": { "minutes": { "minimum": 0.5, "maximum": 1 }, "playing": { "const": false } }
+          }
+        }
+      ]
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "licence", "timeSignature", "bars"],
+      "anyOf": [{ "required": ["notes"] }, { "required": ["strokes"] }],
+      "properties": {
+        "id": { "$ref": "#/$defs/skillId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "licence": { "$ref": "#/$defs/licence" },
+        "description": { "$ref": "#/$defs/shortText" },
+        "timeSignature": { "type": "string", "pattern": "^[1-9][0-9]?/(2|4|8|16)$" },
+        "bars": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "loop": { "type": "boolean" },
+        "countInBars": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/note" }
+        },
+        "chordShapes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/chordShape" }
+        },
+        "strokes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/stroke" }
+        }
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["string", "fret", "beat", "duration"],
+      "properties": {
+        "string": { "description": "1 = high E, 6 = low E", "type": "integer", "minimum": 1, "maximum": 6 },
+        "fret": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "beat": { "description": "Start, in beats from 0", "type": "number", "minimum": 0 },
+        "duration": { "description": "In beats", "type": "number", "exclusiveMinimum": 0 },
+        "pick": { "enum": ["down", "up", "any"] },
+        "finger": { "description": "0 = open, 1 = index ... 4 = little finger", "type": "integer", "minimum": 0, "maximum": 4 },
+        "palmMute": { "type": "boolean" },
+        "accent": { "type": "boolean" },
+        "technique": {
+          "enum": ["none", "hammer-on", "pull-off", "slide-up", "slide-down", "bend-half", "bend-full", "vibrato"]
+        }
+      }
+    },
+    "chordShape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "frets"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "frets": {
+          "description": "Low E (string 6) to high E (string 1); -1 = not played",
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": { "type": "integer", "minimum": -1, "maximum": 24 }
+        },
+        "fingers": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": { "type": "integer", "minimum": 0, "maximum": 4 }
+        }
+      }
+    },
+    "stroke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["beat", "duration", "chord", "direction"],
+      "properties": {
+        "beat": { "type": "number", "minimum": 0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "chord": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "direction": { "enum": ["down", "up", "miss"] },
+        "palmMute": { "type": "boolean" },
+        "accent": { "type": "boolean" }
+      }
+    },
+    "rigNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["control", "setting"],
+      "properties": {
+        "control": {
+          "enum": [
+            "cable",
+            "guitar-volume",
+            "guitar-tone",
+            "pickup-selector",
+            "amp-power",
+            "amp-channel",
+            "amp-model",
+            "amp-gain",
+            "amp-volume",
+            "amp-bass",
+            "amp-mid",
+            "amp-treble",
+            "amp-reverb",
+            "amp-effects",
+            "noise-gate",
+            "headphones",
+            "tuner",
+            "strap",
+            "other"
+          ]
+        },
+        "setting": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "why": { "$ref": "#/$defs/shortText" }
+      }
+    },
+    "whatsNormal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["today", "struggle", "typicalDuration", "whatToDo", "basis"],
+      "properties": {
+        "today": { "$ref": "#/$defs/shortText" },
+        "struggle": { "$ref": "#/$defs/shortText" },
+        "typicalDuration": { "$ref": "#/$defs/shortText" },
+        "whatToDo": { "$ref": "#/$defs/shortText" },
+        "basis": { "const": "teaching-experience" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "instructions", "passCriteria", "onPass", "onMiss", "selfCheckAlternative"],
+      "properties": {
+        "mode": { "enum": ["listen-notes", "listen-onsets", "listen-tuning", "self-check"] },
+        "exerciseRef": { "$ref": "#/$defs/skillId" },
+        "instructions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/shortText" }
+        },
+        "passCriteria": {
+          "description": "Draft thresholds, to be tuned in the audio spike.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tempoBpm": { "type": "integer", "minimum": 30, "maximum": 240 },
+            "passes": { "type": "integer", "minimum": 1, "maximum": 8 },
+            "minNoteAccuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+            "minOnsetAccuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+            "timingToleranceMs": { "type": "integer", "minimum": 10, "maximum": 250 },
+            "centsTolerance": { "type": "number", "minimum": 1, "maximum": 50 },
+            "holdSeconds": { "type": "number", "minimum": 0.2, "maximum": 5 },
+            "stringsRequired": { "type": "integer", "minimum": 1, "maximum": 6 }
+          }
+        },
+        "onPass": { "$ref": "#/$defs/shortText" },
+        "onMiss": { "$ref": "#/$defs/shortText" },
+        "selfCheckAlternative": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["instructions", "questions", "passRule"],
+          "properties": {
+            "instructions": { "$ref": "#/$defs/shortText" },
+            "questions": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "$ref": "#/$defs/shortText" }
+            },
+            "passRule": { "$ref": "#/$defs/shortText" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "listen-notes" } } },
+          "then": { "properties": { "passCriteria": { "required": ["minNoteAccuracy"] } } }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "listen-onsets" } } },
+          "then": {
+            "properties": { "passCriteria": { "required": ["minOnsetAccuracy", "timingToleranceMs", "tempoBpm"] } }
+          }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "listen-tuning" } } },
+          "then": { "properties": { "passCriteria": { "required": ["centsTolerance", "stringsRequired"] } } }
+        }
+      ]
+    },
+    "noTimeVariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minutes", "steps", "keepsStreak", "advancesMap"],
+      "properties": {
+        "minutes": { "const": 5 },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/shortText" }
+        },
+        "tempoBpm": { "type": "integer", "minimum": 30, "maximum": 240 },
+        "keepsStreak": { "const": true },
+        "advancesMap": { "const": false }
+      }
+    },
+    "song": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "licence", "role"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "artist": { "type": "string", "maxLength": 80 },
+        "licence": { "$ref": "#/$defs/licence" },
+        "role": { "enum": ["milestone", "apply", "listen"] },
+        "milestone": { "enum": ["riff-song", "power-chord-song", "open-chord-song", "boss-song"] },
+        "verifyNote": { "$ref": "#/$defs/shortText" }
+      },
+      "if": { "properties": { "licence": { "const": "unlicensed-dev-only" } } },
+      "then": { "required": ["verifyNote"] }
+    }
+  }
+}

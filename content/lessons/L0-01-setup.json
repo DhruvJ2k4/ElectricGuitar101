@@ -1,0 +1,135 @@
+{
+  "$schema": "../schema/lesson.schema.json",
+  "id": "L0-01-setup",
+  "level": 0,
+  "day": 1,
+  "title": "Plug in, get a clean sound, tune up",
+  "summary": "Connect your guitar and amp safely, set a clean sound, learn how to hold the guitar and pick, and tune all six strings with the app.",
+  "status": "draft",
+  "durationMinutes": 21,
+  "playingMinutes": 16,
+  "newSkill": "tune-standard",
+  "skills": ["tune-standard", "rig-setup-clean", "hold-guitar", "hold-pick"],
+  "reviewOf": [],
+  "theory": [
+    "The six strings, thickest to thinnest, are E A D G B E. Thickest is string 6, thinnest is string 1.",
+    "Tuning means matching each string to its note. Tune up to the note from below so the string holds."
+  ],
+  "sections": [
+    {
+      "type": "warmup",
+      "title": "Set up your rig",
+      "minutes": 4,
+      "playing": false,
+      "steps": [
+        "Find the parts on your guitar: headstock, tuning pegs, neck, frets, pickups, pickup selector, Volume and Tone knobs, output jack.",
+        "Turn your amp's Volume knob all the way down and leave the amp switched off.",
+        "Plug the cable into the guitar first, then into the amp's input.",
+        "Switch the amp on. Set Gain low, Bass, Mid and Treble at 12 o'clock, reverb off.",
+        "Turn your guitar's Volume and Tone knobs to full. Raise the amp's Volume slowly while you pluck the thickest string."
+      ],
+      "rigCallouts": [
+        { "control": "cable", "setting": "Guitar end first, amp end second, amp off", "why": "Plugging into a live amp makes a loud pop that can hurt your ears and the speaker." },
+        { "control": "amp-gain", "setting": "Low, about 9 o'clock (or pick a Clean preset on a modelling amp)", "why": "A clean sound lets you hear every mistake today, which is what we want." }
+      ]
+    },
+    {
+      "type": "new-skill",
+      "title": "Tune all six strings",
+      "minutes": 9,
+      "playing": true,
+      "steps": [
+        "Open the tuner. Pluck the thickest string (6, low E) once and let it ring.",
+        "If the needle is left of centre the string is flat: turn its peg to tighten. Right of centre is sharp: loosen past it.",
+        "Always finish by tuning up to the note: go a little below, then bring it up until the needle sits in the middle.",
+        "Turn the peg a little at a time. Small turns, pluck again, watch.",
+        "Repeat for strings 5 (A), 4 (D), 3 (G), 2 (B) and 1 (high E).",
+        "Go round all six once more. Tuning one string pulls the others slightly."
+      ],
+      "rigCallouts": [
+        { "control": "tuner", "setting": "App tuner, phone or laptop about 50 cm from the amp", "why": "Close enough to hear clearly, far enough not to distort." }
+      ]
+    },
+    {
+      "type": "apply",
+      "title": "Hold it, pick it, let it ring",
+      "minutes": 5,
+      "playing": true,
+      "steps": [
+        "Sit forward. Guitar body on your right leg, neck pointing slightly up, back straight.",
+        "Hold the pick between the pad of your thumb and the side of your first finger. A small tip shows.",
+        "Rest the side of your picking hand lightly near the bridge. Pick string 6 with a downstroke. Let it ring.",
+        "Pick each open string, 6 down to 1, one at a time. Each one should ring clearly.",
+        "Stop the sound by laying your fretting hand flat across the strings. This is how you silence the guitar."
+      ],
+      "rigCallouts": [
+        { "control": "pickup-selector", "setting": "Neck pickup for today", "why": "Warmer and less harsh while you get used to the sound." }
+      ]
+    },
+    {
+      "type": "check",
+      "title": "Tune up on your own",
+      "minutes": 2,
+      "playing": true,
+      "steps": [
+        "Knock one string out of tune on purpose by turning its peg a quarter turn.",
+        "Tune all six strings again without looking at these steps."
+      ]
+    },
+    {
+      "type": "log",
+      "title": "Practice log",
+      "minutes": 1,
+      "playing": false,
+      "steps": ["Write one line about today."],
+      "logPrompt": "Today I tuned ___ of 6 strings on my own. Trickiest string: ___."
+    }
+  ],
+  "rigNotes": [
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "We control loudness at the amp for now." },
+    { "control": "guitar-tone", "setting": "Full (10)", "why": "Full tone is the reference sound we start from." },
+    { "control": "amp-volume", "setting": "Start at zero, raise until it's clear but not loud", "why": "Protects ears and neighbours. Headphones on the amp work too." },
+    { "control": "amp-power", "setting": "Switching off: amp Volume down, power off, then unplug", "why": "Same pop, other direction." },
+    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+  ],
+  "whatsNormal": {
+    "today": "Tuning will feel slow and fiddly. Turning the wrong peg, or turning it too far, happens to everyone.",
+    "struggle": "Over-turning pegs and losing track of which peg moves which string.",
+    "typicalDuration": "Usually takes a minute or two after a week or so of tuning daily.",
+    "whatToDo": "Follow the string from the peg to the neck before turning. Make tiny turns and pluck after each one.",
+    "basis": "teaching-experience"
+  },
+  "check": {
+    "mode": "listen-tuning",
+    "instructions": [
+      "Pluck each string in turn, from 6 to 1, and hold it until the tuner turns steady."
+    ],
+    "passCriteria": {
+      "centsTolerance": 5,
+      "holdSeconds": 1,
+      "stringsRequired": 6
+    },
+    "onPass": "All six strings are in tune, and you did it on your own. You'll start every lesson this way.",
+    "onMiss": "Some strings are still off. The tuner shows which ones. Tune those up to the note and pluck again.",
+    "selfCheckAlternative": {
+      "instructions": "Use any tuner you trust (clip-on, pedal or the one built into your amp).",
+      "questions": [
+        "Did all six strings show in tune on your tuner?",
+        "Did you tune each one up to the note from below?",
+        "Did you do it without looking at the steps?"
+      ],
+      "passRule": "Yes to all three."
+    }
+  },
+  "noTimeVariant": {
+    "minutes": 5,
+    "steps": [
+      "Plug in safely: amp Volume down, guitar end then amp end, amp on.",
+      "Tune all six strings with the app.",
+      "Pick each open string from 6 to 1 and let it ring."
+    ],
+    "keepsStreak": true,
+    "advancesMap": false
+  },
+  "songs": []
+}

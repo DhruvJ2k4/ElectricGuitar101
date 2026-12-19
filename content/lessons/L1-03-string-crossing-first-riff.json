@@ -1,0 +1,206 @@
+{
+  "$schema": "../schema/lesson.schema.json",
+  "id": "L1-03-string-crossing-first-riff",
+  "level": 1,
+  "day": 5,
+  "title": "Cross strings: your first riff",
+  "summary": "Move cleanly between the low E and A strings and play the Monsoon Riff, an original two-bar riff, in time at 60 BPM.",
+  "status": "draft",
+  "durationMinutes": 24,
+  "playingMinutes": 23,
+  "newSkill": "string-crossing-e-a",
+  "skills": ["string-crossing-e-a", "alternate-picking-eighths", "open-strings-on-demand", "fret-low-e-one-finger-per-fret", "play-with-click"],
+  "reviewOf": [
+    { "skill": "alternate-picking-eighths", "fromLesson": "L1-02-alternate-picking", "daysSince": 1 },
+    { "skill": "open-strings-on-demand", "fromLesson": "L0-02-open-strings", "daysSince": 3 }
+  ],
+  "theory": [
+    "The A string uses the same fret numbers and fingers as low E: fret 2 with finger 2, fret 3 with finger 3.",
+    "A riff is a short, repeating pattern of notes that carries a song. This one is two bars long."
+  ],
+  "sections": [
+    {
+      "type": "warmup",
+      "title": "Tune and spider",
+      "minutes": 3,
+      "playing": true,
+      "steps": [
+        "Tune up with the app.",
+        "Spider climb on low E, downstrokes at 60 BPM, twice. Then try it once on the A string (string 5)."
+      ]
+    },
+    {
+      "type": "review",
+      "title": "Down-up engine plus a string hop",
+      "minutes": 4,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Down-up eighths on open string 6 for 4 bars at 60 BPM.",
+        "Then String hop once, saying the names. Keep your picking-hand anchor near the bridge."
+      ],
+      "exercise": {
+        "id": "down-up-engine",
+        "name": "Down-up engine",
+        "licence": "original",
+        "timeSignature": "4/4",
+        "bars": 1,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 0.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 1, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 1.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 2, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 2.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 3, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 3.5, "duration": 0.5, "pick": "up", "finger": 0 }
+        ]
+      }
+    },
+    {
+      "type": "new-skill",
+      "title": "Low E to A and back",
+      "minutes": 8,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Play the Two-string walk with downstrokes at 60 BPM: one note per click, moving between strings 6 and 5.",
+        "Move the whole picking hand a little when you change string, instead of reaching with the pick.",
+        "After you leave string 6, let your picking palm touch it lightly so it stops ringing under the A note.",
+        "When it's steady, play each note twice, down-up, so you cross strings on a downstroke.",
+        "If you hit both strings at once, slow to 50 BPM and aim at the string before each stroke."
+      ],
+      "exercise": {
+        "id": "two-string-walk",
+        "name": "Two-string walk",
+        "licence": "original",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 5, "fret": 0, "beat": 1, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 2, "duration": 1, "pick": "down", "finger": 3 },
+          { "string": 5, "fret": 2, "beat": 3, "duration": 1, "pick": "down", "finger": 2 },
+          { "string": 6, "fret": 0, "beat": 4, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 5, "fret": 0, "beat": 5, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 6, "duration": 1, "pick": "down", "finger": 3 },
+          { "string": 5, "fret": 0, "beat": 7, "duration": 1, "pick": "down", "finger": 0 }
+        ]
+      }
+    },
+    {
+      "type": "apply",
+      "title": "Monsoon Riff",
+      "minutes": 6,
+      "playing": true,
+      "tempoBpm": 60,
+      "targetTempoBpm": 70,
+      "steps": [
+        "Learn bar 1 slowly without the click: E, E-G, A, G-F sharp. Pairs are down-up.",
+        "Then bar 2: E, E-G, B, A. The last two notes are on the A string.",
+        "Join both bars with the click at 60 BPM. Loop it 6 times.",
+        "Clean pass, then switch to the bridge pickup and add a little Gain for one pass. Notice how it sounds more like rock.",
+        "Back to clean for the check. If 60 feels solid, try one pass at 70."
+      ],
+      "exercise": {
+        "id": "monsoon-riff",
+        "name": "Monsoon Riff",
+        "licence": "original",
+        "description": "Original two-bar riff on the low E and A strings, E minor feel.",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 1, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 1.5, "duration": 0.5, "pick": "up", "finger": 3 },
+          { "string": 5, "fret": 0, "beat": 2, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 3, "duration": 0.5, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 2, "beat": 3.5, "duration": 0.5, "pick": "up", "finger": 2 },
+          { "string": 6, "fret": 0, "beat": 4, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 5, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 5.5, "duration": 0.5, "pick": "up", "finger": 3 },
+          { "string": 5, "fret": 2, "beat": 6, "duration": 1, "pick": "down", "finger": 2 },
+          { "string": 5, "fret": 0, "beat": 7, "duration": 1, "pick": "down", "finger": 0 }
+        ]
+      },
+      "rigCallouts": [
+        { "control": "pickup-selector", "setting": "Neck for the clean passes, bridge for the crunch pass", "why": "Hear how pickup choice changes the same riff." },
+        { "control": "amp-gain", "setting": "One pass with Gain raised to about 12 o'clock, then back down", "why": "First taste of crunch. Gain also hides mistakes, so the check stays clean." }
+      ]
+    },
+    {
+      "type": "check",
+      "title": "Monsoon Riff, 4 times",
+      "minutes": 2,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Clean sound. After the count-in, play the Monsoon Riff 4 times through with the click."
+      ]
+    },
+    {
+      "type": "log",
+      "title": "Practice log",
+      "minutes": 1,
+      "playing": false,
+      "steps": ["Write one line about today."],
+      "logPrompt": "Monsoon Riff: got through ___ times. The tricky spot was ___."
+    }
+  ],
+  "rigNotes": [
+    { "control": "amp-gain", "setting": "Clean by default, one short crunch pass in the riff section", "why": "Clean for honest checks, crunch for fun." },
+    { "control": "guitar-volume", "setting": "Full (10). Roll it down when you stop, to cut hum", "why": "First noise-control habit: quiet guitar when you're not playing." },
+    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+  ],
+  "whatsNormal": {
+    "today": "You'll clip the wrong string sometimes, and the riff will fall apart where it changes string. That's normal.",
+    "struggle": "Hitting two strings at once and losing time at string changes.",
+    "typicalDuration": "Basic crossing between two strings usually feels steady within one to two weeks. Clean crossing keeps improving for months.",
+    "whatToDo": "Slow down to 50 BPM, move the whole hand, mute the string you left. Speed only after it's clean.",
+    "basis": "teaching-experience"
+  },
+  "check": {
+    "mode": "listen-notes",
+    "exerciseRef": "monsoon-riff",
+    "instructions": [
+      "The app listens for each note's pitch and timing on the clean sound."
+    ],
+    "passCriteria": {
+      "tempoBpm": 60,
+      "passes": 4,
+      "minNoteAccuracy": 0.8,
+      "timingToleranceMs": 90
+    },
+    "onPass": "That's a real riff, in time. The riff song milestone is next week.",
+    "onMiss": "The app marks the notes that missed, usually at the string change in beat 3. Loop just that beat at 50 BPM, then try again.",
+    "selfCheckAlternative": {
+      "instructions": "Play the Monsoon Riff 4 times with the click on a clean sound.",
+      "questions": [
+        "Did you get through 4 times without stopping?",
+        "Did the string changes land on the click?",
+        "Did only one string sound at a time, without the other ringing on?"
+      ],
+      "passRule": "Yes to the first two."
+    }
+  },
+  "noTimeVariant": {
+    "minutes": 5,
+    "tempoBpm": 50,
+    "steps": [
+      "Tune up.",
+      "Two-string walk at 50 BPM, 4 times.",
+      "Monsoon Riff twice at 50 BPM, then answer the self-check questions."
+    ],
+    "keepsStreak": true,
+    "advancesMap": false
+  },
+  "songs": [
+    { "title": "Monsoon Riff", "licence": "original", "role": "apply" }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "$schema": "../schema/lesson.schema.json",
+  "id": "L1-02-alternate-picking",
+  "level": 1,
+  "day": 4,
+  "title": "Down-up: alternate picking",
+  "summary": "Pick down on the click and up between clicks, so you can play eighth notes evenly at 60 BPM.",
+  "status": "draft",
+  "durationMinutes": 23,
+  "playingMinutes": 22,
+  "newSkill": "alternate-picking-eighths",
+  "skills": ["alternate-picking-eighths", "fret-low-e-one-finger-per-fret", "play-with-click", "tune-standard"],
+  "reviewOf": [
+    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 1 },
+    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 3 }
+  ],
+  "theory": [
+    "An eighth note is half a click. Count '1 and 2 and 3 and 4 and': down on the number, up on the 'and'."
+  ],
+  "sections": [
+    {
+      "type": "warmup",
+      "title": "Tune and loosen the wrist",
+      "minutes": 3,
+      "playing": true,
+      "steps": [
+        "Tune up with the app. Try it without reading the tuning steps.",
+        "Mute all strings with your fretting hand. Brush the pick down and up across string 6 for 30 seconds, small and loose."
+      ],
+      "rigCallouts": [
+        { "control": "tuner", "setting": "App tuner", "why": "Tuning without help is the first 30-day success marker." }
+      ]
+    },
+    {
+      "type": "review",
+      "title": "Spider climb, cleaner",
+      "minutes": 4,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Spider climb on low E at 60 BPM, downstrokes, 4 times.",
+        "Listen for buzz on frets 1 to 3. Fix one note at a time."
+      ],
+      "exercise": {
+        "id": "spider-climb-low-e",
+        "name": "Spider climb, low E",
+        "licence": "original",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 1, "beat": 1, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 2, "beat": 2, "duration": 1, "pick": "down", "finger": 2 },
+          { "string": 6, "fret": 3, "beat": 3, "duration": 1, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 3, "beat": 4, "duration": 1, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 2, "beat": 5, "duration": 1, "pick": "down", "finger": 2 },
+          { "string": 6, "fret": 1, "beat": 6, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 0, "beat": 7, "duration": 1, "pick": "down", "finger": 0 }
+        ]
+      }
+    },
+    {
+      "type": "new-skill",
+      "title": "Down on the beat, up on the 'and'",
+      "minutes": 8,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Open string 6, click at 60. Downstroke on each click, 8 times.",
+        "Now add an upstroke halfway between clicks. Say 'down-up' or '1 and 2 and' out loud.",
+        "Move from the wrist, not the elbow. Keep the movement small: just past the string, then back.",
+        "Upstrokes often sound weaker or catch the string. Hold the pick a little looser and angle it slightly.",
+        "When open string 6 feels even, play the Spider climb in eighths: each fret twice, down-up.",
+        "If you lose the down-up order, stop, wait for beat 1, and come back in on a downstroke."
+      ],
+      "exercise": {
+        "id": "spider-climb-eighths",
+        "name": "Spider climb in eighths",
+        "licence": "original",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 0.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 1, "beat": 1, "duration": 0.5, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 1, "beat": 1.5, "duration": 0.5, "pick": "up", "finger": 1 },
+          { "string": 6, "fret": 2, "beat": 2, "duration": 0.5, "pick": "down", "finger": 2 },
+          { "string": 6, "fret": 2, "beat": 2.5, "duration": 0.5, "pick": "up", "finger": 2 },
+          { "string": 6, "fret": 3, "beat": 3, "duration": 0.5, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 3, "beat": 3.5, "duration": 0.5, "pick": "up", "finger": 3 },
+          { "string": 6, "fret": 3, "beat": 4, "duration": 0.5, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 3, "beat": 4.5, "duration": 0.5, "pick": "up", "finger": 3 },
+          { "string": 6, "fret": 2, "beat": 5, "duration": 0.5, "pick": "down", "finger": 2 },
+          { "string": 6, "fret": 2, "beat": 5.5, "duration": 0.5, "pick": "up", "finger": 2 },
+          { "string": 6, "fret": 1, "beat": 6, "duration": 0.5, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 1, "beat": 6.5, "duration": 0.5, "pick": "up", "finger": 1 },
+          { "string": 6, "fret": 0, "beat": 7, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 7.5, "duration": 0.5, "pick": "up", "finger": 0 }
+        ]
+      }
+    },
+    {
+      "type": "apply",
+      "title": "Low E Stomp, doubled",
+      "minutes": 5,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Same Low E Stomp as yesterday, but every note is played twice: down-up.",
+        "Rest your picking palm very lightly near the bridge to keep the other strings quiet.",
+        "Play it 4 times through. Keep the hand moving down-up even when the note changes."
+      ],
+      "exercise": {
+        "id": "low-e-stomp-doubled",
+        "name": "Low E Stomp, doubled",
+        "licence": "original",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 0.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 1, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 1.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 2, "duration": 0.5, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 3, "beat": 2.5, "duration": 0.5, "pick": "up", "finger": 3 },
+          { "string": 6, "fret": 0, "beat": 3, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 3.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 2, "beat": 4, "duration": 0.5, "pick": "down", "finger": 2 },
+          { "string": 6, "fret": 2, "beat": 4.5, "duration": 0.5, "pick": "up", "finger": 2 },
+          { "string": 6, "fret": 0, "beat": 5, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 5.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 6, "duration": 0.5, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 3, "beat": 6.5, "duration": 0.5, "pick": "up", "finger": 3 },
+          { "string": 6, "fret": 0, "beat": 7, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 7.5, "duration": 0.5, "pick": "up", "finger": 0 }
+        ]
+      },
+      "rigCallouts": [
+        { "control": "pickup-selector", "setting": "Bridge pickup", "why": "A tighter low end makes each eighth note easier to hear." }
+      ]
+    },
+    {
+      "type": "check",
+      "title": "Down-up engine",
+      "minutes": 2,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "After the count-in, play open string 6 in eighths, down-up, for 4 bars."
+      ],
+      "exercise": {
+        "id": "down-up-engine",
+        "name": "Down-up engine",
+        "licence": "original",
+        "timeSignature": "4/4",
+        "bars": 1,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 0.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 1, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 1.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 2, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 2.5, "duration": 0.5, "pick": "up", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 3, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 3.5, "duration": 0.5, "pick": "up", "finger": 0 }
+        ]
+      }
+    },
+    {
+      "type": "log",
+      "title": "Practice log",
+      "minutes": 1,
+      "playing": false,
+      "steps": ["Write one line about today."],
+      "logPrompt": "Upstrokes felt: ___. I kept down-up going for ___ bars."
+    }
+  ],
+  "rigNotes": [
+    { "control": "amp-gain", "setting": "Low, clean", "why": "Uneven picking is easy to hear on a clean sound." },
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
+    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+  ],
+  "whatsNormal": {
+    "today": "Upstrokes will feel clumsy and quieter than downstrokes. The pick may catch or slip in your fingers.",
+    "struggle": "Uneven down-up motion, losing the order, and the pick twisting in your grip.",
+    "typicalDuration": "The basic down-up motion usually settles over 1 to 2 weeks. Evenness keeps improving for months.",
+    "whatToDo": "Stay at 60 BPM or slower, move from the wrist, keep the movement small, grip just firmly enough.",
+    "basis": "teaching-experience"
+  },
+  "check": {
+    "mode": "listen-onsets",
+    "exerciseRef": "down-up-engine",
+    "instructions": [
+      "The app listens to when each pick stroke lands against the eighth-note grid."
+    ],
+    "passCriteria": {
+      "tempoBpm": 60,
+      "passes": 4,
+      "minOnsetAccuracy": 0.8,
+      "timingToleranceMs": 70
+    },
+    "onPass": "Even eighths, in time. Your picking hand now has its engine.",
+    "onMiss": "The app shows where strokes came early or late, usually the upstrokes. Smaller movement, then try again at 50 BPM.",
+    "selfCheckAlternative": {
+      "instructions": "Play 4 bars of open string 6 in eighths with the click, saying 'down-up' out loud.",
+      "questions": [
+        "Did your hand stay in down-up order the whole time?",
+        "Did the downstrokes land on the clicks?",
+        "Did the upstrokes sound roughly as loud as the downstrokes?"
+      ],
+      "passRule": "Yes to the first two."
+    }
+  },
+  "noTimeVariant": {
+    "minutes": 5,
+    "tempoBpm": 50,
+    "steps": [
+      "Tune up.",
+      "Down-up on open string 6 at 50 BPM for 2 minutes, saying '1 and 2 and'.",
+      "Spider climb in eighths once, then answer the self-check questions."
+    ],
+    "keepsStreak": true,
+    "advancesMap": false
+  },
+  "songs": [
+    { "title": "Low E Stomp", "licence": "original", "role": "apply" }
+  ]
+}
