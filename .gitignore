@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+out/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# env and secrets
+.env
+.env*.local
+.claude/settings.local.json
+
+# graphify knowledge graph
+graphify-out/
+
+# os / editor
+.DS_Store
+*.log
+.vscode/
+.idea/
