@@ -51,6 +51,9 @@ has the most chapters, which means **more, smaller song wins exactly where it's 
 
 ## 3. The 13 chapters
 
+> **Song picks re-checked 2026-12-19 in `docs/curriculum/song-picks.md`** (Western + Hindi per chapter,
+> skills fit, Gain scores, batch S1 open). Where the table below differs, that file wins.
+
 Difficulty is the proposed **Gain dial, 1–10** (section 5). Every chapter has a famous song and an
 original or public-domain fallback, so a beta build is never blocked. **All famous songs are
 `unlicensed-dev-only` and unverified:** someone checks key, tempo and the playable part against the
