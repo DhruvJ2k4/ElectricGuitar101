@@ -1,5 +1,8 @@
 # Game design
 
+> Journey structure and rewards are being replanned in `docs/plans/2026-12-19-journey-and-rewards.md`;
+> where they differ, that plan wins once Dhruv answers batch J1.
+
 Status: draft for Dhruv's review · 2026-12-19
 Goal of every mechanic: **keep people playing real minutes**. If a mechanic rewards something
 other than hands on the guitar, it's wrong. Curriculum timing comes from

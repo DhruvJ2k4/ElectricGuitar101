@@ -1,5 +1,8 @@
 # Curriculum map: the first ~90 days
 
+> Structure (phases → chapters → lessons, a song per chapter) is being replanned in
+> `docs/plans/2026-12-19-journey-and-rewards.md`. Skill order below still holds.
+
 Status: **draft** (Phase 0, step 3). Every lesson stays `status: draft` until Dhruv marks it
 `reviewed`. Day numbers are targets for a learner on the default week, not promises. Learners who
 miss days slide right on the map; nothing is lost.
