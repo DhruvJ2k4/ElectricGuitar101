@@ -75,6 +75,28 @@ product shot, pure black background, soft reflections, [MATERIAL], 1:1, [style b
 | 4 Epic | `pick-t4-metal` | "brushed titanium with an engraved lightning bolt and a blue heat-tint edge" |
 | 5 Legendary | `pick-t5-tube` | "clear glass with a glowing orange vacuum-tube filament inside, emitting warm light" |
 Genre variants (later): the same tiers with a marigold (Bombay Fuzz), blood-red (Iron) or amber (Juke Joint) accent.
+Make tiers 1–4 **blank** (no symbol on the face): the app engraves each badge's emblem onto them with live
+lighting, so one image per tier serves every badge. Make each one also **tilted 30° to the left** so the tin can
+show depth.
+
+### 6a. Tube tier, bespoke (4 images, 1:1) · `art/badges/tube/`
+Base for all four: "A single guitar pick made of clear thick glass, floating, centred, macro product shot, pure
+black background, a glowing orange vacuum-tube filament suspended inside the glass, warm light refracting through
+the bevelled edges, [SCENE], 1:1, [style block]"
+
+<a id="tube-full-stage"></a>
+1. `tube-full-stage`: SCENE = "inside the glass, a tiny silhouette of a guitarist on a stage, guitar raised overhead with both hands, lit from behind by the filament as if by stage lights, faint haze inside the glass"
+
+<a id="tube-encore"></a>
+2. `tube-encore`: SCENE = "the filament burning white-hot at its core, tiny sparks and embers drifting upward inside the glass, a faint ring of light around the pick like a spotlight"
+
+<a id="tube-year-of-strings"></a>
+3. `tube-year-of-strings`: SCENE = "twelve small separate filaments arranged in a circle inside the glass like a clock face, all glowing warm orange, soft light pooling at the centre"
+
+<a id="tube-world-tour"></a>
+4. `tube-world-tour`: SCENE = "five tiny glowing symbols orbiting the filament inside the glass: a raindrop, a light bulb, an anvil, a spotlight beam and a starburst, each glowing a different colour (marigold, amber, red, orange, acid lime)"
+
+If a tool draws the silhouette with a real guitar's headstock or adds letters, regenerate.
 
 ## 7. Onboarding backgrounds (9:16 and 16:9) · `art/onboarding/`
 1. `welcome`: "A guitar leaning against an amp in a dark room, the amp's pilot light glowing, a phone lighting up beside it, [style block]"

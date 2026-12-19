@@ -136,3 +136,11 @@ fixed tiers, with habit, song and speed badges climbing · 3B about 1 in 10 secr
 1. Badge data in `content/badges/` with a schema (section 5), all `status: draft`.
 2. Art prompts for the 5 pick materials already exist (`art-prompts.md` section 6); add 4 bespoke Tube-tier prompts.
 3. Mark the ~4 secret badges and the ladder badges in the data.
+
+### Done (2026-12-19)
+- `content/schema/badge.schema.json` and `content/badges/badges.json` (40 badges, all draft). Ladders:
+  practice-days (7, 16, 27, 35, 39), song-tier (18, 32, 38), chug-speed (14, more rungs later). Secret: 10, 20,
+  21, 38. World Tour uses `world: "all"`.
+- `content/badges/badges.test.ts` checks schema, unique ids, tier pyramid, secret share, earn params, ladders
+  and banned names. Added `ajv` as a dev dependency for it.
+- Art prompts section 6a: 4 bespoke tube-tier prompts; tiers 1–4 are made blank so the app engraves emblems.
