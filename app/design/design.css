@@ -1,0 +1,385 @@
+/* Concept v2 "Every genre is a world". Scoped to .dz so /wireframes is untouched. */
+
+html:has(.dz) {
+  background: #09080b;
+  color-scheme: dark;
+}
+
+.dz {
+  --c-ink: #09080b;
+  --c-tolex: #131116;
+  --c-tolex-2: #1b1820;
+  --c-rule: #2a272f;
+  --c-rule-strong: #3a3640;
+  --c-text: #f3eee6;
+  --c-muted: #a8a29a;
+  --c-steel: #c9ced6;
+  --c-filament: #ff9b3d;
+  --c-arc: #7ce8ff;
+  --c-good: #5be38c;
+  --c-bad: #ff6b5e;
+  --focus: #7ce8ff;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--c-ink);
+  color: var(--c-text);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dz ::selection {
+  background: color-mix(in oklab, var(--g-accent, #f5a524) 45%, transparent);
+}
+
+/* ---------- Type ---------- */
+.dz .t-display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-weight: 800;
+  font-variation-settings: "wdth" 78, "opsz" 96;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+.dz .t-head {
+  font-weight: 700;
+  font-variation-settings: "wdth" 88, "opsz" 48;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.dz .t-mono {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.dz .t-world {
+  font-family: var(--w-display, var(--font-bricolage));
+}
+
+/* ---------- Focus ---------- */
+.dz :where(a, button, input, select, textarea, [tabindex], [role="slider"], [role="radio"]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.dz [data-world] {
+  --focus: var(--w-accent-text);
+}
+
+/* ---------- Buttons ---------- */
+.dz .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  font-weight: 650;
+  font-variation-settings: "wdth" 92;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms,
+    border-color 160ms,
+    color 160ms;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.dz .btn:active {
+  transform: scale(0.97);
+}
+.dz .btn-primary {
+  background: var(--btn-bg, var(--g-accent, var(--c-filament)));
+  color: var(--btn-fg, #140a00);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 -2px 0 rgba(0, 0, 0, 0.18) inset,
+    0 6px 16px -8px rgba(0, 0, 0, 0.8);
+}
+.dz .btn-primary:hover {
+  background: color-mix(in oklab, var(--btn-bg, var(--g-accent, #f5a524)) 88%, white);
+}
+.dz .btn-quiet {
+  background: color-mix(in oklab, var(--c-tolex-2) 70%, transparent);
+  color: var(--c-text);
+  border: 1px solid var(--c-rule-strong);
+}
+.dz .btn-quiet:hover {
+  border-color: var(--c-muted);
+}
+.dz .btn-quiet[aria-pressed="true"] {
+  border-color: var(--c-text);
+  background: color-mix(in oklab, var(--c-text) 12%, transparent);
+}
+.dz .btn-icon {
+  width: 44px;
+  padding: 0;
+}
+
+/* ---------- Living base (core identity background) ---------- */
+.dz-living {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--c-ink);
+}
+.dz-living::before,
+.dz-living::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  will-change: transform, opacity;
+}
+/* Amp glow: warm from below-left like a lit tube through grille cloth. */
+.dz-living::before {
+  background:
+    radial-gradient(48% 40% at 16% 96%, color-mix(in oklab, var(--g-accent, #ff9b3d) 42%, transparent), transparent 70%),
+    radial-gradient(30% 26% at 34% 84%, rgba(255, 80, 30, 0.22), transparent 70%),
+    radial-gradient(60% 30% at 70% 110%, color-mix(in oklab, var(--g-accent-2, #d9381e) 22%, transparent), transparent 70%);
+  animation: dz-breathe 14s ease-in-out infinite alternate;
+}
+/* Cold signal light, top right. */
+.dz-living::after {
+  background: radial-gradient(38% 34% at 88% 2%, rgba(124, 232, 255, 0.17), transparent 70%),
+    radial-gradient(30% 26% at 8% 0%, color-mix(in oklab, var(--g-accent, #ff9b3d) 12%, transparent), transparent 70%);
+  animation: dz-drift 22s ease-in-out infinite alternate;
+}
+.dz-grain {
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: dz-grain 0.9s steps(6) infinite;
+}
+.dz-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55));
+}
+
+@keyframes dz-breathe {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes dz-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-6%, 4%, 0);
+  }
+}
+@keyframes dz-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Surfaces ---------- */
+/* One surface level only (no cards in cards). Sections inside use rules, not boxes. */
+.dz .panel {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--c-tolex) 86%, transparent), color-mix(in oklab, var(--c-ink) 80%, transparent));
+  border: 1px solid var(--c-rule);
+  border-radius: 22px;
+  backdrop-filter: blur(6px);
+}
+.dz .rule {
+  border-color: var(--c-rule);
+}
+.dz .hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c-rule-strong) 15%, var(--c-rule-strong) 85%, transparent);
+}
+
+/* ---------- Neon flicker (Bombay Fuzz sign) ---------- */
+.dz .neon {
+  color: var(--w-accent);
+  text-shadow:
+    0 0 6px color-mix(in oklab, var(--w-accent) 70%, transparent),
+    0 0 24px color-mix(in oklab, var(--w-accent) 50%, transparent),
+    0 0 60px color-mix(in oklab, var(--w-accent-2) 40%, transparent);
+  animation: dz-flicker 7s linear infinite;
+}
+@keyframes dz-flicker {
+  0%, 18%, 22%, 62%, 64%, 70%, 100% { opacity: 1; }
+  19%, 21% { opacity: 0.55; }
+  63% { opacity: 0.35; }
+  66% { opacity: 0.8; }
+}
+
+/* ---------- Glitch (Fuzz Zine title) ---------- */
+.dz .glitch {
+  position: relative;
+}
+.dz .glitch::before,
+.dz .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dz .glitch::before {
+  color: var(--w-accent-2);
+  mix-blend-mode: screen;
+  transform: translate(3px, 0);
+  clip-path: inset(0 0 62% 0);
+  animation: dz-glitch-a 5s steps(1) infinite;
+}
+.dz .glitch::after {
+  color: var(--w-accent);
+  mix-blend-mode: screen;
+  transform: translate(-3px, 0);
+  clip-path: inset(58% 0 0 0);
+  animation: dz-glitch-b 5s steps(1) infinite;
+}
+@keyframes dz-glitch-a {
+  0%, 86%, 100% { transform: translate(2px, 0); clip-path: inset(0 0 70% 0); }
+  88% { transform: translate(-8px, 0); clip-path: inset(20% 0 50% 0); }
+  91% { transform: translate(6px, 0); clip-path: inset(48% 0 30% 0); }
+}
+@keyframes dz-glitch-b {
+  0%, 86%, 100% { transform: translate(-2px, 0); clip-path: inset(72% 0 0 0); }
+  89% { transform: translate(9px, 0); clip-path: inset(60% 0 12% 0); }
+  92% { transform: translate(-5px, 0); clip-path: inset(10% 0 74% 0); }
+}
+
+/* ---------- Setlists, skinned per world ---------- */
+.dz .setlist-row {
+  position: relative;
+  border-top: 1px solid color-mix(in oklab, var(--w-ink) 14%, transparent);
+}
+.dz [data-world="bombay-fuzz"] .setlist-row:hover,
+.dz [data-world="bombay-fuzz"] .setlist-row:focus-within {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--w-accent-3) 12%, transparent), transparent 70%);
+  box-shadow: inset 3px 0 0 var(--w-accent-3);
+}
+.dz [data-world="arena"] .setlist-row {
+  border-top: 2px solid color-mix(in oklab, var(--w-ink) 20%, transparent);
+}
+.dz [data-world="arena"] .setlist-row:hover,
+.dz [data-world="arena"] .setlist-row:focus-within {
+  background: radial-gradient(60% 140% at 20% 50%, color-mix(in oklab, var(--w-accent) 18%, transparent), transparent);
+}
+.dz [data-world="iron"] .setlist-row {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, #6b7178 20%, #b9c0c8 50%, #6b7178 80%, transparent) 1;
+}
+.dz [data-world="iron"] .setlist-row:hover,
+.dz [data-world="iron"] .setlist-row:focus-within {
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--w-accent) 14%, transparent), transparent);
+}
+.dz [data-world="juke-joint"] .setlist-row {
+  border-top: 1px dashed color-mix(in oklab, var(--w-ink) 28%, transparent);
+}
+.dz [data-world="juke-joint"] .setlist-row:hover,
+.dz [data-world="juke-joint"] .setlist-row:focus-within {
+  background: color-mix(in oklab, var(--w-accent) 9%, transparent);
+}
+.dz [data-world="fuzz-zine"] .setlist-row {
+  border-top: 2px solid var(--w-ink);
+}
+.dz [data-world="fuzz-zine"] .setlist-row:nth-child(odd) .setlist-num {
+  background: var(--w-accent);
+  color: var(--w-on-accent);
+}
+.dz [data-world="fuzz-zine"] .setlist-row:nth-child(even) .setlist-num {
+  background: var(--w-accent-2);
+  color: #1a0010;
+}
+.dz [data-world="fuzz-zine"] .setlist-row:hover,
+.dz [data-world="fuzz-zine"] .setlist-row:focus-within {
+  transform: rotate(-0.4deg);
+  background: color-mix(in oklab, var(--w-accent) 8%, transparent);
+}
+
+/* ---------- Range input (speed trainer) ---------- */
+.dz input[type="range"].dz-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+.dz input[type="range"].dz-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--g-accent, #f5a524) var(--fill, 50%), var(--c-rule-strong) var(--fill, 50%));
+}
+.dz input[type="range"].dz-range::-moz-range-track {
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--g-accent, #f5a524) var(--fill, 50%), var(--c-rule-strong) var(--fill, 50%));
+}
+.dz input[type="range"].dz-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #c9ced6 60%, #7a808a);
+  border: 2px solid var(--c-ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.dz input[type="range"].dz-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #c9ced6 60%, #7a808a);
+  border: 2px solid var(--c-ink);
+}
+
+/* ---------- Utilities ---------- */
+.dz .scrollbar-none {
+  scrollbar-width: none;
+}
+.dz .scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.dz .kbd {
+  display: inline-flex;
+  min-width: 1.6em;
+  justify-content: center;
+  padding: 0.05em 0.4em;
+  border-radius: 6px;
+  border: 1px solid var(--c-rule-strong);
+  border-bottom-width: 2px;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.8em;
+  color: var(--c-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz *,
+  .dz *::before,
+  .dz *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .dz-living::before,
+  .dz-living::after,
+  .dz-grain {
+    animation: none !important;
+  }
+}

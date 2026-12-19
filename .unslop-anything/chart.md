@@ -1,0 +1,32 @@
+# Chart
+
+Stack: Next.js 16 App Router, TypeScript strict, Tailwind v4, Motion, Web Audio
+Platforms: web (installable PWA later), phone first at 375 px, laptop on a music stand at 1440 px
+Visits: on
+
+## Top tasks
+1. Start today's lesson (Today, `/design/today`), or the 5-minute version
+2. Play along with the part in the lesson player (tab, click, speed trainer, A/B loop)
+3. Tune up (Tuner), then match amp settings (Rig)
+
+## Users and context
+Self-taught beginner electric guitarists, guitar in hand, phone or laptop on a stand about 1.5 m away. Hands are busy: keyboard shortcuts and big targets matter.
+
+## Brand
+- Source: `docs/brand/concept-v2.md` ("Every genre is a world"). Working name only; brand name is Dhruv's call.
+- Color: core near-black base `#09080B` with a living amp-glow background; UI accent is the learner's guitar finish (`app/design/_theme/guitars.ts`). Each genre world has its own palette (`app/design/_theme/worlds.ts`).
+- Type: Bricolage Grotesque (headings, UI), JetBrains Mono (BPM, cents, frets, minutes). World display faces: Yatra One, Big Shoulders, Pirata One, DM Serif Display, Syne.
+- Keep: the vibrating string signature; per-world display treatments; mono for musical numbers.
+- Style: none
+
+## Accepted
+- gradient-text (`world-title.tsx`, Arena and Iron only): stage-lit and brushed-steel lettering are the world's display treatment from the brief, used on world titles only, never body text. Claude (ui-craftsman), 2026-12-19, pending Dhruv's review of concept v2.
+- heavy-weight (`worlds.ts`, Arena): Big Shoulders at 900 is the Arena display face (setlist poster). Display only. Same date, pending review.
+- glow-shadow, kept where the glow is the object: neon sign text (Bombay Fuzz), metronome beat LED, pedal LED and amp pilot light, the count-in number, the tab playhead. Decorative glows on buttons and controls were removed. Same date.
+- status-dot (`library/[world]/page.tsx` licence marker, `rig-screen.tsx` LEDs): the licence dot is filled for ready and outlined for candidates and always sits next to its text label; rig dots are hardware LEDs. Same date.
+- invented-stat (`journey-strip.tsx` stage tiers): "Slow 60%, Steady 80%" are the stage tier definitions from `docs/game-design.md`, not statistics. Same date.
+
+- decorative-pulse: the ring on today's journey node (marks where you are, `motion-safe` only) and the slow amp-glow breathing and film grain of the living background (required by the brief, off under reduced motion). Same date.
+
+## Off limits
+- `/wireframes`: low-fi structure reference, kept as is.
