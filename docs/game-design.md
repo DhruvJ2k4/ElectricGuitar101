@@ -85,8 +85,8 @@ other than hands on the guitar, it's wrong. This doc covers how progress feels.
   week: each lesson's `apply` section is a piece of it, and song day puts it together.
 - **2–3 song options per chapter** (Dhruv, 2026-12-19). The learner picks one at Lesson 1 and it
   becomes the chapter poster; switching is allowed before song day. Clearing any one option at Slow
-  opens the next chapter. Every chapter also has an original or public-domain fallback tile.
-  Options and rules: `map.md`, section 4.
+  opens the next chapter. An original or public-domain fallback stays hidden as a safety net for
+  licence-clean builds. Rules: `map.md`, section 4. Songs: `docs/curriculum/song-picks.md`.
 - **Unpicked options land in the Library** as ready-now mini-courses tagged "from Chapter N". They
   never move the map but earn their own song badges, tiers and tone presets, so the Library fills
   up with songs the learner can already play.

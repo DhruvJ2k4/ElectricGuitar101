@@ -197,8 +197,8 @@ Rules for a chapter's options:
 - **Pick at Lesson 1.** The chosen song becomes the chapter poster, and each lesson's `apply`
   section is a piece of *that* song. The learner can switch before song day; the new song's
   pieces replace the old ones, no lessons repeat.
-- **The original or public-domain fallback is always on the list** as an extra tile ("Original"),
-  so a public build works before any licence is cleared. It can be one of the 2–3 or an extra.
+- **The original or public-domain fallback is a hidden safety net**, not one of the choices. It
+  appears only in licence-clean builds, or where a chapter has fewer than two verified choices.
 - **Unpicked options go to the Library** as mini-courses tagged "from Chapter N". Their
   prerequisites are already owned once the chapter is cleared, so they show as **ready now**
   ("3 sessions"). Playing them never moves the map, but it earns their song badges and tone preset.
@@ -208,26 +208,15 @@ Rules for a chapter's options:
 
 All famous songs carry `licence: unlicensed-dev-only` in `content/` and are **unverified
 candidates**: someone checks the part, key and tempo against the recording before we build. No tab
-details are stated here. **The final 2–3 options per chapter come from the song-picks work**; the
-table below is the current seed list.
+details are stated here.
 
-| Ch | Current options (unverified) | Fallback (licensed) | Gain |
-|---|---|---|---|
-| 1 | "Seven Nation Army" riff, one string, slow · "Sinbad the Sailor" riff (Rock On!!) | "Ode to Joy" low strings (PD) | 1 |
-| 2 | "Come As You Are" riff · "Dhoom Pichak Dhoom" intro (Euphoria) | original "Monsoon Riff" | 2 |
-| 3 | "Smoke on the Water" (power-chord version) · "Rock On!!" title track | original 3-chord riff | 2 |
-| 4 | "You Really Got Me" · "Sayonee" (Junoon) | original chug verse | 3 |
-| 5 | "Iron Man" main riff · *one more needed* | original stop-start rocker | 3 |
-| 6 | "A Horse with No Name" · *one more needed* | "Scarborough Fair" (trad.) | 2 |
-| 7 | "Wild Thing" · *one more needed* | "Oh! Susanna" (PD) | 2 |
-| 8 | "Knockin' on Heaven's Door" · "Tum Se Hi" (Jab We Met) | "Amazing Grace" (PD, 3/4) | 3 |
-| 9 | "Pichle Saat Dinon Mein" (Rock On!!) · *one more needed* | original strummer | 3 |
-| 10 | "Kun Faya Kun" (Rockstar) · *one more needed* | original 4-chord song | 4 |
-| 11 | "Sunshine of Your Love" riff · *one more needed* | original lead lick | 3 |
-| 12 | the solo from the Ch 8 song the learner picked (if it has one) · *one more needed* | original fill over a backing track | 4 |
-| 13 | **"Saadda Haq"** (Rockstar), simplified · *one more needed* | original boss song | 5 |
+**The chapter choices and the Library list live in `docs/curriculum/song-picks.md`**, section
+"Chapter choices" (branch `feat/song-picks`, commit 11a52ce). That file is the source of truth for
+songs; this map only sets the rules. As of that commit: 11 chapters have three choices, Ch 7 has
+two, and **Ch 6 has one** ("A Horse with No Name") because only Em and Am are taught by then.
+Ch 6 gets the fallback as a second choice until a fix is decided. Each Library song has a
+"ready after" chapter, so it shows as ready once that chapter's skills are owned.
 
-"Smells Like Teen Spirit" and "Wonderwall" (both Gain 4) stay Library stretch mini-courses.
 Ch 12's "solo over chords you already own" moment depends on the Ch 8 pick, so each Ch 8 option
 should have a matching lead part or a Ch 12 option that fits it.
 
