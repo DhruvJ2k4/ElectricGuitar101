@@ -1,6 +1,6 @@
 # Chapter song picks: Western and Hindi, checked against skills
 
-Date: 2026-12-19 · Status: **draft, research pass 1** · Feeds section 3 of
+Date: 2026-12-19 · Status: **draft, pass 2 · batch S1 decided (all ★ picks, Dhruv 2026-12-19)** · Feeds section 3 of
 `docs/plans/2026-12-19-journey-and-rewards.md`.
 
 Dhruv's J1 answer 6B: the learner picks **Western or Hindi** at each chapter where both are verified. This file
@@ -23,25 +23,30 @@ simplification · **Moved** = doesn't fit this chapter, moved where it does · *
 
 ## Summary
 
-| Ch | Title | Western pick | Gain | Hindi pick | Gain | Both ready? |
-|---|---|---|---|---|---|---|
-| 1 | First Sound | "Seven Nation Army" riff, one string (Simplified) | 1 | Gap (see Q1) | – | Western only |
-| 2 | Riffs in Time | "Come As You Are" riff (Fits) | 2 | Gap (see Q1) | – | Western only |
-| 3 | Two-Finger Thunder | "Smoke on the Water", power chords (Fits) | 2 | "Saadda Haq" intro, 2 power chords (Simplified) | 2 | Yes |
-| 4 | Chug | "You Really Got Me" (Fits) | 3 | "Rock On!!" title track, standard tuning (Simplified) | 3 | Yes |
-| 5 | Power Moves | "Iron Man" main riff (Fits) | 3 | "Dil Chahta Hai" title song, power chords (Simplified) | 3 | Yes |
-| 6 | Two Chords, Whole Song | "A Horse with No Name" (Simplified) | 2 | Gap (see Q2) | – | Western only |
-| 7 | E, A, D | "Wild Thing" (Fits) | 2 | Gap (see Q2) | – | Western only |
-| 8 | G and C | "Knockin' on Heaven's Door" (Fits) | 3 | Gap (see Q2) | – | Western only |
-| 9 | The Pattern | "Bad Moon Rising" (Fits) **new** | 3 | "Pichle Saat Dinon Mein", open-chord version (Simplified) | 3 | Yes |
-| 10 | Changes | "Let It Be" (Fits) **new** | 4 | "Tum Se Hi", capo 6 (Simplified) **new pick** | 3 | Yes |
-| 11 | Box 1 | "Sunshine of Your Love" riff (Simplified) | 3 | "Bhaag D.K. Bose", first solo line (Simplified) **new** | 3 | Yes |
-| 12 | Bend and Talk | "Wish You Were Here" intro licks (Simplified) **new, see Q3** | 4 | "Bheegi Bheegi" intro lead (Simplified) **new** | 5 | Yes, both need an ear check |
-| 13 | Full Stage | "Smells Like Teen Spirit" (Simplified) **new, see Q6** | 5 | **"Saadda Haq"** (Simplified) | 5 | Yes |
+Two routes on the journey map (Dhruv, 2026-12-19): the **Western route** and the **Hindi route**. Each chapter's
+city fits its song's story or vibe. Where a chapter has no Hindi pick yet, the Hindi route shares the Western stop.
+Cities are for art and mood only; nothing in a lesson depends on them.
 
-**Result: 8 of 13 chapters have both a Western and a Hindi option.** The five gaps are all Hindi, in
-chapters 1–2 (low-string riffs) and 6–8 (two to four open chords). Bollywood guitar parts mostly sit on the
-higher strings or use more chords, which is why those chapters are hard to fill. Questions 1 and 2 are about that.
+| Ch | Title | Western pick | Gain | Western city · vibe | Hindi pick | Gain | Hindi city · vibe |
+|---|---|---|---|---|---|---|---|
+| 1 | First Sound | "Seven Nation Army" riff, one string (Simplified) | 1 | Detroit · gritty brick garage, stadium-chant thump | "Dhoom Machale" hook, one-string melody (Arranged) | 1 | Goa · coastal highway at night, superbike headlights |
+| 2 | Riffs in Time | "Come As You Are" riff (Fits) | 2 | Aberdeen, WA · rain, grey sea, murky chorus pedal | "Pehla Nasha" melody on E/A strings (Arranged) | 2 | Mussoorie · misty hill station, first crush |
+| 3 | Two-Finger Thunder | "Smoke on the Water", power chords (Fits) | 2 | Montreux · smoke over the lake, fire on the water | "Saadda Haq" intro, 2 power chords (Simplified) | 2 | Delhi, North Campus · rebellion starting to simmer |
+| 4 | Chug | "You Really Got Me" (Fits) | 3 | North London · 60s mod club, torn amp speaker | "Rock On!!" title track, standard tuning (Simplified) | 3 | Mumbai, Bandra · rooftop band reunion |
+| 5 | Power Moves | "Iron Man" main riff (Fits) | 3 | Birmingham, UK · foundry sparks, heavy metal born | "Dil Chahta Hai" title song, power chords (Simplified) | 3 | Sydney · harbour and Opera House, friends abroad |
+| 6 | Two Chords, Whole Song | "A Horse with No Name" (Simplified) | 2 | Joshua Tree · empty desert highway, heat haze | Gap, shares Western stop | – | – |
+| 7 | E, A, D | "Wild Thing" (Fits) | 2 | New York · 60s garage party, sweaty and loud | Gap, shares Western stop | – | – |
+| 8 | G and C | "Knockin' on Heaven's Door" (Fits) | 3 | Santa Fe · frontier town at dusk, a goodbye | "Kabira" (Fits) **new** | 3 | Udaipur · lake palace wedding at dusk |
+| 9 | The Pattern | "Bad Moon Rising" (Fits) | 3 | Bay Area · swamp-rock storm rolling in | "Pichle Saat Dinon Mein", open-chord version (Simplified) | 3 | Mumbai, Marine Drive · a week of chaos, sea wind |
+| 10 | Changes | "Let It Be" (Fits) | 4 | Liverpool · warm hymn, docks at sunrise | "Tum Se Hi", capo 6 (Simplified) | 3 | Shimla · toy train in the hills, falling in love |
+| 11 | Box 1 | "Sunshine of Your Love" riff (Simplified) | 3 | London, Soho · 1967 psychedelic swirl | "Bhaag D.K. Bose", first solo line (Simplified) | 3 | Delhi, Old Delhi lanes · chaotic chase, dark comedy |
+| 12 | Bend and Talk | "Wish You Were Here" intro licks (Simplified) | 4 | Cambridge · river at dusk, missing someone | "Bheegi Bheegi" intro lead (Simplified) | 5 | Seoul · rain-soaked neon, noir (check: film setting) |
+| 13 | Full Stage | "Smells Like Teen Spirit" (Simplified) | 5 | Seattle · packed club, quiet-loud explosion | **"Saadda Haq"** (Simplified) | 5 | Delhi, the big stage · homecoming, crowd on its feet |
+
+**Result: 11 of 13 chapters now have both a Western and a Hindi option.** Ch 1–2 Hindi are arranged hooks
+(S1 answer 1A). The second research pass (2A) filled Ch 8 with "Kabira". **Ch 6 (Em, Am only) and Ch 7 (E, A, D)
+still have no Hindi song**: every easy Bollywood list checked uses G, C, D, Em or adds F. Delhi and Mumbai appear more
+than once, at different neighbourhoods; they're India's rock cities and the design can play that up.
 
 ## Chapter by chapter
 
@@ -50,7 +55,10 @@ higher strings or use more chords, which is why those chapters are hard to fill.
   original key it sits on the A string (frets 2–10) or high on the low E. Dev arrangement: the same riff on the
   low E string only, moved to A (frets 0, 1, 3, 5, 8), with the backing track moved too. Fret 8 is the one reach;
   play it as a slide with one finger.
-- **Hindi: gap.**
+- **Hindi: "Dhoom Machale" (Dhoom) chorus hook. Arranged, Gain 1 (S1 answer 1A).** The vocal hook played as a
+  one-string melody on the low E, moved to a key that keeps it within frets 0–5. Marked "arranged" in the app.
+  **Range check needed** before it's built; if the hook needs more than 5–6 frets, the fallback is the
+  "Chak De India" chorus hook.
   - "Sinbad the Sailor" (Rock On!!): **Moved to Library.** The riff lives on the A, D, G and B strings around
     frets 3–12, not on the low E. Fits after Ch 11 (single-note control across strings), about Gain 4.
   - "Dhoom" theme (Dhoom, Pritam): **Moved to Library.** Single notes on the top three strings, frets 7–10.
@@ -60,7 +68,10 @@ higher strings or use more chords, which is why those chapters are hard to fill.
 - **Western: "Come As You Are" (Nirvana). Fits, Gain 2.** Single-note riff on the low E and A strings, low
   frets, steady eighths. The recording is tuned down; we play it in standard tuning with a matching backing.
   Chorus effect is optional (a tone side quest later).
-- **Hindi: gap.** "Dhoom Pichak Dhoom" (Euphoria): **Moved to Library.** The chord sheet shows no guitar intro
+- **Hindi: "Pehla Nasha" (Jo Jeeta Wohi Sikandar) melody. Arranged, Gain 2 (S1 answer 1A).** A classic first
+  melody for Indian learners, arranged on the low E and A strings with alternate picking, frets 0–5.
+  **Range check needed.**
+- "Dhoom Pichak Dhoom" (Euphoria): **Moved to Library.** The chord sheet shows no guitar intro
   riff, and the song uses D, Dsus4, F, C, A♭, Am, Dm, A. An open-chord Library song after Ch 10, about Gain 4.
 - **Fallback:** original "Monsoon Riff".
 
@@ -93,17 +104,21 @@ higher strings or use more chords, which is why those chapters are hard to fill.
 - **Western: "A Horse with No Name" (America). Simplified, Gain 2.** It's **Em plus a second two-finger shape
   (a D6add9/F#-type chord), not Am.** Either Lesson 4 adds that shape (it's easier than Am), or we swap to an
   Em/Am song. Strumming simplified to down-strums.
-- **Hindi: gap.** No two-chord Hindi song verified yet (see Q2).
+- **Hindi: gap, after research pass 2.** No Hindi song found that uses only Em and Am (plus one easy shape).
+  "Pani Da Rang" (Vicky Donor) is Em, D, C, so it fits from Ch 8 and is a Library song.
 - **Fallback:** "Scarborough Fair" (trad.).
 
 ### Ch 7 · E, A, D · E, A, D shapes, down-up eighths
 - **Western: "Wild Thing" (The Troggs). Fits, Gain 2.** A, D and E.
-- **Hindi: gap** (see Q2).
+- **Hindi: gap, after research pass 2.** No easy Bollywood song found on A, D and E only.
 - **Fallback:** "Oh! Susanna" (PD).
 
 ### Ch 8 · G and C · G, C, anchor and pivot fingers
 - **Western: "Knockin' on Heaven's Door" (Bob Dylan). Fits, Gain 3.** G, D, Am, C: all taught by Ch 8.
-- **Hindi: gap.** "Tum Se Hi" was here; its sheet is in F# (F#, C#, B, A#m), which only becomes friendly with a
+- **Hindi: "Kabira" (Yeh Jawaani Hai Deewani). Fits, Gain 3. New (research pass 2).** Listed on two easy-chord
+  sites as G, D, Em, C, all taught by the end of Ch 8. Down-up strumming at a gentle tempo.
+  Also fits here: "Tujh Mein Rab Dikhta Hai" (G, D, Em, C, capo 1), kept as a Library song.
+- "Tum Se Hi" was here; its sheet is in F# (F#, C#, B, A#m), which only becomes friendly with a
   capo at fret 6 as C, G, F, Em. F is a Ch 10 skill, so it **moved to Ch 10**.
 - **Fallback:** "Amazing Grace" (PD, 3/4).
 
@@ -154,15 +169,15 @@ higher strings or use more chords, which is why those chapters are hard to fill.
 - **Fallback:** original boss song.
 
 ## Changes this makes to the plan's chapter table
-- Ch 1 and Ch 2 lose their Hindi picks (Sinbad, Dhoom Pichak Dhoom → Library).
+- Ch 1 and Ch 2 Hindi: Sinbad and Dhoom Pichak Dhoom → Library; replaced by arranged hooks ("Dhoom Machale", "Pehla Nasha").
 - Ch 3 Hindi: "Rock On!!" → "Saadda Haq" intro. "Rock On!!" moves to Ch 4 (replacing "Sayonee").
 - Ch 5 gains a Hindi pick: "Dil Chahta Hai".
-- Ch 8 loses "Tum Se Hi" (→ Ch 10). Ch 9 gains a Western pick ("Bad Moon Rising").
+- Ch 8 Hindi: "Tum Se Hi" → Ch 10; "Kabira" takes its place. Ch 9 gains a Western pick ("Bad Moon Rising").
 - Ch 10: Western "Let It Be"; Hindi "Tum Se Hi"; "Kun Faya Kun" → Library.
 - Ch 11 and Ch 12 gain Hindi picks. Ch 12 Western changes (Q3). Ch 13 gains a Western pick (Q6).
 
-## Batch S1 (for Dhruv)
-Reply like "1A 2B 3A". Claude's pick is marked ★.
+## Batch S1: decided
+Dhruv, 2026-12-19: **all ★ picks** (1A 2A 3A 4A 5A 6A). Applied above.
 
 1. **Hindi in Ch 1–2** (no Hindi riff sits on the low strings): A ★ arrange a famous Hindi hook as a one-string
    melody (e.g. the "Saadda Haq" or "Chak De India" chorus), marked "arranged" · B Western + original only in
@@ -192,4 +207,7 @@ Reply like "1A 2B 3A". Claude's pick is marked ★.
 - Bheegi Bheegi tab: https://www.guitartabsexplorer.com/misc-soundtrack/gangster---bheegi-bheegi-tab
 - Dil Chahta Hai chords: https://www.indianguitartabs.com/chords/threads/chords-for-dil-chahta-hai-title.729/
 - Bhaag D.K. Bose tab: https://tabs.ultimate-guitar.com/tab/misc-soundtrack/delhi-belly-bhaag-dk-bose-tabs-1061539
+- Easy Hindi chord lists (pass 2): https://tabandchords.blogspot.com/2026/04/15-hindi-songs-with-4-chords-easy.html ,
+  https://guitartwitt.com/?p=95524 , https://rewindcaps.com/bollywood-songs-on-2-chords/
 - Western picks: well-known riff and chord shapes; each still gets the same ear check.
+- Cities: song origins and film settings from general knowledge; the Seoul entry is flagged to check.
