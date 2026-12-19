@@ -24,3 +24,9 @@ graphify-out/
 *.log
 .vscode/
 .idea/
+
+# next / misc
+.vercel
+*.tsbuildinfo
+*.pem
+next-env.d.ts
