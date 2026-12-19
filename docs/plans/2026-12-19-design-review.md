@@ -76,3 +76,9 @@ Built from the north star and the D1 answers. Concept preview only, sample data 
 
 Open for Dhruv: avatar outfits shown (street hoodie only for now), whether the placement check should
 place across phases, and which side quests rotate first.
+
+## Batch D2 answers (Dhruv, 2026-12-19)
+- Badges are **guitar picks** (5 material tiers). Avatar is a **moody backlit silhouette**.
+- Journey map is a **tour route, city to city**: each chapter's city matches its song and vibe (e.g. Delhi, New York).
+  Venues grow with phases (Bedroom → Garage → Club → Stage → Arena, per the journey plan).
+- The pick reveal shows **only when something new is earned**, so there's something to work towards.
