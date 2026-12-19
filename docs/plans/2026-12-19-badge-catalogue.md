@@ -1,6 +1,6 @@
 # Badge catalogue v1 (draft)
 
-Status: **draft for Dhruv**, batch B1 at the end. Builds on `2026-12-19-journey-and-rewards.md` section 9
+Status: **direction approved (B1, 2026-12-19)**; badge entries stay draft until Dhruv marks them reviewed. Builds on `2026-12-19-journey-and-rewards.md` section 9
 (pick badges, 5 tiers, ~40 at launch, real effort only, no luck) and `docs/brand/art-prompts.md` section 6.
 
 ## 0. Rules every badge follows
@@ -126,3 +126,13 @@ badges are data, not code.
    silhouette and how to earn it · C on the avatar's strap only
 5. **Habit badges**: A ★ total practice days (never lost) · B consecutive streaks · C both
 6. **Launch count**: A ~25, tighter · B ★ ~40 as drafted · C ~60 with world variants on day one
+
+### B1 answers (Dhruv, 2026-12-19)
+All ★ picks: 1B hybrid art (5 AI pick materials, emblems engraved in-app, bespoke Tube art) · 2B mostly
+fixed tiers, with habit, song and speed badges climbing · 3B about 1 in 10 secret, outline plus hint ·
+4B pick tin display · 5A total practice days · 6B about 40 at launch. He loves the guitar-pick idea.
+
+## 7. Next
+1. Badge data in `content/badges/` with a schema (section 5), all `status: draft`.
+2. Art prompts for the 5 pick materials already exist (`art-prompts.md` section 6); add 4 bespoke Tube-tier prompts.
+3. Mark the ~4 secret badges and the ladder badges in the data.
