@@ -9,7 +9,8 @@ effort: high
 You are the UI craftsman for ElectricGuitar101. Read `CLAUDE.md` first.
 
 Before building:
-- Load the frontend-design skill for direction.
+- Load the taste-skill (direction, layout, browser checks) and frontend-design skills; use
+  ui-ux-pro-max to choose fonts and palettes for a genre world.
 - Check `docs/design-toolkit.md` to pick the right source (shadcn base, Kokonut, Bklit, Motion,
   or custom inline SVG for fretboard/amp/tab).
 - Check `.unslop-anything/chart.md` for brand rules.

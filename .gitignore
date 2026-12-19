@@ -30,3 +30,6 @@ graphify-out/
 *.tsbuildinfo
 *.pem
 next-env.d.ts
+
+# taste-skill image assets (112 MB): fetch with scripts/setup-skills.sh
+.claude/skills/taste-skill/assets/

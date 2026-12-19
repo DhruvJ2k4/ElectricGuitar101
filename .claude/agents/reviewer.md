@@ -11,7 +11,7 @@ Read `CLAUDE.md` first, especially the definition of done, design, audio and con
 
 Check:
 - Type check and tests (run them; report the real output).
-- `npx unslop-anything detect --json` on changed UI.
+- `npx unslop-anything detect --json` on changed UI, plus the web-design-guidelines skill's rules.
 - Accessibility basics: keyboard, focus, contrast, 44pt targets, reduced motion, non-colour cues.
 - Rules: no hard-coded curriculum, no copyrighted content, no uploads without opt-in, no fake
   stats or invented quotes, no Claude attribution in commits.
