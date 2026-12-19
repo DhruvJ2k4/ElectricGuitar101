@@ -10,8 +10,8 @@ can run in parallel next. Every thread that pushes a branch or finishes a plan u
 
 Phase 0 (planning). The brainstorm, product brief, curriculum map, journey plan, song picks, badge
 catalogue and design v3 prototype are all drafted and pushed as `feat/*` branches. Gates 1 and 2
-have Dhruv's answers in; gate 3 (UX + brand) is mid-way; gate 4 (the audio/listening spike) has not
-started. No production app code yet, by rule, until Dhruv approves the plan (the W1 throwaway lab page is approved as an exception). The best next move is
+have Dhruv's answers in; gate 3 (UX + brand) is mid-way; gate 4 (the audio/listening spike) has its
+lab page live and passes offline; it waits on Dhruv's 15-minute rig test. No production app code yet, by rule, until Dhruv approves the plan (the W1 throwaway lab page is approved as an exception). The best next move is
 to run the audio spike, Chapter 1–5 content and the business studies in parallel while gate 3 closes.
 
 ## Gates
@@ -21,7 +21,7 @@ to run the audio spike, Chapter 1–5 content and the business studies in parall
 | 1 | Brainstorm | **Passed** (batches 1–2) | – |
 | 2 | Brief + curriculum + game design | **Answers in** (J1, S1, B1, D1, D2) | Dhruv reads `docs/product-brief.md` (still marked draft) and says "approved" |
 | 3 | UX + brand | **In progress** | Design v3 review signed off; brand name picked (`docs/brand/name-check.md`); art pack far enough for the MVP screens |
-| 4 | Audio spike | **Not started** | Workstream W1 below: tuner + single-note + onset detection measured on Dhruv's own rig, latency under 50 ms, go/no-go written up |
+| 4 | Audio spike | **Lab live, rig test pending** (`/lab` on preview; `docs/plans/2026-12-19-audio-spike.md`) | Workstream W1 below: tuner + single-note + onset detection measured on Dhruv's own rig, latency under 50 ms, go/no-go written up |
 | – | Plan approval | Waiting on gates 2–4 | Dhruv approves; production code (W5 onwards) can start |
 
 ## Area status
@@ -41,7 +41,7 @@ to run the audio spike, Chapter 1–5 content and the business studies in parall
 | Brand name | Parked; placeholder "XYZ" in copy until Dhruv decides | `docs/brand/name-check.md` | Dhruv gathers inspiration | Dhruv |
 | Rig reference | Template only, blank | `docs/gear.md`, `docs/gear-photos/` | Dhruv fills in his guitar + amp | Dhruv |
 | Research | Competitor claims are unverified hypotheses | (no `docs/research/` yet) | W10 | – |
-| Audio | W1 spike started 2026-12-19 | `app/lab/` (planned) | Results doc + test page | – |
+| Audio | W1 lab page live; passes offline + headless-browser checks; MPM picked as default detector | `app/lab/` (`feat/audio-spike`), `docs/plans/2026-12-19-audio-spike.md` | Dhruv plays into `/lab` (~15 min) and pastes the report; then go/no-go | Dhruv's rig test |
 | Preview hosting | Private Vercel project, login required | electricguitar101-preview.vercel.app | Redeploy after consolidation | – |
 
 ## Open decisions (founder-only, or need Dhruv)
@@ -67,7 +67,7 @@ Size: **S** = one thread, under a day · **M** = 1–3 days · **L** = a week or
 
 | # | Workstream | Goal | Depends on | Size | What Dhruv sees |
 |---|---|---|---|---|---|
-| W1 | **Audio / pitch-detection spike** (gate 4) · *in progress* | Prove on-device listening works: tuner, single-note check, onset/timing check, latency under 50 ms, on a phone mic and an audio interface | Nothing (throwaway `app/lab/` page, not production) | L | A private preview page he plays into; a results doc with accuracy per string, latency numbers, YIN vs McLeod verdict, and go/no-go |
+| W1 | **Audio / pitch-detection spike** (gate 4) · *lab live, waiting on rig test* | Prove on-device listening works: tuner, single-note check, onset/timing check, latency under 50 ms, on a phone mic and an audio interface | Nothing (throwaway `app/lab/` page, not production) | L | A private preview page he plays into; a results doc with accuracy per string, latency numbers, YIN vs McLeod verdict, and go/no-go |
 | W2 | **Content schemas** | JSON schemas for chapter, lesson, song, side quest and test-out, with tests, so content and app share one source | Journey plan (done) | S | `content/schema/*.json` + a short doc; tests passing |
 | W3 | **Lesson authoring, Chapters 1–5** · *in progress (Ch 1 first)* | ~25 new draft lessons + 5 song days + side quests, all on the lesson template, `status: draft` | W2 helps; song picks (done) | L (one chapter per thread is M) | One review page per chapter (artifact) + `content/lessons/*.json`; he marks each `reviewed` |
 | W4 | **Song arrangements Ch 1–5** | Beginner arrangements for each picked song + original fallbacks, with tempo tiers and Gain score | Song picks (done) | M | Tab sheets per song on a review page; ear-check list for him |
@@ -134,3 +134,4 @@ Consolidation (approved 2026-12-19; creating main is Dhruv's step):
 |---|---|---|
 | 2026-12-19 | `feat/roadmap` | Merged curriculum-journey-align, song-picks, lesson1-and-brief, badge-catalogue into art-pack; added this roadmap |
 | 2026-12-19 | `feat/roadmap` | Recorded Dhruv's decisions: main from feat/roadmap, first wave W1/W3/W11 started, audio spike as throwaway lab page, Google-only beta sign-in, brand name parked as "XYZ" |
+| 2026-12-19 | `feat/audio-spike` | W1 listening lab at `/lab` (tuner, note check, power chords, timing, latency, report), offline benchmark, results doc |
