@@ -40,3 +40,15 @@ Tuner graphics plan (23), the /design intro (16), lyrics feature (11), badge cat
 | ui-ux-pro-max | Searchable style, palette and font library + guidance | Picking tokens per genre world |
 | extract-design-system | Pulls tokens (colours, type, spacing) from a public site | Measuring reference apps for familiarity (e.g. streaming playlist layouts). Reference only, never copying brand |
 | Astryx (Meta) | A full React + StyleX design system | **Not adopting:** it would replace our Tailwind/shadcn base. Reference for component patterns only |
+
+## Batch D1 answers (Dhruv, 2026-12-19)
+- Art: **cinematic photo-real**. Dhruv generates it on a free-tier tool from `docs/brand/art-prompts.md`.
+- Journey: **phases → chapters → lessons**, each chapter ends in a song, test-out opens any chapter.
+- Onboarding: ask level, then a **60-second "play me this" placement check**.
+- Sign-in: **try lesson 1 first**, then Google/Apple to save progress.
+- Dopamine: wants them, but **not all at once** (too much fries users). Claude's pick for the MVP:
+  - small **lesson-end reveal** (one per session, never more than one celebration per session)
+  - rotating **side quests** (replace the 5-minute lesson)
+  - **pick badges** in 5 material tiers (celluloid → wood → stone → metal → glowing tube)
+  - a **cinematic song-unlock moment** (the only "big" celebration)
+  - Later, if beta data supports it: weekly gig recap with clips, avatar gear unlocks, tone unlocks.
