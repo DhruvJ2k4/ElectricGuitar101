@@ -200,13 +200,13 @@ Reply like "1A 2A 3B". Claude's pick is marked ★.
 6. **Western vs. Hindi songs**: A one song per chapter, about a third Hindi (as in the table) · B ★ learner picks Western or Hindi at each chapter where both are verified · C Western on the path, Hindi in the Library
 
 ### J1 answers (Dhruv, 2026-12-19)
-1. Venues: **yes**. 2. Chapter length: **1 week by default, flexes with time put in**. 3. Difficulty scale: not
-answered directly; going with the **Gain dial 1–10** unless Dhruv says otherwise. 4. No-mic test-outs: **A, allowed and
+1. Venues: **yes**. 2. Chapter length: **1 week by default, flexes with time put in**. 3. Difficulty scale: **A, Gain dial
+1–10** (confirmed in his follow-up the same evening). 4. No-mic test-outs: **A, allowed and
 marked self-checked**. 5. Rewards at launch: **A**. 6. Songs: **B, learner picks Western or Hindi per chapter where both
 are verified** (so the Hindi column needs a verified option for as many chapters as possible).
 
 ## 11. After J1
-1. Update `docs/curriculum/map.md` and `docs/game-design.md` to this structure (no skill order changes).
+1. Update `docs/curriculum/map.md` and `docs/game-design.md` to this structure (no skill order changes). **Done 2026-12-19** (branch `feat/curriculum-journey-align`). Open follow-ups from it: L0-01 rewrite for the two-minute first sound; `noTimeVariant` in the lesson template becomes the side-quest source; `product-brief.md` still says regions and two stages.
 2. Badge catalogue v1 (the ~40), as data in `content/badges/` with a schema.
 3. Chapter and song schema in `content/` (chapter → lessons, song → prerequisites, Gain score, tiers, licence flag).
 4. Researcher verifies the 13 chapter songs and Hindi options for playability at their chapter.
