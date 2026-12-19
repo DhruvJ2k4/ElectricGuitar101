@@ -1,6 +1,6 @@
 # Journey and rewards plan
 
-Date: 2026-12-19 · Status: **draft, waiting on Dhruv's batch J1** (section 10) · Planning only, no app code.
+Date: 2026-12-19 · Status: **draft, J1 answered 2026-12-19** (section 10) · Planning only, no app code.
 Builds on `docs/curriculum/map.md` (skills and timing), `docs/game-design.md` (XP, streak, stages) and
 `docs/plans/2026-12-19-design-review.md` (Dhruv's decisions). Where this file and those differ on
 **structure or rewards**, this file wins once Dhruv answers J1. The skill order in the map does not change.
@@ -30,6 +30,8 @@ win we can offer honestly. Thirteen weeks = 13 chapters = 13 songs in the first 
 The four existing milestone stages (≈ day 10, 30, 60, 90) become the **phase stages**: the last song of each phase.
 
 A learner who misses days slides right; a chapter can take 9 days instead of 7 and nothing is lost.
+**Decided (Dhruv, J1):** one week is the default, and chapter pace flexes with how much time each learner puts in
+(a 25-min/day learner can finish a chapter in 4–5 days; a 5-min/day learner takes longer, and the copy never calls that "behind").
 
 ## 2. Phases: venues you play your way out of
 
@@ -141,7 +143,7 @@ The first 90 days top out around 5. Gain 6–10 is the Library and Phase 5, so t
   for their tiers and badges.
 - Miss → the result names the exact skill that slipped ("your changes to C ran late") and offers the chapter where
   it's taught. Retry any time.
-- Self-check (no mic) test-outs: **see J1 question 4.**
+- Self-check (no mic) test-outs: **allowed, marked "self-checked"** (Dhruv, J1).
 
 ## 7. Songs as mini-courses (Library)
 A song page in the Library looks like a streaming album page: cover art, the Gain dial, one Play button. Tapping
@@ -196,6 +198,12 @@ Reply like "1A 2A 3B". Claude's pick is marked ★.
 4. **Test-outs without a mic**: A ★ allowed, marked "self-checked" · B mic required · C allowed in phases 1–2 only
 5. **Rewards at launch**: A ★ reveal card + side quest + song unlock (with tone preset) + ~40 badges; recap after 2 beta weeks; gear once art exists · B same, plus the weekly recap at launch · C all seven at launch
 6. **Western vs. Hindi songs**: A one song per chapter, about a third Hindi (as in the table) · B ★ learner picks Western or Hindi at each chapter where both are verified · C Western on the path, Hindi in the Library
+
+### J1 answers (Dhruv, 2026-12-19)
+1. Venues: **yes**. 2. Chapter length: **1 week by default, flexes with time put in**. 3. Difficulty scale: not
+answered directly; going with the **Gain dial 1–10** unless Dhruv says otherwise. 4. No-mic test-outs: **A, allowed and
+marked self-checked**. 5. Rewards at launch: **A**. 6. Songs: **B, learner picks Western or Hindi per chapter where both
+are verified** (so the Hindi column needs a verified option for as many chapters as possible).
 
 ## 11. After J1
 1. Update `docs/curriculum/map.md` and `docs/game-design.md` to this structure (no skill order changes).
