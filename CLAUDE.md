@@ -93,7 +93,8 @@ or charges · adding paid services · pushing to `main`.
 
 ## Git rules
 - `feat/<topic>` branches, conventional commits, small PRs.
-- Never force-push. Never push: Dhruv pushes.
+- Never force-push. Claude may push `feat/*` branches but must tell Dhruv about every push
+  (branch + commits). Pushing to `main` stays Dhruv's call.
 - No Claude attribution anywhere: no `Co-Authored-By` trailers, no "Generated with Claude Code"
   lines in commits or PR descriptions. `.claude/settings.json` turns this off; keep it that way.
 - Commits are authored as Dhruv (check `git config user.name` / `user.email` before committing).
