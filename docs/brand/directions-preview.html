@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brand directions preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#050505;color:#ddd;font-family:"Inter Tight",system-ui,sans-serif;padding:40px;display:flex;gap:40px;justify-content:center}
+  .col{width:360px}
+  .label{font:500 13px/1.4 "IBM Plex Mono",monospace;color:#888;margin-bottom:12px}
+  .label b{color:#eee;font-weight:500}
+  .phone{width:360px;height:740px;border-radius:36px;overflow:hidden;position:relative;border:1px solid #222}
+  .push{margin-top:16px;border-radius:16px;padding:12px 14px;background:#1c1c1e;font-size:13px;line-height:1.35;color:#eee;display:flex;gap:10px}
+  .push .ic{width:28px;height:28px;border-radius:7px;flex:none}
+  .push small{display:block;color:#999;font-size:11px;margin-bottom:2px}
+  .tabbar{position:absolute;bottom:0;left:0;right:0;height:72px;display:flex;justify-content:space-around;align-items:center;font-size:11px}
+  .tabbar span{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .tabbar i{width:20px;height:2px;display:block}
+
+  /* A Stage Lights */
+  .a{background:#0B0B0D;color:#F2EEE8;font-family:"Archivo",sans-serif}
+  .a .spot{position:absolute;left:50%;top:150px;width:420px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,122,26,.16),rgba(255,122,26,0) 70%)}
+  .a .top{padding:56px 24px 0;display:flex;justify-content:space-between;font:600 12px "JetBrains Mono";color:#9A958E}
+  .a .top em{color:#FF7A1A;font-style:normal}
+  .a h1{font-stretch:70%;font-weight:800;font-size:46px;line-height:.95;letter-spacing:-.5px;padding:28px 24px 0;text-transform:uppercase}
+  .a .sub{padding:10px 24px;color:#9A958E;font-size:15px}
+  .a .stage{position:relative;margin:44px auto 0;width:200px;height:200px;border-radius:50%;border:1px solid #2a2a30;display:grid;place-items:center}
+  .a .stage .node{width:96px;height:96px;border-radius:50%;background:#FF7A1A;color:#0B0B0D;display:grid;place-items:center;font:800 15px "Archivo";font-stretch:75%;text-transform:uppercase;text-align:center;line-height:1}
+  .a .path{display:flex;justify-content:center;gap:18px;margin-top:28px}
+  .a .path b{width:12px;height:12px;border-radius:50%;border:1.5px solid #3a3a40}
+  .a .path b.d{background:#F2EEE8;border-color:#F2EEE8}
+  .a .cta{margin:30px 24px 0;display:flex;gap:10px}
+  .a .cta a{flex:1;height:52px;display:grid;place-items:center;border-radius:12px;font-weight:700;font-size:15px}
+  .a .cta .p{background:#F2EEE8;color:#0B0B0D}.a .cta .s{border:1px solid #2a2a30;color:#9A958E;flex:.7}
+  .a .tabbar{background:#0B0B0D;border-top:1px solid #1A1A1F;color:#9A958E}.a .tabbar .on{color:#FF7A1A}.a .tabbar .on i{background:#FF7A1A}
+
+  /* B Tolex */
+  .b{background:#16130F;color:#EFE4CF;font-family:"Inter Tight",sans-serif;
+     background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px)}
+  .b .top{padding:56px 24px 0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#A89B85;letter-spacing:.3px}
+  .b .pilot{display:flex;align-items:center;gap:8px}.b .pilot i{width:10px;height:10px;border-radius:50%;background:#C9A15A;box-shadow:0 0 10px #C9A15A}
+  .b h1{font-family:"Fraunces",serif;font-weight:500;font-size:38px;line-height:1.05;padding:30px 24px 0}
+  .b .sub{padding:10px 24px;color:#A89B85;font-size:15px}
+  .b .panel{margin:30px 20px 0;padding:22px 18px;border-radius:14px;background:linear-gradient(#211c16,#1a1611);border:1px solid #3a3126}
+  .b .knobs{display:flex;justify-content:space-between}
+  .b .k{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:1px;color:#EFE4CF}
+  .b .k b{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6c98a,#9c7a3c 60%,#5c4520);position:relative;box-shadow:0 3px 6px rgba(0,0,0,.6)}
+  .b .k b:after{content:"";position:absolute;left:50%;top:5px;width:2px;height:12px;background:#16130F;transform-origin:50% 18px}
+  .b .k:nth-child(1) b{transform:rotate(-60deg)}.b .k:nth-child(2) b{transform:rotate(10deg)}.b .k:nth-child(3) b{transform:rotate(30deg)}.b .k:nth-child(4) b{transform:rotate(-10deg)}
+  .b .lesson{margin-top:20px;padding-top:16px;border-top:1px solid #3a3126;display:flex;justify-content:space-between;align-items:end}
+  .b .lesson small{color:#A89B85;font-size:12px}.b .lesson div{font-family:"Fraunces";font-size:20px}
+  .b .lesson a{background:#C9A15A;color:#16130F;font-weight:600;padding:12px 18px;border-radius:10px;font-size:14px}
+  .b .quick{padding:16px 24px;color:#A89B85;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+  .b .streak{margin:4px 24px;font:400 13px "JetBrains Mono";color:#A89B85}.b .streak em{color:#EFE4CF;font-style:normal}
+  .b .tabbar{background:rgba(22,19,15,.96);border-top:1px solid #3a3126;color:#A89B85}.b .tabbar .on{color:#C9A15A}.b .tabbar .on i{background:#C9A15A}
+
+  /* C Night Tab */
+  .c{background:#0E1114;color:#E8ECEF;font-family:"IBM Plex Sans Condensed",sans-serif}
+  .c .top{padding:56px 24px 0;display:flex;justify-content:space-between;font:400 12px "IBM Plex Mono";color:#8B949C}
+  .c .top em{color:#B8F35A;font-style:normal}
+  .c h1{font-weight:600;font-size:40px;line-height:1.02;padding:28px 24px 0;letter-spacing:-.3px}
+  .c .sub{padding:10px 24px;color:#8B949C;font-size:16px}
+  .c .tab{margin:26px 0 0;padding:0 24px;position:relative}
+  .c .tab .s{height:22px;border-bottom:1px solid #2A3138;position:relative;font:500 12px "IBM Plex Mono";color:#8B949C}
+  .c .tab .s span{position:absolute;top:13px;background:#0E1114;padding:0 4px;color:#E8ECEF}
+  .c .tab .s span.n{color:#0E1114;background:#B8F35A;border-radius:3px}
+  .c .tab .s .str{position:absolute;left:-16px;top:13px;color:#8B949C;background:none}
+  .c .meta{display:flex;justify-content:space-between;padding:22px 24px 0;font:400 12px "IBM Plex Mono";color:#8B949C}
+  .c .cta{margin:22px 24px 0;display:flex;gap:10px}
+  .c .cta a{height:52px;display:grid;place-items:center;border-radius:10px;font-weight:600;font-size:16px}
+  .c .cta .p{flex:1;background:#E8ECEF;color:#0E1114}.c .cta .s{padding:0 16px;border:1px solid #2A3138;color:#8B949C}
+  .c .log{margin:24px 24px 0;padding-top:14px;border-top:1px dashed #2A3138;font:400 12px/1.7 "IBM Plex Mono";color:#8B949C}
+  .c .log b{color:#B8F35A;font-weight:500}
+  .c .tabbar{background:#0E1114;border-top:1px solid #2A3138;color:#8B949C;font-family:"IBM Plex Mono"}.c .tabbar .on{color:#E8ECEF}.c .tabbar .on i{background:#B8F35A}
+</style>
+</head>
+<body>
+
+<div class="col">
+  <div class="label"><b>A · Stage Lights</b> · name fit: Backline / Riffday</div>
+  <div class="phone a">
+    <div class="spot"></div>
+    <div class="top"><span>DAY 08 · <em>7-DAY STREAK</em></span><span>11 / 15 MIN</span></div>
+    <h1>Soundcheck.<br>Then power chords.</h1>
+    <div class="sub">Lesson 8 · 22 min · two strings, one shape</div>
+    <div class="stage"><div class="node">Lesson<br>08</div></div>
+    <div class="path"><b class="d"></b><b class="d"></b><b class="d"></b><b class="d"></b><b class="d"></b><b class="d"></b><b class="d"></b><b></b><b></b></div>
+    <div class="cta"><a class="p">Start lesson</a><a class="s">5 min</a></div>
+    <div class="tabbar"><span class="on"><i></i>Tour</span><span><i></i>Tuner</span><span><i></i>Rig</span><span><i></i>You</span></div>
+  </div>
+  <div class="push"><div class="ic" style="background:#FF7A1A"></div><div><small>Backline · now</small>Soundcheck's ready: Lesson 8, first power chord. 22 min, or 5 if today's busy.</div></div>
+</div>
+
+<div class="col">
+  <div class="label"><b>B · Tolex &amp; Brass</b> · name fit: Tubeglow</div>
+  <div class="phone b">
+    <div class="top"><span class="pilot"><i></i>Listening ready</span><span>Day 8</span></div>
+    <h1>Your amp's warm.<br>First power chord.</h1>
+    <div class="sub">Fingers sore? That's normal this week. Short and often beats long.</div>
+    <div class="panel">
+      <div class="knobs"><span class="k"><b></b>GAIN</span><span class="k"><b></b>BASS</span><span class="k"><b></b>MID</span><span class="k"><b></b>TREBLE</span></div>
+      <div class="lesson"><span><small>Lesson 8 · 22 min</small><div>Two strings, one shape</div></span><a>Play</a></div>
+    </div>
+    <div class="quick">Only five minutes today?</div>
+    <div class="streak">streak <em>7 days</em> · goal <em>11/15 min</em></div>
+    <div class="tabbar"><span class="on"><i></i>Journey</span><span><i></i>Tuner</span><span><i></i>Rig</span><span><i></i>You</span></div>
+  </div>
+  <div class="push"><div class="ic" style="background:#C9A15A"></div><div><small>Tubeglow · now</small>Your amp's warm. Lesson 8: first power chord, 22 min.</div></div>
+</div>
+
+<div class="col">
+  <div class="label"><b>C · Night Tab</b> · name fit: First Fret</div>
+  <div class="phone c">
+    <div class="top"><span>p.08 · <em>✓ 7 days</em></span><span>11/15 min</span></div>
+    <h1>Today's page:<br>your first power chord.</h1>
+    <div class="sub">Lesson 8 · 22 min. Buzz is normal at first; press just behind the fret.</div>
+    <div class="tab">
+      <div class="s"><span class="str">e</span></div>
+      <div class="s"><span class="str">B</span></div>
+      <div class="s"><span class="str">G</span></div>
+      <div class="s"><span class="str">D</span></div>
+      <div class="s"><span class="str">A</span><span class="n" style="left:40px">5</span><span class="n" style="left:110px">7</span><span class="n" style="left:180px">5</span><span class="n" style="left:250px">7</span></div>
+      <div class="s"><span class="str">E</span><span class="n" style="left:40px">3</span><span class="n" style="left:110px">5</span><span class="n" style="left:180px">3</span><span class="n" style="left:250px">5</span></div>
+    </div>
+    <div class="meta"><span>♩ = 70</span><span>G5 → A5</span><span>palm mute: off</span></div>
+    <div class="cta"><a class="p">Start lesson</a><a class="s">5 min</a></div>
+    <div class="log">p.07 · <b>✓ verified</b> · "riff clean at 70, messy at 80"</div>
+    <div class="tabbar"><span class="on"><i></i>Pages</span><span><i></i>Tuner</span><span><i></i>Rig</span><span><i></i>You</span></div>
+  </div>
+  <div class="push"><div class="ic" style="background:#B8F35A"></div><div><small>First Fret · now</small>Today's page: Lesson 8, first power chord. 22 min. Busy? 5 still counts.</div></div>
+</div>
+
+</body>
+</html>

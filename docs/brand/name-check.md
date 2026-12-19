@@ -124,3 +124,13 @@ Rejected on current evidence: Fretwise (same-name guitar app), Gain Stage (exist
 4. Will you spend on a trademark attorney (US and India) for your final pick before launch? Not legal advice from me.
 5. Do you want the name to signal "electric guitar" explicitly, or is a niche word enough?
 6. Do you know the owners of riffday.com/.app (registered 30 Sep 2026)? If it is you or a friend, that changes the Riffday risk.
+
+## Registry check via Vercel domains (2026-12-19, verified)
+A live registry lookup (read-only, nothing reserved). Control: a random nonsense .com came back available.
+
+| Available | Taken |
+|---|---|
+| firstfret.app, firstfretapp.com, riffday.io, tubeglow.io, practicebackline.com | woodshed.app, woodshed.io, woodshedapp.com, firstfret.com, firstfret.io, riffday.com, riffday.app, backline.app, backline.io, backlineapp.com, tubeglow.com, tubeglow.app, dailyriff.app |
+
+This corrects the RDAP caveat above: **First Fret** is the strongest on domains (.app plus an `app.com`).
+.in domains weren't checked (the registry lookup doesn't cover them). Availability changes daily; buying is Dhruv's call.
