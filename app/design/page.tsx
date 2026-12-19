@@ -8,11 +8,11 @@ import { WorldSwitcher } from "./_components/world-switcher";
 export const metadata: Metadata = { title: { absolute: "Concept preview · ElectricGuitar101 (working name)" } };
 
 const SCREENS = [
-  { href: "/design/onboarding", name: "Onboarding", note: "Level, a placement check, your guitar and amp, first tuning, then lesson 1." },
+  { href: "/design/onboarding", name: "Onboarding", note: "Level, your guitar and amp, first tuning, then lesson 1 or straight home. One tap per question." },
   { href: "/design/today", name: "Today", note: "One lesson, one number, one button. A side quest and the tools, folded small." },
-  { href: "/design/journey", name: "Journey", note: "Phases, chapters and lessons on one path. Every chapter ends on a song." },
+  { href: "/design/journey", name: "Journey", note: "A tour, city to city, on a Western or a Hindi route. Every chapter ends on a song." },
   { href: "/design/library", name: "Library", note: "Songs as genre playlists. Each one opens into its own world." },
-  { href: "/design/lesson", name: "Lesson player", note: "One screen: tab, click, speed trainer, loop. Tips one at a time; rig settings in a sheet." },
+  { href: "/design/lesson?fast=1", name: "Lesson player", note: "Hands-free: each part counts you in and moves on by itself; tap anywhere to pause. Demo steps are two passes long." },
   { href: "/design/tuner", name: "Tuner", note: "Needle and strobe modes, string by string. A demo pitch until the mic is wired up." },
   { href: "/design/rig", name: "Rig", note: "Guitar, two pedals and an amp. Real knobs, a pickup switch you can hear, and a short tour." },
   { href: "/design/you", name: "You", note: "Your player, your guitar, badges you earned by playing, and minutes played." },

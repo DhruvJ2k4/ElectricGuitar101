@@ -9,7 +9,6 @@ import { Sheet } from "../../_components/sheet";
 import { WorldCanvas } from "../../_components/world-canvas/world-canvas";
 import { WorldTitle } from "../../_components/world-title";
 import { LIBRARY, byLine, songCourse, type Song } from "../../_data/library";
-import { pluck, stringFreq } from "../../_lib/audio";
 import { SONG_COVER, WORLD_COVER } from "../../_theme/art";
 import { WORLDS, WORLD_ORDER, worldVars, type WorldId } from "../../_theme/worlds";
 import { cn } from "@/lib/utils";
@@ -74,7 +73,6 @@ export function PlaylistView({ world }: { world: WorldId }) {
               {first && (
                 <Link
                   href="/design/lesson"
-                  onClick={() => pluck(stringFreq(6), { gain: 0.6, tone: 0.75 })}
                   className="btn btn-primary min-h-14 gap-2.5 px-6 text-[17px]"
                   style={{ ["--btn-bg" as string]: "var(--w-accent)", ["--btn-fg" as string]: "var(--w-on-accent)" }}
                 >
@@ -106,10 +104,7 @@ export function PlaylistView({ world }: { world: WorldId }) {
               <li key={s.title} className="setlist-row rounded-xl first:border-t-0">
                 <button
                   type="button"
-                  onClick={() => {
-                    setOpen(s);
-                    pluck(stringFreq(5, (i * 2) % 7), { gain: 0.35, tone: 0.7 });
-                  }}
+                  onClick={() => setOpen(s)}
                   aria-haspopup="dialog"
                   className="group grid min-h-16 w-full grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-2 py-2.5 text-left sm:px-3 lg:grid-cols-[48px_minmax(0,1fr)_150px_110px_28px] lg:gap-4"
                 >

@@ -87,24 +87,47 @@ Genre variants (later): the same tiers with a marigold (Bombay Fuzz), blood-red 
 3. `amp-pick`: "A row of different amplifiers in a dark rehearsal room, pilot lights glowing, [style block]"
 4. `listen`: "A phone on a stand in front of a small amp, an audio waveform reflected in its glass, [style block]"
 5. `tune`: "Macro shot of a guitar tuning peg turning, a string catching light, [style block]"
-6. `rhythm`: "A metronome pendulum in motion, light trails, dark background, [style block]"
+6. `rhythm`: "A quiet practice corner at night, a guitar on a stand beside a small amp, warm lamp light pooling in soft rings on a wooden floor, the rest of the room in shadow, still and calm (no metronome: the real one is drawn on the step), [style block]"
 7. `ready`: "A stage door opening onto bright light, haze, [style block]"
 
 ## 8. Journey cities (tour route stops) · `art/cities/`
-One scene per chapter city, shown in the stop's circle and at the top of its sheet. Draft list: the cities follow
-the chapter songs and will change with the song-picks thread. Night, no people's faces, no landmarks shown so
-exactly that they read as a postcard, no album-cover or poster copies. Keep the **centre** of the frame strong:
-the map crops it to a circle. 16:9 plus optional 9:16.
-1. `detroit`: "A bare brick garage district at night, a single red work light over a roller door, white steam rising from a street grate, black and red only, raw and minimal, [style block]"
-2. `seattle`: "A rain-soaked city street at night, wet asphalt reflecting murky aqua and teal light, a tall thin tower blurred in mist far away, rain streaks, underwater feeling, [style block]"
-3. `montreux`: "A dark lake at night under steep mountains, an orange fire glow on the far shore with thick smoke drifting low across the water, reflections rippling, [style block]"
-4. `london-mod`: "A narrow 1960s city side street at night, wet cobblestones, sodium-yellow streetlights, a small club doorway glowing warm at the end, brick terraces, [style block]"
-5. `birmingham`: "An industrial skyline at night, tall brick chimneys and factory roofs, furnace-red glow from below, heavy grey smoke, steel and soot, [style block]"
-6. `phoenix`: "A desert highway at dusk, flat-topped mesas, a lone saguaro cactus in silhouette, amber haze over the horizon, first stars above, [style block]"
-7. `andover`: "A small English market-town high street at night in the 1960s, a dance hall's hot pink and red lamps spilling onto wet pavement, [style block]"
-8. `los-angeles`: "Low hills at dusk above a sprawling city, palm tree silhouettes, dusty gold sunset fading into deep blue, city lights starting to glow, [style block]"
-9. `mumbai`: "A sea-front promenade at night in the monsoon, a curve of streetlights along the bay, marigold neon and cyan reflections on the wet road, rain, [style block]"
-10. `delhi-nizamuddin`: "An old city lane at night leading to a white marble shrine courtyard, rows of candle and oil-lamp light, deep green shadows, quiet and devotional, no people's faces, [style block]"
-11. `london-psych`: "A late-1960s basement club at night, warm saffron and magenta liquid-light projections blurring across brick walls and haze, an empty small stage, [style block]"
-12. `new-york`: "A late-night avenue between tall steel-blue towers, sodium orange street light, steam rising from the street, empty crosswalk, [style block]"
-13. `delhi-homecoming`: "Rooftops of an old city at night, a small rooftop stage lit fiery red-orange, kites in the dark sky, strings of lights, the dense city below, [style block]"
+Two routes on the journey map (Dhruv, 2026-12-19): the **Western route** and the **Hindi route**. One scene per stop,
+shown in the stop's circle and at the top of its sheet; the map crossfades between routes. Cities follow the chapter
+songs in the song-picks Summary table (batch S1). Ch 6–7 have no Hindi pick yet, so the Hindi route reuses the Western
+scene (no extra image). Delhi and Mumbai appear more than once, as different neighbourhoods.
+
+Rules for this section, on top of the style block:
+- **Cinematic photo-real, night or dusk.** No daylight scenes.
+- **No text, letters, signs you can read, logos or brand names.** Regenerate if any appear.
+- **No recognisable copyrighted artwork**: no album covers, film posters or stills, band photos, or famous
+  photographs recreated. Imply the era and mood; don't copy an image.
+- No people's faces; figures only as distant silhouettes. Landmarks may be implied, never framed like a postcard.
+- Keep the **centre** of the frame strong: the map crops it to a circle. 16:9 plus optional 9:16.
+
+### Western route
+1. `detroit` (Ch 1): "A gritty brick garage district at night, a single red work light over a roller door, white steam rising from a street grate, a faint glow of a distant stadium on the low clouds, raw and minimal, black and red palette, [style block]"
+2. `aberdeen` (Ch 2): "A small logging town on a grey Pacific inlet at night, steady rain, wet asphalt reflecting murky aqua and teal light, timber warehouses and a misty shoreline, a watery, underwater feeling, [style block]"
+3. `montreux` (Ch 3): "A dark lake at night under steep mountains, an orange fire glow on the far shore with thick smoke drifting low across the water, reflections rippling, [style block]"
+4. `north-london` (Ch 4): "A narrow 1960s north London side street at night, wet cobblestones, sodium-yellow streetlights, a small club doorway glowing warm at the end of brick terraces, an old guitar amp with a torn speaker cloth just inside the door, [style block]"
+5. `birmingham` (Ch 5): "An industrial English city at night in the late 1960s, a foundry's open doors throwing sparks and furnace-red light, brick chimneys and heavy grey smoke, steel and soot, [style block]"
+6. `joshua-tree` (Ch 6): "An empty two-lane desert highway at dusk, twisted Joshua trees in silhouette, heat haze over the asphalt, amber and violet-grey sky fading to first stars, [style block]"
+7. `new-york` (Ch 7): "A 1960s New York basement garage party at night, seen from the stairwell: a warm red and hot-pink lamp glow, haze, a small amp and drum kit on a rug, sweaty windows with the city lights blurred behind, [style block]"
+8. `santa-fe` (Ch 8): "An adobe frontier town at dusk, a dusty empty street, warm lantern light in a few doorways, low hills behind, a quiet farewell mood, deep orange sky turning blue, [style block]"
+9. `bay-area` (Ch 9): "A storm rolling in over a California river delta at night, dark heavy clouds lit yellow-green by distant lightning, reeds and a wooden jetty, wind on the water, [style block]"
+10. `liverpool` (Ch 10): "Old river docks at sunrise, still water, warm low golden light through mist, brick warehouses and cranes in silhouette, calm and hopeful, [style block]"
+11. `london-soho` (Ch 11): "A 1967 Soho side street at night, warm saffron and magenta light spilling from a basement club, liquid-light colours blurred in the haze, wet pavement, [style block]"
+12. `cambridge` (Ch 12): "A quiet English river at dusk, an empty punt moored under willow trees, old stone college buildings softly lit across the water, mist, a feeling of missing someone, [style block]"
+13. `seattle` (Ch 13): "Inside a packed small rock club at night, seen from the back over a crowd of silhouettes, a low stage lit teal and white, haze, the moment before the chorus hits, [style block]"
+
+### Hindi route
+14. `goa` (Ch 1): "A coastal highway in Goa at night, palm trees and the dark sea beside the road, a superbike's headlight beam cutting through humid air, warm yellow streetlights, motion blur, [style block]"
+15. `mussoorie` (Ch 2): "A misty Himalayan hill station at dusk, winding mall road with old lamp posts, pine-covered slopes fading into fog, soft blue and warm lamp light, a first-crush mood, [style block]"
+16. `delhi-north-campus` (Ch 3): "A Delhi university campus at night, old red-brick colonial buildings, a lone streetlight, posters too blurred to read on a wall, orange light, rebellion starting to simmer, [style block]"
+17. `mumbai-bandra` (Ch 4): "A Bandra rooftop in Mumbai at night, a small band setup with amps and a drum kit under string lights, the city's towers and sea link lights in the distance, warm amber glow, [style block]"
+18. `sydney` (Ch 5): "A harbour city at night seen from the water, the bridge and city lights reflected in dark rippling water, cool blue light, friends-abroad mood, no landmark framed like a postcard, [style block]"
+19. `udaipur` (Ch 8): "A white marble palace on a still lake at dusk, wedding lights and marigold garlands reflected in the water, hills behind, warm gold and soft blue, [style block]"
+20. `mumbai-marine-drive` (Ch 9): "Mumbai's sea-front promenade at night in the monsoon, a curve of streetlights along the bay, waves breaking on the sea wall, marigold and cyan reflections on the wet road, wind and rain, [style block]"
+21. `shimla` (Ch 10): "A narrow-gauge toy train winding through pine hills at dusk, warm lit carriage windows, mist in the valley, a romantic, gentle mood, [style block]"
+22. `delhi-old-delhi` (Ch 11): "A narrow Old Delhi lane at night, tangled overhead wires, a scooter's headlight in motion blur, warm orange shopfront light, steam from a food stall, chaotic chase energy, [style block]"
+23. `seoul` (Ch 12): "A rain-soaked city alley at night, glowing neon in pink and cyan reflected in puddles, a lone umbrella silhouette, noir mood, any signage blurred beyond reading, [style block]"
+24. `delhi-big-stage` (Ch 13): "A huge open-air stage at night in Delhi, fiery red-orange stage light and haze, a sea of raised hands in silhouette, kites and old-city rooftops beyond, homecoming energy, [style block]"

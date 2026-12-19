@@ -56,7 +56,8 @@ export const SECTION_LABEL: Record<Section["type"], string> = {
   "new-skill": "New skill",
   apply: "Apply",
   check: "Check",
-  log: "Log",
+  // Retired in the design UI (founder round 3): the Quick note replaced the practice log.
+  log: "Note",
 };
 
 /** Exercise shown for a section; the check reuses the exercise it references. */

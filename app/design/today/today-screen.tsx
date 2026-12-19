@@ -8,7 +8,6 @@ import { Avatar } from "../_components/avatar";
 import { GuitarSvg } from "../_components/guitar-svg";
 import { ToolIcons } from "../_components/tool-icons";
 import { CURRENT, SIDE_QUESTS } from "../_data/journey";
-import { pluck, stringFreq } from "../_lib/audio";
 import { usePrefersReducedMotion } from "../_lib/hooks";
 import { GUITAR_FILES } from "../_theme/art";
 import { GUITARS, SAMPLE_GUITAR } from "../_theme";
@@ -68,11 +67,13 @@ export function TodayScreen() {
       {/* The one thing on this screen */}
       <section
         aria-labelledby="lesson-title"
-        className="relative isolate flex min-h-[390px] flex-col justify-end overflow-hidden rounded-[28px] border border-(--c-rule) bg-[#0d0b0f] p-6 sm:min-h-[480px] sm:p-9 lg:min-h-[max(540px,calc(100dvh-250px))] lg:p-12"
+        className="relative isolate flex min-h-[390px] flex-col justify-end overflow-hidden rounded-[28px] border border-(--c-rule) bg-[linear-gradient(160deg,#15111a_0%,#0d0b0f_45%,#120c0a_100%)] p-6 sm:min-h-[480px] sm:p-9 lg:min-h-[max(540px,calc(100dvh-250px))] lg:p-12"
       >
         {/* Their guitar, lit from the amp. Photo art replaces the drawing when it lands. */}
         <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_78%_30%,color-mix(in_oklab,var(--g-accent)_30%,transparent),transparent_70%)]" />
+          {/* amp glow on the guitar, a cool fill from the window side, haze moving through, film grain */}
+          <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_78%_30%,color-mix(in_oklab,var(--g-accent)_30%,transparent),transparent_70%),radial-gradient(40%_50%_at_92%_100%,rgba(255,80,30,0.16),transparent_70%),radial-gradient(36%_40%_at_0%_0%,rgba(124,232,255,0.07),transparent_70%)]" />
+          <div className="dz-haze absolute inset-[-20%]" />
           <motion.div
             initial={reduced ? { opacity: 0 } : { opacity: 0, x: 60, rotate: -24 }}
             animate={{ opacity: 1, x: 0, rotate: -20 }}
@@ -83,7 +84,8 @@ export function TodayScreen() {
               <Art id={`guitars/${GUITAR_FILES[SAMPLE_GUITAR]}`} fit="contain" sizes="(min-width: 1024px) 60vw, 100vw" fallback={<GuitarSvg type={SAMPLE_GUITAR} />} />
             </div>
           </motion.div>
-          <div className="absolute inset-0 bg-[linear-gradient(0deg,#0d0b0f_28%,color-mix(in_oklab,#0d0b0f_70%,transparent)_52%,transparent_80%)] lg:bg-[linear-gradient(90deg,#0d0b0f_30%,color-mix(in_oklab,#0d0b0f_60%,transparent)_55%,transparent_85%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(13,11,15,0.96)_28%,rgba(13,11,15,0.7)_52%,transparent_80%)] lg:bg-[linear-gradient(90deg,rgba(13,11,15,0.94)_28%,rgba(13,11,15,0.55)_55%,transparent_85%)]" />
+          <div className="dz-grain-local absolute inset-0" />
         </div>
 
         <p className="text-[15px] text-(--c-muted)">
@@ -95,7 +97,6 @@ export function TodayScreen() {
         <div className="mt-7 flex flex-wrap items-center gap-5">
           <Link
             href="/design/lesson"
-            onClick={() => pluck(stringFreq(6), { gain: 0.6, tone: 0.7 })}
             className="btn btn-primary min-h-15 px-8 text-[19px]"
           >
             <PlayIcon aria-hidden className="size-5 fill-current" />

@@ -220,6 +220,9 @@ export function RigScreen() {
     setGuitar(id);
     const n = GUITARS[id].selector;
     setPosIdx(n - 1);
+    // Picking up a guitar plays it: one E5 downstroke in its own voice (bridge pickup).
+    const on = activeFor(id, n - 1);
+    playThroughRig({ ...latest.current, pickup: 1, pickupKind: on.every((k) => PICKUPS[id][k].kind === "hum") ? "hum" : "single", pickupBlend: on.length > 1 }, "chord");
   };
 
   return (
@@ -274,7 +277,12 @@ export function RigScreen() {
 
       {/* Guitar: the hero */}
       <section aria-labelledby="guitar-title" className="relative mt-6 lg:mt-8">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-full max-w-[900px] bg-[radial-gradient(50%_60%_at_60%_50%,color-mix(in_oklab,var(--g-accent)_22%,transparent),transparent_70%)]" />
+        {/* The guitar's stage: a key light from above and haze drifting through it */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[-24px] -z-10 mx-auto h-[calc(100%+24px)] max-w-[1100px] overflow-hidden rounded-[32px]">
+          <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_60%_46%,color-mix(in_oklab,var(--g-accent)_22%,transparent),transparent_70%)]" />
+          <div className="absolute inset-x-[20%] top-0 h-full bg-[linear-gradient(180deg,rgba(255,240,220,0.07),transparent_75%)] [clip-path:polygon(40%_0,60%_0,100%_100%,0_100%)]" />
+          <div className="dz-haze absolute inset-[-20%]" />
+        </div>
         <h2 id="guitar-title" className="sr-only">
           Guitar
         </h2>

@@ -8,7 +8,8 @@ import { Art } from "../_components/art/art";
 import { Avatar } from "../_components/avatar";
 import { CROPS, GuitarSvg, PICKUPS, SELECTOR, activeFor } from "../_components/guitar-svg";
 import { Knob } from "../_components/knob";
-import { chime, pluck, stringFreq, tick } from "../_lib/audio";
+import { Metronome } from "../_components/metronome";
+import { chime, pluck, stringFreq, tick, uiTick } from "../_lib/audio";
 import { usePrefersReducedMotion } from "../_lib/hooks";
 import { r2 } from "../_lib/music";
 import { playThroughRig, type RigState } from "../_lib/rig-audio";
@@ -30,13 +31,17 @@ function Title({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
   );
 }
 
-/** Roving-tabindex radio props: arrows move and select, like native radios. */
-function radio<T extends string>(options: readonly T[], value: T | null, onChange: (v: T) => void, opt: T, idx: number) {
+/**
+ * Roving-tabindex radio props: arrows move and select, like native radios.
+ * `onPick` (optional) runs on a deliberate tap, click, Enter or Space, so a
+ * single-question step can move on without a Continue; arrows never advance.
+ */
+function radio<T extends string>(options: readonly T[], value: T | null, onChange: (v: T) => void, opt: T, idx: number, onPick?: (v: T) => void) {
   return {
     role: "radio" as const,
     "aria-checked": value === opt,
     tabIndex: value === opt || (value === null && idx === 0) ? 0 : -1,
-    onClick: () => onChange(opt),
+    onClick: () => (onPick ?? onChange)(opt),
     onKeyDown: (e: KeyboardEvent<HTMLElement>) => {
       const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
       if (!d) return;
@@ -87,7 +92,7 @@ const LEVELS: { id: Level; name: string; line: string }[] = [
   { id: "advanced", name: "Advanced", line: "I jam or gig, and want electric skills" },
 ];
 
-export function LevelStep({ value, onChange }: { value: Level | null; onChange: (l: Level) => void }) {
+export function LevelStep({ value, onChange, onPick }: { value: Level | null; onChange: (l: Level) => void; onPick: (l: Level) => void }) {
   const ids = LEVELS.map((l) => l.id);
   return (
     <div className="lg:max-w-[1000px]">
@@ -97,10 +102,20 @@ export function LevelStep({ value, onChange }: { value: Level | null; onChange: 
           <button
             key={l.id}
             type="button"
-            {...radio(ids, value, (v) => {
-              onChange(v);
-              pluck(stringFreq(6 - ids.indexOf(v) * 2, 0), { gain: 0.5, tone: 0.7 });
-            }, l.id, i)}
+            {...radio(
+              ids,
+              value,
+              (v) => {
+                onChange(v);
+                uiTick();
+              },
+              l.id,
+              i,
+              (v) => {
+                uiTick();
+                onPick(v);
+              },
+            )}
             className="choice flex min-h-[84px] items-center gap-4 p-4 text-left sm:min-h-[200px] sm:flex-col sm:items-start sm:justify-between sm:p-6"
           >
             {/* one, two, three strings lit */}
@@ -115,179 +130,6 @@ export function LevelStep({ value, onChange }: { value: Level | null; onChange: 
             </span>
           </button>
         ))}
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Placement check                                                      */
-/* ------------------------------------------------------------------ */
-const RIFF: [number, number][] = [
-  [6, 0],
-  [6, 3],
-  [5, 0],
-  [5, 2],
-  [6, 3],
-  [6, 0],
-  [5, 2],
-  [5, 0],
-];
-
-function MiniTab({ lit }: { lit: number }) {
-  return (
-    <svg viewBox="0 0 400 74" className="w-full max-w-[520px]" role="img" aria-label="Riff tab: low E open, low E fret 3, A open, A fret 2, low E fret 3, low E open, A fret 2, A open">
-      {[0, 1].map((r) => (
-        <line key={r} x1="16" x2="392" y1={22 + r * 28} y2={22 + r * 28} stroke="#4a4650" strokeWidth="1.4" />
-      ))}
-      <text x="0" y="27" className="t-mono" fontSize="13" fill="var(--c-muted)">
-        A
-      </text>
-      <text x="0" y="55" className="t-mono" fontSize="13" fill="var(--c-muted)">
-        E
-      </text>
-      {RIFF.map(([s, f], k) => {
-        const x = 44 + k * 46;
-        const y = s === 5 ? 22 : 50;
-        const on = k === lit;
-        return (
-          <g key={k}>
-            <rect x={x - 12} y={y - 12} width="24" height="24" rx="6" fill={on ? "var(--g-accent)" : "#121015"} />
-            <text x={x} y={y + 6} textAnchor="middle" className="t-mono" fontSize="17" fontWeight="700" fill={on ? "#140a00" : "var(--c-text)"}>
-              {f}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-const PLACE: Record<Level, string> = {
-  beginner: "Chapter 2, Your first riff",
-  intermediate: "Chapter 3, Two-note power",
-  advanced: "Chapter 5, First shapes",
-};
-
-export function PlacementStep({
-  level,
-  placedAt,
-  onPlaced,
-  onSkip,
-}: {
-  level: Level;
-  placedAt: string | null;
-  onPlaced: (where: string) => void;
-  onSkip: () => void;
-}) {
-  const [phase, setPhase] = useState<"intro" | "listen" | "done">(placedAt && placedAt !== "Chapter 1" ? "done" : "intro");
-  const [lit, setLit] = useState(-1);
-  const [left, setLeft] = useState(60);
-  const reduced = usePrefersReducedMotion();
-  const timers = useRef<number[]>([]);
-  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
-
-  const hear = () => {
-    timers.current.forEach((t) => window.clearTimeout(t));
-    RIFF.forEach(([s, f], k) => {
-      timers.current.push(
-        window.setTimeout(() => {
-          pluck(stringFreq(s, f), { gain: 0.6, tone: 0.75, seconds: 1.2 });
-          setLit(k);
-        }, k * 380),
-      );
-    });
-    timers.current.push(window.setTimeout(() => setLit(-1), RIFF.length * 380 + 300));
-  };
-
-  const listen = () => {
-    setPhase("listen");
-    setLeft(60);
-    // Concept preview: no mic yet, so the check runs a short demo countdown.
-    for (let k = 1; k <= 6; k++) timers.current.push(window.setTimeout(() => setLeft(60 - k * 10), k * 700));
-    timers.current.push(
-      window.setTimeout(() => {
-        setPhase("done");
-        onPlaced(PLACE[level]);
-        chime();
-      }, 4400),
-    );
-  };
-
-  if (phase === "done")
-    return (
-      <div className="flex flex-col items-start gap-4">
-        <CircleCheckIcon aria-hidden className="size-12 text-(--c-good)" />
-        <Title sub="You can still open any earlier lesson from the journey.">Start at {placedAt ?? PLACE[level]}</Title>
-      </div>
-    );
-
-  return (
-    <div className="flex flex-col gap-6 lg:max-w-[760px]">
-      <Title sub={level === "beginner" ? "Skip it if you're new. Lesson 1 starts at the very beginning." : "60 seconds, so we can skip what you already know."}>
-        {phase === "listen" ? "Play it now." : "Play me this."}
-      </Title>
-      <div className="panel flex flex-col gap-4 p-4 sm:p-6">
-        <MiniTab lit={lit} />
-        {phase === "listen" ? (
-          <div className="flex items-center gap-4" role="status">
-            <span className="relative flex size-16 items-center justify-center">
-              <svg viewBox="0 0 64 64" className="absolute inset-0 -rotate-90" aria-hidden>
-                <circle cx="32" cy="32" r="28" fill="none" stroke="#2a272f" strokeWidth="5" />
-                <motion.circle
-                  cx="32"
-                  cy="32"
-                  r="28"
-                  fill="none"
-                  stroke="var(--g-accent)"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 1 }}
-                  animate={{ pathLength: 0 }}
-                  transition={{ duration: reduced ? 0 : 4.4, ease: "linear" }}
-                />
-              </svg>
-              <span className="t-mono text-[18px] font-semibold">{left}</span>
-            </span>
-            <span className="flex items-end gap-1" aria-hidden>
-              {[0, 1, 2, 3, 4, 5, 6].map((k) => (
-                <motion.span
-                  key={k}
-                  className="w-1.5 rounded-full bg-(--c-text)"
-                  animate={reduced ? { height: 12 } : { height: [6, 22, 10, 28, 8] }}
-                  transition={{ duration: 0.9 + k * 0.07, repeat: Infinity, ease: "easeInOut" }}
-                />
-              ))}
-            </span>
-            <span className="text-[14px] text-(--c-muted)">Listening (demo: no mic in this preview)</span>
-          </div>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={hear} className="btn btn-quiet min-h-12">
-              <PlayIcon aria-hidden className="size-4 fill-current" />
-              Hear it
-            </button>
-            {level === "beginner" ? (
-              <>
-                <button type="button" onClick={onSkip} className="btn btn-primary min-h-12 px-6">
-                  Skip, I&apos;m new
-                </button>
-                <button type="button" onClick={listen} className="btn btn-quiet min-h-12">
-                  Try it anyway
-                </button>
-              </>
-            ) : (
-              <>
-                <button type="button" onClick={listen} className="btn btn-primary min-h-12 px-6">
-                  I&apos;m ready, listen
-                </button>
-                <button type="button" onClick={onSkip} className="btn btn-quiet min-h-12">
-                  Skip
-                </button>
-              </>
-            )}
-          </div>
-        )}
       </div>
     </div>
   );
@@ -408,10 +250,17 @@ function AvatarStage({ guitar }: { guitar: GuitarType }) {
   const reduced = usePrefersReducedMotion();
   const g = GUITARS[guitar];
   return (
-    <div className="relative h-full min-h-[150px] w-full overflow-hidden rounded-[20px] bg-[#050407] ring-1 ring-white/5">
-      {/* backlight */}
-      <div className="absolute inset-0 bg-[radial-gradient(46%_38%_at_50%_34%,color-mix(in_oklab,var(--g-accent)_55%,transparent),transparent_72%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,#050407,transparent)]" />
+    <div className="relative h-full min-h-[150px] w-full overflow-hidden rounded-[20px] bg-[linear-gradient(180deg,#141017,#07060a_60%,#040305)] ring-1 ring-white/5">
+      {/* backlight, breathing slowly like stage haze moving through it */}
+      <motion.div
+        className="absolute inset-[-10%] bg-[radial-gradient(42%_36%_at_50%_36%,color-mix(in_oklab,var(--g-accent)_55%,transparent),transparent_72%)]"
+        animate={reduced ? undefined : { opacity: [0.85, 1, 0.85], scale: [1, 1.04, 1] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+      />
+      {/* haze band and a floor the light lands on */}
+      <div className="absolute inset-x-0 top-[48%] h-[22%] bg-[linear-gradient(180deg,transparent,rgba(255,240,220,0.05),transparent)]" />
+      <div className="absolute inset-x-[12%] bottom-[5%] h-[10%] rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--g-accent)_22%,transparent),transparent)]" />
+      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-[linear-gradient(0deg,#040305,transparent)]" />
       <motion.div key={guitar} initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4 }} className="absolute inset-0">
         <Art
           id={`avatar/street-hoodie-${guitar}`}
@@ -472,10 +321,12 @@ export function AmpStep({ value, guitar, onChange }: { value: AmpType | null; gu
 export function ListenStep({
   value,
   onChange,
+  onPick,
   onNone,
 }: {
   value: Answers["listen"];
   onChange: (v: "mic" | "interface") => void;
+  onPick: (v: "mic" | "interface") => void;
   onNone: () => void;
 }) {
   const opts = ["mic", "interface"] as const;
@@ -485,7 +336,7 @@ export function ListenStep({
       <Title sub="So we can tell you which notes rang clean. It all stays on your device.">How should we listen?</Title>
       <div role="radiogroup" aria-label="How we listen" className="grid gap-3 sm:grid-cols-2">
         {opts.map((id, i) => (
-          <button key={id} type="button" {...radio(opts, v, (x) => { onChange(x); tick(0.2); }, id, i)} className="choice flex min-h-[96px] items-center gap-4 p-5 text-left sm:min-h-[180px] sm:flex-col sm:items-start sm:justify-between sm:p-6">
+          <button key={id} type="button" {...radio(opts, v, (x) => { onChange(x); uiTick(); }, id, i, (x) => { uiTick(); onPick(x); })} className="choice flex min-h-[96px] items-center gap-4 p-5 text-left sm:min-h-[180px] sm:flex-col sm:items-start sm:justify-between sm:p-6">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-(--c-rule-strong)">
               {id === "mic" ? <MicIcon aria-hidden className="size-6" /> : <CableIcon aria-hidden className="size-6" />}
             </span>
@@ -553,9 +404,17 @@ export function TuneStep({ tuned, onTuned }: { tuned: boolean; onTuned: () => vo
                 />
               );
             })}
-            <motion.g style={{ originX: "150px", originY: "150px" }} animate={{ rotate: Math.max(-80, Math.min(80, cents * 1.6)) }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 180, damping: 16 }}>
+            {/* CSS transform with a view-box origin: a fill-box origin on a zero-width line threw the needle off the dial */}
+            <g
+              style={{
+                transform: `rotate(${Math.max(-80, Math.min(80, cents * 1.6))}deg)`,
+                transformOrigin: "150px 150px",
+                transformBox: "view-box",
+                transition: reduced ? "none" : "transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1)",
+              }}
+            >
               <line x1="150" y1="150" x2="150" y2="40" stroke={inTune ? "var(--c-good)" : "var(--c-text)"} strokeWidth="3" strokeLinecap="round" />
-            </motion.g>
+            </g>
             <circle cx="150" cy="150" r="8" fill="var(--c-text)" />
           </svg>
         </div>
@@ -594,18 +453,23 @@ const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export function RhythmStep({ a, set }: { a: Answers; set: (p: Partial<Answers>) => void }) {
   const dayLabel: Record<Answers["days"], string> = { daily: "Every day", weekdays: "Weekdays", weekends: "Weekends", custom: "Pick days" };
   return (
-    <div className="lg:max-w-[880px]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-center lg:gap-16">
+      <div className="min-w-0">
       <Title>When will you play?</Title>
-      <p className="t-mono text-[64px] leading-none font-semibold sm:text-[88px]">
-        {a.goal}
-        <span className="ml-2 text-[22px] font-normal text-(--c-muted)">min a day</span>
-      </p>
+      <div className="flex items-end justify-between gap-4">
+        <p className="t-mono text-[64px] leading-none font-semibold sm:text-[88px]">
+          {a.goal}
+          <span className="ml-2 text-[22px] font-normal text-(--c-muted)">min a day</span>
+        </p>
+        {/* Phone: the same metronome, smaller, beside the number */}
+        <Metronome bpm={80} size={112} className="-mb-1 lg:hidden" compactLabel />
+      </div>
       <div role="radiogroup" aria-label="Daily goal in minutes" className="mt-5 flex flex-wrap gap-2">
         {GOALS.map((m, i) => (
           <button
             key={m}
             type="button"
-            {...radio(GOALS, String(a.goal) as (typeof GOALS)[number], (v) => { set({ goal: Number(v) }); tick(0.18); }, m, i)}
+            {...radio(GOALS, String(a.goal) as (typeof GOALS)[number], (v) => { set({ goal: Number(v) }); uiTick(); }, m, i)}
             className="choice t-mono min-h-12 min-w-[72px] rounded-full px-4 text-[17px]"
           >
             {m}
@@ -614,7 +478,7 @@ export function RhythmStep({ a, set }: { a: Answers; set: (p: Partial<Answers>) 
       </div>
       <div role="radiogroup" aria-label="Which days" className="mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {DAYS.map((d, i) => (
-          <button key={d} type="button" {...radio(DAYS, a.days, (v) => { set({ days: v }); tick(0.18); }, d, i)} className="choice min-h-12 rounded-full px-5 text-[15px] font-semibold">
+          <button key={d} type="button" {...radio(DAYS, a.days, (v) => { set({ days: v }); uiTick(); }, d, i)} className="choice min-h-12 rounded-full px-5 text-[15px] font-semibold">
             {dayLabel[d]}
           </button>
         ))}
@@ -634,6 +498,8 @@ export function RhythmStep({ a, set }: { a: Answers; set: (p: Partial<Answers>) 
           ))}
         </div>
       )}
+      </div>
+      <Metronome bpm={80} size={300} className="hidden lg:flex" />
     </div>
   );
 }

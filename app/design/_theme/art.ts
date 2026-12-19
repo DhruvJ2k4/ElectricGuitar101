@@ -80,21 +80,37 @@ export type Outfit = (typeof OUTFITS)[number];
 
 export const BADGE_FILES = ["pick-t1-celluloid", "pick-t2-wood", "pick-t3-stone", "pick-t4-metal", "pick-t5-tube"] as const;
 
-/** One scene per journey city (chapter stop). Slugs match `city.slug` in _data/journey.ts. */
+/**
+ * One scene per journey stop (city or neighbourhood), both routes. Slugs match
+ * `city.slug` in _data/journey.ts and section 8 of docs/brand/art-prompts.md.
+ */
 export const CITY_FILES = [
+  // Western route
   "detroit",
-  "seattle",
+  "aberdeen",
   "montreux",
-  "london-mod",
+  "north-london",
   "birmingham",
-  "phoenix",
-  "andover",
-  "los-angeles",
-  "mumbai",
-  "delhi-nizamuddin",
-  "london-psych",
+  "joshua-tree",
   "new-york",
-  "delhi-homecoming",
+  "santa-fe",
+  "bay-area",
+  "liverpool",
+  "london-soho",
+  "cambridge",
+  "seattle",
+  // Hindi route (Ch 6–7 share the Western stop)
+  "goa",
+  "mussoorie",
+  "delhi-north-campus",
+  "mumbai-bandra",
+  "sydney",
+  "udaipur",
+  "mumbai-marine-drive",
+  "shimla",
+  "delhi-old-delhi",
+  "seoul",
+  "delhi-big-stage",
 ] as const;
 export type CityFile = (typeof CITY_FILES)[number];
 

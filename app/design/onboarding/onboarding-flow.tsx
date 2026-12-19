@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeftIcon, CircleCheckIcon, PlayIcon } from "lucide-react";
+import { ChevronLeftIcon, CircleCheckIcon, HouseIcon, PlayIcon } from "lucide-react";
 import { PluckStrings } from "../_components/pluck-strings";
 import { Wordmark } from "../_components/shell";
 import { cn } from "@/lib/utils";
@@ -11,15 +11,18 @@ import { usePrefersReducedMotion } from "../_lib/hooks";
 import { guitarVars, type GuitarType } from "../_theme";
 import type { AmpType, OnboardingArt } from "../_theme/art";
 import { StepBackdrop } from "./backdrops";
-import { AmpStep, GuitarStep, HomeStep, LevelStep, ListenStep, PlacementStep, RhythmStep, TuneStep, type Level } from "./steps";
+import { AmpStep, GuitarStep, HomeStep, LevelStep, ListenStep, RhythmStep, TuneStep, type Level } from "./steps";
 
-const STEPS = ["welcome", "level", "placement", "guitar", "amp", "listen", "tune", "rhythm", "home", "ready"] as const;
+// Placement is handled later by test-outs on the journey, never in onboarding (Dhruv, round 3).
+const STEPS = ["welcome", "level", "guitar", "amp", "listen", "tune", "rhythm", "home", "ready"] as const;
 type Step = (typeof STEPS)[number];
+
+/** Single-question steps: tapping an answer moves on, so there is no Continue button. */
+const TAP_ADVANCE = new Set<Step>(["level", "listen"]);
 
 const SCENE: Record<Step, OnboardingArt> = {
   welcome: "welcome",
   level: "welcome",
-  placement: "listen",
   guitar: "guitar-pick",
   amp: "amp-pick",
   listen: "listen",
@@ -31,7 +34,6 @@ const SCENE: Record<Step, OnboardingArt> = {
 
 export interface Answers {
   level: Level | null;
-  placedAt: string | null;
   guitar: GuitarType;
   amp: AmpType | null;
   listen: "mic" | "interface" | "none" | null;
@@ -43,7 +45,6 @@ export interface Answers {
 
 const INITIAL: Answers = {
   level: null,
-  placedAt: null,
   guitar: "s-style",
   amp: null,
   listen: null,
@@ -68,6 +69,14 @@ export function OnboardingFlow() {
     setI((v) => Math.max(0, Math.min(STEPS.length - 1, v + d)));
   };
 
+  // Tap-to-advance: a beat to see the choice light up, then the next step.
+  const advanceTimer = useRef(0);
+  const advanceSoon = () => {
+    window.clearTimeout(advanceTimer.current);
+    advanceTimer.current = window.setTimeout(() => go(1), reduced ? 60 : 260);
+  };
+  useEffect(() => () => window.clearTimeout(advanceTimer.current), []);
+
   // After a step change, move focus to the new heading once it has entered, so
   // screen readers hear where they are (not on first load).
   const wantFocus = useRef(false);
@@ -75,7 +84,6 @@ export function OnboardingFlow() {
   const canNext: Record<Step, boolean> = {
     welcome: true,
     level: !!a.level,
-    placement: !!a.placedAt,
     guitar: true,
     amp: !!a.amp,
     listen: !!a.listen,
@@ -116,10 +124,8 @@ export function OnboardingFlow() {
       );
       break;
     case "level":
-      body = <LevelStep value={a.level} onChange={(level) => set({ level, placedAt: level === "beginner" ? null : a.placedAt })} />;
-      break;
-    case "placement":
-      body = <PlacementStep level={a.level ?? "beginner"} placedAt={a.placedAt} onPlaced={(placedAt) => set({ placedAt })} onSkip={() => { set({ placedAt: "Chapter 1" }); go(1); }} />;
+      // One tap answers and moves on: no Continue for a single question.
+      body = <LevelStep value={a.level} onChange={(level) => set({ level })} onPick={(level) => { set({ level }); advanceSoon(); }} />;
       break;
     case "guitar":
       body = <GuitarStep value={a.guitar} onChange={(guitar) => set({ guitar })} />;
@@ -128,7 +134,7 @@ export function OnboardingFlow() {
       body = <AmpStep value={a.amp} guitar={a.guitar} onChange={(amp) => set({ amp })} />;
       break;
     case "listen":
-      body = <ListenStep value={a.listen} onChange={(listen) => set({ listen })} onNone={() => { set({ listen: "none" }); go(1); }} />;
+      body = <ListenStep value={a.listen} onChange={(listen) => set({ listen })} onPick={(listen) => { set({ listen }); advanceSoon(); }} onNone={() => { set({ listen: "none" }); go(1); }} />;
       break;
     case "tune":
       body = <TuneStep tuned={a.tuned} onTuned={() => set({ tuned: true })} />;
@@ -142,7 +148,7 @@ export function OnboardingFlow() {
     case "ready":
       body = (
         <div className="flex flex-col items-center gap-4 pb-4 text-center">
-          <p className="text-[16px] text-(--c-muted)">{a.placedAt && a.placedAt !== "Chapter 1" ? `Starting at ${a.placedAt}` : "Chapter 1, lesson 1"}</p>
+          <p className="text-[16px] text-(--c-muted)">Chapter 1, lesson 1</p>
           <h1 tabIndex={-1} className="t-display text-[52px] outline-none sm:text-[84px]">
             Lesson 1 is ready.
           </h1>
@@ -216,10 +222,18 @@ export function OnboardingFlow() {
             </span>
           )}
           {step === "ready" ? (
-            <Link href="/design/lesson?first=1" className="btn btn-primary min-h-14 w-full max-w-[420px] text-[18px]">
-              <PlayIcon aria-hidden className="size-5 fill-current" />
-              Start lesson 1
-            </Link>
+            <div className="flex w-full max-w-[420px] flex-col items-stretch gap-2">
+              <Link href="/design/lesson?first=1" className="btn btn-primary min-h-14 text-[18px]">
+                <PlayIcon aria-hidden className="size-5 fill-current" />
+                Start lesson 1
+              </Link>
+              <Link href="/design/today" className="btn min-h-12 text-[16px] text-(--c-muted) hover:text-(--c-text)">
+                <HouseIcon aria-hidden className="size-4" />
+                Not now, take me home
+              </Link>
+            </div>
+          ) : TAP_ADVANCE.has(step) ? (
+            <p className="min-h-13 py-3 text-[14px] text-(--c-muted)">Tap one to continue</p>
           ) : (
             <button
               type="button"
