@@ -52,3 +52,27 @@ Tuner graphics plan (23), the /design intro (16), lyrics feature (11), badge cat
   - **pick badges** in 5 material tiers (celluloid → wood → stone → metal → glowing tube)
   - a **cinematic song-unlock moment** (the only "big" celebration)
   - Later, if beta data supports it: weekly gig recap with clips, avatar gear unlocks, tone unlocks.
+
+## Design v3 pass (2026-12-19, ui-craftsman)
+Built from the north star and the D1 answers. Concept preview only, sample data throughout.
+- **Today:** greeting, one lesson hero (title, 24 min, Start) over the learner's guitar, a side-quest chip,
+  streak as one 7-segment meter, tools folded to three icons (metronome works in place).
+- **Onboarding** (`/design/onboarding`): welcome (playable strings) → level → 60-second placement demo
+  (skip for beginners) → guitar picker with a live backlit avatar and pickups/switch explained on the
+  guitar → amp picker (4 drawn amps, no model field) → listen setup → first tuning with a turnable peg →
+  goal and days → add to home screen → lesson 1. Sign-in (Apple/Google only) appears after lesson 1.
+- **Journey** (`/design/journey`): phases → chapters → lesson nodes on a winding string, a song keystone
+  per chapter, "Test out" on future chapters (no locks), side-quests rail (right on laptop, scroller on phone).
+- **Lesson:** one thin progress bar, fits 1440×900; tips one at a time; self-check one question at a
+  time; rig settings and "what's normal" in a side sheet. Lesson end: one pick reveal (the session's only
+  celebration), then "Save your progress" when `?first=1`.
+- **Pick badges:** SVG picks in 5 materials; demo at `/design/picks`.
+- **Playlist:** streaming layout (cover, title, Start, track rows); a row opens a song-course sheet
+  (prerequisites + 3–5 parts). Unlicensed candidates say so and have no parts.
+- **Rig:** info buttons, a 6-step tour, spring-eased continuous knobs, pickup selector lights the active
+  pickups and re-voices the sound (single vs humbucker, in-between "quack").
+- **Art slots:** `app/design/_theme/art.ts` maps every prompt in `docs/brand/art-prompts.md` to
+  `public/art/<section>/<file>.webp`; missing files fall back to the drawings.
+
+Open for Dhruv: avatar outfits shown (street hoodie only for now), whether the placement check should
+place across phases, and which side quests rotate first.

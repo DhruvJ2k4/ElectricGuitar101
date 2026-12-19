@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { PlayIcon } from "lucide-react";
-import { GuitarSvg } from "../_components/guitar-svg";
+import { CompassIcon, PlayIcon } from "lucide-react";
+import { CoachMarks, type CoachStep } from "../_components/coach-marks";
+import { GuitarSvg, PICKUPS, activeFor } from "../_components/guitar-svg";
+import { InfoTip } from "../_components/info-tip";
 import { Knob } from "../_components/knob";
 import { tick } from "../_lib/audio";
 import { applyRig, playThroughRig, type RigState } from "../_lib/rig-audio";
@@ -35,6 +37,39 @@ const POSITIONS: Record<3 | 5, string[]> = {
   5: ["Neck", "Neck + middle", "Middle", "Middle + bridge", "Bridge"],
   3: ["Neck", "Both", "Bridge"],
 };
+
+const TOUR: CoachStep[] = [
+  {
+    target: "guitar",
+    title: "Your guitar",
+    body: "The bars under the strings are pickups: little microphones for steel strings. The ones that light up are the ones listening.",
+  },
+  {
+    target: "selector",
+    title: "Pickup selector",
+    body: "Picks which pickup listens. Toward the neck sounds warm and round; toward the bridge, bright and tight. Flick it and listen.",
+  },
+  {
+    target: "guitar-knobs",
+    title: "Volume and tone",
+    body: "Drag a knob up or down, or turn its edge. Volume on 10 for lessons. Tone rolls off the sparkle when it gets harsh.",
+  },
+  {
+    target: "pedals",
+    title: "Pedals",
+    body: "Drive adds grit, delay adds echoes. Stomp the footswitch to turn one on. Lessons say when to use them.",
+  },
+  {
+    target: "amp",
+    title: "Amp",
+    body: "Gain is how dirty, volume is how loud. Bass, middle and treble shape the sound. Start with everything near the middle.",
+  },
+  {
+    target: "suggest",
+    title: "Set it for me",
+    body: "Each lesson has its own settings. One tap matches them here, then copy them onto your real amp.",
+  },
+];
 
 function Cable({ flowing, vertical }: { flowing: boolean; vertical?: boolean }) {
   return (
@@ -86,7 +121,9 @@ function Pedal({
   on,
   onToggle,
   knobs,
+  info,
 }: {
+  info?: React.ReactNode;
   name: string;
   enamel: string;
   on: boolean;
@@ -107,7 +144,14 @@ function Pedal({
           </div>
         ))}
       </div>
-      <p className="t-display text-[30px] text-white/95 [text-shadow:0_2px_0_rgba(0,0,0,0.3)]">{name}</p>
+      <p className="t-display flex items-center text-[30px] text-white/95 [text-shadow:0_2px_0_rgba(0,0,0,0.3)]">
+        {name}
+        {info && (
+          <InfoTip label={`The ${name.toLowerCase()} pedal`} className="-mr-2 [--c-muted:rgba(255,255,255,0.8)]">
+            {info}
+          </InfoTip>
+        )}
+      </p>
       <Footswitch on={on} onToggle={onToggle} label={name} />
     </section>
   );
@@ -118,19 +162,50 @@ export function RigScreen() {
   const [s, setS] = useState<RigState>(DEFAULT);
   const [posIdx, setPosIdx] = useState(4);
   const [flowing, setFlowing] = useState(false);
+  const [tour, setTour] = useState(false);
   const flowTimer = useRef(0);
+  const flickTimer = useRef(0);
+  const latest = useRef(s);
+  useEffect(() => {
+    latest.current = s;
+  }, [s]);
   const reduced = usePrefersReducedMotion();
   const g = GUITARS[guitar];
   const positions = POSITIONS[g.selector];
 
   const set = <K extends keyof RigState>(k: K) => (v: RigState[K]) => setS((p) => ({ ...p, [k]: v }));
+  const active = activeFor(guitar, posIdx);
+  const voice = (idx: number, type: GuitarType = guitar) => {
+    const on = activeFor(type, idx);
+    const n = POSITIONS[GUITARS[type].selector].length;
+    return {
+      pickup: idx / (n - 1),
+      pickupKind: on.every((k) => PICKUPS[type][k].kind === "hum") ? ("hum" as const) : ("single" as const),
+      pickupBlend: on.length > 1,
+    };
+  };
 
   useEffect(() => {
-    applyRig({ ...s, pickup: posIdx / (positions.length - 1) });
-  }, [s, posIdx, positions.length]);
+    applyRig({ ...s, ...voice(posIdx) });
+    // voice() only reads guitar and posIdx
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s, posIdx, guitar]);
+
+  /** Flick the selector: you see the pickup light up and hear the change. */
+  const flick = (idx: number) => {
+    setPosIdx(idx);
+    tick(0.22);
+    window.clearTimeout(flickTimer.current);
+    flickTimer.current = window.setTimeout(() => {
+      playThroughRig({ ...latest.current, ...voice(idx) }, "chord");
+      setFlowing(true);
+      window.clearTimeout(flowTimer.current);
+      flowTimer.current = window.setTimeout(() => setFlowing(false), 1800);
+    }, 110);
+  };
 
   const play = (what: "chord" | "note" | "riff") => {
-    playThroughRig({ ...s, pickup: posIdx / (positions.length - 1) }, what);
+    playThroughRig({ ...s, ...voice(posIdx) }, what);
     setFlowing(true);
     window.clearTimeout(flowTimer.current);
     flowTimer.current = window.setTimeout(() => setFlowing(false), what === "riff" ? 3200 : 2200);
@@ -138,8 +213,7 @@ export function RigScreen() {
 
   const applySuggestion = () => {
     setS((p) => ({ ...p, gain: 2, guitarVol: 10, driveOn: false, delayOn: false, reverb: 1 }));
-    setPosIdx(positions.length - 1);
-    tick(0.2);
+    flick(positions.length - 1);
   };
 
   const pickGuitar = (id: GuitarType) => {
@@ -152,9 +226,12 @@ export function RigScreen() {
     <div style={guitarVars(guitar)} className="mx-auto w-full max-w-[1240px] px-4 pt-5 pb-12 sm:px-6 lg:px-10 lg:pt-10">
       <style>{`@keyframes dz-cable { to { stroke-dashoffset: -12; } }`}</style>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
+        <div className="flex items-center gap-3">
           <h1 className="t-display text-[48px] sm:text-[72px]">Rig</h1>
-          <p className="mt-1 max-w-[52ch] text-[16px] text-(--c-muted)">Your guitar, two pedals and your amp, wired the way they are on the floor. Every knob turns and you can hear it.</p>
+          <button type="button" onClick={() => setTour(true)} className="btn btn-quiet mt-2 text-[14px]">
+            <CompassIcon aria-hidden className="size-4" />
+            Show me around
+          </button>
         </div>
         <div role="radiogroup" aria-label="Guitar type" className="grid w-full grid-cols-2 gap-1 rounded-[22px] border border-(--c-rule-strong) p-1 sm:flex sm:w-auto sm:rounded-full">
           {GUITAR_ORDER.map((id) => {
@@ -201,20 +278,37 @@ export function RigScreen() {
         <h2 id="guitar-title" className="sr-only">
           Guitar
         </h2>
-        <motion.div key={guitar} initial={reduced ? { opacity: 0 } : { opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
-          <GuitarSvg type={guitar} className="mx-auto max-w-[980px]" />
-        </motion.div>
-        <p className="mt-1 text-center text-[14px] text-(--c-muted)">
-          {g.name}, {g.finish.toLowerCase()}, {g.pickups} pickups, {g.selector}-way switch
-        </p>
+        <div className="relative mx-auto max-w-[980px]" data-tour="guitar">
+          <motion.div key={guitar} initial={reduced ? { opacity: 0 } : { opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+            <GuitarSvg
+              type={guitar}
+              activePickups={active}
+              selectorPos={posIdx}
+              label={`${g.name} guitar in ${g.finish.toLowerCase()}, ${positions[posIdx].toLowerCase()} pickup${active.length > 1 ? "s" : ""} on`}
+            />
+          </motion.div>
+          <div className="absolute top-0 right-0 sm:top-2 sm:right-2">
+            <InfoTip label="Pickups" align="end">
+              Little microphones under the strings. Thin ones (single coils) sound bright and glassy. Wide ones (humbuckers) sound thick and
+              warm, and hum less.
+            </InfoTip>
+          </div>
+        </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div className="flex flex-col gap-3">
-            <div className="flex items-baseline justify-between">
-              <span id="pickup-label" className="text-[15px] font-semibold">
-                Pickup selector
+          <div className="flex flex-col gap-2" data-tour="selector">
+            <div className="flex items-center justify-between">
+              <span className="flex items-center">
+                <span id="pickup-label" className="text-[15px] font-semibold">
+                  Pickup selector
+                </span>
+                <InfoTip label="Pickup selector" align="start">
+                  Chooses which pickup listens. Neck: warm and round. Bridge: bright and tight, best for riffs on the low strings.
+                </InfoTip>
               </span>
-              <span className="text-[14px] text-(--c-muted)">{positions[posIdx]}</span>
+              <span className="text-[15px] font-semibold text-(--g-accent)" aria-live="polite">
+                {positions[posIdx]}
+              </span>
             </div>
             <div role="radiogroup" aria-labelledby="pickup-label" className="relative flex rounded-full border border-(--c-rule-strong) bg-black/40 p-1">
               {positions.map((p, i) => {
@@ -227,18 +321,14 @@ export function RigScreen() {
                     aria-checked={on}
                     aria-label={p}
                     tabIndex={on ? 0 : -1}
-                    onClick={() => {
-                      setPosIdx(i);
-                      tick(0.22);
-                    }}
+                    onClick={() => flick(i)}
                     onKeyDown={(e) => {
                       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
                       if (!d) return;
                       e.preventDefault();
                       const n = Math.max(0, Math.min(positions.length - 1, i + d));
-                      setPosIdx(n);
-                      tick(0.22);
-                      (e.currentTarget.parentElement?.children[n + 1] as HTMLElement | undefined)?.focus();
+                      flick(n);
+                      (e.currentTarget.parentElement?.querySelectorAll<HTMLElement>("[role=radio]")[n])?.focus();
                     }}
                     className="relative z-10 flex min-h-11 flex-1 items-center justify-center text-[12px] sm:text-[13px]"
                   >
@@ -256,11 +346,12 @@ export function RigScreen() {
                 );
               })}
             </div>
-            <p className="text-[13px] text-(--c-muted)">Neck is warm and round. Bridge is bright and tight, better for riffs on low strings.</p>
           </div>
           <div className="flex items-center justify-center gap-5">
+            <div className="flex items-center gap-3" data-tour="guitar-knobs">
             <Knob label="Volume" value={s.guitarVol} onChange={set("guitarVol")} variant="guitar" size={64} />
             <Knob label="Tone" value={s.guitarTone} onChange={set("guitarTone")} variant="guitar" size={64} />
+            </div>
             <div className="flex flex-col gap-2">
               <button type="button" onClick={() => play("chord")} className="btn btn-primary">
                 <PlayIcon aria-hidden className="size-4 fill-current" />
@@ -280,11 +371,11 @@ export function RigScreen() {
           <h2 id="chain-title" className="t-head text-[26px]">
             Signal chain
           </h2>
-          <p className="text-[14px] text-(--c-muted)">Guitar, then drive, then delay, then the amp.</p>
         </div>
-        <div className="grid items-center gap-0 lg:grid-cols-[200px_40px_200px_40px_minmax(0,1fr)]">
+        <div className="grid items-center gap-0 lg:grid-cols-[200px_40px_200px_40px_minmax(0,1fr)]" data-tour="pedals">
           <div className="grid grid-cols-2 gap-3 lg:contents">
           <Pedal
+            info="Adds grit, like turning a small amp up loud. Drive is how much, Level is how loud it comes out."
             name="Drive"
             enamel="#8E1B1B"
             on={s.driveOn}
@@ -299,6 +390,7 @@ export function RigScreen() {
             <Cable flowing={flowing} />
           </div>
           <Pedal
+            info="Plays back what you play a moment later. Time is the gap, Repeats is how many, Mix is how loud the echoes are."
             name="Delay"
             enamel="#1F4F57"
             on={s.delayOn}
@@ -318,9 +410,15 @@ export function RigScreen() {
           </div>
 
           {/* Amp */}
-          <section aria-label="Amp" className="overflow-hidden rounded-[18px] border border-black/60 bg-[#17130f] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]">
+          <section aria-label="Amp" data-tour="amp" className="overflow-hidden rounded-[18px] border border-black/60 bg-[#17130f] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]">
             <div className="flex items-center justify-between gap-3 border-b border-black/60 bg-[linear-gradient(180deg,#2b2620,#1a1612)] px-4 py-3">
-              <span className="t-display text-[20px] text-[#efe4cf]">Practice amp</span>
+              <span className="t-display flex items-center text-[20px] text-[#efe4cf]">
+                Practice amp
+                <InfoTip label="The amp" align="start" className="[--c-muted:#cfc3ab]">
+                  Gain is how dirty, Volume is how loud. Bass, Middle and Treble shape the sound. Reverb adds room. Clean for lessons means Gain
+                  low.
+                </InfoTip>
+              </span>
               <span className="flex items-center gap-2 text-[12px] text-[#cfc3ab]">
                 <span aria-hidden className="size-3.5 rounded-full bg-[radial-gradient(circle_at_40%_35%,#ffb3a8,#ff3b30_45%,#7a0f0a)] shadow-[0_0_14px_2px_rgba(255,59,48,0.7)]" />
                 Power on
@@ -344,23 +442,21 @@ export function RigScreen() {
             />
           </section>
         </div>
-        <p className="mt-3 text-[13px] text-(--c-muted)">
-          Drag a knob up or down, or grab its edge and turn it. Mouse wheel and arrow keys work too. The amp volume clicks in steps.
-        </p>
       </section>
 
       {/* Lesson suggestion */}
-      <section aria-labelledby="suggest-title" className="panel mt-8 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section aria-labelledby="suggest-title" data-tour="suggest" className="panel mt-8 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 id="suggest-title" className="t-head text-[20px]">
             Lesson L1-01 suggests
           </h2>
-          <p className="mt-1 text-[15px] text-(--c-muted)">Gain low and clean, pedals off, bridge pickup, guitar volume on 10. Clean makes buzz easy to hear, so you can fix it.</p>
+          <p className="mt-1 text-[15px] text-(--c-muted)">Clean, pedals off, bridge pickup, volume on 10.</p>
         </div>
         <button type="button" onClick={applySuggestion} className="btn btn-quiet shrink-0">
           Set it for me
         </button>
       </section>
+      <CoachMarks steps={TOUR} open={tour} onClose={() => setTour(false)} />
     </div>
   );
 }

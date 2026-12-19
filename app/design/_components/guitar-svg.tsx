@@ -26,8 +26,79 @@ const HEAD: Record<GuitarType, string> = {
   superstrat: "M112 126 L90 122 L60 108 L16 116 L30 132 L20 150 L64 156 L112 154 Z",
 };
 
+interface PickupSpec {
+  x: number;
+  kind: "single" | "hum";
+  cover: string;
+  cover2?: string;
+  rot?: number;
+}
+
+/** Pickups, neck first. x is in the 820×280 guitar viewBox. */
+export const PICKUPS: Record<GuitarType, PickupSpec[]> = {
+  "s-style": [
+    { x: 568, kind: "single", cover: "#ece6d6" },
+    { x: 612, kind: "single", cover: "#ece6d6" },
+    { x: 660, kind: "single", cover: "#ece6d6", rot: -8 },
+  ],
+  "t-style": [
+    { x: 566, kind: "single", cover: "#d9dde2" },
+    { x: 662, kind: "single", cover: "#2a2622", rot: -8 },
+  ],
+  "lp-style": [
+    { x: 572, kind: "hum", cover: "#d8c48a" },
+    { x: 654, kind: "hum", cover: "#d8c48a" },
+  ],
+  superstrat: [
+    { x: 566, kind: "hum", cover: "#111", cover2: "accent2" },
+    { x: 612, kind: "single", cover: "#111" },
+    { x: 664, kind: "hum", cover: "accent2", cover2: "#111" },
+  ],
+};
+
+/** Where the pickup selector sits on each body (viewBox units). */
+export const SELECTOR: Record<GuitarType, { kind: "blade" | "toggle"; x: number; y: number; rot: number }> = {
+  "s-style": { kind: "blade", x: 672, y: 186, rot: -32 },
+  "t-style": { kind: "blade", x: 752, y: 196, rot: -12 },
+  "lp-style": { kind: "toggle", x: 552, y: 66, rot: 0 },
+  superstrat: { kind: "blade", x: 690, y: 182, rot: -32 },
+};
+
+/** Which pickups each selector position turns on (index 0 = neck). */
+export function activeFor(type: GuitarType, pos: number): number[] {
+  const five = [[0], [0, 1], [1], [1, 2], [2]];
+  const three = [[0], [0, 1], [1]];
+  return (type === "s-style" || type === "superstrat" ? five : three)[pos] ?? [];
+}
+
+export const GUITAR_VIEW = { w: 820, h: 280 } as const;
+
+/** viewBox crops: [x, y, w, h] in guitar units. */
+export const CROPS = {
+  full: [0, 0, 820, 280],
+  body: [448, 6, 360, 268],
+  half: [330, 0, 490, 280],
+} as const;
+
 /** Stylised guitar, side on, in the learner's finish. Frets use 12-TET spacing. */
-export function GuitarSvg({ type, className }: { type: GuitarType; className?: string }) {
+export function GuitarSvg({
+  type,
+  className,
+  activePickups,
+  selectorPos,
+  crop = "full",
+  label,
+}: {
+  type: GuitarType;
+  className?: string;
+  /** Pickup indices (0 = neck) that light up. */
+  activePickups?: number[];
+  /** Selector position, 0 = neck. Undefined draws it at rest. */
+  selectorPos?: number;
+  /** "body" frames just the body (picker cards); "half" frames the body and the upper neck. */
+  crop?: keyof typeof CROPS;
+  label?: string;
+}) {
   const id = useId().replace(/:/g, "");
   const g = GUITARS[type];
   const maple = type === "t-style";
@@ -37,39 +108,83 @@ export function GuitarSvg({ type, className }: { type: GuitarType; className?: s
   const stringYBridge = [126, 131.5, 137, 143, 148.5, 154];
   const inlays = [3, 5, 7, 9, 15, 17, 19, 21].filter((n) => n <= frets);
 
-  const pickups = (() => {
-    const single = (x: number, rot = 0, cover = "#ece6d6") => (
-      <g key={`s${x}`} transform={`rotate(${rot} ${x} 140)`}>
-        <rect x={x - 7} y={110} width={14} height={60} rx={7} fill={cover} stroke="rgba(0,0,0,0.35)" />
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <circle key={i} cx={x} cy={118 + i * 8.8} r={1.8} fill="#9aa0a8" />
-        ))}
+  const layout = PICKUPS[type];
+  const pickups = layout.map((p, i) => {
+    const lit = activePickups?.includes(i) ?? false;
+    const glow = lit ? (
+      <g key={`glow${i}`} aria-hidden>
+        <rect
+          x={p.x - (p.kind === "hum" ? 22 : 15)}
+          y={100}
+          width={p.kind === "hum" ? 44 : 30}
+          height={80}
+          rx={14}
+          fill={g.accent}
+          opacity={0.55}
+          filter={`url(#${id}-lit)`}
+          transform={p.rot ? `rotate(${p.rot} ${p.x} 140)` : undefined}
+        />
+      </g>
+    ) : null;
+    const poles = (cx: number) =>
+      [0, 1, 2, 3, 4, 5].map((k) => <circle key={k} cx={cx} cy={118 + k * 8.8} r={1.8} fill={lit ? "#fff6e0" : "#9aa0a8"} />);
+    const body =
+      p.kind === "single" ? (
+        <g key={`s${i}`} transform={p.rot ? `rotate(${p.rot} ${p.x} 140)` : undefined}>
+          <rect x={p.x - 7} y={110} width={14} height={60} rx={7} fill={p.cover} stroke={lit ? g.accent : "rgba(0,0,0,0.35)"} strokeWidth={lit ? 2 : 1} />
+          {poles(p.x)}
+        </g>
+      ) : (
+        <g key={`h${i}`}>
+          <rect x={p.x - 14} y={108} width={28} height={64} rx={4} fill="#0c0c0e" stroke={lit ? g.accent : "rgba(255,255,255,0.15)"} strokeWidth={lit ? 2 : 1} />
+          <rect x={p.x - 12} y={110} width={11} height={60} rx={3} fill={p.cover === "accent2" ? g.accent2 : p.cover} />
+          <rect x={p.x + 1} y={110} width={11} height={60} rx={3} fill={p.cover2 === "accent2" ? g.accent2 : (p.cover2 ?? p.cover)} />
+          {poles(p.x - 6.5)}
+        </g>
+      );
+    return [glow, body];
+  });
+
+  const sel = SELECTOR[type];
+  const count = type === "s-style" || type === "superstrat" ? 5 : 3;
+  const pos = Math.max(0, Math.min(count - 1, selectorPos ?? count - 1));
+  const selector =
+    sel.kind === "toggle" ? (
+      <g>
+        <circle cx={sel.x} cy={sel.y} r="8" fill="#111" stroke="#f1e7cf" />
+        <line
+          x1={sel.x}
+          y1={sel.y}
+          x2={r2(sel.x + Math.sin(((pos - 1) * 32 * Math.PI) / 180) * 15)}
+          y2={r2(sel.y - Math.cos(((pos - 1) * 32 * Math.PI) / 180) * 15)}
+          stroke={selectorPos === undefined ? "#e8e0c8" : g.accent}
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+      </g>
+    ) : (
+      <g transform={`rotate(${sel.rot} ${sel.x} ${sel.y})`}>
+        <rect x={sel.x - 17} y={sel.y - 3.5} width={34} height={7} rx={3.5} fill="#0b0b0d" stroke="rgba(255,255,255,0.18)" />
+        <rect
+          x={r2(sel.x - 15 + (pos / (count - 1)) * 22)}
+          y={sel.y - 6}
+          width={8}
+          height={12}
+          rx={2.5}
+          fill={selectorPos === undefined ? "#f4efe4" : g.accent}
+          stroke="rgba(0,0,0,0.5)"
+          style={{ transition: "x 220ms cubic-bezier(0.22,1,0.36,1)" }}
+        />
       </g>
     );
-    const hum = (x: number, color = "#111", bobbin2?: string) => (
-      <g key={`h${x}`}>
-        <rect x={x - 14} y={108} width={28} height={64} rx={4} fill="#0c0c0e" stroke="rgba(255,255,255,0.15)" />
-        <rect x={x - 12} y={110} width={11} height={60} rx={3} fill={color} />
-        <rect x={x + 1} y={110} width={11} height={60} rx={3} fill={bobbin2 ?? color} />
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <circle key={i} cx={x - 6.5} cy={118 + i * 8.8} r={1.7} fill="#9aa0a8" />
-        ))}
-      </g>
-    );
-    switch (type) {
-      case "s-style":
-        return [single(568), single(612), single(660, -8)];
-      case "t-style":
-        return [single(566, 0, "#d9dde2"), single(662, -8, "#2a2622")];
-      case "lp-style":
-        return [hum(572, "#d8c48a"), hum(654, "#d8c48a")];
-      case "superstrat":
-        return [hum(566, "#111", g.accent2), single(612, 0, "#111"), hum(664, g.accent2, "#111")];
-    }
-  })();
 
   return (
-    <svg viewBox="0 0 820 280" className={cn("block w-full", className)} role="img" aria-label={`${g.name} guitar in ${g.finish.toLowerCase()}`}>
+    <svg
+      viewBox={CROPS[crop].join(" ")}
+      className={cn("block w-full", className)}
+      role="img"
+      aria-label={label ?? `${g.name} guitar in ${g.finish.toLowerCase()}`}
+    >
       <defs>
         <radialGradient id={`${id}-finish`} cx="0.62" cy="0.52" r="0.62">
           <stop offset="0" stopColor={g.finishStops[0]} />
@@ -89,6 +204,9 @@ export function GuitarSvg({ type, className }: { type: GuitarType; className?: s
           <stop offset="0" stopColor="#f2f4f7" />
           <stop offset="1" stopColor="#8b9099" />
         </linearGradient>
+        <filter id={`${id}-lit`} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
         <filter id={`${id}-shadow`} x="-10%" y="-10%" width="120%" height="140%">
           <feGaussianBlur stdDeviation="10" />
         </filter>
@@ -181,12 +299,7 @@ export function GuitarSvg({ type, className }: { type: GuitarType; className?: s
           <circle cx={x} cy={y} r={3} fill="rgba(0,0,0,0.15)" />
         </g>
       ))}
-      {type === "lp-style" && (
-        <g>
-          <circle cx="552" cy="66" r="8" fill="#111" stroke="#f1e7cf" />
-          <line x1="552" y1="66" x2="546" y2="52" stroke="#e8e0c8" strokeWidth="3" strokeLinecap="round" />
-        </g>
-      )}
+      {selector}
 
       {/* neck and fretboard */}
       <path d={`M${NUT} 126 L${neckEnd} 122 L${neckEnd} 158 L${NUT} 154 Z`} fill={`url(#${id}-board)`} stroke="rgba(0,0,0,0.4)" />

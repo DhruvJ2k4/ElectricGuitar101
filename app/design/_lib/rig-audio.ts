@@ -10,6 +10,10 @@ export interface RigState {
   guitarTone: number;
   /** 0 = neck … 1 = bridge */
   pickup: number;
+  /** Single coils are bright and glassy; humbuckers are thicker, louder, darker. */
+  pickupKind?: "single" | "hum";
+  /** Two pickups at once (in-between positions): a scooped, hollow "quack". */
+  pickupBlend?: boolean;
   driveOn: boolean;
   drive: number;
   driveTone: number;
@@ -28,6 +32,8 @@ export interface RigState {
 
 interface Nodes {
   input: GainNode;
+  pickupBody: BiquadFilterNode;
+  pickupBright: BiquadFilterNode;
   guitarTone: BiquadFilterNode;
   driveShaper: WaveShaperNode;
   driveTone: BiquadFilterNode;
@@ -75,6 +81,8 @@ function build(): Nodes | null {
   if (nodes) return nodes;
   const n: Nodes = {
     input: ac.createGain(),
+    pickupBody: ac.createBiquadFilter(),
+    pickupBright: ac.createBiquadFilter(),
     guitarTone: ac.createBiquadFilter(),
     driveShaper: ac.createWaveShaper(),
     driveTone: ac.createBiquadFilter(),
@@ -92,6 +100,11 @@ function build(): Nodes | null {
     out: ac.createGain(),
   };
   n.guitarTone.type = "lowpass";
+  n.pickupBody.type = "peaking";
+  n.pickupBody.frequency.value = 700;
+  n.pickupBody.Q.value = 0.9;
+  n.pickupBright.type = "highshelf";
+  n.pickupBright.frequency.value = 3000;
   n.driveTone.type = "lowpass";
   n.driveShaper.oversample = "2x";
   n.preShaper.oversample = "2x";
@@ -108,8 +121,8 @@ function build(): Nodes | null {
   const verb = ac.createConvolver();
   verb.buffer = impulse(ac);
 
-  // guitar
-  n.input.connect(n.guitarTone);
+  // guitar: pickup voicing, then the tone knob
+  n.input.connect(n.pickupBody).connect(n.pickupBright).connect(n.guitarTone);
   // drive: parallel dry / wet so "off" is a clean bypass
   const driveBus = ac.createGain();
   n.guitarTone.connect(n.driveDry).connect(driveBus);
@@ -137,7 +150,19 @@ export function applyRig(s: RigState) {
   if (!ac) return;
   const t = ac.currentTime;
   const set = (p: AudioParam, v: number) => p.setTargetAtTime(v, t, 0.03);
-  set(n.input.gain, (s.guitarVol / 10) * 0.9);
+  const hum = s.pickupKind === "hum";
+  set(n.input.gain, (s.guitarVol / 10) * (hum ? 1.15 : 0.9));
+  if (s.pickupBlend) {
+    set(n.pickupBody.frequency, 1100);
+    set(n.pickupBody.Q, 1.3);
+    set(n.pickupBody.gain, -7);
+    set(n.pickupBright.gain, 2);
+  } else {
+    set(n.pickupBody.frequency, 700);
+    set(n.pickupBody.Q, 0.9);
+    set(n.pickupBody.gain, hum ? 4 : -1);
+    set(n.pickupBright.gain, hum ? -5 : 3);
+  }
   set(n.guitarTone.frequency, 700 + Math.pow(s.guitarTone / 10, 2) * 11000);
   n.driveShaper.curve = curve(2 + s.drive * 9);
   set(n.driveTone.frequency, 1200 + s.driveTone * 650);

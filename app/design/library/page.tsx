@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Art } from "../_components/art/art";
 import { WorldCanvas } from "../_components/world-canvas/world-canvas";
 import { WorldTitle } from "../_components/world-title";
 import { LIBRARY, RUNGS, type Song } from "../_data/library";
@@ -47,7 +48,7 @@ export default function LibraryPage() {
                 className="group absolute inset-0 isolate flex flex-col justify-end overflow-hidden rounded-[24px] border border-white/10 bg-(--w-bg) p-5 text-(--w-ink) transition-colors hover:border-white/30 sm:p-7"
               >
                 <span aria-hidden className="absolute inset-0 -z-10">
-                  <WorldCanvas world={id} mode="mini" />
+                  <Art id={`worlds/${id}`} sizes="(min-width: 1024px) 50vw, 100vw" position="70% center" fallback={<WorldCanvas world={id} mode="mini" />} />
                   <span className="absolute inset-0 bg-[linear-gradient(0deg,var(--w-bg)_22%,color-mix(in_oklab,var(--w-bg)_78%,transparent)_55%,transparent_92%)]" />
                 </span>
                 <span className="text-[14px] font-medium text-(--w-ink)">{w.genre}</span>

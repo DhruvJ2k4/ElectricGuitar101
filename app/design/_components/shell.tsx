@@ -8,6 +8,7 @@ import {
   GaugeIcon,
   HouseIcon,
   LibraryBigIcon,
+  MapIcon,
   Music4Icon,
   SlidersVerticalIcon,
 } from "lucide-react";
@@ -16,6 +17,7 @@ import { BackdropStrings } from "./backdrop-strings";
 
 const NAV = [
   { href: "/design/today", label: "Today", Icon: HouseIcon, phone: true },
+  { href: "/design/journey", label: "Journey", Icon: MapIcon, phone: true },
   { href: "/design/library", label: "Library", Icon: LibraryBigIcon, phone: true },
   { href: "/design/lesson", label: "Lesson", Icon: Music4Icon, phone: false },
   { href: "/design/tuner", label: "Tuner", Icon: GaugeIcon, phone: true },
@@ -58,7 +60,7 @@ function isActive(pathname: string, href: string) {
 
 export function DesignShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "/design";
-  const bare = pathname === "/design" || pathname.startsWith("/design/lesson");
+  const bare = pathname === "/design" || pathname.startsWith("/design/lesson") || pathname.startsWith("/design/onboarding");
 
   return (
     <>
@@ -68,7 +70,7 @@ export function DesignShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      {!pathname.startsWith("/design/lesson") && <BackdropStrings />}
+      {!pathname.startsWith("/design/lesson") && !pathname.startsWith("/design/onboarding") && <BackdropStrings />}
 
       {!bare && (
         <>
@@ -137,7 +139,7 @@ export function DesignShell({ children }: { children: ReactNode }) {
           aria-label="Main"
           className="fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.08] bg-[rgba(9,8,11,0.86)] pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
         >
-          <ul className="grid grid-cols-5">
+          <ul className="grid grid-cols-6">
             {NAV.filter((n) => n.phone).map(({ href, label, Icon }) => {
               const active = isActive(pathname, href);
               return (
@@ -146,12 +148,12 @@ export function DesignShell({ children }: { children: ReactNode }) {
                     href={href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative flex min-h-[60px] flex-col items-center justify-center gap-1 text-[11px]",
+                      "relative flex min-h-[60px] flex-col items-center justify-center gap-1 text-[11px] tracking-[-0.01em]",
                       active ? "text-(--c-text)" : "text-(--c-muted)",
                     )}
                   >
                     {active && <span aria-hidden className="absolute top-0 h-[3px] w-8 rounded-b-full bg-(--g-accent)" />}
-                    <Icon aria-hidden className="size-[22px]" strokeWidth={active ? 2.25 : 1.6} />
+                    <Icon aria-hidden className="size-[21px]" strokeWidth={active ? 2.25 : 1.6} />
                     <span className={cn(active && "font-semibold")}>{label}</span>
                   </Link>
                 </li>

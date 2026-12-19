@@ -87,3 +87,92 @@ export const LIBRARY: Record<WorldId, Song[]> = {
 export function tierTempos(bpm: number) {
   return { slow: Math.round(bpm * 0.6), steady: Math.round(bpm * 0.8), stage: bpm };
 }
+
+/** "Original" for our own songs, otherwise the artist or composer. */
+export function byLine(s: Song): string {
+  return s.licence === "original" ? "Original" : s.by;
+}
+
+/** Which journey chapter teaches each skill (sample mapping for the preview). */
+const SKILL_HOME: Record<string, string> = {
+  "Single notes": "Chapter 1",
+  "One finger per fret": "Chapter 1",
+  "Play with click": "Chapter 1",
+  "Alternate picking": "Chapter 1",
+  "Power chords": "Chapter 3",
+  "Palm muting": "Chapter 4",
+  "Low E chugs": "Chapter 4",
+  "Down-down-up gallop": "Chapter 4",
+  "Noise control": "Chapter 4",
+  "Shuffle feel": "Chapter 4",
+  "Open chords": "Chapter 5",
+  Strumming: "Chapter 5",
+  "Chord changes": "Chapter 6",
+  "3/4 time": "Chapter 6",
+  "Fuzz on": "Chapter 2",
+  Riff: "Chapter 2",
+  Fill: "Chapter 7",
+  Bends: "Chapter 7",
+  Vibrato: "Chapter 7",
+  "Box 1 pentatonic": "Chapter 7",
+};
+
+/** Skills the sample learner (day 3) already has. */
+const LEARNED = new Set(["Single notes", "One finger per fret", "Play with click"]);
+
+export interface SongCourse {
+  prereqs: { skill: string; where: string; learned: boolean }[];
+  parts: { title: string; detail: string }[];
+}
+
+/**
+ * A song as a mini-course: the skills it needs (with where the journey teaches
+ * them) and 3–5 parts that build to the full song at the Stage tempo.
+ */
+export function songCourse(s: Song): SongCourse {
+  const prereqs = s.skills.map((skill) => ({ skill, where: SKILL_HOME[skill] ?? "Journey", learned: LEARNED.has(skill) }));
+  const t = s.bpm ? tierTempos(s.bpm) : null;
+  const at = (bpm: number | undefined, label: string) => (bpm ? `${label}, ${bpm} BPM` : label);
+  const byRung: Record<Rung, { title: string; detail: string }[]> = {
+    lesson: [
+      { title: "Hear it and see it", detail: "Listen, then read the tab" },
+      { title: "The riff, slow", detail: at(t?.slow, "Slow") },
+      { title: "Play it through", detail: at(t?.stage, "Stage") },
+    ],
+    riff: [
+      { title: "Hear it and see it", detail: "Listen, then read the tab" },
+      { title: "The riff, slow", detail: at(t?.slow, "Slow") },
+      { title: "The riff, steady", detail: at(t?.steady, "Steady") },
+      { title: "Play it through", detail: at(t?.stage, "Stage") },
+    ],
+    power: [
+      { title: "Hear it and see it", detail: "Listen, then read the tab" },
+      { title: "Chord shapes, no click", detail: "Take your time" },
+      { title: "Changes on the click", detail: at(t?.slow, "Slow") },
+      { title: "The groove, palm-muted", detail: at(t?.steady, "Steady") },
+      { title: "Full song", detail: at(t?.stage, "Stage") },
+    ],
+    open: [
+      { title: "Hear it", detail: "Listen for the changes" },
+      { title: "Chord shapes", detail: "Let every string ring" },
+      { title: "Strum pattern alone", detail: at(t?.slow, "Slow") },
+      { title: "Change on beat 1", detail: at(t?.steady, "Steady") },
+      { title: "Full song", detail: at(t?.stage, "Stage") },
+    ],
+    lead: [
+      { title: "Hear it", detail: "Listen to the phrases" },
+      { title: "The box 1 shape", detail: "Up and down, slowly" },
+      { title: "Bends and vibrato", detail: "Half step, in tune" },
+      { title: "Phrases over the backing", detail: at(t?.steady, "Steady") },
+      { title: "The full solo", detail: at(t?.stage, "Stage") },
+    ],
+    boss: [
+      { title: "Riff section", detail: at(t?.slow, "Slow") },
+      { title: "Chord section", detail: at(t?.slow, "Slow") },
+      { title: "The fill", detail: at(t?.steady, "Steady") },
+      { title: "Sections joined", detail: at(t?.steady, "Steady") },
+      { title: "Full song", detail: at(t?.stage, "Stage") },
+    ],
+  };
+  return { prereqs, parts: byRung[s.rung] };
+}

@@ -1,7 +1,12 @@
 # Art prompts (cinematic photo-real)
 
-For Dhruv to run on a free image tool. Save results to `docs/brand/art/<section>/` using the file
-names given, and I'll wire them in.
+For Dhruv to run on a free image tool. Save results as `.webp` to `public/art/<section>/<file>.webp`
+using the file names given. They appear in the app on the next reload (dev) or deploy, no code changes:
+every slot is listed in `app/design/_theme/art.ts` and falls back to the drawn version while a file is missing.
+
+File names: wide or square art is `<file>.webp`; the 9:16 phone version of a wide scene is `<file>-tall.webp`
+(optional). Rig close-ups are `<guitar-file>-controls.webp`. Avatars are `<outfit>-<guitar type>.webp`,
+for example `street-hoodie-s-style.webp` (guitar types: `s-style`, `t-style`, `lp-style`, `superstrat`).
 
 ## Where to run them (free tiers, check limits on the day)
 1. **Google Gemini app** (Nano Banana image model): free daily allowance, strongest photo-real and

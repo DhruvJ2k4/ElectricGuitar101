@@ -10,7 +10,9 @@ import {
   Yatra_One,
   Tilt_Neon,
 } from "next/font/google";
+import { ArtProvider } from "./_components/art/art";
 import { DesignShell } from "./_components/shell";
+import { scanArt } from "./_theme/art-scan";
 import { guitarVars, SAMPLE_GUITAR } from "./_theme";
 import "./design.css";
 
@@ -71,7 +73,9 @@ export default function DesignLayout({ children }: { children: ReactNode }) {
       <div className="dz-living" aria-hidden />
       <div className="dz-vignette" aria-hidden />
       <div className="dz-grain" aria-hidden />
-      <DesignShell>{children}</DesignShell>
+      <ArtProvider files={scanArt()}>
+        <DesignShell>{children}</DesignShell>
+      </ArtProvider>
     </div>
   );
 }

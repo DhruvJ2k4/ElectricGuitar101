@@ -1,5 +1,8 @@
 /* Concept v2 "Every genre is a world". Scoped to .dz so /wireframes is untouched. */
 
+/* Component layer: Tailwind utilities on an element can override these. */
+@layer components {
+
 html:has(.dz) {
   background: #09080b;
   color-scheme: dark;
@@ -58,6 +61,9 @@ html:has(.dz) {
 .dz .t-world {
   font-family: var(--w-display, var(--font-bricolage));
 }
+.dz :is(h1, h2, h3):is(.t-display, .t-head) {
+  text-wrap: balance;
+}
 
 /* ---------- Focus ---------- */
 .dz :where(a, button, input, select, textarea, [tabindex], [role="slider"], [role="radio"]):focus-visible {
@@ -67,6 +73,10 @@ html:has(.dz) {
 }
 .dz [data-world] {
   --focus: var(--w-accent-text);
+}
+/* Headings that receive focus on step changes announce, they don't decorate. */
+.dz :is(h1, h2)[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
 /* ---------- Buttons ---------- */
@@ -86,6 +96,7 @@ html:has(.dz) {
     border-color 160ms,
     color 160ms;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   user-select: none;
 }
 .dz .btn:active {
@@ -366,6 +377,108 @@ html:has(.dz) {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 0.8em;
   color: var(--c-text);
+}
+
+
+
+/* ---------- Sheet (native dialog) ---------- */
+.dz dialog.dz-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 90dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sheet-ink, var(--c-text));
+  overflow: visible;
+}
+.dz dialog.dz-sheet::backdrop {
+  background: rgba(5, 4, 7, 0.62);
+  backdrop-filter: blur(3px);
+}
+.dz .dz-sheet-panel {
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--sheet-bg, linear-gradient(180deg, #18161c, #0e0d11));
+  border: 1px solid var(--sheet-rule, var(--c-rule-strong));
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -24px 60px -20px rgba(0, 0, 0, 0.8);
+}
+.dz dialog.dz-sheet[open] .dz-sheet-panel {
+  animation: dz-sheet-up 320ms var(--ease-out);
+}
+@keyframes dz-sheet-up {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+}
+@keyframes dz-sheet-left {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .dz dialog.dz-sheet[data-side="right"] {
+    inset: 0 0 0 auto;
+    width: 440px;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+  .dz dialog.dz-sheet[data-side="right"] .dz-sheet-panel {
+    height: 100%;
+    max-height: 100dvh;
+    border-radius: 24px 0 0 24px;
+    border-bottom: 1px solid var(--sheet-rule, var(--c-rule-strong));
+    border-right: 0;
+  }
+  .dz dialog.dz-sheet[data-side="right"][open] .dz-sheet-panel {
+    animation-name: dz-sheet-left;
+  }
+  .dz dialog.dz-sheet[data-side="center"] {
+    inset: 0;
+    margin: auto;
+    width: min(560px, 92vw);
+    height: fit-content;
+  }
+  .dz dialog.dz-sheet[data-side="center"] .dz-sheet-panel {
+    border-radius: 24px;
+    border-bottom: 1px solid var(--sheet-rule, var(--c-rule-strong));
+  }
+}
+
+/* ---------- Choice cards (onboarding, pickers) ---------- */
+.dz .choice {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid var(--c-rule-strong);
+  background: linear-gradient(180deg, rgba(27, 24, 32, 0.78), rgba(12, 11, 15, 0.78));
+  transition:
+    border-color 160ms,
+    background-color 160ms,
+    transform 160ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.dz .choice:hover {
+  border-color: var(--c-muted);
+}
+.dz .choice:active {
+  transform: scale(0.985);
+}
+.dz .choice[aria-checked="true"],
+.dz .choice[aria-pressed="true"] {
+  border-color: var(--g-accent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--g-accent) 14%, #1b1820), rgba(12, 11, 15, 0.85));
+  box-shadow: inset 0 0 0 1px var(--g-accent);
+}
+
 }
 
 @media (prefers-reduced-motion: reduce) {

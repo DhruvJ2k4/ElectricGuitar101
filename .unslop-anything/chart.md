@@ -5,7 +5,7 @@ Platforms: web (installable PWA later), phone first at 375 px, laptop on a music
 Visits: on
 
 ## Top tasks
-1. Start today's lesson (Today, `/design/today`), or the 5-minute version
+1. Start today's lesson (Today, `/design/today`), or a side quest
 2. Play along with the part in the lesson player (tab, click, speed trainer, A/B loop)
 3. Tune up (Tuner), then match amp settings (Rig)
 
@@ -27,6 +27,10 @@ Self-taught beginner electric guitarists, guitar in hand, phone or laptop on a s
 - invented-stat (`journey-strip.tsx` stage tiers): "Slow 60%, Steady 80%" are the stage tier definitions from `docs/game-design.md`, not statistics. Same date.
 
 - decorative-pulse: the ring on today's journey node (marks where you are, `motion-safe` only) and the slow amp-glow breathing and film grain of the living background (required by the brief, off under reduced motion). Same date.
+
+- focus-removed (v3): only on `tabIndex={-1}` programmatic focus targets: onboarding step headings, the pick-reveal and save-progress headings, the coach-mark card (`design.css` rule for `h1/h2[tabindex="-1"]`). They are not controls; every interactive element keeps the visible focus ring. Claude (ui-craftsman), 2026-12-19, pending Dhruv's review.
+- glow-shadow and status-dot (v3), where the glow is the object: amp pilot lights in the drawn onboarding scenes (`onboarding/backdrops.tsx`), the metronome beat light on Today's tool icons (`tool-icons.tsx`). Same date.
+- decorative-pulse (v3): the ring on today's node in `/design/journey` (replaces the journey strip; same meaning, `motion-safe` only). Same date.
 
 ## Off limits
 - `/wireframes`: low-fi structure reference, kept as is.

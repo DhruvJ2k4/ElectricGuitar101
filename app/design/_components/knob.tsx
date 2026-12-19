@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { useMotionValue, useSpring } from "motion/react";
 import { tick } from "../_lib/audio";
+import { usePrefersReducedMotion } from "../_lib/hooks";
 import { r2 } from "../_lib/music";
 import { cn } from "@/lib/utils";
 
@@ -51,18 +53,35 @@ export function Knob({
   const ref = useRef<HTMLDivElement>(null);
   const valRef = useRef(value);
   const drag = useRef<{ mode: "linear" | "rotate"; x: number; y: number; v: number; angle: number } | null>(null);
-  useEffect(() => {
-    valRef.current = value;
-  }, [value]);
-
+  const capRef = useRef<SVGGElement>(null);
+  const reduced = usePrefersReducedMotion();
   const range = max - min;
   const frac = (value - min) / range;
-  const angle = START + frac * SWEEP;
+  // First paint only; after that the spring writes the transform directly.
+  const [initialAngle] = useState(() => START + frac * SWEEP);
 
-  const commit = (raw: number) => {
-    let v = Math.max(min, Math.min(max, raw));
+  // The cap follows a continuous (unrounded) position through a spring, so a drag
+  // feels like a real pot: no 0.1 steps, no jumps when a preset or key moves it.
+  const raw = useMotionValue(frac);
+  const eased = useSpring(raw, { stiffness: 520, damping: 44, mass: 0.6 });
+  useEffect(() => {
+    valRef.current = value;
+    if (!drag.current) raw.set((value - min) / range);
+  }, [value, min, range, raw]);
+  useEffect(() => {
+    const src = reduced ? raw : eased;
+    const paint = (f: number) => capRef.current?.setAttribute("transform", `rotate(${(START + f * SWEEP).toFixed(2)} 50 50)`);
+    paint(src.get());
+    return src.on("change", paint);
+  }, [reduced, raw, eased]);
+
+  const commit = (input: number, continuous = false) => {
+    const clamped = Math.max(min, Math.min(max, input));
+    let v = clamped;
     if (detents) v = Math.round(v);
     else v = Math.round(v * 10) / 10;
+    // While dragging, the cap tracks the finger exactly; detented pots snap to the step.
+    if (continuous) raw.set(((detents ? v : clamped) - min) / range);
     const prev = valRef.current;
     if (v === prev) return;
     // Click on every whole number crossed, as a real stepped pot would.
@@ -111,8 +130,9 @@ export function Knob({
     if (!d) return;
     const fine = e.shiftKey ? 0.25 : 1;
     if (d.mode === "linear") {
-      const delta = (d.y - e.clientY + (e.clientX - d.x)) / 240;
-      commit(d.v + delta * range * fine);
+      // Up or right turns it up; 200 px of travel sweeps the whole range.
+      const delta = (d.y - e.clientY + (e.clientX - d.x) * 0.6) / 200;
+      commit(d.v + delta * range * fine, true);
     } else {
       const { cx, cy } = centre();
       const a = Math.atan2(e.clientY - cy, e.clientX - cx);
@@ -122,11 +142,14 @@ export function Knob({
       d.angle = a;
       d.v += ((da * 180) / Math.PI / SWEEP) * range * fine;
       d.v = Math.max(min, Math.min(max, d.v));
-      commit(d.v);
+      commit(d.v, true);
     }
   };
   const onPointerUp = () => {
+    if (!drag.current) return;
     drag.current = null;
+    // Settle on the value the amp actually got.
+    raw.set((valRef.current - min) / range);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -194,6 +217,7 @@ export function Knob({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onLostPointerCapture={onPointerUp}
         onKeyDown={onKeyDown}
         className={cn("relative rounded-full", !readOnly && "cursor-grab touch-none active:cursor-grabbing")}
         style={{ width: Math.max(44, size), height: Math.max(44, size) }}
@@ -232,7 +256,7 @@ export function Knob({
                 />
               );
             })}
-          <g style={{ transform: `rotate(${angle}deg)`, transformOrigin: "50px 50px", transition: "transform 70ms ease-out" }}>
+          <g ref={capRef} transform={`rotate(${initialAngle} 50 50)`}>
             {cap}
           </g>
         </svg>
