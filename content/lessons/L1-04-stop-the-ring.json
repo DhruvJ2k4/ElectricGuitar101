@@ -1,0 +1,192 @@
+{
+  "$schema": "../schema/lesson.schema.json",
+  "id": "L1-04-stop-the-ring",
+  "level": 1,
+  "chapter": 1,
+  "kind": "lesson",
+  "day": 4,
+  "title": "Stop the ring: notes and silences",
+  "summary": "Chapter 1, lesson 4. Stop a note exactly when you want, with either hand, so the gaps in a riff are as clean as the notes.",
+  "status": "draft",
+  "durationMinutes": 23.5,
+  "playingMinutes": 23,
+  "newSkill": "stop-notes-on-rests",
+  "skills": [
+    "stop-notes-on-rests",
+    "fret-low-e-one-finger-per-fret",
+    "play-with-click",
+    "open-strings-on-demand",
+    "tune-standard"
+  ],
+  "reviewOf": [
+    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 1 },
+    { "skill": "open-strings-on-demand", "fromLesson": "L0-02-open-strings", "daysSince": 2 }
+  ],
+  "sections": [
+    {
+      "type": "warmup",
+      "title": "Tune and climb",
+      "minutes": 3,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": ["Tune up with the app.", "Spider climb on low E at 60 BPM, twice. Fingertips right behind the frets."]
+    },
+    {
+      "type": "review",
+      "title": "Low E Stomp and a string call",
+      "minutes": 5,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Low E Stomp with the click, 4 times through without stopping.",
+        "One round of String call. 8 strings, aim for 8 out of 8."
+      ]
+    },
+    {
+      "type": "new-skill",
+      "title": "Stop the ring",
+      "minutes": 8,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Fret 3 on low E and pick it. To stop it, ease the finger off the pressure but keep it touching the string.",
+        "Open string: pick it, then lay the fingers of your fretting hand lightly across the strings. Silence.",
+        "Second way: let the edge of your picking hand drop onto the strings near the bridge. Use whichever feels natural.",
+        "Click on at 60. Play Stop-Start: a note on one click, silence on the next. The gap should sound as clean as the note.",
+        "Play it 6 times. If a note rings into the gap, stop it a little earlier next time.",
+        "Then try the same thing at 70 BPM, twice."
+      ],
+      "targetTempoBpm": 70,
+      "exercise": {
+        "id": "stop-start-low-e",
+        "name": "Stop-Start",
+        "licence": "original",
+        "description": "Play on the beat, silence on the next beat. Open E, fret 3, fret 5, open E.",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 2, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 5, "beat": 4, "duration": 1, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 0, "beat": 6, "duration": 1, "pick": "down", "finger": 0 }
+        ]
+      },
+      "rigCallouts": [
+        {
+          "control": "amp-volume",
+          "setting": "A touch louder than yesterday, still comfortable",
+          "why": "Ringing strings are easier to hear, so you can catch them."
+        }
+      ]
+    },
+    {
+      "type": "apply",
+      "title": "Stop-and-Go Riff",
+      "minutes": 5,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Listen once to the Stop-and-Go Riff. The silences are part of the riff.",
+        "Play it with the click at 60, downstrokes only. Stop each note before the next gap.",
+        "Now the same stops in your chapter song: play its next piece with the backing track at Slow.",
+        "4 times through without stopping. A missed stop is fine, keep going."
+      ],
+      "songPiece": { "order": 4, "label": "The answer phrase: the riff's stops and rests, with the backing track at Slow." },
+      "exercise": {
+        "id": "stop-and-go-riff",
+        "name": "Stop-and-Go Riff",
+        "licence": "original",
+        "description": "Two short notes, a hard stop, then an answer. Rests are part of the riff.",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 0.5, "pick": "down", "finger": 0, "accent": true },
+          { "string": 6, "fret": 0, "beat": 1, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 2, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 5, "beat": 4, "duration": 0.5, "pick": "down", "finger": 3, "accent": true },
+          { "string": 6, "fret": 3, "beat": 5, "duration": 0.5, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 0, "beat": 6, "duration": 1, "pick": "down", "finger": 0 }
+        ]
+      },
+      "rigCallouts": [
+        {
+          "control": "other",
+          "setting": "Hear a hum when you're not playing? Turn a little, or move away from screens and chargers",
+          "why": "Single-coil pickups pick up hum from electronics. Resting a hand on the strings helps too."
+        }
+      ]
+    },
+    {
+      "type": "check",
+      "title": "Stop-and-Go, 4 times",
+      "minutes": 2,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": ["After the count-in, play the Stop-and-Go Riff 4 times with the click."]
+    },
+    {
+      "type": "log",
+      "title": "Quick note",
+      "minutes": 0.5,
+      "playing": false,
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "Notes ringing into the gaps today?",
+      "noteChips": ["Clean gaps", "A few rang on", "Lots rang on"]
+    }
+  ],
+  "rigNotes": [
+    { "control": "amp-gain", "setting": "Low, clean", "why": "Clean shows exactly when a note stops." },
+    {
+      "control": "pickup-selector",
+      "setting": "Bridge pickup",
+      "why": "Tighter low notes make the gaps easier to hear."
+    },
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
+  ],
+  "whatsNormal": {
+    "today": "Notes will ring into the gaps, and stopping one may cause a tiny buzz or a new note. That's normal on day 4.",
+    "struggle": "Lifting the fretting finger off completely, which lets the open string ring, instead of just easing the pressure.",
+    "typicalDuration": "Clean stops usually start to feel automatic over one to two weeks, alongside the rest of your riffs.",
+    "whatToDo": "Ease off, don't lift off. Keep a hand resting on the strings whenever you're not playing.",
+    "basis": "teaching-experience"
+  },
+  "check": {
+    "mode": "listen-notes",
+    "exerciseRef": "stop-and-go-riff",
+    "instructions": [
+      "The app listens for each note and whether it lands on the click.",
+      "It also listens for quiet in the gaps. That part is a draft until the audio spike confirms it works."
+    ],
+    "passCriteria": { "tempoBpm": 60, "passes": 4, "minNoteAccuracy": 0.8, "timingToleranceMs": 100 },
+    "onPass": "Notes on the click and clean gaps. Your riffs can breathe now.",
+    "onMiss": "The app marks notes that rang into a gap. Stop those a moment earlier: ease the finger off as the click lands.",
+    "selfCheckAlternative": {
+      "instructions": "Play the Stop-and-Go Riff 4 times with the click, listening only to the gaps.",
+      "questions": [
+        "Were most gaps silent?",
+        "Did each note land on a click?",
+        "Did you keep going through all 4 without stopping?"
+      ],
+      "passRule": "Yes to at least two, including the first."
+    }
+  },
+  "noTimeVariant": {
+    "minutes": 5,
+    "tempoBpm": 50,
+    "steps": ["Tune up.", "Stop-Start at 50 BPM, 4 times.", "Stop-and-Go Riff twice, then answer the self-check questions."],
+    "keepsStreak": true,
+    "advancesMap": false
+  },
+  "songs": [
+    { "title": "Stop-and-Go Riff", "licence": "original", "role": "apply" }
+  ]
+}

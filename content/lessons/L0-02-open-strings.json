@@ -2,11 +2,13 @@
   "$schema": "../schema/lesson.schema.json",
   "id": "L0-02-open-strings",
   "level": 0,
+  "chapter": 1,
+  "kind": "lesson",
   "day": 2,
   "title": "Open strings on demand",
   "summary": "Find and pick any open string by name without looking for long, keep your picking hand relaxed, and stop strings from ringing on.",
   "status": "draft",
-  "durationMinutes": 23,
+  "durationMinutes": 22.5,
   "playingMinutes": 22,
   "newSkill": "open-strings-on-demand",
   "skills": ["open-strings-on-demand", "tune-standard", "hold-pick"],
@@ -14,7 +16,8 @@
     { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 1 }
   ],
   "theory": [
-    "String names: 6 E, 5 A, 4 D, 3 G, 2 B, 1 E. One way to remember: Eddie Ate Dynamite, Good Bye Eddie."
+    "String names: 6 E, 5 A, 4 D, 3 G, 2 B, 1 E. One way to remember: Eddie Ate Dynamite, Good Bye Eddie.",
+    "Tab: six lines, one per string. The bottom line is the thickest string. Numbers are frets, 0 means open."
   ],
   "sections": [
     {
@@ -80,7 +83,8 @@
         "Play the Open-String Stomp: two on E, two on A, two on D, then a long A.",
         "Keep it steady, like a clock. Slow is fine.",
         "Stop the strings before you move on, so the notes don't blur together.",
-        "Play it 5 times through without stopping between repeats."
+        "Play it 5 times through without stopping between repeats.",
+        "Last, your chapter song's rhythm on the open low E only, with the backing track. Same timing, no fretting yet."
       ],
       "exercise": {
         "id": "open-string-stomp",
@@ -100,8 +104,13 @@
         ]
       },
       "rigCallouts": [
-        { "control": "pickup-selector", "setting": "Try one pass on the neck pickup, one on the bridge pickup", "why": "Hear the difference: neck is warmer, bridge is brighter and thinner." }
-      ]
+        {
+          "control": "pickup-selector",
+          "setting": "Try one pass on the neck pickup, one on the bridge pickup",
+          "why": "Hear the difference: neck is warmer, bridge is brighter and thinner."
+        }
+      ],
+      "songPiece": { "order": 2, "label": "The pulse: your song's rhythm on the open low E only, with the backing track at Slow." }
     },
     {
       "type": "check",
@@ -115,18 +124,31 @@
     },
     {
       "type": "log",
-      "title": "Practice log",
-      "minutes": 1,
+      "title": "Quick note",
+      "minutes": 0.5,
       "playing": false,
-      "steps": ["Write one line about today."],
-      "logPrompt": "Strings I find fast: ___. Strings I still hunt for: ___."
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "Which strings still make you hunt?",
+      "noteChips": ["None", "G and B", "A few"]
     }
   ],
   "rigNotes": [
-    { "control": "amp-gain", "setting": "Low, clean (same as yesterday)", "why": "Clean shows when a note is stopped or ringing on." },
+    {
+      "control": "amp-gain",
+      "setting": "Low, clean (same as yesterday)",
+      "why": "Clean shows when a note is stopped or ringing on."
+    },
     { "control": "guitar-volume", "setting": "Full (10)", "why": "Same reference sound as yesterday." },
-    { "control": "headphones", "setting": "Optional: headphones in your amp's headphone socket", "why": "Practise any time without disturbing anyone." },
-    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+    {
+      "control": "headphones",
+      "setting": "Optional: headphones in your amp's headphone socket",
+      "why": "Practise any time without disturbing anyone."
+    },
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
   ],
   "whatsNormal": {
     "today": "You'll pick the wrong string sometimes, especially 3 and 2 in the middle. Everybody hunts at first.",
@@ -137,13 +159,8 @@
   },
   "check": {
     "mode": "listen-notes",
-    "instructions": [
-      "Pick the string named on screen. 8 prompts, no time limit per prompt beyond a few seconds."
-    ],
-    "passCriteria": {
-      "minNoteAccuracy": 0.875,
-      "passes": 1
-    },
+    "instructions": ["Pick the string named on screen. 8 prompts, no time limit per prompt beyond a few seconds."],
+    "passCriteria": { "minNoteAccuracy": 0.875, "passes": 1 },
     "onPass": "7 or more of 8 right. Your picking hand knows where the strings are.",
     "onMiss": "A few strings got mixed up. The app shows which ones. Play those three times each, saying the name, then try again.",
     "selfCheckAlternative": {

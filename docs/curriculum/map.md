@@ -104,18 +104,20 @@ The Club is the longest phase on purpose: open chords are where most early quitt
 
 **Ch 1 First Sound** (Gain 1). Skills: plugging in → clean amp settings → posture and pick grip →
 tuning each string with the app → picking any open string on demand → silencing strings →
-fretting just behind the fret, one finger per fret (frets 0–3) on the low E → downstrokes on the click.
+fretting just behind the fret, one finger per fret (frets 0–3) on the low E → downstrokes on the click →
+stopping notes on rests → a one-finger slide up the low E (frets 0–8, the slide reaches the songs' top note).
 Theory: none in lesson 1. Lesson 2 brings in string names (E A D G B E, numbered 6 to 1) and
 reading one line of tab, 2–3 minutes in total.
 - **Lesson 1 rule:** first sound inside two minutes, ends playing the first two bars of the
   chapter song. The old "tune all six strings alone" check moves to song day as a skill check.
-- Existing lesson files L0-01, L0-02 and L1-01 map here. L0-01 needs a light rewrite for the
-  two-minute rule (follow-up, not in this pass).
+- **Lessons (complete, draft):** L0-01 setup and first riff · L0-02 open strings · L1-01 first frets on
+  the click · L1-04 stop the ring · L1-05 slide up the string · L1-06 song day. Details and the song-piece
+  plan: `docs/plans/2026-12-19-chapter-1-lessons.md`; order and song options: `content/chapters/ch01-first-sound.json`.
 
 **Ch 2 Riffs in Time** (Gain 2). Skills: alternate picking in eighth notes → crossing between E and
 A → stopping unwanted strings with the picking hand → frets 0–5 → playing a riff through without
 stopping. Theory: one fret is one semitone, quarter and eighth notes, counting "1 & 2 &", rests.
-Existing lessons L1-02 and L1-03 map here. **Phase stage:** the Ch 2 song.
+Existing lessons L1-02 (day 7) and L1-03 (day 8) map here. **Phase stage:** the Ch 2 song.
 
 ### Phase 2: Garage (L2 Power chords and muting), days 13–33
 - **Goal:** move 2–3 power chords in time at around 70–80 BPM, with palm-muted chugs.

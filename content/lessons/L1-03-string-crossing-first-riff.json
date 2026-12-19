@@ -2,17 +2,25 @@
   "$schema": "../schema/lesson.schema.json",
   "id": "L1-03-string-crossing-first-riff",
   "level": 1,
-  "day": 5,
+  "chapter": 2,
+  "kind": "lesson",
+  "day": 8,
   "title": "Cross strings: your first riff",
   "summary": "Move cleanly between the low E and A strings and play the Monsoon Riff, an original two-bar riff, in time at 60 BPM.",
   "status": "draft",
-  "durationMinutes": 24,
+  "durationMinutes": 23.5,
   "playingMinutes": 23,
   "newSkill": "string-crossing-e-a",
-  "skills": ["string-crossing-e-a", "alternate-picking-eighths", "open-strings-on-demand", "fret-low-e-one-finger-per-fret", "play-with-click"],
+  "skills": [
+    "string-crossing-e-a",
+    "alternate-picking-eighths",
+    "open-strings-on-demand",
+    "fret-low-e-one-finger-per-fret",
+    "play-with-click"
+  ],
   "reviewOf": [
     { "skill": "alternate-picking-eighths", "fromLesson": "L1-02-alternate-picking", "daysSince": 1 },
-    { "skill": "open-strings-on-demand", "fromLesson": "L0-02-open-strings", "daysSince": 3 }
+    { "skill": "open-strings-on-demand", "fromLesson": "L0-02-open-strings", "daysSince": 6 }
   ],
   "theory": [
     "The A string uses the same fret numbers and fingers as low E: fret 2 with finger 2, fret 3 with finger 3.",
@@ -130,8 +138,16 @@
         ]
       },
       "rigCallouts": [
-        { "control": "pickup-selector", "setting": "Neck for the clean passes, bridge for the crunch pass", "why": "Hear how pickup choice changes the same riff." },
-        { "control": "amp-gain", "setting": "One pass with Gain raised to about 12 o'clock, then back down", "why": "First taste of crunch. Gain also hides mistakes, so the check stays clean." }
+        {
+          "control": "pickup-selector",
+          "setting": "Neck for the clean passes, bridge for the crunch pass",
+          "why": "Hear how pickup choice changes the same riff."
+        },
+        {
+          "control": "amp-gain",
+          "setting": "One pass with Gain raised to about 12 o'clock, then back down",
+          "why": "First taste of crunch. Gain also hides mistakes, so the check stays clean."
+        }
       ]
     },
     {
@@ -140,23 +156,34 @@
       "minutes": 2,
       "playing": true,
       "tempoBpm": 60,
-      "steps": [
-        "Clean sound. After the count-in, play the Monsoon Riff 4 times through with the click."
-      ]
+      "steps": ["Clean sound. After the count-in, play the Monsoon Riff 4 times through with the click."]
     },
     {
       "type": "log",
-      "title": "Practice log",
-      "minutes": 1,
+      "title": "Quick note",
+      "minutes": 0.5,
       "playing": false,
-      "steps": ["Write one line about today."],
-      "logPrompt": "Monsoon Riff: got through ___ times. The tricky spot was ___."
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "How did the Monsoon Riff go?",
+      "noteChips": ["Clean", "Getting there", "Kept missing strings"]
     }
   ],
   "rigNotes": [
-    { "control": "amp-gain", "setting": "Clean by default, one short crunch pass in the riff section", "why": "Clean for honest checks, crunch for fun." },
-    { "control": "guitar-volume", "setting": "Full (10). Roll it down when you stop, to cut hum", "why": "First noise-control habit: quiet guitar when you're not playing." },
-    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+    {
+      "control": "amp-gain",
+      "setting": "Clean by default, one short crunch pass in the riff section",
+      "why": "Clean for honest checks, crunch for fun."
+    },
+    {
+      "control": "guitar-volume",
+      "setting": "Full (10). Roll it down when you stop, to cut hum",
+      "why": "First noise-control habit: quiet guitar when you're not playing."
+    },
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
   ],
   "whatsNormal": {
     "today": "You'll clip the wrong string sometimes, and the riff will fall apart where it changes string. That's normal.",
@@ -168,15 +195,8 @@
   "check": {
     "mode": "listen-notes",
     "exerciseRef": "monsoon-riff",
-    "instructions": [
-      "The app listens for each note's pitch and timing on the clean sound."
-    ],
-    "passCriteria": {
-      "tempoBpm": 60,
-      "passes": 4,
-      "minNoteAccuracy": 0.8,
-      "timingToleranceMs": 90
-    },
+    "instructions": ["The app listens for each note's pitch and timing on the clean sound."],
+    "passCriteria": { "tempoBpm": 60, "passes": 4, "minNoteAccuracy": 0.8, "timingToleranceMs": 90 },
     "onPass": "That's a real riff, in time. The riff song milestone is next week.",
     "onMiss": "The app marks the notes that missed, usually at the string change in beat 3. Loop just that beat at 50 BPM, then try again.",
     "selfCheckAlternative": {

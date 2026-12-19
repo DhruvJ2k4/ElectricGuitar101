@@ -2,11 +2,13 @@
   "$schema": "../schema/lesson.schema.json",
   "id": "L0-01-setup",
   "level": 0,
+  "chapter": 1,
+  "kind": "lesson",
   "day": 1,
   "title": "First sound, tune up, first riff",
   "summary": "Chapter 1, lesson 1. Hands only: a sound in the first two minutes, tune all six strings, and play two bars of your first riff on the low E.",
   "status": "draft",
-  "durationMinutes": 21,
+  "durationMinutes": 20.5,
   "playingMinutes": 20,
   "newSkill": "tune-standard",
   "skills": [
@@ -140,6 +142,10 @@
             "finger": 0
           }
         ]
+      },
+      "songPiece": {
+        "order": 1,
+        "label": "The opening: the first two bars of your song, slowly, no backing track yet."
       }
     },
     {
@@ -154,13 +160,18 @@
     },
     {
       "type": "log",
-      "title": "Practice log",
-      "minutes": 1,
+      "title": "Quick note",
+      "minutes": 0.5,
       "playing": false,
       "steps": [
-        "Write one line about today."
+        "Tap one, or say it out loud. Skip it if you like."
       ],
-      "logPrompt": "Today I tuned ___ of 6 strings on my own and played my first riff. Hardest bit: ___."
+      "logPrompt": "How did your first session feel?",
+      "noteChips": [
+        "Fun",
+        "Fiddly",
+        "Sore fingers"
+      ]
     }
   ],
   "rigNotes": [

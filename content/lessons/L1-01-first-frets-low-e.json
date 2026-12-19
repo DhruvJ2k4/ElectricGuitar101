@@ -2,11 +2,13 @@
   "$schema": "../schema/lesson.schema.json",
   "id": "L1-01-first-frets-low-e",
   "level": 1,
+  "chapter": 1,
+  "kind": "lesson",
   "day": 3,
   "title": "First fretted notes, on the click",
   "summary": "Fret notes on the low E string with one finger per fret, and play them in time with a metronome at 60 BPM.",
   "status": "draft",
-  "durationMinutes": 24,
+  "durationMinutes": 23.5,
   "playingMinutes": 23,
   "newSkill": "fret-low-e-one-finger-per-fret",
   "skills": ["fret-low-e-one-finger-per-fret", "play-with-click", "open-strings-on-demand", "tune-standard"],
@@ -93,7 +95,11 @@
         ]
       },
       "rigCallouts": [
-        { "control": "amp-gain", "setting": "Keep it low and clean", "why": "Clean makes buzz easy to hear, so you can fix it." }
+        {
+          "control": "amp-gain",
+          "setting": "Keep it low and clean",
+          "why": "Clean makes buzz easy to hear, so you can fix it."
+        }
       ]
     },
     {
@@ -106,6 +112,7 @@
         "Play the Low E Stomp with the click at 60 BPM, downstrokes only.",
         "Fret 3 uses finger 3, fret 2 uses finger 2. Same fingers as the Spider climb.",
         "Count out loud: 1, 2, 3, 4. Each note lands on a number.",
+        "Then the opening of your chapter song, fretted, with the backing track at Slow.",
         "Play it 4 times through without stopping. Mistakes are fine, just keep going."
       ],
       "exercise": {
@@ -128,8 +135,13 @@
         ]
       },
       "rigCallouts": [
-        { "control": "pickup-selector", "setting": "Bridge pickup for this one", "why": "Low notes sound tighter and punchier on the bridge pickup." }
-      ]
+        {
+          "control": "pickup-selector",
+          "setting": "Bridge pickup for this one",
+          "why": "Low notes sound tighter and punchier on the bridge pickup."
+        }
+      ],
+      "songPiece": { "order": 3, "label": "The opening again, now fretted and on the click, with the backing track at Slow." }
     },
     {
       "type": "check",
@@ -137,23 +149,26 @@
       "minutes": 2,
       "playing": true,
       "tempoBpm": 60,
-      "steps": [
-        "After the count-in, play the Low E Stomp 4 times through with the click."
-      ]
+      "steps": ["After the count-in, play the Low E Stomp 4 times through with the click."]
     },
     {
       "type": "log",
-      "title": "Practice log",
-      "minutes": 1,
+      "title": "Quick note",
+      "minutes": 0.5,
       "playing": false,
-      "steps": ["Write one line about today."],
-      "logPrompt": "Fingertips feel: ___. Note that buzzed most: ___."
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "How do your fingertips feel?",
+      "noteChips": ["Fine", "A bit sore", "Very sore"]
     }
   ],
   "rigNotes": [
     { "control": "amp-gain", "setting": "Low, clean", "why": "Clean shows buzz and timing honestly." },
     { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
-    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
   ],
   "whatsNormal": {
     "today": "Your fingertips will feel sore and some notes will buzz. Both are normal on day 3.",
@@ -165,15 +180,8 @@
   "check": {
     "mode": "listen-notes",
     "exerciseRef": "low-e-stomp",
-    "instructions": [
-      "The app listens for each note's pitch and whether it lands on the click."
-    ],
-    "passCriteria": {
-      "tempoBpm": 60,
-      "passes": 4,
-      "minNoteAccuracy": 0.8,
-      "timingToleranceMs": 100
-    },
+    "instructions": ["The app listens for each note's pitch and whether it lands on the click."],
+    "passCriteria": { "tempoBpm": 60, "passes": 4, "minNoteAccuracy": 0.8, "timingToleranceMs": 100 },
     "onPass": "Right notes, on the click. You just played your first fretted riff in time.",
     "onMiss": "The app marks the notes that buzzed or came early or late. Fix the first one marked, then try again at 50 BPM.",
     "selfCheckAlternative": {

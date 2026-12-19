@@ -33,7 +33,7 @@ to run the audio spike, Chapter 1–5 content and the business studies in parall
 | Curriculum map | Aligned to journey: Bedroom/Garage/Club/Stage, 13 chapters | `docs/curriculum/map.md` | Lesson authoring (W3) | – |
 | Journey + rewards | Decided (J1); curated 4 rewards at launch | `docs/plans/2026-12-19-journey-and-rewards.md`, `docs/game-design.md` | Feed into lesson player design | – |
 | Song picks | S1 decided; 2–3 options per chapter; Hindi gaps Ch 6–7 | `docs/curriculum/song-picks.md` | Ear check every pick; arrangements (W4) | Dhruv's ear check |
-| Lessons (content) | 5 drafts: L0-01, L0-02, L1-01..03 | `content/lessons/` | ~25 more for Ch 1–5 (W3) | – |
+| Lessons (content) | **Ch 1 complete** (6 drafts incl. song day) + 2 Ch 2 drafts; chapter file + content test | `content/lessons/`, `content/chapters/`, `docs/plans/2026-12-19-chapter-1-lessons.md` | Ch 2: 3 lessons + song day (W3) | Dhruv's read-through + batch C1 |
 | Badges | 40 draft badges, schema + test | `content/badges/`, `docs/plans/2026-12-19-badge-catalogue.md` | Dhruv's read-through | Dhruv |
 | Design prototype | v3 (Today, onboarding, tour journey, pick reveal, playlists, rig tour) | `app/design/`, `docs/plans/2026-12-19-design-review.md` | Lesson player + tuner hi-fi; unslop pass | Dhruv's review |
 | Wireframes / UX flows | Done (low-fi) | `app/wireframes/`, `docs/ux/sitemap-and-flows.md` | Superseded by design v3 where they differ | – |
@@ -69,7 +69,7 @@ Size: **S** = one thread, under a day · **M** = 1–3 days · **L** = a week or
 |---|---|---|---|---|---|
 | W1 | **Audio / pitch-detection spike** (gate 4) · *in progress* | Prove on-device listening works: tuner, single-note check, onset/timing check, latency under 50 ms, on a phone mic and an audio interface | Nothing (throwaway `app/lab/` page, not production) | L | A private preview page he plays into; a results doc with accuracy per string, latency numbers, YIN vs McLeod verdict, and go/no-go |
 | W2 | **Content schemas** | JSON schemas for chapter, lesson, song, side quest and test-out, with tests, so content and app share one source | Journey plan (done) | S | `content/schema/*.json` + a short doc; tests passing |
-| W3 | **Lesson authoring, Chapters 1–5** · *in progress (Ch 1 first)* | ~25 new draft lessons + 5 song days + side quests, all on the lesson template, `status: draft` | W2 helps; song picks (done) | L (one chapter per thread is M) | One review page per chapter (artifact) + `content/lessons/*.json`; he marks each `reviewed` |
+| W3 | **Lesson authoring, Chapters 1–5** · *in progress (Ch 1 done, Ch 2 next)* | ~25 new draft lessons + 5 song days + side quests, all on the lesson template, `status: draft` | W2 helps; song picks (done) | L (one chapter per thread is M) | One review page per chapter (artifact) + `content/lessons/*.json`; he marks each `reviewed` |
 | W4 | **Song arrangements Ch 1–5** | Beginner arrangements for each picked song + original fallbacks, with tempo tiers and Gain score | Song picks (done) | M | Tab sheets per song on a review page; ear-check list for him |
 | W9 | **Beta recruit + Instagram launch plan** | 30–50 beta learners in India from his Instagram/Twitter; waitlist, posting calendar, interview script | Brand name helps but not required | M | Plan doc, 2 weeks of post drafts and a Reddit/Instagram ask he runs himself; nothing is posted by Claude |
 | W10 | **Competitor verification** | Turn the brief's competitor table from hypotheses into sourced facts | Nothing | S | `docs/research/competitors.md` with sources |
@@ -134,3 +134,4 @@ Consolidation (approved 2026-12-19; creating main is Dhruv's step):
 |---|---|---|
 | 2026-12-19 | `feat/roadmap` | Merged curriculum-journey-align, song-picks, lesson1-and-brief, badge-catalogue into art-pack; added this roadmap |
 | 2026-12-19 | `feat/roadmap` | Recorded Dhruv's decisions: main from feat/roadmap, first wave W1/W3/W11 started, audio spike as throwaway lab page, Google-only beta sign-in, brand name parked as "XYZ" |
+| 2026-12-19 | `feat/chapter-1-lessons` | W3: Chapter 1 complete (3 new lessons incl. song day, 3 updated), chapter schema + file, quick note, lesson content test |

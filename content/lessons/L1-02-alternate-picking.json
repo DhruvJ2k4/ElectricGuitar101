@@ -2,21 +2,21 @@
   "$schema": "../schema/lesson.schema.json",
   "id": "L1-02-alternate-picking",
   "level": 1,
-  "day": 4,
+  "chapter": 2,
+  "kind": "lesson",
+  "day": 7,
   "title": "Down-up: alternate picking",
   "summary": "Pick down on the click and up between clicks, so you can play eighth notes evenly at 60 BPM.",
   "status": "draft",
-  "durationMinutes": 23,
+  "durationMinutes": 22.5,
   "playingMinutes": 22,
   "newSkill": "alternate-picking-eighths",
   "skills": ["alternate-picking-eighths", "fret-low-e-one-finger-per-fret", "play-with-click", "tune-standard"],
   "reviewOf": [
-    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 1 },
-    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 3 }
+    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 4 },
+    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 6 }
   ],
-  "theory": [
-    "An eighth note is half a click. Count '1 and 2 and 3 and 4 and': down on the number, up on the 'and'."
-  ],
+  "theory": ["An eighth note is half a click. Count '1 and 2 and 3 and 4 and': down on the number, up on the 'and'."],
   "sections": [
     {
       "type": "warmup",
@@ -28,7 +28,11 @@
         "Mute all strings with your fretting hand. Brush the pick down and up across string 6 for 30 seconds, small and loose."
       ],
       "rigCallouts": [
-        { "control": "tuner", "setting": "App tuner", "why": "Tuning without help is the first 30-day success marker." }
+        {
+          "control": "tuner",
+          "setting": "App tuner",
+          "why": "Tuning without help is the first 30-day success marker."
+        }
       ]
     },
     {
@@ -142,7 +146,11 @@
         ]
       },
       "rigCallouts": [
-        { "control": "pickup-selector", "setting": "Bridge pickup", "why": "A tighter low end makes each eighth note easier to hear." }
+        {
+          "control": "pickup-selector",
+          "setting": "Bridge pickup",
+          "why": "A tighter low end makes each eighth note easier to hear."
+        }
       ]
     },
     {
@@ -151,9 +159,7 @@
       "minutes": 2,
       "playing": true,
       "tempoBpm": 60,
-      "steps": [
-        "After the count-in, play open string 6 in eighths, down-up, for 4 bars."
-      ],
+      "steps": ["After the count-in, play open string 6 in eighths, down-up, for 4 bars."],
       "exercise": {
         "id": "down-up-engine",
         "name": "Down-up engine",
@@ -176,17 +182,22 @@
     },
     {
       "type": "log",
-      "title": "Practice log",
-      "minutes": 1,
+      "title": "Quick note",
+      "minutes": 0.5,
       "playing": false,
-      "steps": ["Write one line about today."],
-      "logPrompt": "Upstrokes felt: ___. I kept down-up going for ___ bars."
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "Did your upstrokes keep up?",
+      "noteChips": ["Easy", "Getting there", "Kept tripping"]
     }
   ],
   "rigNotes": [
     { "control": "amp-gain", "setting": "Low, clean", "why": "Uneven picking is easy to hear on a clean sound." },
     { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
-    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
   ],
   "whatsNormal": {
     "today": "Upstrokes will feel clumsy and quieter than downstrokes. The pick may catch or slip in your fingers.",
@@ -198,15 +209,8 @@
   "check": {
     "mode": "listen-onsets",
     "exerciseRef": "down-up-engine",
-    "instructions": [
-      "The app listens to when each pick stroke lands against the eighth-note grid."
-    ],
-    "passCriteria": {
-      "tempoBpm": 60,
-      "passes": 4,
-      "minOnsetAccuracy": 0.8,
-      "timingToleranceMs": 70
-    },
+    "instructions": ["The app listens to when each pick stroke lands against the eighth-note grid."],
+    "passCriteria": { "tempoBpm": 60, "passes": 4, "minOnsetAccuracy": 0.8, "timingToleranceMs": 70 },
     "onPass": "Even eighths, in time. Your picking hand now has its engine.",
     "onMiss": "The app shows where strokes came early or late, usually the upstrokes. Smaller movement, then try again at 50 BPM.",
     "selfCheckAlternative": {
