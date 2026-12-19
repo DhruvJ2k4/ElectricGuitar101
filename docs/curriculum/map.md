@@ -188,40 +188,55 @@ key as the song's "home" root. This chapter likely runs longer than a week; that
 
 ## 4. Chapter songs
 
-Each chapter has a famous song, a Hindi option where one fits, and an original or public-domain
-fallback, so a beta build is never blocked by licensing. **The learner picks Western or Hindi at
-each chapter where both are verified** (Dhruv, J1); where only one is verified, that one is the song.
+**Each chapter offers 2–3 song options; the learner picks one to clear the chapter, and the rest
+go to the Library** to learn any time (Dhruv, 2026-12-19, replacing the J1 "Western or Hindi" pick).
+
+Rules for a chapter's options:
+- **2–3 options**, all within ±1 Gain of each other and all needing only skills taught up to that
+  chapter. At least one Hindi option wherever a verified one exists.
+- **Pick at Lesson 1.** The chosen song becomes the chapter poster, and each lesson's `apply`
+  section is a piece of *that* song. The learner can switch before song day; the new song's
+  pieces replace the old ones, no lessons repeat.
+- **The original or public-domain fallback is always on the list** as an extra tile ("Original"),
+  so a public build works before any licence is cleared. It can be one of the 2–3 or an extra.
+- **Unpicked options go to the Library** as mini-courses tagged "from Chapter N". Their
+  prerequisites are already owned once the chapter is cleared, so they show as **ready now**
+  ("3 sessions"). Playing them never moves the map, but it earns their song badges and tone preset.
+- Content cost: every option needs its own section breakdown mapped to the chapter's lessons, so
+  a chapter with 3 options is roughly 3× the `apply` content. Beta can launch with fewer options
+  per chapter and add more without changing lessons.
 
 All famous songs carry `licence: unlicensed-dev-only` in `content/` and are **unverified
-candidates**: someone checks the part, key and tempo against the recording before we build. Hindi
-picks are Claude's (Dhruv said "you pick") and need the same check. No tab details are stated here.
+candidates**: someone checks the part, key and tempo against the recording before we build. No tab
+details are stated here. **The final 2–3 options per chapter come from the song-picks work**; the
+table below is the current seed list.
 
-| Ch | Song (Western) | Hindi option | Fallback (licensed) | Gain |
-|---|---|---|---|---|
-| 1 | "Seven Nation Army" riff, one string, slow | "Sinbad the Sailor" riff (Rock On!!) | "Ode to Joy" low strings (PD) | 1 |
-| 2 | "Come As You Are" riff | "Dhoom Pichak Dhoom" intro (Euphoria) | original "Monsoon Riff" | 2 |
-| 3 | "Smoke on the Water" (power-chord version) | "Rock On!!" title track | original 3-chord riff | 2 |
-| 4 | "You Really Got Me" | "Sayonee" (Junoon) | original chug verse | 3 |
-| 5 | "Iron Man" main riff | needed | original stop-start rocker | 3 |
-| 6 | "A Horse with No Name" | needed | "Scarborough Fair" (trad.) | 2 |
-| 7 | "Wild Thing" | needed | "Oh! Susanna" (PD) | 2 |
-| 8 | "Knockin' on Heaven's Door" | "Tum Se Hi" (Jab We Met) | "Amazing Grace" (PD, 3/4) | 3 |
-| 9 | needed | "Pichle Saat Dinon Mein" (Rock On!!) | original strummer | 3 |
-| 10 | needed | "Kun Faya Kun" (Rockstar) | original 4-chord song | 4 |
-| 11 | "Sunshine of Your Love" riff | needed | original lead lick | 3 |
-| 12 | "Knockin' on Heaven's Door" solo | needed | original fill over a backing track | 4 |
-| 13 | needed | **"Saadda Haq"** (Rockstar), simplified | original boss song | 5 |
+| Ch | Current options (unverified) | Fallback (licensed) | Gain |
+|---|---|---|---|
+| 1 | "Seven Nation Army" riff, one string, slow · "Sinbad the Sailor" riff (Rock On!!) | "Ode to Joy" low strings (PD) | 1 |
+| 2 | "Come As You Are" riff · "Dhoom Pichak Dhoom" intro (Euphoria) | original "Monsoon Riff" | 2 |
+| 3 | "Smoke on the Water" (power-chord version) · "Rock On!!" title track | original 3-chord riff | 2 |
+| 4 | "You Really Got Me" · "Sayonee" (Junoon) | original chug verse | 3 |
+| 5 | "Iron Man" main riff · *one more needed* | original stop-start rocker | 3 |
+| 6 | "A Horse with No Name" · *one more needed* | "Scarborough Fair" (trad.) | 2 |
+| 7 | "Wild Thing" · *one more needed* | "Oh! Susanna" (PD) | 2 |
+| 8 | "Knockin' on Heaven's Door" · "Tum Se Hi" (Jab We Met) | "Amazing Grace" (PD, 3/4) | 3 |
+| 9 | "Pichle Saat Dinon Mein" (Rock On!!) · *one more needed* | original strummer | 3 |
+| 10 | "Kun Faya Kun" (Rockstar) · *one more needed* | original 4-chord song | 4 |
+| 11 | "Sunshine of Your Love" riff · *one more needed* | original lead lick | 3 |
+| 12 | the solo from the Ch 8 song the learner picked (if it has one) · *one more needed* | original fill over a backing track | 4 |
+| 13 | **"Saadda Haq"** (Rockstar), simplified · *one more needed* | original boss song | 5 |
 
-"needed" marks where the learner has no Western/Hindi choice yet. The verification pass (journey
-plan section 11, step 4) should look for candidates there. "Smells Like Teen Spirit" and "Wonderwall"
-(both Gain 4) are Library stretch mini-courses, not path songs.
+"Smells Like Teen Spirit" and "Wonderwall" (both Gain 4) stay Library stretch mini-courses.
+Ch 12's "solo over chords you already own" moment depends on the Ch 8 pick, so each Ch 8 option
+should have a matching lead part or a Ch 12 option that fits it.
 
 **Difficulty** is the Gain dial, 1–10 (Dhruv, J1), scored with the rubric in the journey plan,
 section 5. The first 90 days top out around 5.
 
 **Tiers and pass rules.** Every chapter song has Slow (~60% tempo), Steady (~80%) and Stage (100%)
-tiers. Clearing Slow opens the next chapter; the others stay open as side quests. Pass rules follow
-each lesson's `check` (app listening) or the self-check path.
+tiers. Clearing Slow on **any one option** opens the next chapter; the others stay open as side
+quests. Pass rules follow each lesson's `check` (app listening) or the self-check path.
 
 ## 5. Placement and test-outs (curriculum view)
 
@@ -236,7 +251,7 @@ The flow, copy and rewards rules live in the journey plan, sections 4 and 6.
 | Intermediate segment 3 | Em–G–C–D changes | past Ch 9 |
 | Advanced segment 2 | chord changes on beat 1 | past Ch 10 |
 | Advanced segment 3 | box-1 lick with a bend | past Ch 12 |
-| Chapter N test-out | Ch N−1 song at Slow + two checks of Ch N−1's new skills | Ch N |
+| Chapter N test-out | any one Ch N−1 song option at Slow + two checks of Ch N−1's new skills | Ch N |
 | Phase test-out | previous phase-stage song at Slow | the whole phase |
 
 No-mic placement and test-outs are allowed and marked *self-placed* / *self-checked* (Dhruv, J1).

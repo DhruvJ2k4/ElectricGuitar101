@@ -58,9 +58,9 @@ other than hands on the guitar, it's wrong. This doc covers how progress feels.
   map and songs are.
 
 ## 4. Test-outs
-- **Chapter test-out (any chapter), about 3–5 minutes:** the previous chapter's song at Slow plus two
+- **Chapter test-out (any chapter), about 3–5 minutes:** any option of the previous chapter's song at Slow plus two
   quick checks of that chapter's new skills. Pass → every earlier chapter is marked *tested out*.
-- **Phase test-out:** the previous phase stage song at Slow. One check opens the whole phase.
+- **Phase test-out:** any option of the previous phase stage song at Slow. One check opens the whole phase.
 - **Miss:** the result names the exact skill that slipped ("your changes to C ran late") and offers
   the chapter that teaches it. Retry any time, no penalty.
 - **No mic: allowed**, marked *self-checked* (Dhruv, J1).
@@ -83,8 +83,13 @@ other than hands on the guitar, it's wrong. This doc covers how progress feels.
 ## 6. Chapter songs and phase stages
 - **Every chapter ends in a song** (13 in the first ~90 days). The song is built up across the
   week: each lesson's `apply` section is a piece of it, and song day puts it together.
-- **Western or Hindi:** at each chapter where both are verified, the learner picks (Dhruv, J1).
-  Every chapter also has an original or public-domain fallback. Song list: `map.md`, section 4.
+- **2–3 song options per chapter** (Dhruv, 2026-12-19). The learner picks one at Lesson 1 and it
+  becomes the chapter poster; switching is allowed before song day. Clearing any one option at Slow
+  opens the next chapter. Every chapter also has an original or public-domain fallback tile.
+  Options and rules: `map.md`, section 4.
+- **Unpicked options land in the Library** as ready-now mini-courses tagged "from Chapter N". They
+  never move the map but earn their own song badges, tiers and tone presets, so the Library fills
+  up with songs the learner can already play.
 - **Difficulty:** the **Gain dial, 1–10**, one number on a knob graphic, the only number on a song
   card (Dhruv, J1). Rubric in the journey plan, section 5. The path tops out around 5; 6–10 is the
   Library and Arena.
@@ -104,6 +109,7 @@ other than hands on the guitar, it's wrong. This doc covers how progress feels.
   (never duplicates), then 2–4 section sessions at Slow, then song day.
 - Honest sizing: "**3 sessions**" when ready, or "**6 skills to go, about 3 weeks**" when not.
 - Journey lessons done inside a mini-course count on the journey too.
+- Chapter options the learner didn't pick show here first, marked "from Chapter N" and ready now.
 
 ## 8. Side quests (replace the 5-minute lesson)
 - 5–8 minutes, at least 3 playing. Keeps the streak, counts as a practice day, **never moves the map**.
@@ -123,7 +129,7 @@ song unlock > badge tier-up > reveal card.
 |---|---|---|---|
 | Every lesson | **Reveal card** | One card flips at the end with one real fact from today ("Your chug held at 84 BPM"). Sometimes it carries a badge. | Launch |
 | Every day | **Side quest** | Section 8. | Launch |
-| Every chapter | **Cinematic song unlock** | Clearing the chapter song plays the one big moment: the next chapter's song poster reveals full-screen, with sound. The cleared song's **tone preset** drops into your Rig ("Iron Man crunch"). | Launch |
+| Every chapter | **Cinematic song unlock** | Clearing the chapter song plays the one big moment: the next chapter's 2–3 song posters reveal full-screen, with sound, and the learner picks one. The unpicked ones drop into the Library. The cleared song's **tone preset** drops into your Rig ("Iron Man crunch"). | Launch |
 | Ongoing | **Pick badges, 5 tiers** | Celluloid → wood → stone → metal → glowing tube. About 40 at launch across skill, song, habit, rig and genre families. Each genre world draws its badges in its own style, which is how it grows to hundreds. Real effort only, no luck. Each badge records the date and the take or check behind it. | Launch (~40) |
 | Every week | **Weekly gig recap** | Rest-day story: minutes played (the headline), the week's best take (on device), the song cleared. | 2 weeks into beta |
 | Every phase | **Avatar gear** | One big piece per venue cleared (strap, pedal, amp, stage outfit), plus genre-world cosmetics. | Once the art exists |

@@ -205,6 +205,10 @@ Reply like "1A 2A 3B". Claude's pick is marked ★.
 marked self-checked**. 5. Rewards at launch: **A**. 6. Songs: **B, learner picks Western or Hindi per chapter where both
 are verified** (so the Hindi column needs a verified option for as many chapters as possible).
 
+**Superseded 2026-12-19 (Dhruv):** each chapter offers **2–3 song options**; the learner picks one,
+and the unpicked ones go to the Library to learn any time. Rules in `map.md` section 4 and
+`game-design.md` section 6.
+
 ## 11. After J1
 1. Update `docs/curriculum/map.md` and `docs/game-design.md` to this structure (no skill order changes). **Done 2026-12-19** (branch `feat/curriculum-journey-align`). Open follow-ups from it: L0-01 rewrite for the two-minute first sound; `noTimeVariant` in the lesson template becomes the side-quest source; `product-brief.md` still says regions and two stages.
 2. Badge catalogue v1 (the ~40), as data in `content/badges/` with a schema.
