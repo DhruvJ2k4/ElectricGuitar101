@@ -1,0 +1,195 @@
+{
+  "$schema": "../schema/lesson.schema.json",
+  "id": "L1-07-ch2-song-day",
+  "level": 1,
+  "chapter": 2,
+  "kind": "song-day",
+  "day": 7,
+  "title": "Song day: Bedroom stage",
+  "summary": "Chapter 2 song day and the end of the Bedroom. Play your Chapter 2 song through with the band, then hear your take. Clearing Slow opens the Garage.",
+  "status": "draft",
+  "durationMinutes": 19,
+  "playingMinutes": 18.5,
+  "newSkill": "count-in-and-start-together",
+  "skills": [
+    "count-in-and-start-together",
+    "string-crossing-e-a",
+    "alternate-picking-eighths",
+    "play-through-no-stops",
+    "tune-standard"
+  ],
+  "reviewOf": [
+    { "skill": "string-crossing-e-a", "fromLesson": "L1-03-string-crossing-first-riff", "daysSince": 1 },
+    { "skill": "alternate-picking-eighths", "fromLesson": "L1-02-alternate-picking", "daysSince": 2 },
+    { "skill": "play-through-no-stops", "fromLesson": "L1-06-ch1-song-day", "daysSince": 3 }
+  ],
+  "sections": [
+    {
+      "type": "warmup",
+      "title": "Tune on your own",
+      "minutes": 2.5,
+      "playing": true,
+      "steps": [
+        "Tune all six strings. The tuner shows only a tick when each one is in.",
+        "Down-up eighths on open string 6 for 4 bars at 60."
+      ]
+    },
+    {
+      "type": "review",
+      "title": "Both pieces, then the Chapter 1 song",
+      "minutes": 4,
+      "playing": true,
+      "steps": [
+        "Your Chapter 2 song's two pieces once each with the band.",
+        "Then your Chapter 1 song once. Hear how far you've come in a week."
+      ]
+    },
+    {
+      "type": "new-skill",
+      "title": "Come in with the band",
+      "minutes": 6,
+      "playing": true,
+      "steps": [
+        "The band counts in: 1, 2, 3, 4. Your first note lands on the next 1, not before.",
+        "Try just the first bar, four times. Count the count-in out loud.",
+        "Lost? Stop playing, keep counting, and come back in on the next 1. The band keeps going.",
+        "Now join the two pieces with the band, twice."
+      ]
+    },
+    {
+      "type": "apply",
+      "title": "Run it, then hear yourself",
+      "minutes": 4,
+      "playing": true,
+      "steps": [
+        "Three full runs with the band, song mode on.",
+        "The app plays your best run back, mixed with the band. That's the Bedroom done.",
+        "The take stays on your phone unless you choose to share it."
+      ],
+      "songPiece": { "order": 3, "label": "The whole riff with the band at Slow, start to finish." },
+      "rigCallouts": [
+        {
+          "control": "amp-gain",
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
+        }
+      ],
+      "exercise": {
+        "id": "monsoon-riff",
+        "name": "Monsoon Riff",
+        "licence": "original",
+        "description": "Original two-bar riff on the low E and A strings, E minor feel.",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 1, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 1.5, "duration": 0.5, "pick": "up", "finger": 3 },
+          { "string": 5, "fret": 0, "beat": 2, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 3, "duration": 0.5, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 2, "beat": 3.5, "duration": 0.5, "pick": "up", "finger": 2 },
+          { "string": 6, "fret": 0, "beat": 4, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 5, "duration": 0.5, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 5.5, "duration": 0.5, "pick": "up", "finger": 3 },
+          { "string": 5, "fret": 2, "beat": 6, "duration": 1, "pick": "down", "finger": 2 },
+          { "string": 5, "fret": 0, "beat": 7, "duration": 1, "pick": "down", "finger": 0 }
+        ]
+      }
+    },
+    {
+      "type": "check",
+      "title": "Slow tier: play it through",
+      "minutes": 2,
+      "playing": true,
+      "steps": ["After the count-in, play your song once through at Slow with the band."]
+    },
+    {
+      "type": "log",
+      "title": "Quick note",
+      "minutes": 0.5,
+      "playing": false,
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "How did your Bedroom stage feel?",
+      "noteChips": ["Nailed it", "Got through it", "Want another go"]
+    }
+  ],
+  "rigNotes": [
+    {
+      "control": "pickup-selector",
+      "setting": "Bridge pickup for the song",
+      "why": "Punchy low notes that cut through the band."
+    },
+    {
+      "control": "amp-volume",
+      "setting": "Loud enough to hear yourself over the band, no louder",
+      "why": "If you can't hear yourself you can't tell whether you're on the beat."
+    },
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
+  ],
+  "whatsNormal": {
+    "today": "Coming in on time after the count-in feels rushed, and crossing to the A string will slip in the full run.",
+    "struggle": "Starting a beat early, then racing the band to catch up.",
+    "typicalDuration": "Starting together with a band usually clicks after a few songs. Every song day practises it.",
+    "whatToDo": "Count the count-in out loud, wait for the 1, and if you get lost, stop, count, and come back in.",
+    "basis": "teaching-experience"
+  },
+  "check": {
+    "mode": "listen-notes",
+    "instructions": [
+      "The app plays your song's backing track at Slow and listens for the notes and the beat.",
+      "A run passes if you reach the end with most notes landing, even with a few misses."
+    ],
+    "passCriteria": { "passes": 1, "minNoteAccuracy": 0.7, "timingToleranceMs": 150 },
+    "onPass": "Bedroom cleared. Two songs in a week, with a band. The Garage is next: power chords.",
+    "onMiss": "Close. The app shows the piece where most notes slipped. Play that piece 3 times at Slow, then run it again.",
+    "selfCheckAlternative": {
+      "instructions": "Play your song once through at Slow with the backing track.",
+      "questions": [
+        "Did you get from the start to the end without stopping?",
+        "Were most of the notes right?",
+        "Did you come in on the 1 after the count-in?"
+      ],
+      "passRule": "Yes to the first question and at least one other."
+    }
+  },
+  "noTimeVariant": {
+    "minutes": 5,
+    "steps": ["Tune up.", "Your song's two pieces at Slow, twice each.", "One full run, then answer the self-check questions."],
+    "keepsStreak": true,
+    "advancesMap": false
+  },
+  "songs": [
+    {
+      "title": "Come As You Are",
+      "artist": "Nirvana",
+      "licence": "unlicensed-dev-only",
+      "role": "milestone",
+      "milestone": "riff-song",
+      "verifyNote": "Ch 2 choice 1. Standard tuning, matching backing. Arrangement and Slow tempo from W4. Dev builds only."
+    },
+    {
+      "title": "Pehla Nasha (melody, arranged)",
+      "artist": "Jatin-Lalit",
+      "licence": "unlicensed-dev-only",
+      "role": "milestone",
+      "milestone": "riff-song",
+      "verifyNote": "Ch 2 choice 2. Melody on E and A strings, frets 0-5. Range check needed. Dev builds only."
+    },
+    {
+      "title": "Peter Gunn theme",
+      "artist": "Henry Mancini",
+      "licence": "unlicensed-dev-only",
+      "role": "milestone",
+      "milestone": "riff-song",
+      "verifyNote": "Ch 2 choice 3. E/A strings, low frets. Ear check in W4. Dev builds only."
+    },
+    { "title": "Monsoon Riff", "licence": "original", "role": "milestone", "milestone": "riff-song" }
+  ]
+}

@@ -2,11 +2,13 @@
   "$schema": "../schema/lesson.schema.json",
   "id": "L0-01-setup",
   "level": 0,
+  "chapter": 1,
+  "kind": "lesson",
   "day": 1,
   "title": "First sound, tune up, first riff",
-  "summary": "Chapter 1, lesson 1. Hands only: a sound in the first two minutes, tune all six strings, and play two bars of your first riff on the low E.",
+  "summary": "Chapter 1, lesson 1. A sound in the first two minutes, tune all six strings, then end on the opening of your chapter song with the band, in song mode.",
   "status": "draft",
-  "durationMinutes": 21,
+  "durationMinutes": 20.5,
   "playingMinutes": 20,
   "newSkill": "tune-standard",
   "skills": [
@@ -69,23 +71,33 @@
       ]
     },
     {
+      "type": "check",
+      "title": "Tune up on your own",
+      "minutes": 2,
+      "playing": true,
+      "steps": [
+        "Knock one string out of tune on purpose with a quarter turn of its peg.",
+        "Tune all six strings again without looking at these steps."
+      ]
+    },
+    {
       "type": "apply",
-      "title": "Your first riff",
+      "title": "Your first riff, with the band",
       "minutes": 7,
       "playing": true,
       "tempoBpm": 60,
       "steps": [
         "Watch the tab: the bottom line is the thickest string, the number is the fret. 0 means open.",
         "Press fret 3 with your first finger, fingertip just behind the metal fret. Pick it. Then fret 5 with your third finger.",
-        "Play the riff slowly with no click. Downstrokes only. Let each note ring until the next.",
-        "Now with the click at 60 BPM: one note per click. Keep going even if a note buzzes.",
-        "Play it four times in a row. These two bars open your Chapter 1 song."
+        "Play the riff slowly with the click at 60. Downstrokes only. Keep going even if a note buzzes.",
+        "Now song mode: a little Gain, and the band comes in. Play the opening of your Chapter 1 song with them.",
+        "Four times with the band. That's you, playing a real song, on day one."
       ],
       "exercise": {
         "id": "first-riff-low-e",
         "name": "First riff",
         "licence": "original",
-        "description": "Two bars on the low E with frets 0, 3 and 5, shaped like the opening of the Chapter 1 song.",
+        "description": "Two bars on the low E with frets 0, 3 and 5. Also used by the no-guitar taster for link visitors, so keep it stable.",
         "timeSignature": "4/4",
         "bars": 2,
         "loop": true,
@@ -140,27 +152,33 @@
             "finger": 0
           }
         ]
-      }
-    },
-    {
-      "type": "check",
-      "title": "Tune up on your own",
-      "minutes": 2,
-      "playing": true,
-      "steps": [
-        "Knock one string out of tune on purpose with a quarter turn of its peg.",
-        "Tune all six strings again without looking at these steps."
+      },
+      "songPiece": {
+        "order": 1,
+        "label": "The opening, first two bars, with the band at Slow."
+      },
+      "rigCallouts": [
+        {
+          "control": "amp-gain",
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
+        }
       ]
     },
     {
       "type": "log",
-      "title": "Practice log",
-      "minutes": 1,
+      "title": "Quick note",
+      "minutes": 0.5,
       "playing": false,
       "steps": [
-        "Write one line about today."
+        "Tap one, or say it out loud. Skip it if you like."
       ],
-      "logPrompt": "Today I tuned ___ of 6 strings on my own and played my first riff. Hardest bit: ___."
+      "logPrompt": "How did your first session feel?",
+      "noteChips": [
+        "Fun",
+        "Fiddly",
+        "Sore fingers"
+      ]
     }
   ],
   "rigNotes": [

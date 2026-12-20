@@ -1,5 +1,4 @@
 import l001 from "@/content/lessons/L0-01-setup.json";
-import l002 from "@/content/lessons/L0-02-open-strings.json";
 import l101 from "@/content/lessons/L1-01-first-frets-low-e.json";
 import l102 from "@/content/lessons/L1-02-alternate-picking.json";
 import l103 from "@/content/lessons/L1-03-string-crossing-first-riff.json";
@@ -32,7 +31,6 @@ export const regions: Region[] = [
     name: "L0 Setup",
     nodes: [
       fromLesson(l001, "done", { history: "Sample: 17 Dec · 21 min · self-checked" }),
-      fromLesson(l002, "done", { history: "Sample: 18 Dec · 23 min · verified" }),
     ],
   },
   {

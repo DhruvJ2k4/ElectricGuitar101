@@ -41,12 +41,12 @@ own rig, and specific listening feedback.
 
 ## MVP scope: the first 30 days, done extremely well
 Shape: **phases → chapters → lessons** (`docs/plans/2026-12-19-journey-and-rewards.md`). The MVP is
-**Phases 1–2 (Bedroom, Garage) = Chapters 1–5, days 1–33**, one famous song per chapter.
+**Phases 1–2 (Bedroom, Garage) = Chapters 1–5, days 1–28**, one famous song per chapter.
 1. Onboarding: pick your guitar and amp visually, set up listening, pick your level (beginner /
    intermediate / advanced) and do a **60-second play-along placement check**. Lesson 1 comes next;
    **sign in with Google or Apple after lesson 1** (no email form). Add to Home Screen is taught for reminders.
 2. The tuner (mic or interface), always one tap away.
-3. **Chapters 1–5**: 5 lessons + a song day each, 15–25 min a lesson with at least 70% playing.
+3. **Chapters 1–5**: a song day each; Ch 1 has 3 lessons, Ch 2 has 2 (short on purpose, paywall after Ch 2), Ch 3–5 have 5; 15–25 min a lesson with at least 70% playing.
    Lesson 1 is hands only; light theory starts in lesson 2.
 4. **Five chapter songs**, each with a Western or Hindi pick where both are verified (learner
    chooses), an original or public-domain fallback, the Gain difficulty dial (1–10) and Slow / Steady /

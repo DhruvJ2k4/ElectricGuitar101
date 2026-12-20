@@ -5,12 +5,13 @@
  * the Hindi route shares the Western stop. Cities are art and mood only: nothing in
  * a lesson depends on them.
  *
- * Phases are venues (Bedroom → Garage → Club → Stage → Arena); inside a chapter
- * there are five lessons, then the song day. Songs, cities and vibes come from the
- * song-picks Summary table (batch S1, all starred picks). Lesson ids L0-01 … L1-03
- * match content/lessons; every other lesson title is a draft from docs/curriculum/map.md.
- * Every famous song is `unlicensed-dev-only` until licensing is settled (founder call);
- * each chapter keeps an original or public-domain fallback.
+ * Phases are venues (Bedroom → Garage → Club → Stage → Arena). Chapter 1–2 lesson ids
+ * match content/lessons (Ch 1 = 3 lessons, Ch 2 = 2, then a song day); every other
+ * chapter has five lessons, then the song day, with draft titles from
+ * docs/curriculum/map.md. Songs, cities and vibes come from the song-picks Summary
+ * table (batch S1, all starred picks). Famous songs stay tagged `unlicensed-dev-only`
+ * (licensing is Dhruv's call at launch); each chapter keeps an original or
+ * public-domain fallback.
  */
 
 import type { CityFile } from "../_theme/art";
@@ -106,11 +107,9 @@ export const PHASES: Phase[] = [
         n: 1,
         title: "First Sound",
         lessons: [
-          L("L0-01", "Plug in, get a clean sound, tune up", 21),
-          L("L0-02", "Open strings on demand", 23),
-          L("L1-01", "First fretted notes, on the click", 24),
-          L("C1-04", "Frets 3 and 5 on the low E"),
-          L("C1-05", "The riff, slowly, on one string"),
+          L("L0-01", "First sound, tune up, first riff", 21),
+          L("L1-01", "First fretted notes, on the click", 22),
+          L("L1-05", "Slide up the string", 23),
         ],
         song: dev("Seven Nation Army", "The White Stripes", 1),
         city: city("Detroit", "detroit", "Gritty brick garage, stadium-chant thump", "towers", "#140608", "#e0202e"),
@@ -125,11 +124,8 @@ export const PHASES: Phase[] = [
         n: 2,
         title: "Riffs in Time",
         lessons: [
-          L("L1-02", "Down-up: alternate picking", 23),
+          L("L1-02", "Down-up: alternate picking", 22),
           L("L1-03", "Cross strings: your first riff", 24),
-          L("C2-03", "Lock to the click"),
-          L("C2-04", "Quiet the strings you aren't playing"),
-          L("C2-05", "Frets 0 to 5"),
         ],
         song: dev("Come As You Are", "Nirvana", 2),
         city: city("Aberdeen, WA", "aberdeen", "Rain, grey sea, a murky chorus-pedal shimmer", "rain-city", "#070c0e", "#5fa8a0"),
@@ -318,7 +314,7 @@ export interface Progress {
 }
 
 /** Sample learner position, shared with Today and the lesson player (L1-01). */
-export const SAMPLE_PROGRESS: Progress = { chapter: 1, lesson: 2 };
+export const SAMPLE_PROGRESS: Progress = { chapter: 1, lesson: 1 };
 
 export function chapterState(c: Chapter, p: Progress): ChapterState {
   return c.n < p.chapter ? "done" : c.n === p.chapter ? "current" : "ahead";
