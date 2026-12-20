@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/side-quest.schema.json",
+  "id": "clean-up-hum",
+  "type": "clean-up",
+  "title": "Kill the hum: three fixes",
+  "status": "draft",
+  "minutes": 5,
+  "playingMinutes": 3,
+  "pickedWhen": {
+    "trigger": "noise-detected",
+    "afterChapter": 0
+  },
+  "librarySkills": ["FH-003"],
+  "steps": [
+    "Turn the gain down one notch.",
+    "Rest your picking hand lightly on the strings between notes.",
+    "Move a little away from screens and chargers.",
+    "Play the riff again and listen to the gaps."
+  ],
+  "check": {
+    "mode": "listen-notes",
+    "selfCheckAlternative": {
+      "instructions": "Play the riff and listen in the gaps between notes.",
+      "questions": [
+        "Are the gaps quieter than before?",
+        "Did any fix make a clear difference?"
+      ],
+      "passRule": "Yes to the first."
+    }
+  },
+  "plan": "free",
+  "xp": 10,
+  "keepsStreak": true,
+  "advancesMap": false
+}

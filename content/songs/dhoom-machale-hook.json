@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/song.schema.json",
+  "id": "dhoom-machale-hook",
+  "title": "Dhoom Machale (chorus hook, arranged)",
+  "artist": "Pritam",
+  "licence": "unlicensed-dev-only",
+  "verifyNote": "Vocal hook as a one-string melody. Range check needed (aim frets 0-8 with one slide). Fallback hook: Chak De India. Dev builds only.",
+  "route": "hindi",
+  "gain": 1,
+  "fit": "arranged",
+  "status": "draft",
+  "genres": ["bollywood-rock"],
+  "city": "Goa",
+  "vibe": "Coastal highway at night, superbike headlights",
+  "journey": {
+    "chapter": 1,
+    "readyAfterChapter": 0
+  },
+  "prereqs": {
+    "librarySkills": [
+      "FH-001",
+      "FH-003",
+      "FH-005",
+      "RT-002",
+      "PK-002",
+      "MU-001"
+    ]
+  },
+  "tonePreset": {
+    "pickup": "bridge",
+    "gain": 3,
+    "bass": 6,
+    "mid": 5,
+    "treble": 6,
+    "reverb": 2,
+    "note": "A little crunch, same as song mode in the lessons. W4 tunes it per song."
+  },
+  "sections": [
+    {
+      "id": "piece-1",
+      "order": 1,
+      "label": "First line of the hook with the band",
+      "lesson": "L0-01-setup"
+    },
+    {
+      "id": "piece-2",
+      "order": 2,
+      "label": "Second line, with the gaps between phrases",
+      "lesson": "L1-01-first-frets-low-e"
+    },
+    {
+      "id": "piece-3",
+      "order": 3,
+      "label": "The hook's high note as a slide",
+      "lesson": "L1-05-slide-up-the-string"
+    },
+    {
+      "id": "piece-4",
+      "order": 4,
+      "label": "Full hook twice through with the band at Slow",
+      "lesson": "L1-06-ch1-song-day"
+    }
+  ],
+  "arrangementStatus": "needed"
+}
