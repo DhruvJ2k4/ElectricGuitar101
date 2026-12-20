@@ -1,0 +1,166 @@
+{
+  "$schema": "../schema/arrangement.schema.json",
+  "id": "smoke-on-the-water-one-string",
+  "title": "Smoke on the Water (one string)",
+  "artist": "Deep Purple",
+  "route": "western",
+  "licence": "unlicensed-dev-only",
+  "fit": "simplified",
+  "gain": 1,
+  "use": {
+    "kind": "library",
+    "free": true,
+    "readyAfterChapter": 1
+  },
+  "original": {
+    "key": "G minor",
+    "bpm": 112,
+    "tuning": "standard"
+  },
+  "arranged": {
+    "key": "E minor",
+    "transposeSemitones": -3,
+    "stageBpm": 112,
+    "timeSignature": "4/4",
+    "tuning": "standard",
+    "tiers": {
+      "slow": 0.6,
+      "steady": 0.8,
+      "stage": 1
+    }
+  },
+  "confidence": "high",
+  "sourceNote": "The classic one-string version (0 3 5, 0 3 6 5, 0 3 5 3 0) moved to the low E. The full power-chord version is Chapter 3.",
+  "tone": {
+    "pickup": "bridge",
+    "ampGain": 6,
+    "bass": 6,
+    "mid": 7,
+    "treble": 5,
+    "reverb": 2,
+    "why": "Classic-rock crunch. Bridge pickup, mids up."
+  },
+  "parts": [
+    {
+      "id": "riff",
+      "label": "The whole riff on the low E",
+      "bars": 4,
+      "notes": [
+        {
+          "string": 6,
+          "fret": 0,
+          "beat": 0,
+          "duration": 1
+        },
+        {
+          "string": 6,
+          "fret": 3,
+          "beat": 1,
+          "duration": 1
+        },
+        {
+          "string": 6,
+          "fret": 5,
+          "beat": 2,
+          "duration": 1.5
+        },
+        {
+          "string": 6,
+          "fret": 0,
+          "beat": 4,
+          "duration": 1
+        },
+        {
+          "string": 6,
+          "fret": 3,
+          "beat": 5,
+          "duration": 1
+        },
+        {
+          "string": 6,
+          "fret": 6,
+          "beat": 6,
+          "duration": 0.5
+        },
+        {
+          "string": 6,
+          "fret": 5,
+          "beat": 6.5,
+          "duration": 1.5
+        },
+        {
+          "string": 6,
+          "fret": 0,
+          "beat": 8,
+          "duration": 1
+        },
+        {
+          "string": 6,
+          "fret": 3,
+          "beat": 9,
+          "duration": 1
+        },
+        {
+          "string": 6,
+          "fret": 5,
+          "beat": 10,
+          "duration": 1.5
+        },
+        {
+          "string": 6,
+          "fret": 3,
+          "beat": 11.5,
+          "duration": 0.5
+        },
+        {
+          "string": 6,
+          "fret": 0,
+          "beat": 12,
+          "duration": 4
+        }
+      ]
+    }
+  ],
+  "band": {
+    "drums": "Hi-hat alone, then the full beat",
+    "bass": "Eighth-note pulse on E",
+    "guitar2": "Doubles your riff a fourth below: the real power-chord sound",
+    "chords": ["Em", "Em", "Em", "Em"]
+  },
+  "form": [
+    {
+      "section": "count-in",
+      "part": null,
+      "repeats": 1,
+      "bars": 1,
+      "layers": ["click"]
+    },
+    {
+      "section": "intro",
+      "part": "riff",
+      "repeats": 1,
+      "layers": [],
+      "cue": "Alone"
+    },
+    {
+      "section": "riff",
+      "part": "riff",
+      "repeats": 1,
+      "layers": ["drums"],
+      "cue": "Hi-hat"
+    },
+    {
+      "section": "riff",
+      "part": "riff",
+      "repeats": 2,
+      "layers": ["drums", "bass", "guitar2"],
+      "cue": "Full band"
+    }
+  ],
+  "bigMoments": [
+    "The second guitar plays a fourth under you, so it sounds like the record's power chords",
+    "Riff alone, then hi-hat, then the whole band: the record's own build"
+  ],
+  "status": "draft",
+  "earCheck": "pending"
+}
