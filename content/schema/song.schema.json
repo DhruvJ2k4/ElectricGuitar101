@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://electricguitar101.dev/schema/song.schema.json",
+  "title": "ElectricGuitar101 song",
+  "description": "One song in the catalogue: a chapter song option and, at the same time, a Library mini-course. One file per song in content/songs/<id>.json; the id equals the chapter's songOptions[].id. Metadata comes first; the playable arrangement is added by W4 once the song is ear-checked. Cross-file rules (chapter option fields match, prerequisite ids exist, parts fit their bars, each section's lesson exists) are enforced by content/content.test.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "licence",
+    "route",
+    "gain",
+    "fit",
+    "status",
+    "journey",
+    "prereqs",
+    "sections",
+    "arrangementStatus"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "artist": { "type": "string", "maxLength": 80 },
+    "licence": { "$ref": "common.schema.json#/$defs/licence" },
+    "verifyNote": {
+      "description": "What still needs checking. Required while the licence is unlicensed-dev-only.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "route": { "$ref": "common.schema.json#/$defs/route" },
+    "gain": { "$ref": "common.schema.json#/$defs/gain" },
+    "fit": {
+      "description": "fits = played as recorded; simplified = same part, fewer notes or strings; arranged = a melody or bass line moved onto guitar",
+      "enum": ["fits", "simplified", "arranged"]
+    },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "genres": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/slug" }
+    },
+    "city": {
+      "description": "Tour-map city for this song",
+      "type": "string",
+      "maxLength": 40
+    },
+    "vibe": { "type": "string", "maxLength": 80 },
+    "journey": {
+      "description": "Where the song sits on the journey. chapter = offered as a song option in that chapter; readyAfterChapter = shown in the Library as ready once that chapter is cleared.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["readyAfterChapter"],
+      "properties": {
+        "chapter": { "$ref": "common.schema.json#/$defs/chapterNumber" },
+        "readyAfterChapter": {
+          "description": "0 = ready from day one",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        }
+      }
+    },
+    "prereqs": {
+      "description": "Skills the song needs. Owned skills are ticked; missing ones pull in the journey lessons that teach them (journey plan, section 7).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["librarySkills"],
+      "properties": {
+        "librarySkills": { "$ref": "common.schema.json#/$defs/librarySkills" }
+      }
+    },
+    "original": {
+      "description": "The recording, for the ear check. Not shown to learners.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[A-G](#|b)?m?$" },
+        "bpm": { "type": "integer", "minimum": 30, "maximum": 260 },
+        "tuning": { "$ref": "#/$defs/tuning" }
+      }
+    },
+    "tonePreset": { "$ref": "#/$defs/tonePreset" },
+    "sections": {
+      "description": "Mini-course sessions, 1-4, one per song section, in play order. lesson = the journey lesson whose apply section builds it (chapter songs only).",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "order", "label"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/slug" },
+          "order": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "label": { "$ref": "common.schema.json#/$defs/shortText" },
+          "lesson": { "$ref": "common.schema.json#/$defs/lessonId" }
+        }
+      }
+    },
+    "arrangementStatus": {
+      "description": "needed = no tab yet; draft = tab written, not ear-checked; ear-checked = checked against the recording by a person",
+      "enum": ["needed", "draft", "ear-checked"]
+    },
+    "arrangement": { "$ref": "#/$defs/arrangement" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "licence": { "const": "unlicensed-dev-only" } } },
+      "then": { "required": ["verifyNote", "artist"] }
+    },
+    {
+      "if": {
+        "properties": {
+          "arrangementStatus": { "enum": ["draft", "ear-checked"] }
+        }
+      },
+      "then": { "required": ["arrangement"] }
+    },
+    {
+      "if": {
+        "properties": { "arrangementStatus": { "const": "ear-checked" } }
+      },
+      "then": {
+        "properties": {
+          "arrangement": { "required": ["earCheckedBy", "earCheckedOn"] }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "tuning": { "enum": ["standard", "drop-d", "half-step-down"] },
+    "tonePreset": {
+      "description": "The song's tone, unlocked on clearing it. Knobs 0-10.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pickup", "gain", "bass", "mid", "treble"],
+      "properties": {
+        "pickup": {
+          "enum": [
+            "neck",
+            "middle",
+            "bridge",
+            "neck-middle",
+            "middle-bridge",
+            "neck-bridge"
+          ]
+        },
+        "gain": { "$ref": "common.schema.json#/$defs/knob" },
+        "bass": { "$ref": "common.schema.json#/$defs/knob" },
+        "mid": { "$ref": "common.schema.json#/$defs/knob" },
+        "treble": { "$ref": "common.schema.json#/$defs/knob" },
+        "reverb": { "$ref": "common.schema.json#/$defs/knob" },
+        "guitarVolume": { "$ref": "common.schema.json#/$defs/knob" },
+        "guitarTone": { "$ref": "common.schema.json#/$defs/knob" },
+        "note": { "$ref": "common.schema.json#/$defs/shortText" }
+      }
+    },
+    "arrangement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bpm", "timeSignature", "tuning", "tiers", "parts", "form"],
+      "properties": {
+        "bpm": {
+          "description": "Stage tier tempo",
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 260
+        },
+        "timeSignature": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]?/(2|4|8|16)$"
+        },
+        "tuning": { "$ref": "#/$defs/tuning" },
+        "capo": { "type": "integer", "minimum": 0, "maximum": 12 },
+        "tiers": {
+          "description": "Tempo as a share of bpm. Slow ~0.6, Steady ~0.8, Stage 1 (map.md, section 4).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["slow", "steady", "stage"],
+          "properties": {
+            "slow": { "type": "number", "minimum": 0.3, "maximum": 1 },
+            "steady": { "type": "number", "minimum": 0.3, "maximum": 1 },
+            "stage": { "const": 1 }
+          }
+        },
+        "parts": {
+          "description": "Playable chunks of tab. Notes, strokes and chord shapes use the lesson exercise shapes.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/part" }
+        },
+        "form": {
+          "description": "Play order of parts for a full play-through, e.g. intro, riff, riff, ending.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "common.schema.json#/$defs/slug" }
+        },
+        "backing": {
+          "description": "On-device backing track (Tone.js) for song mode.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "drums": { "type": "boolean" },
+            "bass": { "type": "boolean" },
+            "keys": { "type": "boolean" },
+            "countInBars": { "type": "integer", "minimum": 0, "maximum": 2 }
+          }
+        },
+        "key": {
+          "description": "Key as arranged (may differ from the recording so it fits the strings taught)",
+          "type": "string",
+          "pattern": "^[A-G](#|b)?m?$"
+        },
+        "transposeSemitones": {
+          "description": "Arranged key minus the recording's key; the backing moves with it",
+          "type": "integer",
+          "minimum": -11,
+          "maximum": 11
+        },
+        "confidence": {
+          "description": "high = checked against a tab; medium = shape known, details to confirm; placeholder = rhythm and range only, pitches must be set by ear before anyone plays it",
+          "enum": ["high", "medium", "placeholder"]
+        },
+        "sourceNote": { "$ref": "common.schema.json#/$defs/shortText" },
+        "band": {
+          "description": "What our own backing band plays under the learner (W4). Rendered on device, never the recording.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["drums", "bass", "guitar2", "chords"],
+          "properties": {
+            "drums": { "$ref": "common.schema.json#/$defs/shortText" },
+            "bass": { "$ref": "common.schema.json#/$defs/shortText" },
+            "guitar2": { "$ref": "common.schema.json#/$defs/shortText" },
+            "extra": { "$ref": "common.schema.json#/$defs/shortText" },
+            "chords": {
+              "description": "Harmony under one pass of the full part, one entry per bar",
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1, "maxLength": 12 }
+            }
+          }
+        },
+        "run": {
+          "description": "The song-day run with the band, top to bottom (W4). part null = band only. form must equal the run's parts, each repeated.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["section", "part", "repeats", "layers"],
+            "properties": {
+              "section": {
+                "enum": [
+                  "count-in",
+                  "intro",
+                  "riff",
+                  "verse",
+                  "chorus",
+                  "break",
+                  "outro"
+                ]
+              },
+              "part": {
+                "anyOf": [
+                  { "$ref": "common.schema.json#/$defs/slug" },
+                  { "type": "null" }
+                ]
+              },
+              "repeats": { "type": "integer", "minimum": 1, "maximum": 8 },
+              "bars": {
+                "description": "Band-only sections only",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "layers": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "enum": ["click", "drums", "bass", "guitar2", "extra"]
+                }
+              },
+              "cue": { "type": "string", "maxLength": 80 }
+            }
+          }
+        },
+        "bigMoments": {
+          "description": "What makes a two-skill part sound like the record. At most three.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "$ref": "common.schema.json#/$defs/shortText" }
+        },
+        "earCheckedBy": { "type": "string", "minLength": 1 },
+        "earCheckedOn": { "$ref": "common.schema.json#/$defs/date" },
+        "notes": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/shortText" }
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "section", "label", "bars"],
+      "anyOf": [{ "required": ["notes"] }, { "required": ["strokes"] }],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/slug" },
+        "section": {
+          "description": "sections[].id this part belongs to",
+          "$ref": "common.schema.json#/$defs/slug"
+        },
+        "label": { "$ref": "common.schema.json#/$defs/shortText" },
+        "bars": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "lesson.schema.json#/$defs/note" }
+        },
+        "strokes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "lesson.schema.json#/$defs/stroke" }
+        },
+        "chordShapes": {
+          "type": "array",
+          "items": { "$ref": "lesson.schema.json#/$defs/chordShape" }
+        }
+      }
+    }
+  }
+}

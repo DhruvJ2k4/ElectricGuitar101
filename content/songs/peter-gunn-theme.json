@@ -1,0 +1,546 @@
+{
+  "$schema": "../schema/song.schema.json",
+  "id": "peter-gunn-theme",
+  "title": "Peter Gunn theme",
+  "artist": "Henry Mancini",
+  "licence": "unlicensed-dev-only",
+  "verifyNote": "E/A strings, low frets, steady eighths. Ear check in W4. Dev builds only.",
+  "route": "western",
+  "gain": 2,
+  "fit": "fits",
+  "status": "draft",
+  "genres": ["surf-rock"],
+  "city": "Los Angeles",
+  "vibe": "50s spy-noir",
+  "journey": {
+    "chapter": 2,
+    "readyAfterChapter": 1
+  },
+  "prereqs": {
+    "librarySkills": [
+      "FH-001",
+      "FH-003",
+      "PK-004",
+      "PK-005",
+      "RT-004",
+      "RT-006",
+      "MU-001"
+    ]
+  },
+  "original": {
+    "bpm": 120,
+    "key": "E",
+    "tuning": "standard"
+  },
+  "tonePreset": {
+    "pickup": "bridge",
+    "gain": 3,
+    "bass": 6,
+    "mid": 5,
+    "treble": 6,
+    "reverb": 5,
+    "note": "Twangy spy-movie tone. Bridge pickup, low gain, lots of reverb. Effect: tremolo or slapback if you have it."
+  },
+  "sections": [
+    {
+      "id": "piece-1",
+      "order": 1,
+      "label": "The pulsing opening in down-up eighths with the band",
+      "lesson": "L1-02-alternate-picking"
+    },
+    {
+      "id": "piece-2",
+      "order": 2,
+      "label": "The jump across to the A string",
+      "lesson": "L1-03-string-crossing-first-riff"
+    },
+    {
+      "id": "piece-3",
+      "order": 3,
+      "label": "Whole theme loop with the band at Slow",
+      "lesson": "L1-07-ch2-song-day"
+    }
+  ],
+  "arrangementStatus": "draft",
+  "arrangement": {
+    "bpm": 120,
+    "timeSignature": "4/4",
+    "tuning": "standard",
+    "tiers": {
+      "slow": 0.6,
+      "steady": 0.8,
+      "stage": 1
+    },
+    "key": "E",
+    "transposeSemitones": 0,
+    "confidence": "high",
+    "sourceNote": "Low E 0-0-2-0-3-0-5-4 (guitartabsexplorer, Mancini). Piece 2 swaps fret 5 for the open A: same note, first string crossing.",
+    "parts": [
+      {
+        "id": "riff",
+        "section": "piece-1",
+        "label": "The pulsing riff on the low E",
+        "bars": 2,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 1.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 2.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 2.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 3.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 4,
+            "beat": 3.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 5.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 5.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 6.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 6.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 7.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 4,
+            "beat": 7.5,
+            "duration": 0.5
+          }
+        ]
+      },
+      {
+        "id": "open-a",
+        "section": "piece-2",
+        "label": "Same riff, fret 5 played as the open A",
+        "bars": 2,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 1.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 2.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 2.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 3.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 4,
+            "beat": 3.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 5.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 5.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 6.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 6.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 7.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 4,
+            "beat": 7.5,
+            "duration": 0.5
+          }
+        ]
+      },
+      {
+        "id": "full",
+        "section": "piece-3",
+        "label": "Riff, then moved up to A for the turn",
+        "bars": 4,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 1.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 2.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 2.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 3.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 4,
+            "beat": 3.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 5.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 5.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 6.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 6.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 7.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 4,
+            "beat": 7.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 8.0,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 8.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 2,
+            "beat": 9.0,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 9.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 3,
+            "beat": 10.0,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 10.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 5,
+            "beat": 11.0,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 4,
+            "beat": 11.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 12.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 12.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 13.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 13.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 14.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 14.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 15.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 4,
+            "beat": 15.5,
+            "duration": 0.5
+          }
+        ]
+      }
+    ],
+    "form": ["riff", "riff", "full", "full", "open-a"],
+    "run": [
+      {
+        "section": "count-in",
+        "part": null,
+        "repeats": 1,
+        "bars": 1,
+        "layers": ["click", "drums"]
+      },
+      {
+        "section": "intro",
+        "part": "riff",
+        "repeats": 2,
+        "layers": ["bass"],
+        "cue": "Lurk"
+      },
+      {
+        "section": "verse",
+        "part": "full",
+        "repeats": 2,
+        "layers": ["drums", "bass", "extra"],
+        "cue": "Horns stab"
+      },
+      {
+        "section": "break",
+        "part": null,
+        "repeats": 1,
+        "bars": 2,
+        "layers": ["extra"],
+        "cue": "Horn blast"
+      },
+      {
+        "section": "outro",
+        "part": "open-a",
+        "repeats": 1,
+        "layers": ["drums", "bass", "extra"],
+        "cue": "End on the horn hit"
+      }
+    ],
+    "band": {
+      "drums": "Brushed swing-straight beat, rimshot on 4",
+      "bass": "Doubles the riff",
+      "guitar2": "Silent",
+      "extra": "Brass stabs on the 'and' of 4, big horn hit at the end",
+      "chords": ["E", "E", "A", "E"]
+    },
+    "bigMoments": [
+      "Horn stabs answer your riff",
+      "Two-bar horn blast, then you sneak back in",
+      "Final horn hit with your last open E"
+    ],
+    "backing": {
+      "drums": true,
+      "bass": true,
+      "keys": true,
+      "countInBars": 1
+    }
+  }
+}

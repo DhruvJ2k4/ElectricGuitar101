@@ -41,12 +41,12 @@ own rig, and specific listening feedback.
 
 ## MVP scope: the first 30 days, done extremely well
 Shape: **phases → chapters → lessons** (`docs/plans/2026-12-19-journey-and-rewards.md`). The MVP is
-**Phases 1–2 (Bedroom, Garage) = Chapters 1–5, days 1–33**, one famous song per chapter.
+**Phases 1–2 (Bedroom, Garage) = Chapters 1–5, days 1–28**, one famous song per chapter.
 1. Onboarding: pick your guitar and amp visually, set up listening, pick your level (beginner /
    intermediate / advanced) and do a **60-second play-along placement check**. Lesson 1 comes next;
    **sign in with Google or Apple after lesson 1** (no email form). Add to Home Screen is taught for reminders.
 2. The tuner (mic or interface), always one tap away.
-3. **Chapters 1–5**: 5 lessons + a song day each, 15–25 min a lesson with at least 70% playing.
+3. **Chapters 1–5**: a song day each; Ch 1 has 3 lessons, Ch 2 has 2 (short on purpose, paywall after Ch 2), Ch 3–5 have 5; 15–25 min a lesson with at least 70% playing.
    Lesson 1 is hands only; light theory starts in lesson 2.
 4. **Five chapter songs**, each with a Western or Hindi pick where both are verified (learner
    chooses), an original or public-domain fallback, the Gain difficulty dial (1–10) and Slow / Steady /
@@ -65,10 +65,11 @@ Shape: **phases → chapters → lessons** (`docs/plans/2026-12-19-journey-and-r
 13. Accounts and progress sync (Supabase); works offline once installed (PWA).
 
 ## Non-goals (MVP)
-Acoustic track · Chapters 6–13 (days 34–90) beyond a preview (the map shows them; test-outs still open them once content exists) · social
-features, leaderboards · teacher feedback · native apps · languages other than English · payments
-and paywall · recognition of every chord shape (other chords use self-checks) · real-song
-licensing (real songs are dev-only until Dhruv decides).
+Acoustic track · Chapters 6–13 (days 29–85) beyond a preview (the map shows them; test-outs still open them once content exists) · social
+features, leaderboards · teacher feedback · native apps · languages other than English · taking real
+payments (the MVP shows the paywall from `docs/business/pricing-study.md` but doesn't charge) · recognition of every chord shape (other chords use self-checks) · real-song
+licensing (Dhruv, 2026-12-20: lessons are built on the picked real songs and used in the private beta;
+licensing is settled by Dhruv before public launch).
 
 ## Anti-goals (a failure even if it "works")
 Fake progress (XP for opening the app), invented testimonials or stats, hype ("learn in 7 days"),

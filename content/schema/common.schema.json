@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://electricguitar101.dev/schema/common.schema.json",
+  "title": "ElectricGuitar101 shared definitions",
+  "description": "Ids and small shapes shared by the song, skill library, side quest, test-out and access schemas. Lesson and chapter schemas predate this file and keep their own copies; the patterns here match them.",
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "lessonId": {
+      "type": "string",
+      "pattern": "^L[0-5]-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "chapterNumber": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "phase": { "enum": ["bedroom", "garage", "club", "stage", "arena"] },
+    "librarySkillId": {
+      "description": "Skill library id, DOMAIN-NNN (docs/library/README.md). Never reused.",
+      "type": "string",
+      "pattern": "^(GR|TN|BD|FH|PK|RT|CH|LX|FB|TH|EA|RD|ST|PC|MU)-[0-9]{3}$"
+    },
+    "librarySkills": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/librarySkillId" }
+    },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "status": { "enum": ["draft", "reviewed"] },
+    "licence": { "enum": ["original", "public-domain", "unlicensed-dev-only"] },
+    "route": { "enum": ["western", "hindi"] },
+    "gain": {
+      "description": "Gain dial difficulty 1-10 (journey plan, section 5)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "songTier": { "enum": ["slow", "steady", "stage"] },
+    "plan": { "enum": ["free", "basic", "premium"] },
+    "shortText": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "knob": {
+      "description": "Amp or guitar knob, 0-10 like the dial",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "selfCheck": {
+      "description": "No-mic path. Every listening check has one (CLAUDE.md audio rules).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instructions", "questions", "passRule"],
+      "properties": {
+        "instructions": { "$ref": "#/$defs/shortText" },
+        "questions": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/shortText" }
+        },
+        "passRule": { "$ref": "#/$defs/shortText" }
+      }
+    }
+  }
+}

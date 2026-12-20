@@ -19,7 +19,7 @@ hard-code lesson content.
 | 3 | `new-skill` (exactly one) | 8–10 min | 6–10 | Yes, apart from a 30-second demo at most |
 | 4 | `apply` (riff or song) | 5–8 min | 3–8 | Yes |
 | 5 | `check` (exactly one) | 1–3 min | 1–3 | Yes |
-| 6 | `log` (exactly one) | under 1 min | 0.5–1 | No |
+| 6 | `log` (exactly one), shown as **Quick note** | 30 s | 0.5–1 | No |
 
 Rules:
 - `durationMinutes` is between 15 and 25 and equals the sum of the section minutes.
@@ -42,7 +42,11 @@ Rules:
   Name the finger and where it goes.
 - **apply:** the skill inside an original riff, a public-domain melody or a song from `songs[]`.
 - **check:** what the app listens for. The criteria live in the top-level `check` object.
-- **log:** `logPrompt` gives a one-line practice log, e.g. "Today: ___. Hardest bit: ___."
+- **log (Quick note):** `logPrompt` is one short question and `noteChips` gives 2–4 one-tap answers. The
+  learner taps, says it out loud, or skips. No typing while holding a guitar.
+- **apply:** `songPiece` (`order`, `label`) says which piece of the learner's picked chapter song this
+  section builds. Each song option's version of the piece lives in `content/chapters/`.
+- **Slides:** a slid-to note has `technique: "slide-up"` or `"slide-down"` and no `pick`.
 
 ## Exercise data (tab as data)
 `exercise.notes[]`: `{ string: 1–6 (1 = high E), fret: 0–24, beat, duration, pick?, finger?,

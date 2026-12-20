@@ -1,0 +1,474 @@
+{
+  "$schema": "../schema/song.schema.json",
+  "id": "come-as-you-are",
+  "title": "Come As You Are",
+  "artist": "Nirvana",
+  "licence": "unlicensed-dev-only",
+  "verifyNote": "Single-note riff on low E and A. Recording is tuned down; we play standard tuning with a matching backing. Ear check in W4. Dev builds only.",
+  "route": "western",
+  "gain": 2,
+  "fit": "fits",
+  "status": "draft",
+  "genres": ["grunge"],
+  "city": "Seattle",
+  "vibe": "Murky aqua rain, wet asphalt, a watery chorus shimmer",
+  "journey": {
+    "chapter": 2,
+    "readyAfterChapter": 1
+  },
+  "prereqs": {
+    "librarySkills": [
+      "FH-001",
+      "FH-003",
+      "PK-004",
+      "PK-005",
+      "RT-004",
+      "RT-006",
+      "MU-001"
+    ]
+  },
+  "original": {
+    "bpm": 120
+  },
+  "tonePreset": {
+    "pickup": "neck",
+    "gain": 3,
+    "bass": 6,
+    "mid": 5,
+    "treble": 5,
+    "reverb": 4,
+    "note": "Watery and murky. Neck pickup, light grit, chorus on if you have it. Effect: chorus if the amp has it."
+  },
+  "sections": [
+    {
+      "id": "piece-1",
+      "order": 1,
+      "label": "Riff opening in down-up eighths with the band",
+      "lesson": "L1-02-alternate-picking"
+    },
+    {
+      "id": "piece-2",
+      "order": 2,
+      "label": "The turn onto the A string",
+      "lesson": "L1-03-string-crossing-first-riff"
+    },
+    {
+      "id": "piece-3",
+      "order": 3,
+      "label": "Whole riff loop with the band at Slow",
+      "lesson": "L1-07-ch2-song-day"
+    }
+  ],
+  "arrangementStatus": "draft",
+  "arrangement": {
+    "bpm": 120,
+    "timeSignature": "4/4",
+    "tuning": "standard",
+    "tiers": {
+      "slow": 0.6,
+      "steady": 0.8,
+      "stage": 1
+    },
+    "key": "Em",
+    "confidence": "medium",
+    "sourceNote": "Riff shape (0 0 1 2, A0, 2, A0, 2...) is the standard tab; the second bar is from memory. Played in standard tuning with the backing moved to match.",
+    "parts": [
+      {
+        "id": "low-e",
+        "section": "piece-1",
+        "label": "Riff opening on the low E, A-string notes rest",
+        "bars": 2,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 1.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 2.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 3.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 4.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 5.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 6.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 7.0,
+            "duration": 0.5
+          }
+        ]
+      },
+      {
+        "id": "turn",
+        "section": "piece-2",
+        "label": "The turn onto the A string",
+        "bars": 2,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 1.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 2.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 2.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 3.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 3.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 4.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 5.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 6.0,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 2,
+            "beat": 6.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 7.0,
+            "duration": 0.5
+          }
+        ]
+      },
+      {
+        "id": "full",
+        "section": "piece-3",
+        "label": "Whole riff, twice",
+        "bars": 4,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 1.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 2.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 2.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 3.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 3.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 4.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 5.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 6.0,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 2,
+            "beat": 6.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 7.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 8.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 8.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 9.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 9.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 10.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 10.5,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 0,
+            "beat": 11.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 11.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 2,
+            "beat": 12.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 12.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 13.0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 14.0,
+            "duration": 0.5
+          },
+          {
+            "string": 5,
+            "fret": 2,
+            "beat": 14.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 15.0,
+            "duration": 0.5
+          }
+        ]
+      }
+    ],
+    "form": ["turn", "turn", "full", "full", "full", "turn"],
+    "run": [
+      {
+        "section": "count-in",
+        "part": null,
+        "repeats": 1,
+        "bars": 1,
+        "layers": ["click", "drums"]
+      },
+      {
+        "section": "intro",
+        "part": "turn",
+        "repeats": 2,
+        "layers": [],
+        "cue": "Alone, like the record"
+      },
+      {
+        "section": "verse",
+        "part": "full",
+        "repeats": 2,
+        "layers": ["drums", "bass"],
+        "cue": "Drums and bass in"
+      },
+      {
+        "section": "chorus",
+        "part": "full",
+        "repeats": 1,
+        "layers": ["drums", "bass", "guitar2"],
+        "cue": "Big swells around you"
+      },
+      {
+        "section": "outro",
+        "part": "turn",
+        "repeats": 1,
+        "layers": ["bass"]
+      }
+    ],
+    "band": {
+      "drums": "Laid-back rock beat, big open hi-hat",
+      "bass": "Doubles the riff an octave down",
+      "guitar2": "Fills the A-string notes while you learn them, then E5 and G5 swells",
+      "chords": ["Em", "Em", "Em", "Em"]
+    },
+    "bigMoments": [
+      "Solo intro: your riff alone, exactly how the record starts",
+      "Drums crash in on bar 5",
+      "Chorus guitar swells turn one line into a wall"
+    ],
+    "backing": {
+      "drums": true,
+      "bass": true,
+      "keys": false,
+      "countInBars": 1
+    }
+  }
+}

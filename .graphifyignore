@@ -1,0 +1,6 @@
+# Keep the graph on our own code and docs; skills are third-party
+.claude/skills/
+public/
+node_modules/
+*.lock
+package-lock.json

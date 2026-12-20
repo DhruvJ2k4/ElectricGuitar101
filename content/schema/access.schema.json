@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://electricguitar101.dev/schema/access.schema.json",
+  "title": "ElectricGuitar101 plans, free content and paywall moments",
+  "description": "The one place that says what is free, what each plan gets, and where the paywall shows (docs/business/pricing-study.md, sections 3-5). Lessons, chapters and songs carry no paywall flags of their own. Prices are not content: they live in the payment tool. content/content.test.ts checks every id here exists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "free", "plans", "paywallMoments"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "free": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chapters",
+        "librarySongs",
+        "librarySongCount",
+        "coachFeedbackInFreeChapters"
+      ],
+      "properties": {
+        "chapters": {
+          "description": "Journey chapters free forever (Onboarding + Bedroom).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/chapterNumber" }
+        },
+        "librarySongs": {
+          "description": "Library songs free to try any time. Empty until W4 picks them; never more than librarySongCount.",
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 3,
+          "items": { "$ref": "common.schema.json#/$defs/slug" }
+        },
+        "librarySongCount": { "const": 3 },
+        "coachFeedbackInFreeChapters": {
+          "description": "Free learners get full Premium feedback in the free chapters.",
+          "const": true
+        }
+      }
+    },
+    "plans": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["free", "basic", "premium"],
+      "properties": {
+        "free": { "$ref": "#/$defs/entitlements" },
+        "basic": { "$ref": "#/$defs/entitlements" },
+        "premium": { "$ref": "#/$defs/entitlements" }
+      }
+    },
+    "paywallMoments": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/paywallMoment" }
+    }
+  },
+  "$defs": {
+    "entitlements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "journey",
+        "librarySongs",
+        "songTiers",
+        "feedback",
+        "takes",
+        "rig",
+        "sideQuests",
+        "stats",
+        "themes",
+        "tools"
+      ],
+      "properties": {
+        "journey": { "enum": ["free-chapters", "all"] },
+        "librarySongs": { "enum": ["free-songs", "all"] },
+        "songTiers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/songTier" }
+        },
+        "feedback": {
+          "description": "Outside the free chapters",
+          "enum": ["core", "coach"]
+        },
+        "takes": { "enum": ["none", "best-take", "take-history"] },
+        "rig": { "enum": ["setup-guide", "tone-presets", "tone-match"] },
+        "sideQuests": {
+          "enum": ["daily", "daily-shuffle", "daily-shuffle-tier-push"]
+        },
+        "stats": { "enum": ["this-week", "week-and-streaks", "full-history"] },
+        "themes": { "enum": ["default", "genres-played", "all"] },
+        "tools": {
+          "description": "Tuner, metronome, no-mic self-check: free forever.",
+          "const": "all"
+        }
+      }
+    },
+    "paywallMoment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "audience", "after", "closable"],
+      "properties": {
+        "id": {
+          "enum": [
+            "first-offer-taster",
+            "first-offer-lesson",
+            "placed-offer",
+            "hard-paywall"
+          ]
+        },
+        "audience": {
+          "enum": [
+            "link-visitors",
+            "everyone",
+            "placed-learners",
+            "free-learners"
+          ]
+        },
+        "after": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "maxProperties": 1,
+          "properties": {
+            "lesson": { "$ref": "common.schema.json#/$defs/lessonId" },
+            "taster": { "const": true },
+            "placementSong": { "const": true }
+          }
+        },
+        "closable": { "type": "boolean" },
+        "closeLabel": { "type": "string", "maxLength": 40 }
+      },
+      "if": { "properties": { "id": { "const": "hard-paywall" } } },
+      "then": { "properties": { "closable": { "const": false } } }
+    }
+  }
+}

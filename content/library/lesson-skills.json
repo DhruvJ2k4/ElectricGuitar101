@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/lesson-skills.schema.json",
+  "map": {
+    "tune-standard": ["GR-006", "GR-007"],
+    "rig-setup-clean": ["GR-002", "GR-004", "GR-005", "TN-002"],
+    "hold-guitar": ["BD-001", "BD-002", "BD-003"],
+    "hold-pick": ["PK-001"],
+    "fret-low-e-one-finger-per-fret": ["FH-001", "FH-002", "FH-003"],
+    "play-with-click": ["RT-002"],
+    "slide-one-finger-low-e": ["FH-005"],
+    "alternate-picking-eighths": ["PK-004", "RT-004"],
+    "string-crossing-e-a": ["PK-005"],
+    "play-through-no-stops": ["PC-013", "MU-001"],
+    "count-in-and-start-together": ["RT-006"]
+  }
+}

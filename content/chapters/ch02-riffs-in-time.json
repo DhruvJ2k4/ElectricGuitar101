@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "ch02-riffs-in-time",
+  "number": 2,
+  "phase": "bedroom",
+  "title": "Riffs in Time",
+  "gain": 2,
+  "status": "draft",
+  "lessons": ["L1-02-alternate-picking", "L1-03-string-crossing-first-riff", "L1-07-ch2-song-day"],
+  "songDay": "L1-07-ch2-song-day",
+  "songPickAt": "L1-02-alternate-picking",
+  "tiers": { "slow": 0.6, "steady": 0.8, "stage": 1 },
+  "songOptions": [
+    {
+      "id": "come-as-you-are",
+      "title": "Come As You Are",
+      "artist": "Nirvana",
+      "licence": "unlicensed-dev-only",
+      "route": "western",
+      "gain": 2,
+      "fit": "fits",
+      "city": "Seattle",
+      "vibe": "Murky aqua rain, wet asphalt, a watery chorus shimmer",
+      "verifyNote": "Single-note riff on low E and A. Recording is tuned down; we play standard tuning with a matching backing. Ear check in W4. Dev builds only.",
+      "pieces": [
+        { "order": 1, "lesson": "L1-02-alternate-picking", "label": "Riff opening in down-up eighths with the band" },
+        { "order": 2, "lesson": "L1-03-string-crossing-first-riff", "label": "The turn onto the A string" },
+        { "order": 3, "lesson": "L1-07-ch2-song-day", "label": "Whole riff loop with the band at Slow" }
+      ]
+    },
+    {
+      "id": "pehla-nasha-melody",
+      "title": "Pehla Nasha (melody, arranged)",
+      "artist": "Jatin-Lalit",
+      "licence": "unlicensed-dev-only",
+      "route": "hindi",
+      "gain": 2,
+      "fit": "arranged",
+      "city": "Mumbai",
+      "vibe": "First-love monsoon evening, sea-face lights",
+      "verifyNote": "Melody arranged on E and A strings, frets 0-5. Range check needed. Dev builds only.",
+      "pieces": [
+        {
+          "order": 1,
+          "lesson": "L1-02-alternate-picking",
+          "label": "First phrase of the melody, down-up, with the band"
+        },
+        { "order": 2, "lesson": "L1-03-string-crossing-first-riff", "label": "The phrase that moves to the A string" },
+        { "order": 3, "lesson": "L1-07-ch2-song-day", "label": "Full melody line with the band at Slow" }
+      ]
+    },
+    {
+      "id": "peter-gunn-theme",
+      "title": "Peter Gunn theme",
+      "artist": "Henry Mancini",
+      "licence": "unlicensed-dev-only",
+      "route": "western",
+      "gain": 2,
+      "fit": "fits",
+      "city": "Los Angeles",
+      "vibe": "50s spy-noir",
+      "verifyNote": "E/A strings, low frets, steady eighths. Ear check in W4. Dev builds only.",
+      "pieces": [
+        {
+          "order": 1,
+          "lesson": "L1-02-alternate-picking",
+          "label": "The pulsing opening in down-up eighths with the band"
+        },
+        { "order": 2, "lesson": "L1-03-string-crossing-first-riff", "label": "The jump across to the A string" },
+        { "order": 3, "lesson": "L1-07-ch2-song-day", "label": "Whole theme loop with the band at Slow" }
+      ]
+    }
+  ],
+  "fallback": { "title": "Monsoon Riff", "licence": "original", "exerciseRef": "monsoon-riff", "lesson": "L1-07-ch2-song-day" }
+}
