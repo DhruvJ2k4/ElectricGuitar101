@@ -8,24 +8,24 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 
 | Work | Where it is | What you need to do | Branch |
 |---|---|---|---|
-| **Audio spike** (gate 4) | Lab is live and passed every test on synthetic guitar sounds | **Play into `/lab` for about 15 min and paste the report** | in `feat/merge-wave-1` |
-| **Content schemas** (W2) | Drafted: 7 new schemas, 388 skills as data, 6 Bedroom song files, side quests, test-outs, free/paywall access; 240 tests pass | Merge PR #5 after PR #4 | `feat/content-schemas` |
-| **Song arrangements** (W4) | Bedroom drafted: 6 Ch 1–2 songs + 3 free one-string Library riffs, band backing, tone presets, tests | Ear check before your Ch 1–2 test; hum a voice memo for Dhoom Machale and Pehla Nasha (pitch placeholders); confirm the Saadda Haq rhythm. Merge PR #6 after #5 | `feat/song-arrangements` |
-| **Lesson player and tuner design** (W12) | Drafted: scrolling stage tab, per-note listening marks, headstock tuner, song mode with a synth band | Review on the preview (`/design/lesson?ready=0`) and answer batch W12-1 (6 questions, ★ picks already built). Merge PR #7 after #4 | `feat/lesson-player-tuner` |
+| **Audio spike** (gate 4) | Tested on real guitar recordings (GuitarSet, CC BY 4.0): right note 96.2% on the pickup, 93.0% on the mic, on par with pitchy and pYIN. New "Beginner check" lab tab | **Run the Beginner check (about 3 min) against your own tuner and paste the report.** Distorted guitar is untested (only dataset is non-commercial): your call | `feat/tuner-real-guitar` (PR #8) |
+| **Content schemas** (W2) | Done: 7 schemas, 388 skills as data, side quests, test-outs, free/paywall access | – | merged (PR #5) |
+| **Song arrangements** (W4) | Bedroom done: 6 Ch 1–2 songs + 3 free one-string riffs, band backing, tone presets | Ear check before your Ch 1–2 test; hum a voice memo for Dhoom Machale and Pehla Nasha; confirm the Saadda Haq rhythm | merged (PR #6) |
+| **Lesson player and tuner design** (W12) | Drafted: scrolling stage tab, per-note listening marks, headstock tuner, song mode with a synth band | Review on the preview and answer batch W12-1 (6 questions) | `feat/lesson-player-tuner` (PR #7) |
 | **Lesson player** (W5) | Starting in its own thread | Nothing yet | – |
-| **Design prototype** | Round 3: photo guitars with hotspots, 60 BPM onboarding, lesson ready screen | Review on the preview | in `feat/merge-wave-1` |
+| **Design prototype** | Round 3: photo guitars with hotspots, 60 BPM onboarding, lesson ready screen | Review on the preview | merged (PR #4) |
 | **Art** | Daily run, about 10 images a day. **Placeholder** until your photos arrive | Share photos at the audits | `feat/art-pack` |
-| **Skill library** | Draft v1: 388 skills, 15 domains | Answer its 6 questions | in `feat/merge-wave-1` |
-| **Chapter 1–2 lessons** | Done | Read through | in `feat/merge-wave-1` |
-| **Pricing study** | Done | – | in `feat/merge-wave-1` |
+| **Skill library** | Draft v1: 388 skills, 15 domains | Answer its 6 questions | merged (PR #4) |
+| **Chapter 1–2 lessons** | Done | Read through | merged (PR #4) |
+| **Pricing study** | Done | – | merged (PR #4) |
 | **Competitor check** (W10) | Done, on `main` | Optional: screenshots of the Yousician and Fender Play first screen, paywall and Indian store price | merged |
-| **Beta recruit + Instagram plan** (W9) | Drafted | Read it | in `feat/merge-wave-1` |
+| **Beta recruit + Instagram plan** (W9) | Drafted | Read it | merged (PR #4) |
 
 ## 2. What needs you (short list)
 
-1. **Merge PR #4, then #5, then #6, then #7** in that order (see section 6).
+1. **Merge PR #7 and PR #8** (either order; see section 6).
 2. Approve gate 2: read `docs/plans/2026-12-20-gate-2-summary.md` and say "approved".
-3. Play into the audio lab and paste the report (unblocks gate 4).
+3. Run the lab's Beginner check (about 3 min) and paste the report (unblocks gate 4).
 4. Answer the skill library's 6 questions.
 5. Ear-check the Bedroom songs and send a hummed voice memo for Dhoom Machale and Pehla Nasha.
 6. Review the lesson player and tuner design and answer batch W12-1.
@@ -62,7 +62,7 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 | 1 | Brainstorm | Passed |
 | 2 | Brief + curriculum + game design | All answers in; one-page summary in `docs/plans/2026-12-20-gate-2-summary.md`, needs Dhruv's "approved" |
 | 3 | UX + brand | Design round 3 is live. The name is parked, and final art waits on Dhruv's photos |
-| 4 | Audio spike | Lab done; waiting on Dhruv's rig test |
+| 4 | Audio spike | Real-recording accuracy 93–96%; waiting on Dhruv's Beginner check report |
 | – | Plan approval | After gates 2–4. Production code starts then |
 
 ## 5. Backlog (not started)
@@ -85,21 +85,16 @@ S = under a day · M = 1–3 days · L = a week or more.
 
 ## 6. Branches waiting to merge into `main`
 
-**One PR does it: `feat/merge-wave-1`.** It merges every pushed branch into `main` in a safe order.
-Types, 151 tests and lint all pass on the merged tree.
+Merged on 2026-12-20: PR #4 (wave 1: design, lessons, audio lab, pricing, skill library, beta plan),
+PR #5 (content schemas), PR #6 (song arrangements).
 
-| Order | Branch | Adds | Conflict |
-|---|---|---|---|
-| 1 | `feat/design-v2` (includes `feat/art-pack` up to b675003) | Design round 3, art drops 1–2 | – |
-| 2 | `feat/curriculum-journey-align` | Ch 6 single choice, fewer beta options | – |
-| 3 | `feat/chapter-1-lessons` | Ch 1–2 lessons, chapter files, content test | `app/design/_data/journey.ts` header comment (both kept); roadmap (kept main's) |
-| 4 | `feat/audio-spike` | Listening lab + results | roadmap only (kept main's) |
-| 5 | `feat/pricing-study` | Pricing study v3 | roadmap only (kept main's) |
-| 6 | `feat/skill-library` | Skill library v1 | roadmap only (kept main's) |
-| 7 | `feat/beta-recruiting` | W9 beta + Instagram plan | roadmap only (kept main's) |
-| + | this branch | Gate 2 summary, brief aligned to decisions, graphify setup in CLAUDE.md, Fable row in model routing | – |
+| PR | Branch | Adds |
+|---|---|---|
+| #7 | `feat/lesson-player-tuner` | Lesson player + tuner hi-fi design |
+| #8 | `feat/tuner-real-guitar` | Tuner tested on real recordings, Beginner check lab tab |
+| next | `feat/roadmap-w1-real` | This roadmap update |
 
-Then **PR #5** (`feat/content-schemas`, built on this branch) merges cleanly on top, then **PR #6** (`feat/song-arrangements`) and **PR #7** (`feat/lesson-player-tuner`, design). After that, threads branch fresh from `main`. `feat/art-pack` keeps getting daily art, so it comes in as its own small PR later.
+`feat/art-pack` keeps getting daily art and comes in as its own small PR later.
 
 ## 7. Push log
 
@@ -119,3 +114,4 @@ Then **PR #5** (`feat/content-schemas`, built on this branch) merges cleanly on 
 | 2026-12-20 | `feat/content-schemas` | W2: d402ff5 schemas + data + tests, 4b24d3e merged wave-1, 32593a1 plan (PR #5) |
 | 2026-12-20 | `feat/song-arrangements` | W4: 46abdfd, b797ac6 (merged content-schemas), 7c4f4a0 (PR #6) |
 | 2026-12-20 | `feat/lesson-player-tuner` | W12: a5ad5e8 (merged main), ce57446 (PR #7) |
+| 2026-12-20 | `feat/roadmap-w1-real` | W1 real-recording results, merged PRs #4–#6, new merge list |
