@@ -1,0 +1,421 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "FB",
+  "name": "Fretboard and scales",
+  "doc": "09-fretboard-and-scales",
+  "intro": "Knowing where you are on the neck. Taught as maps and sounds, not as boxes to memorise for\ntheir own sake.",
+  "skills": [
+    {
+      "id": "FB-001",
+      "skill": "Open string names and the \"Eddie Ate Dynamite, Good Bye Eddie\" style mnemonic",
+      "tier": "T0",
+      "needs": [
+        "GR-007"
+      ],
+      "doneWhen": "Names all 6 in under 5 s",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "FB-002",
+      "skill": "Natural notes on the low E string (frets 0–12)",
+      "tier": "T1",
+      "needs": [
+        "FB-001"
+      ],
+      "doneWhen": "Finds 10 random notes in under 60 s",
+      "check": "both",
+      "inJourney": true
+    },
+    {
+      "id": "FB-003",
+      "skill": "Natural notes on the A string",
+      "tier": "T1",
+      "needs": [
+        "FB-002"
+      ],
+      "doneWhen": "Same pass line",
+      "check": "both",
+      "inJourney": true
+    },
+    {
+      "id": "FB-004",
+      "skill": "Sharps and flats; no sharp between B–C and E–F",
+      "tier": "T1",
+      "needs": [
+        "FB-002"
+      ],
+      "doneWhen": "Names notes with sharps/flats on E and A",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "FB-005",
+      "skill": "Octave shapes to find notes on D and G strings",
+      "tier": "T2",
+      "needs": [
+        "FB-003"
+      ],
+      "doneWhen": "Finds any note on strings 4 and 3 via octaves",
+      "check": "both",
+      "inJourney": false
+    },
+    {
+      "id": "FB-006",
+      "skill": "All notes on all strings to fret 12",
+      "tier": "T2",
+      "needs": [
+        "FB-005"
+      ],
+      "doneWhen": "20 random notes in 60 s",
+      "check": "both",
+      "inJourney": false
+    },
+    {
+      "id": "FB-007",
+      "skill": "Fret 12 is the octave; the neck repeats above it",
+      "tier": "T1",
+      "needs": [
+        "FB-002"
+      ],
+      "doneWhen": "Plays the same riff at frets 0–5 and 12–17",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FB-008",
+      "skill": "Same note in several places (unison positions)",
+      "tier": "T2",
+      "needs": [
+        "FB-006"
+      ],
+      "doneWhen": "Plays one E in 5 places",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-009",
+      "skill": "Inlay map: 3, 5, 7, 9, 12 (double), 15…",
+      "tier": "T1",
+      "needs": [
+        "FB-002"
+      ],
+      "doneWhen": "Names which fret each dot is",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "FB-010",
+      "skill": "Minor pentatonic box 1 (root on 6th string)",
+      "tier": "T1",
+      "needs": [
+        "FH-002"
+      ],
+      "doneWhen": "Up and down clean at 70 BPM eighths",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FB-011",
+      "skill": "Major pentatonic (same shape, different root)",
+      "tier": "T2",
+      "needs": [
+        "FB-010"
+      ],
+      "doneWhen": "Uses box 1 as major pentatonic from the right root",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-012",
+      "skill": "Minor pentatonic boxes 2–5, linked across the neck",
+      "tier": "T2",
+      "needs": [
+        "FB-010"
+      ],
+      "doneWhen": "Plays all 5 boxes in A",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-013",
+      "skill": "Blues scale (pentatonic + b5)",
+      "tier": "T2",
+      "needs": [
+        "FB-010"
+      ],
+      "doneWhen": "Up and down in box 1",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-014",
+      "skill": "Three-note-per-string vs position patterns",
+      "tier": "T3",
+      "needs": [
+        "FB-012"
+      ],
+      "doneWhen": "Plays a major scale both ways",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-015",
+      "skill": "Major scale: one-octave and two-octave shapes",
+      "tier": "T2",
+      "needs": [
+        "FB-010",
+        "TH-004"
+      ],
+      "doneWhen": "Plays G major two octaves at 70 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-016",
+      "skill": "Natural minor scale (Aeolian)",
+      "tier": "T2",
+      "needs": [
+        "FB-015"
+      ],
+      "doneWhen": "Plays A natural minor 2 octaves",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-017",
+      "skill": "CAGED system: 5 chord shapes connected up the neck",
+      "tier": "T2",
+      "needs": [
+        "CH-016",
+        "CH-017"
+      ],
+      "doneWhen": "Plays C in all 5 CAGED shapes",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-018",
+      "skill": "Pentatonic boxes mapped to CAGED shapes",
+      "tier": "T3",
+      "needs": [
+        "FB-012",
+        "FB-017"
+      ],
+      "doneWhen": "Names which chord shape each box sits around",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "FB-019",
+      "skill": "Arpeggios: major, minor triad arpeggios in CAGED shapes",
+      "tier": "T3",
+      "needs": [
+        "FB-017"
+      ],
+      "doneWhen": "Plays C and Am arpeggios in 3 shapes",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-020",
+      "skill": "Seventh arpeggios (maj7, m7, 7, m7b5)",
+      "tier": "T3",
+      "needs": [
+        "FB-019",
+        "TH-007"
+      ],
+      "doneWhen": "Plays each in one position",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-021",
+      "skill": "Modes in practice: Dorian, Mixolydian, Lydian, Phrygian as colours over a chord",
+      "tier": "T3",
+      "needs": [
+        "FB-015",
+        "TH-014"
+      ],
+      "doneWhen": "Plays the colour note of each mode over a drone",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-022",
+      "skill": "Harmonic minor and its \"exotic\" sound; Phrygian dominant",
+      "tier": "T3",
+      "needs": [
+        "FB-016"
+      ],
+      "doneWhen": "Plays a harmonic minor phrase over a V7–i",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-023",
+      "skill": "Mixing major and minor pentatonic in blues",
+      "tier": "T3",
+      "needs": [
+        "FB-011",
+        "FB-013"
+      ],
+      "doneWhen": "Solo switches flavours on the IV chord",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "FB-024",
+      "skill": "Horizontal playing: scales along one or two strings",
+      "tier": "T2",
+      "needs": [
+        "FB-010"
+      ],
+      "doneWhen": "Plays a melody on one string",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-025",
+      "skill": "Chromatic passing notes and approach notes",
+      "tier": "T3",
+      "needs": [
+        "FB-012",
+        "LX-016"
+      ],
+      "doneWhen": "Approaches chord tones from a half step below",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-026",
+      "skill": "Intervals as shapes on the neck",
+      "tier": "T2",
+      "needs": [
+        "TH-002"
+      ],
+      "doneWhen": "Plays any interval from a given root",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-027",
+      "skill": "Indian scales on the neck: Bhairav-like, Yaman-like (Lydian), Kafi-like (Dorian), Bhairavi-like (Phrygian)",
+      "tier": "T3",
+      "needs": [
+        "FB-021"
+      ],
+      "doneWhen": "Plays each scale and a short phrase in it",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-028",
+      "skill": "Diminished and whole-tone scales (taste)",
+      "tier": "T4",
+      "needs": [
+        "FB-020"
+      ],
+      "doneWhen": "Plays each over the right chord",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-029",
+      "skill": "Melodic minor and its modes (taste)",
+      "tier": "T4",
+      "needs": [
+        "FB-021"
+      ],
+      "doneWhen": "Plays altered scale over a V7",
+      "check": "mic",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "FB-002"
+      ],
+      "text": "Learn notes on the low E and A first. That's where every power chord and barre chord root lives, so you use them every day."
+    },
+    {
+      "skills": [
+        "FB-004"
+      ],
+      "text": "\"B to C and E to F have no sharp in between.\" Say it until it's boring."
+    },
+    {
+      "skills": [
+        "FB-005"
+      ],
+      "text": "Octave shapes: from the 6th or 5th string, go two strings over and two frets up. From the 4th or 3rd string, two strings over and **three** frets up, because the jump crosses the B string, which is tuned a major third (not a fourth) above G. That B-string shift catches every shape that crosses it."
+    },
+    {
+      "skills": [
+        "FB-006"
+      ],
+      "text": "Do one natural note at a time across all six strings (\"find every G\"). Thirty seconds a day beats an hour once."
+    },
+    {
+      "skills": [
+        "FB-010"
+      ],
+      "text": "The minor pentatonic box is the most played shape in rock and blues. Learn it, then stop practising it up and down and start making music with it (LX-013, LX-015)."
+    },
+    {
+      "skills": [
+        "FB-010"
+      ],
+      "text": "Run up and down a scale only to learn it. Playing scales up and down in a solo sounds exactly like playing scales."
+    },
+    {
+      "skills": [
+        "FB-011"
+      ],
+      "text": "Major pentatonic is the minor shape three frets lower. Same fingers, sunnier sound."
+    },
+    {
+      "skills": [
+        "FB-012"
+      ],
+      "text": "Learn the boxes in pairs, and the slides that connect them. Players get stuck in box 1 for years because they never practised leaving it."
+    },
+    {
+      "skills": [
+        "FB-013"
+      ],
+      "text": "The blue note (b5) is a passing note: slide through it, don't sit on it."
+    },
+    {
+      "skills": [
+        "FB-017"
+      ],
+      "text": "CAGED isn't a rule, it's a map. Five familiar open shapes, slid up the neck, cover the whole fretboard."
+    },
+    {
+      "skills": [
+        "FB-019"
+      ],
+      "text": "Arpeggios are the bridge between chords and solos. Playing the chord's notes one at a time is how a solo sounds like it \"knows\" the changes."
+    },
+    {
+      "skills": [
+        "FB-021"
+      ],
+      "text": "Modes are not new scales to learn. They are the same notes with a different home. Hear them over a drone: that's when they make sense."
+    },
+    {
+      "skills": [
+        "FB-024"
+      ],
+      "text": "Players who only think in boxes play vertically. Singers think along a line; play melodies along one string and you'll phrase more like a singer."
+    },
+    {
+      "skills": [
+        "FB-027"
+      ],
+      "text": "Indian scale names here are approximations (thaats/ragas are more than scales: they have rules of movement and emphasis). Use them for flavour and say so; don't claim to teach a raga."
+    }
+  ]
+}

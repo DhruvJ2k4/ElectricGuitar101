@@ -18,6 +18,8 @@
     "play-with-click",
     "tune-standard"
   ],
+  "libraryNewSkill": "PK-004",
+  "librarySkills": ["PK-003", "PK-004", "RT-004", "RT-003", "FH-005", "FH-002", "GR-006"],
   "reviewOf": [
     { "skill": "slide-one-finger-low-e", "fromLesson": "L1-05-slide-up-the-string", "daysSince": 2 },
     { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 3 }

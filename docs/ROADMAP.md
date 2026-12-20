@@ -40,7 +40,7 @@ to run the audio spike, Chapter 1–5 content and the business studies in parall
 | Art | 14 of ~75 images (worlds 5/5, onboarding 7/7, 1 guitar, textures) | `public/art/`, `docs/brand/art-status.md` | **Daily run at 05:35 IST, ~10 images/day on free Figma credits** (already scheduled) | Credits; Dhruv flags any image he dislikes |
 | Brand name | Parked; placeholder "XYZ" in copy until Dhruv decides | `docs/brand/name-check.md` | Dhruv gathers inspiration | Dhruv |
 | Rig reference | Template only, blank | `docs/gear.md`, `docs/gear-photos/` | Dhruv fills in his guitar + amp | Dhruv |
-| Skill library (W16) | Draft v1: 15 domains, 388 skills, 260 teacher's notes | `docs/library/`, `docs/plans/2026-12-20-skill-library.md` | Convert to data + tag lessons with skill IDs | Dhruv's read-through |
+| Skill library (W16) | v1.1: 389 skills as data, lessons linked, gap pass done (124 skills in the 90-day journey) | `content/library/`, `docs/library/`, `docs/plans/2026-12-20-skill-library.md` | Lessons thread applies the map changes in `docs/library/journey-coverage.md`; side quests from the homes table | Dhruv's skim of the page |
 | Research | Competitor claims are unverified hypotheses | (no `docs/research/` yet) | W10 | – |
 | Audio | W1 spike started 2026-12-19 | `app/lab/` (planned) | Results doc + test page | – |
 | Preview hosting | Private Vercel project, login required | electricguitar101-preview.vercel.app | Redeploy after consolidation | – |
@@ -138,3 +138,4 @@ Consolidation (approved 2026-12-19; creating main is Dhruv's step):
 | 2026-12-19 | `feat/chapter-1-lessons` | W3: Chapter 1 complete (3 new lessons incl. song day, 3 updated), chapter schema + file, quick note, lesson content test |
 | 2026-12-20 | `feat/chapter-1-lessons` | W3: Bedroom shortened to ~a week per Dhruv (Ch 1 = 3 lessons + song day, Ch 2 = 2 + song day), song mode with band + crunch, Ch 2 song day and chapter file; L0-02 and L1-04 folded in and removed |
 | 2026-12-20 | `feat/skill-library` | W16 skill library draft v1 (`docs/library/`), plan file, this row |
+| 2026-12-20 | `feat/skill-library` | W16 v1.1: merged chapter-1-lessons; library as JSON + schema + test, generated docs, lessons tagged with library IDs, journey gap pass |

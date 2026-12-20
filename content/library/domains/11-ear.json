@@ -1,0 +1,305 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "EA",
+  "name": "Ear",
+  "doc": "11-ear",
+  "intro": "Hearing what's going on and getting it onto the guitar. The ear grows slowly and quietly; it\nneeds a little every week, not a module once.",
+  "skills": [
+    {
+      "id": "EA-001",
+      "skill": "Hear \"higher or lower\" between two notes",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "9 of 10",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "EA-002",
+      "skill": "Hear \"same or different\" between a played note and a reference",
+      "tier": "T1",
+      "needs": [
+        "EA-001"
+      ],
+      "doneWhen": "9 of 10",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-003",
+      "skill": "Hear in-tune vs out-of-tune (sharp vs flat)",
+      "tier": "T1",
+      "needs": [
+        "EA-002"
+      ],
+      "doneWhen": "Spots a string 15+ cents off, says which way",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-004",
+      "skill": "Tune by ear: 5th-fret method and harmonics",
+      "tier": "T2",
+      "needs": [
+        "EA-003"
+      ],
+      "doneWhen": "Tunes to within ±10 cents without a tuner",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-005",
+      "skill": "Major vs minor chord by ear",
+      "tier": "T1",
+      "needs": [
+        "EA-001"
+      ],
+      "doneWhen": "9 of 10",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "EA-006",
+      "skill": "Find the root / key note of a song by humming it and finding it on the low E",
+      "tier": "T2",
+      "needs": [
+        "EA-002",
+        "FB-002"
+      ],
+      "doneWhen": "Finds the key note of 5 songs",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-007",
+      "skill": "Count bars and hear song sections change",
+      "tier": "T1",
+      "needs": [
+        "RT-003",
+        "TH-022"
+      ],
+      "doneWhen": "Counts the bars of a verse",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "EA-008",
+      "skill": "Hear chord changes happen (even if not which chord)",
+      "tier": "T1",
+      "needs": [
+        "EA-007"
+      ],
+      "doneWhen": "Taps on each change in a song",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-009",
+      "skill": "Identify I, IV, V in a simple song",
+      "tier": "T2",
+      "needs": [
+        "TH-010",
+        "EA-008"
+      ],
+      "doneWhen": "Names the chords of 3 three-chord songs",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-010",
+      "skill": "Learn a simple melody by ear on one string",
+      "tier": "T2",
+      "needs": [
+        "EA-002"
+      ],
+      "doneWhen": "Plays a nursery/folk melody by ear",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-011",
+      "skill": "Learn a riff by ear (with slow-down tool)",
+      "tier": "T2",
+      "needs": [
+        "EA-010"
+      ],
+      "doneWhen": "Learns a 2-bar riff by ear",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-012",
+      "skill": "Learn chord progressions by ear (bass note first)",
+      "tier": "T3",
+      "needs": [
+        "EA-009",
+        "EA-006"
+      ],
+      "doneWhen": "Works out 3 pop songs' chords",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-013",
+      "skill": "Intervals by ear (song references)",
+      "tier": "T2",
+      "needs": [
+        "TH-002"
+      ],
+      "doneWhen": "8 of 10",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-014",
+      "skill": "Hear ii, iii, vi chords and the \"money\" changes (vi, bVII, iv)",
+      "tier": "T3",
+      "needs": [
+        "EA-012"
+      ],
+      "doneWhen": "Names chords of 3 songs with minor chords",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-015",
+      "skill": "Hear gain amount, pickup and effects on a recording",
+      "tier": "T2",
+      "needs": [
+        "TN-001"
+      ],
+      "doneWhen": "See TN-012",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-016",
+      "skill": "Transcribe a full solo (slow-down, loop, write in tab)",
+      "tier": "T3",
+      "needs": [
+        "EA-011",
+        "RD-001"
+      ],
+      "doneWhen": "Writes out a 16-bar solo",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-017",
+      "skill": "Hear 7th chord types (maj7 vs 7 vs m7)",
+      "tier": "T3",
+      "needs": [
+        "EA-014"
+      ],
+      "doneWhen": "8 of 10",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-018",
+      "skill": "Sing what you play / play what you sing",
+      "tier": "T2",
+      "needs": [
+        "EA-010"
+      ],
+      "doneWhen": "Sings and plays a 4-note phrase in unison",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-019",
+      "skill": "Call-and-response by ear: hear a 2-bar phrase, play it back",
+      "tier": "T2",
+      "needs": [
+        "EA-011"
+      ],
+      "doneWhen": "Plays back 3 of 5 phrases",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-020",
+      "skill": "Hear time feel: straight vs swing vs shuffle, half-time",
+      "tier": "T2",
+      "needs": [
+        "RT-011"
+      ],
+      "doneWhen": "Labels feel of 5 clips",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-021",
+      "skill": "Hear the difference between neck/bridge pickup, single coil/humbucker",
+      "tier": "T2",
+      "needs": [
+        "TN-023"
+      ],
+      "doneWhen": "8 of 10",
+      "check": "self",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "EA-002"
+      ],
+      "text": "Your ear grows on its own while you tune. Tune by ear first, then check with the tuner. Over weeks, the \"close enough\" gets closer."
+    },
+    {
+      "skills": [
+        "EA-004"
+      ],
+      "text": "Use harmonics to tune: the 5th-fret harmonic on one string matches the 7th-fret harmonic on the next (except the G to B pair). Listen for the \"wah-wah\" beating to slow down and stop."
+    },
+    {
+      "skills": [
+        "EA-006"
+      ],
+      "text": "Hum the note the song feels like it's resting on. Find that note on the low E string. You just found the key."
+    },
+    {
+      "skills": [
+        "EA-010"
+      ],
+      "text": "Learning by ear is a skill, not a gift. Start with songs you can hum. Slow it down, loop one phrase, and it's not magic anymore."
+    },
+    {
+      "skills": [
+        "EA-011"
+      ],
+      "text": "Riffs first: they repeat, they're loud, and the bass often plays them too."
+    },
+    {
+      "skills": [
+        "EA-012"
+      ],
+      "text": "Find the bass note first. The bass note usually tells you the chord's name; then try major or minor."
+    },
+    {
+      "skills": [
+        "EA-013"
+      ],
+      "text": "Use song starts for intervals: a well-known tune's first two notes for each interval. Use songs you know, not someone else's list."
+    },
+    {
+      "skills": [
+        "EA-016"
+      ],
+      "text": "Transcribing even 8 bars teaches more than a month of tabs. You'll hear phrasing and vibrato details that no tab shows."
+    },
+    {
+      "skills": [
+        "EA-016"
+      ],
+      "text": "Write it down even if you'll never look at it again. Writing forces precision."
+    },
+    {
+      "skills": [
+        "EA-018"
+      ],
+      "text": "Singing along (even badly) connects your ear to your fingers. It's the fastest way to solo melodically."
+    }
+  ]
+}

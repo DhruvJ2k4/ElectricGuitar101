@@ -1,5 +1,7 @@
 # TH · Theory (applied)
 
+<!-- Generated from content/library/domains/10-theory.json by scripts/library-docs.mjs. Edit the JSON, then run npm run library:docs. -->
+
 Theory only when the hands need it, three minutes at most inside a lesson. Every item here has a
 "so what" on the guitar; if it doesn't change what you play, it waits.
 
@@ -26,30 +28,20 @@ Theory only when the hands need it, three minutes at most inside a lesson. Every
 | TH-019 | Key finding: from a chord chart, from the last chord, from the melody | T2 | TH-010 | Finds the key of 5 songs | self |
 | TH-020 | Capo maths: shapes vs sounding key | T2 | GR-021, TH-013 | Converts capo 2 G-shapes to the key of A | self |
 | TH-021 | Rhythm theory: time signatures, note values, bars | T1 | RT-004 | Reads 4/4 bar values | self ★ |
-| TH-022 | Song form: intro, verse, pre-chorus, chorus, bridge, solo, outro; bars per section | T1 | – | Maps a song's form by listening | self |
+| TH-022 | Song form: intro, verse, pre-chorus, chorus, bridge, solo, outro; bars per section | T1 | – | Maps a song's form by listening | self ★ |
 | TH-023 | Modulation and key changes (up a step for the last chorus) | T3 | TH-019 | Spots and plays a key change | self |
 | TH-024 | Basic Indian music concepts for guitarists: sa-re-ga-ma as movable do, thaat, tanpura drone, taal cycles (teental 16, keherwa 8, dadra 6) | T3 | TH-004, RT-019 | Maps sa-re-ga to a major scale from any root; claps keherwa | self |
 
 ## Teacher's notes
 
 - **TH-001** Theory is a map, not a rulebook. It names what your ears already like.
-- **TH-003** Power chords have no 3rd, so they're neither major nor minor. That's why they sit
-  under any rock riff and why they survive heavy gain.
-- **TH-004** On one string, the major scale is a pattern of fret jumps: 2-2-1-2-2-2-1. Play it on
-  the low E from any fret and you've built a major scale.
-- **TH-009** Same notes, different home. G major and E minor share a key signature; what
-  changes is which note feels like "home".
-- **TH-010** In any major key, chords 1, 4 and 5 are major, 2, 3 and 6 are minor. Once that sinks
-  in, you'll know which chords to try when learning a song by ear.
-- **TH-011** Thousands of pop songs share I–V–vi–IV. Not a cheat: it's a foundation. Learn it in
-  every common key and you can play along to half the radio.
-- **TH-012** Over any chord, its three notes are the safe landings. Everything else is a step on
-  the way to them.
-- **TH-013** Numbers let you talk to other musicians fast: "it's a 1-5-6-4 in D". It's how
-  session players chart songs in minutes.
-- **TH-018** Minor pentatonic over a major blues clashes on purpose; that rub is the blues. Bend
-  the minor 3rd up a little and the rub turns into the sound.
-- **TH-019** The last chord of a song is usually the key. The chord that feels like "home" is
-  usually the key.
-- **TH-024** Teach Indian concepts with respect for what they are. "Sa" is the home note,
-  wherever you put it; a drone on Sa is a superb practice partner for ear and intonation.
+- **TH-003** Power chords have no 3rd, so they're neither major nor minor. That's why they sit under any rock riff and why they survive heavy gain.
+- **TH-004** On one string, the major scale is a pattern of fret jumps: 2-2-1-2-2-2-1. Play it on the low E from any fret and you've built a major scale.
+- **TH-009** Same notes, different home. G major and E minor share a key signature; what changes is which note feels like "home".
+- **TH-010** In any major key, chords 1, 4 and 5 are major, 2, 3 and 6 are minor. Once that sinks in, you'll know which chords to try when learning a song by ear.
+- **TH-011** Thousands of pop songs share I–V–vi–IV. Not a cheat: it's a foundation. Learn it in every common key and you can play along to half the radio.
+- **TH-012** Over any chord, its three notes are the safe landings. Everything else is a step on the way to them.
+- **TH-013** Numbers let you talk to other musicians fast: "it's a 1-5-6-4 in D". It's how session players chart songs in minutes.
+- **TH-018** Minor pentatonic over a major blues clashes on purpose; that rub is the blues. Bend the minor 3rd up a little and the rub turns into the sound.
+- **TH-019** The last chord of a song is usually the key. The chord that feels like "home" is usually the key.
+- **TH-024** Teach Indian concepts with respect for what they are. "Sa" is the home note, wherever you put it; a drone on Sa is a superb practice partner for ear and intonation.

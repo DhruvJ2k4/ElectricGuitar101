@@ -1,0 +1,442 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "MU",
+  "name": "Musicianship",
+  "doc": "15-musicianship",
+  "intro": "Playing with people, improvising, writing, recording and performing. This is where guitar stops\nbeing homework and becomes music, so pieces of it appear early (play-along, jams) even though\nthe deep skills are later.",
+  "skills": [
+    {
+      "id": "MU-001",
+      "skill": "Play along with a band track (song mode)",
+      "tier": "T0",
+      "needs": [
+        "RT-002"
+      ],
+      "doneWhen": "Plays a riff with the band to the end",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "MU-002",
+      "skill": "Jam over a one-chord drone with the pentatonic",
+      "tier": "T1",
+      "needs": [
+        "FB-010"
+      ],
+      "doneWhen": "Improvises 2 minutes over a drone without stopping",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "MU-003",
+      "skill": "Play with another person: count in, agree form, watch for cues",
+      "tier": "T2",
+      "needs": [
+        "RT-006",
+        "TH-022"
+      ],
+      "doneWhen": "Plays a song through with another musician",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-004",
+      "skill": "Rhythm and lead roles: comp under a soloist, then trade",
+      "tier": "T2",
+      "needs": [
+        "MU-003"
+      ],
+      "doneWhen": "Comps 2 choruses, then solos 2",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-005",
+      "skill": "Trading fours / call-and-response with another player",
+      "tier": "T3",
+      "needs": [
+        "MU-004",
+        "EA-019"
+      ],
+      "doneWhen": "Trades 4-bar phrases for 2 choruses",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-006",
+      "skill": "Rehearsal etiquette: tune quietly, don't noodle between songs, know your parts, volume matches the drummer",
+      "tier": "T2",
+      "needs": [
+        "MU-003"
+      ],
+      "doneWhen": "Self-check after a rehearsal",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-007",
+      "skill": "Two-guitar arrangement: different voicings, registers and rhythms",
+      "tier": "T3",
+      "needs": [
+        "CH-028"
+      ],
+      "doneWhen": "Writes a 2-guitar part for a song",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-008",
+      "skill": "Improvise over a progression (I–IV–V, 12-bar)",
+      "tier": "T2",
+      "needs": [
+        "ST-004"
+      ],
+      "doneWhen": "2-chorus improvisation that follows the form",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-009",
+      "skill": "Improvise melodically: motifs, space, rhythm",
+      "tier": "T3",
+      "needs": [
+        "LX-017",
+        "MU-008"
+      ],
+      "doneWhen": "Solo with a clear motif that develops",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-010",
+      "skill": "Write a riff (start from a rhythm, then add notes)",
+      "tier": "T1",
+      "needs": [
+        "CH-005"
+      ],
+      "doneWhen": "Writes and records an original 2-bar riff",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-011",
+      "skill": "Write a chord progression for a verse and chorus",
+      "tier": "T2",
+      "needs": [
+        "TH-011"
+      ],
+      "doneWhen": "Writes an 8-bar verse and chorus",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-012",
+      "skill": "Song structure for writers: contrast between sections",
+      "tier": "T3",
+      "needs": [
+        "MU-011",
+        "TH-022"
+      ],
+      "doneWhen": "Writes a full song form",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-013",
+      "skill": "Arrange a song for your skill level (simplify without losing the feel)",
+      "tier": "T2",
+      "needs": [
+        "PC-021"
+      ],
+      "doneWhen": "Simplifies a part and keeps its identity",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-014",
+      "skill": "Create your own backing track (drum loop + chords recorded)",
+      "tier": "T2",
+      "needs": [
+        "MU-020"
+      ],
+      "doneWhen": "Records a 16-bar loop to jam over",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-015",
+      "skill": "Busking/campfire set: 5 songs in a row",
+      "tier": "T2",
+      "needs": [
+        "PC-023"
+      ],
+      "doneWhen": "Plays 5 songs back to back",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-016",
+      "skill": "Performance prep: run-throughs standing, with mistakes allowed",
+      "tier": "T2",
+      "needs": [
+        "PC-013",
+        "BD-005"
+      ],
+      "doneWhen": "Full run standing, no stops",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-017",
+      "skill": "Stage nerves: shaky hands plan, breathe, slow down, start with your best song",
+      "tier": "T2",
+      "needs": [
+        "MU-016"
+      ],
+      "doneWhen": "Plays for one person or posts one clip",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-018",
+      "skill": "Perform for someone (family, friend, online)",
+      "tier": "T1",
+      "needs": [
+        "PC-012"
+      ],
+      "doneWhen": "Plays a song for someone (log)",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "MU-019",
+      "skill": "Open mic / first gig checklist: gear, set list, timing, tuning between songs",
+      "tier": "T3",
+      "needs": [
+        "MU-016"
+      ],
+      "doneWhen": "Plays a 15-min set",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-020",
+      "skill": "Home recording basics: interface, DAW, levels (peaks around −12 to −6 dBFS), latency",
+      "tier": "T2",
+      "needs": [
+        "GR-012"
+      ],
+      "doneWhen": "Records a clean take with no clipping",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "MU-021",
+      "skill": "Double-tracking rhythm guitars (two takes, pan left/right)",
+      "tier": "T3",
+      "needs": [
+        "MU-020"
+      ],
+      "doneWhen": "Records a tight double-tracked part",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-022",
+      "skill": "Layering: rhythm, lead, ear candy parts",
+      "tier": "T3",
+      "needs": [
+        "MU-021"
+      ],
+      "doneWhen": "Records a 3-layer arrangement",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-023",
+      "skill": "Make a phone video that sounds good (direct audio, framing)",
+      "tier": "T2",
+      "needs": [
+        "MU-020"
+      ],
+      "doneWhen": "Posts a clip with clean audio",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-024",
+      "skill": "Learn from other players: watch hands, ask questions, copy then adapt",
+      "tier": "T2",
+      "needs": [],
+      "doneWhen": "Learns one move from watching another player",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-025",
+      "skill": "Find a band or playing partners (online, local, college)",
+      "tier": "T3",
+      "needs": [
+        "MU-003"
+      ],
+      "doneWhen": "Has played with someone 3 times",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-026",
+      "skill": "Session musician mindset: serve the song, take direction, chart fast",
+      "tier": "T4",
+      "needs": [
+        "RD-015",
+        "MU-007"
+      ],
+      "doneWhen": "Plays a requested part from a chart and verbal direction",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-027",
+      "skill": "Jam with a backing track in a style the learner hasn't played",
+      "tier": "T2",
+      "needs": [
+        "MU-008"
+      ],
+      "doneWhen": "Jams in a new style for 3 minutes",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-028",
+      "skill": "Play with Indian instruments/vocalists: following a tanpura drone, a tabla taal, a vocalist's sur",
+      "tier": "T3",
+      "needs": [
+        "TH-024"
+      ],
+      "doneWhen": "Plays along with a drone + tabla loop",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-029",
+      "skill": "Re-create a song's guitar parts as heard on the record (tone + parts)",
+      "tier": "T3",
+      "needs": [
+        "TN-012",
+        "EA-016"
+      ],
+      "doneWhen": "Records a parts-accurate cover",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-030",
+      "skill": "Stage moves basics: stand, move with the beat, look up from the neck",
+      "tier": "T3",
+      "needs": [
+        "BD-005"
+      ],
+      "doneWhen": "Plays a song looking up 50% of the time",
+      "check": "self",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "MU-001"
+      ],
+      "text": "Playing with a band track is the moment most people fall in love with the instrument. Do it early, even with one string."
+    },
+    {
+      "skills": [
+        "MU-002"
+      ],
+      "text": "You can't play a wrong note in the pentatonic over its drone. That freedom is the best way to start improvising."
+    },
+    {
+      "skills": [
+        "MU-003"
+      ],
+      "text": "Playing with someone else is a separate skill. Your timing will feel worse the first time; that's normal."
+    },
+    {
+      "skills": [
+        "MU-004"
+      ],
+      "text": "When someone else is soloing, play less and quieter. Making them sound good is your job."
+    },
+    {
+      "skills": [
+        "MU-006"
+      ],
+      "text": "The cardinal sin at rehearsal: noodling loudly while others talk. Volume to zero between songs."
+    },
+    {
+      "skills": [
+        "MU-006"
+      ],
+      "text": "Turn down before you turn up. Most bands are too loud and guitar is usually why."
+    },
+    {
+      "skills": [
+        "MU-008"
+      ],
+      "text": "Follow the chords even if you only change one note. Landing on the right note on the chord change is what makes improvisation sound intentional."
+    },
+    {
+      "skills": [
+        "MU-010"
+      ],
+      "text": "Start a riff from a rhythm you can tap on a table. Then put notes on it."
+    },
+    {
+      "skills": [
+        "MU-013"
+      ],
+      "text": "If a part's too hard, keep the rhythm and simplify the notes. Rhythm is the part people recognise."
+    },
+    {
+      "skills": [
+        "MU-016"
+      ],
+      "text": "Practise mistakes: rehearse what you'll do if you lose your place. \"Jump to the next chorus\" is a real professional skill."
+    },
+    {
+      "skills": [
+        "MU-017"
+      ],
+      "text": "Shaky hands are adrenaline, not lack of skill. Play your first song slower than you think, breathe out on the count-in."
+    },
+    {
+      "skills": [
+        "MU-019"
+      ],
+      "text": "Tune between songs with a pedal tuner on mute; talk while you do it."
+    },
+    {
+      "skills": [
+        "MU-020"
+      ],
+      "text": "Record quieter than you think. Clipping can't be fixed later; quiet can."
+    },
+    {
+      "skills": [
+        "MU-021"
+      ],
+      "text": "Double-tracked rhythm guitars are why records sound huge. It's two separate takes, not a copy, and the tiny differences are the magic."
+    },
+    {
+      "skills": [
+        "MU-024"
+      ],
+      "text": "Watch a good player's picking hand, not their fretting hand. That's where the secrets are."
+    },
+    {
+      "skills": [
+        "MU-028"
+      ],
+      "text": "A tanpura drone teaches intonation and bends better than any tuner: the bend sounds \"right\" when it melts into the drone."
+    }
+  ]
+}

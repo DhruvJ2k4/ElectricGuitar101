@@ -1,0 +1,217 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "RD",
+  "name": "Reading",
+  "doc": "12-reading",
+  "intro": "Reading enough to learn, chart and communicate. Tab first; rhythm reading early; standard\nnotation as an optional track.",
+  "skills": [
+    {
+      "id": "RD-001",
+      "skill": "Read tab: lines = strings (thin string on top), numbers = frets",
+      "tier": "T1",
+      "needs": [
+        "FB-001"
+      ],
+      "doneWhen": "Plays a 2-bar tab correctly on first read",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RD-002",
+      "skill": "Tab symbols: h, p, /, \\, b, r, ~, x, PM, harm., () ghost",
+      "tier": "T1",
+      "needs": [
+        "RD-001"
+      ],
+      "doneWhen": "Names 10 of 11 symbols",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "RD-003",
+      "skill": "Tab with rhythm (stems/beams under tab)",
+      "tier": "T1",
+      "needs": [
+        "RD-001",
+        "RT-004"
+      ],
+      "doneWhen": "Plays a rhythmic tab in time",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RD-004",
+      "skill": "Chord boxes / chord diagrams",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Plays 5 new chords from diagrams",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RD-005",
+      "skill": "Chord charts with slashes and bar lines; repeats, first/second endings",
+      "tier": "T1",
+      "needs": [
+        "RD-004",
+        "RT-003"
+      ],
+      "doneWhen": "Plays a 16-bar chart with repeats",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RD-006",
+      "skill": "Rhythm notation: whole, half, quarter, eighth, rests",
+      "tier": "T1",
+      "needs": [
+        "TH-021"
+      ],
+      "doneWhen": "Claps 4 bars correctly",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RD-007",
+      "skill": "Sixteenths, dotted notes, ties, triplets in notation",
+      "tier": "T2",
+      "needs": [
+        "RD-006",
+        "RT-009"
+      ],
+      "doneWhen": "Claps 4 bars with 16ths and ties",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RD-008",
+      "skill": "Lead sheets: melody + chord symbols",
+      "tier": "T3",
+      "needs": [
+        "RD-005",
+        "RD-011"
+      ],
+      "doneWhen": "Strums chords from a lead sheet",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-009",
+      "skill": "Nashville number charts",
+      "tier": "T2",
+      "needs": [
+        "TH-013",
+        "RD-005"
+      ],
+      "doneWhen": "Plays a number chart in two keys",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-010",
+      "skill": "Road map symbols: D.S., D.C., coda, fine",
+      "tier": "T2",
+      "needs": [
+        "RD-005"
+      ],
+      "doneWhen": "Follows a chart with D.S. al coda",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-011",
+      "skill": "Standard notation on the staff: notes in first position",
+      "tier": "T3",
+      "needs": [
+        "FB-006"
+      ],
+      "doneWhen": "Reads a simple melody at 60 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RD-012",
+      "skill": "Chord symbol literacy: Cmaj7, C7, Cm7b5, C/E, C5, Csus4, Cadd9",
+      "tier": "T3",
+      "needs": [
+        "TH-008"
+      ],
+      "doneWhen": "Explains each",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-013",
+      "skill": "Write your own tab and charts (to remember and to share)",
+      "tier": "T2",
+      "needs": [
+        "RD-003"
+      ],
+      "doneWhen": "Tabs out their own riff with rhythm",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-014",
+      "skill": "Spot bad tabs: wrong rhythm, wrong position, missing notes",
+      "tier": "T2",
+      "needs": [
+        "EA-011",
+        "RD-003"
+      ],
+      "doneWhen": "Fixes 2 errors in a provided tab",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-015",
+      "skill": "Sight-read simple rhythm charts at a rehearsal",
+      "tier": "T3",
+      "needs": [
+        "RD-007",
+        "RD-010"
+      ],
+      "doneWhen": "Plays a new chart first time, no stops",
+      "check": "self",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "RD-001"
+      ],
+      "text": "Tab looks upside down at first: the top line is the thinnest, highest-sounding string. It's drawn as if you're looking down at the guitar on your lap."
+    },
+    {
+      "skills": [
+        "RD-003"
+      ],
+      "text": "Plain tab doesn't show rhythm. Always listen to the song along with the tab."
+    },
+    {
+      "skills": [
+        "RD-005"
+      ],
+      "text": "A chord chart is a map. You don't need to read every bar if you know the form; watch the repeat signs."
+    },
+    {
+      "skills": [
+        "RD-006"
+      ],
+      "text": "Learn to read rhythm even if you never read notes. It's the part of notation that every guitarist uses."
+    },
+    {
+      "skills": [
+        "RD-013"
+      ],
+      "text": "Write your riffs down the day you make them. You will forget the good ones."
+    },
+    {
+      "skills": [
+        "RD-014"
+      ],
+      "text": "A lot of free tabs online are wrong or simplified. Trust your ear over the tab, and check the position on a live video if you can."
+    }
+  ]
+}

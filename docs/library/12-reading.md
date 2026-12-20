@@ -1,15 +1,17 @@
 # RD · Reading
 
+<!-- Generated from content/library/domains/12-reading.json by scripts/library-docs.mjs. Edit the JSON, then run npm run library:docs. -->
+
 Reading enough to learn, chart and communicate. Tab first; rhythm reading early; standard
 notation as an optional track.
 
 | ID | Skill | Tier | Needs | Done when | Check |
 |---|---|---|---|---|---|
 | RD-001 | Read tab: lines = strings (thin string on top), numbers = frets | T1 | FB-001 | Plays a 2-bar tab correctly on first read | mic ★ |
-| RD-002 | Tab symbols: h, p, /, \, b, r, ~, x, PM, harm., () ghost | T1 | RD-001 | Names 10 of 11 symbols | self |
+| RD-002 | Tab symbols: h, p, /, \, b, r, ~, x, PM, harm., () ghost | T1 | RD-001 | Names 10 of 11 symbols | self ★ |
 | RD-003 | Tab with rhythm (stems/beams under tab) | T1 | RD-001, RT-004 | Plays a rhythmic tab in time | mic ★ |
 | RD-004 | Chord boxes / chord diagrams | T1 | – | Plays 5 new chords from diagrams | mic ★ |
-| RD-005 | Chord charts with slashes and bar lines; repeats, first/second endings | T1 | RD-004, RT-003 | Plays a 16-bar chart with repeats | mic |
+| RD-005 | Chord charts with slashes and bar lines; repeats, first/second endings | T1 | RD-004, RT-003 | Plays a 16-bar chart with repeats | mic ★ |
 | RD-006 | Rhythm notation: whole, half, quarter, eighth, rests | T1 | TH-021 | Claps 4 bars correctly | mic ★ |
 | RD-007 | Sixteenths, dotted notes, ties, triplets in notation | T2 | RD-006, RT-009 | Claps 4 bars with 16ths and ties | mic |
 | RD-008 | Lead sheets: melody + chord symbols | T3 | RD-005, RD-011 | Strums chords from a lead sheet | self |
@@ -23,13 +25,9 @@ notation as an optional track.
 
 ## Teacher's notes
 
-- **RD-001** Tab looks upside down at first: the top line is the thinnest, highest-sounding
-  string. It's drawn as if you're looking down at the guitar on your lap.
+- **RD-001** Tab looks upside down at first: the top line is the thinnest, highest-sounding string. It's drawn as if you're looking down at the guitar on your lap.
 - **RD-003** Plain tab doesn't show rhythm. Always listen to the song along with the tab.
-- **RD-005** A chord chart is a map. You don't need to read every bar if you know the form; watch
-  the repeat signs.
-- **RD-006** Learn to read rhythm even if you never read notes. It's the part of notation that
-  every guitarist uses.
+- **RD-005** A chord chart is a map. You don't need to read every bar if you know the form; watch the repeat signs.
+- **RD-006** Learn to read rhythm even if you never read notes. It's the part of notation that every guitarist uses.
 - **RD-013** Write your riffs down the day you make them. You will forget the good ones.
-- **RD-014** A lot of free tabs online are wrong or simplified. Trust your ear over the tab,
-  and check the position on a live video if you can.
+- **RD-014** A lot of free tabs online are wrong or simplified. Trust your ear over the tab, and check the position on a live video if you can.

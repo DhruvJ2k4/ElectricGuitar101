@@ -1,0 +1,453 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "FH",
+  "name": "Fretting hand",
+  "doc": "04-fretting-hand",
+  "intro": "Getting clean notes out of the left hand (right hand for left-handed players), then making it\nfast, independent and quiet.",
+  "skills": [
+    {
+      "id": "FH-001",
+      "skill": "Fret a single note with the fingertip just behind the fret",
+      "tier": "T0",
+      "needs": [
+        "BD-002"
+      ],
+      "doneWhen": "5 clean notes in a row on frets 1–5",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-002",
+      "skill": "One finger per fret in a 4-fret box (index to pinky)",
+      "tier": "T1",
+      "needs": [
+        "FH-001"
+      ],
+      "doneWhen": "Plays frets 1-2-3-4 on each string clean at 60 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-003",
+      "skill": "Stop notes cleanly: ease pressure off, don't lift off",
+      "tier": "T0",
+      "needs": [
+        "FH-001"
+      ],
+      "doneWhen": "Notes stop in the gaps (no ringing past the rest)",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-004",
+      "skill": "Fingertip arch so the finger doesn't touch the string below",
+      "tier": "T1",
+      "needs": [
+        "FH-001"
+      ],
+      "doneWhen": "Open string below a fretted note rings clear",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-005",
+      "skill": "Slide with one finger, keeping pressure, landing on the target fret",
+      "tier": "T0",
+      "needs": [
+        "FH-001"
+      ],
+      "doneWhen": "Slides fret 3→8 landing in tune 4 of 5",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-006",
+      "skill": "Pinky strength: use the 4th finger, not avoid it",
+      "tier": "T1",
+      "needs": [
+        "FH-002"
+      ],
+      "doneWhen": "Plays a pinky line at 60 BPM clean",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-007",
+      "skill": "Finger independence: \"spider\" / 1-2-3-4 permutations",
+      "tier": "T2",
+      "needs": [
+        "FH-002"
+      ],
+      "doneWhen": "6 permutations across 6 strings at 80 BPM eighths",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-008",
+      "skill": "Fretting-hand muting: lift-off mute, flat-finger mute of strings below and above",
+      "tier": "T1",
+      "needs": [
+        "FH-003"
+      ],
+      "doneWhen": "Only the intended strings sound in a strum test",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-009",
+      "skill": "Two-finger power-chord shape on 6th and 5th string roots",
+      "tier": "T1",
+      "needs": [
+        "FH-002"
+      ],
+      "doneWhen": "Shape in place in under 1 s, both notes clean",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-010",
+      "skill": "Third finger barring two strings (power chord octave, A-shape)",
+      "tier": "T1",
+      "needs": [
+        "FH-009"
+      ],
+      "doneWhen": "Barred notes ring clean",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-011",
+      "skill": "Shift positions along the neck without looking (eyes to target, slide guide finger)",
+      "tier": "T1",
+      "needs": [
+        "FH-005"
+      ],
+      "doneWhen": "Moves a shape 5 frets and lands 4 of 5",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-012",
+      "skill": "Guide finger / anchor finger between chord changes",
+      "tier": "T1",
+      "needs": [
+        "CH-010"
+      ],
+      "doneWhen": "Uses a common finger in G–D, C–Am changes",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "FH-013",
+      "skill": "Hammer-on from open and from fretted notes",
+      "tier": "T1",
+      "needs": [
+        "FH-002"
+      ],
+      "doneWhen": "Hammered note matches picked note volume ±6 dB",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-014",
+      "skill": "Pull-off (pluck the string sideways slightly as you leave)",
+      "tier": "T1",
+      "needs": [
+        "FH-013"
+      ],
+      "doneWhen": "Pulled note is clearly audible, in time",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-015",
+      "skill": "Trills: fast hammer/pull pairs for 4 beats",
+      "tier": "T2",
+      "needs": [
+        "FH-014"
+      ],
+      "doneWhen": "Even trill for 4 beats at 16ths, 70 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-016",
+      "skill": "Legato runs: 3-notes-per-string with one pick stroke",
+      "tier": "T3",
+      "needs": [
+        "FH-015"
+      ],
+      "doneWhen": "3nps scale ascending/descending at 90 BPM 16ths",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-017",
+      "skill": "Full barre (index across 6 strings)",
+      "tier": "T2",
+      "needs": [
+        "FH-010",
+        "BD-006"
+      ],
+      "doneWhen": "F barre (E-shape, fret 1) with all 6 notes clean",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-018",
+      "skill": "Partial barres (mini-F, 2–4 strings)",
+      "tier": "T1",
+      "needs": [
+        "FH-004"
+      ],
+      "doneWhen": "Mini-F with 4 clean notes",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-019",
+      "skill": "Stretch: 5-fret span low on the neck, 6-fret span higher",
+      "tier": "T2",
+      "needs": [
+        "FH-002"
+      ],
+      "doneWhen": "Plays fret 1 to 5 with fingers 1 and 4, clean",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-020",
+      "skill": "Hammer-ons from nowhere (fretting hand sounds a note on a new string with no pick)",
+      "tier": "T3",
+      "needs": [
+        "FH-016"
+      ],
+      "doneWhen": "Notes sound without picking at even volume",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-021",
+      "skill": "Natural harmonics at frets 12, 7, 5",
+      "tier": "T1",
+      "needs": [
+        "FH-001"
+      ],
+      "doneWhen": "All three sound clear on 3 strings",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-022",
+      "skill": "Bend with the ring finger supported by 2nd and 1st fingers",
+      "tier": "T1",
+      "needs": [
+        "FH-002"
+      ],
+      "doneWhen": "See LX-001",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-023",
+      "skill": "Thumb-over technique (thumb on 6th string for chords, or to mute)",
+      "tier": "T3",
+      "needs": [
+        "BD-002"
+      ],
+      "doneWhen": "Plays a thumb-over chord and mute",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "FH-024",
+      "skill": "Moving a chord shape while keeping fingers in contact (glide)",
+      "tier": "T2",
+      "needs": [
+        "FH-011"
+      ],
+      "doneWhen": "Slides an A-shape barre 2 frets without lift",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-025",
+      "skill": "Synchronisation: fretting lands exactly with the pick",
+      "tier": "T2",
+      "needs": [
+        "PK-005"
+      ],
+      "doneWhen": "No \"flam\" between fret and pick at 100 BPM 8ths",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-026",
+      "skill": "Fretting dynamics: release fully between staccato chords",
+      "tier": "T2",
+      "needs": [
+        "FH-003"
+      ],
+      "doneWhen": "Staccato chord stabs with silent gaps",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-027",
+      "skill": "Chromatic warm-up across all strings, ascending and descending",
+      "tier": "T1",
+      "needs": [
+        "FH-002"
+      ],
+      "doneWhen": "Clean at 70 BPM eighths",
+      "check": "mic",
+      "inJourney": true
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "FH-001"
+      ],
+      "text": "Right behind the fret, not on top and not in the middle of the gap. Closer to the fret means less pressure for a clean note."
+    },
+    {
+      "skills": [
+        "FH-001"
+      ],
+      "text": "Cut those fingernails first (BD-011). You can't play on fingertips with long nails."
+    },
+    {
+      "skills": [
+        "FH-002"
+      ],
+      "text": "Keep the fingers hovering close to the strings when they're not used. Fingers that fly an inch away have to travel an inch back."
+    },
+    {
+      "skills": [
+        "FH-003"
+      ],
+      "text": "Lift-off noise: if the string squeaks or rings when you let go, you're pulling off instead of easing off. Relax the finger and leave it touching the string a moment."
+    },
+    {
+      "skills": [
+        "FH-004"
+      ],
+      "text": "If an open string next to your note dies, a fingertip is lying on it. Play more on the very tip, closer to the nail, and bring your thumb a little lower behind the neck."
+    },
+    {
+      "skills": [
+        "FH-005"
+      ],
+      "text": "Keep the pressure on through the whole slide, a touch less than a normal fret. Too hard and it judders, too light and it dies."
+    },
+    {
+      "skills": [
+        "FH-005"
+      ],
+      "text": "Look at where you're going, not where you are."
+    },
+    {
+      "skills": [
+        "FH-006"
+      ],
+      "text": "Players who skip the pinky early hit a wall later. Give it small jobs from week one."
+    },
+    {
+      "skills": [
+        "FH-008"
+      ],
+      "text": "Muting is half of rock guitar. The fretting finger's underside and the spare fingers lying lightly across the strings kill everything you aren't playing."
+    },
+    {
+      "skills": [
+        "FH-008"
+      ],
+      "text": "On power chords, let the 1st finger's tip touch the string above to mute it; the underside of your fingers mutes the strings below."
+    },
+    {
+      "skills": [
+        "FH-011"
+      ],
+      "text": "Eyes go to the target fret before the hand moves. The hand follows the eyes."
+    },
+    {
+      "skills": [
+        "FH-011"
+      ],
+      "text": "Mark the move: inlay dots at 3, 5, 7, 9, 12. Use them as landing lights."
+    },
+    {
+      "skills": [
+        "FH-012"
+      ],
+      "text": "If one finger stays on the same string and fret in both chords, keep it down and pivot around it. That's half the change done for free."
+    },
+    {
+      "skills": [
+        "FH-013"
+      ],
+      "text": "A hammer-on comes from the fingertip landing hard and fast, like a little hammer, not from pressing slowly."
+    },
+    {
+      "skills": [
+        "FH-014"
+      ],
+      "text": "A pull-off is a tiny pluck with the fretting finger, down toward the floor. Just lifting gives you silence."
+    },
+    {
+      "skills": [
+        "FH-016"
+      ],
+      "text": "Legato players pick less, not harder. Same volume on picked and slurred notes is the goal."
+    },
+    {
+      "skills": [
+        "FH-017"
+      ],
+      "text": "Barre chords are mostly about the index finger's angle: roll it a little onto its bony side, and keep it close to the fret. Pulling back with the arm beats squeezing with the thumb."
+    },
+    {
+      "skills": [
+        "FH-017"
+      ],
+      "text": "Usually 2–6 weeks of daily short attempts before the full barre rings clean. Most people want to quit here. Mini versions first (FH-018) keep songs moving while it builds."
+    },
+    {
+      "skills": [
+        "FH-017"
+      ],
+      "text": "Only the strings that the other fingers aren't covering need the barre to work. Check which notes are actually under the index and focus pressure there."
+    },
+    {
+      "skills": [
+        "FH-019"
+      ],
+      "text": "Stretches open up after warm-up. Try big stretches higher on the neck first (frets 5–9), where frets are closer together, and walk down."
+    },
+    {
+      "skills": [
+        "FH-021"
+      ],
+      "text": "Harmonics: touch the string directly over the fret wire, don't press. Pick, then lift the finger off."
+    },
+    {
+      "skills": [
+        "FH-022"
+      ],
+      "text": "Bend with three fingers behind each other, push with the forearm turning like turning a doorknob, not with finger strength alone."
+    },
+    {
+      "skills": [
+        "FH-025"
+      ],
+      "text": "Most \"sloppy\" fast playing is sync, not speed. The fretting finger arrives just late. Slow it down until each note is crisp."
+    },
+    {
+      "skills": [
+        "FH-027"
+      ],
+      "text": "Chromatic drills are a warm-up, not music. Five minutes, then go play something real."
+    }
+  ]
+}

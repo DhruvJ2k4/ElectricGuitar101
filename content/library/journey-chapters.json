@@ -1,0 +1,125 @@
+{
+  "$comment": "Planned library skills per chapter for Chapters 3-13, from docs/curriculum/map.md. Chapters 1-2 come from the lessons' librarySkills. Used by scripts/library-coverage.mjs; lessons replace these as they are written.",
+  "chapters": {
+    "3": [
+      "GR-005",
+      "TN-005",
+      "FH-009",
+      "CH-001",
+      "FB-002",
+      "CH-002",
+      "TH-001",
+      "TH-003",
+      "TN-001",
+      "TN-003",
+      "TN-004",
+      "BD-006",
+      "FH-011",
+      "FB-007"
+    ],
+    "4": [
+      "PK-006",
+      "PK-007",
+      "PK-008",
+      "CH-003",
+      "FB-003",
+      "FB-004",
+      "GR-013"
+    ],
+    "5": [
+      "CH-004",
+      "FH-010",
+      "CH-005",
+      "PK-021",
+      "RT-025",
+      "ST-001"
+    ],
+    "6": [
+      "FH-004",
+      "CH-007",
+      "RD-004",
+      "TH-021",
+      "PK-009",
+      "RD-006",
+      "RD-003"
+    ],
+    "7": [
+      "CH-010",
+      "CH-008",
+      "EA-005",
+      "PK-010",
+      "CH-009"
+    ],
+    "8": [
+      "CH-031",
+      "FH-012",
+      "CH-011",
+      "RT-019"
+    ],
+    "9": [
+      "RT-015",
+      "RT-018",
+      "RT-007",
+      "RT-008"
+    ],
+    "10": [
+      "FH-018",
+      "CH-015",
+      "TH-022",
+      "RT-017",
+      "RD-005",
+      "EA-007",
+      "ST-013"
+    ],
+    "11": [
+      "TN-009",
+      "FB-009",
+      "FB-010",
+      "FH-006"
+    ],
+    "12": [
+      "FH-013",
+      "FH-014",
+      "LX-013",
+      "FH-022",
+      "LX-001",
+      "LX-009",
+      "LX-015",
+      "MU-002",
+      "LX-003",
+      "LX-004",
+      "LX-012",
+      "RD-002"
+    ],
+    "13": [
+      "PC-011",
+      "PC-012",
+      "TN-010",
+      "TN-022",
+      "BD-013",
+      "PC-016",
+      "MU-018",
+      "PC-006",
+      "GR-030",
+      "BD-005"
+    ]
+  },
+  "appFeatures": {
+    "$comment": "Foundation skills the app teaches through features rather than a lesson's new-skill block.",
+    "GR-001": "Rig tour (onboarding) names the parts on the learner's own guitar",
+    "GR-012": "Onboarding rig step: headphones / modeller for quiet practice",
+    "EA-001": "Tuner screen shows and sounds higher/lower while tuning",
+    "BD-009": "Sore-fingers button and each lesson's whatsNormal copy",
+    "BD-015": "Sore-fingers button: short-session plan",
+    "PC-001": "Streak and daily reminders",
+    "PC-002": "Onboarding tip: guitar on a stand in reach",
+    "PC-003": "Lesson template shape (warm-up, review, new skill, apply, check)",
+    "PC-004": "Slow tempo tier on every song and exercise",
+    "PC-005": "Tempo steps up only after clean passes (Slow → Steady → Stage)",
+    "PC-009": "Quick note log after each lesson",
+    "PC-016": "Spaced review block and fading-skill side quests",
+    "PC-020": "Welcome-back re-check after 3+ missed days",
+    "PC-027": "5–8 minute side quest keeps the streak",
+    "PC-028": "Song-day playback of your take; first-week takes kept"
+  }
+}

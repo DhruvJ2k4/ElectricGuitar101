@@ -1,0 +1,344 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "TH",
+  "name": "Theory (applied)",
+  "doc": "10-theory",
+  "intro": "Theory only when the hands need it, three minutes at most inside a lesson. Every item here has a\n\"so what\" on the guitar; if it doesn't change what you play, it waits.",
+  "skills": [
+    {
+      "id": "TH-001",
+      "skill": "The musical alphabet A–G, half steps (1 fret) and whole steps (2 frets)",
+      "tier": "T1",
+      "needs": [
+        "FB-002"
+      ],
+      "doneWhen": "Counts half/whole steps on one string",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "TH-002",
+      "skill": "Intervals by sound and shape: root, 3rds, 4th, 5th, octave",
+      "tier": "T2",
+      "needs": [
+        "TH-001"
+      ],
+      "doneWhen": "Names 8 of 10 intervals by shape, 6 of 10 by ear",
+      "check": "both",
+      "inJourney": false
+    },
+    {
+      "id": "TH-003",
+      "skill": "Power chord = root + 5th; why it fits major and minor",
+      "tier": "T1",
+      "needs": [
+        "TH-001"
+      ],
+      "doneWhen": "Explains in a sentence",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "TH-004",
+      "skill": "Major scale formula W-W-H-W-W-W-H",
+      "tier": "T2",
+      "needs": [
+        "TH-001"
+      ],
+      "doneWhen": "Builds G and D major on one string",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-005",
+      "skill": "Keys and key signatures (sharps/flats in common guitar keys E, A, D, G, C)",
+      "tier": "T2",
+      "needs": [
+        "TH-004"
+      ],
+      "doneWhen": "Names the sharps in G, D, A, E",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-006",
+      "skill": "Triads: major, minor, diminished, augmented (1-3-5 and alterations)",
+      "tier": "T2",
+      "needs": [
+        "TH-004"
+      ],
+      "doneWhen": "Spells C, Cm, Cdim, Caug",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-007",
+      "skill": "Seventh chords: maj7, 7, m7, m7b5, dim7",
+      "tier": "T3",
+      "needs": [
+        "TH-006"
+      ],
+      "doneWhen": "Spells each in C",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-008",
+      "skill": "Extensions and sus: 9, 11, 13, sus2, sus4, add9",
+      "tier": "T3",
+      "needs": [
+        "TH-007"
+      ],
+      "doneWhen": "Spells Cadd9, Csus4, C9",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-009",
+      "skill": "Relative major/minor (G major = E minor notes)",
+      "tier": "T2",
+      "needs": [
+        "TH-005"
+      ],
+      "doneWhen": "Names the relative minor of 5 keys",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-010",
+      "skill": "Harmonised major scale: I ii iii IV V vi vii°",
+      "tier": "T2",
+      "needs": [
+        "TH-006",
+        "TH-004"
+      ],
+      "doneWhen": "Lists the chords in G, C, D",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-011",
+      "skill": "Common progressions: I–IV–V, I–V–vi–IV, ii–V–I, vi–IV–I–V, 12-bar blues",
+      "tier": "T2",
+      "needs": [
+        "TH-010"
+      ],
+      "doneWhen": "Plays each in 2 keys",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "TH-012",
+      "skill": "Chord tones vs passing tones; which notes \"land\"",
+      "tier": "T3",
+      "needs": [
+        "TH-006",
+        "FB-019"
+      ],
+      "doneWhen": "Names chord tones of the current chord in a backing track",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-013",
+      "skill": "Numbers system: talk progressions as numbers, transpose instantly",
+      "tier": "T2",
+      "needs": [
+        "TH-010"
+      ],
+      "doneWhen": "Transposes a 4-chord song to a new key in under 1 minute",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-014",
+      "skill": "Modes as parent-scale rotations, and as chord-scale colours",
+      "tier": "T3",
+      "needs": [
+        "TH-010"
+      ],
+      "doneWhen": "Names the mode for a given chord in a key",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-015",
+      "skill": "Borrowed chords (bVII, bVI, iv in major)",
+      "tier": "T3",
+      "needs": [
+        "TH-011"
+      ],
+      "doneWhen": "Spots a bVII in a rock progression",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-016",
+      "skill": "Secondary dominants (V/V, V/vi)",
+      "tier": "T4",
+      "needs": [
+        "TH-015"
+      ],
+      "doneWhen": "Explains why D7 works in C major",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-017",
+      "skill": "Cadences: perfect, plagal, deceptive, half",
+      "tier": "T3",
+      "needs": [
+        "TH-011"
+      ],
+      "doneWhen": "Labels cadences in 3 progressions",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-018",
+      "skill": "Blues harmony: dominant 7 on I, IV, V; why the minor pentatonic works over major blues",
+      "tier": "T2",
+      "needs": [
+        "TH-011",
+        "FB-010"
+      ],
+      "doneWhen": "Explains the \"clash\" in a sentence",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-019",
+      "skill": "Key finding: from a chord chart, from the last chord, from the melody",
+      "tier": "T2",
+      "needs": [
+        "TH-010"
+      ],
+      "doneWhen": "Finds the key of 5 songs",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-020",
+      "skill": "Capo maths: shapes vs sounding key",
+      "tier": "T2",
+      "needs": [
+        "GR-021",
+        "TH-013"
+      ],
+      "doneWhen": "Converts capo 2 G-shapes to the key of A",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-021",
+      "skill": "Rhythm theory: time signatures, note values, bars",
+      "tier": "T1",
+      "needs": [
+        "RT-004"
+      ],
+      "doneWhen": "Reads 4/4 bar values",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "TH-022",
+      "skill": "Song form: intro, verse, pre-chorus, chorus, bridge, solo, outro; bars per section",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Maps a song's form by listening",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "TH-023",
+      "skill": "Modulation and key changes (up a step for the last chorus)",
+      "tier": "T3",
+      "needs": [
+        "TH-019"
+      ],
+      "doneWhen": "Spots and plays a key change",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-024",
+      "skill": "Basic Indian music concepts for guitarists: sa-re-ga-ma as movable do, thaat, tanpura drone, taal cycles (teental 16, keherwa 8, dadra 6)",
+      "tier": "T3",
+      "needs": [
+        "TH-004",
+        "RT-019"
+      ],
+      "doneWhen": "Maps sa-re-ga to a major scale from any root; claps keherwa",
+      "check": "self",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "TH-001"
+      ],
+      "text": "Theory is a map, not a rulebook. It names what your ears already like."
+    },
+    {
+      "skills": [
+        "TH-003"
+      ],
+      "text": "Power chords have no 3rd, so they're neither major nor minor. That's why they sit under any rock riff and why they survive heavy gain."
+    },
+    {
+      "skills": [
+        "TH-004"
+      ],
+      "text": "On one string, the major scale is a pattern of fret jumps: 2-2-1-2-2-2-1. Play it on the low E from any fret and you've built a major scale."
+    },
+    {
+      "skills": [
+        "TH-009"
+      ],
+      "text": "Same notes, different home. G major and E minor share a key signature; what changes is which note feels like \"home\"."
+    },
+    {
+      "skills": [
+        "TH-010"
+      ],
+      "text": "In any major key, chords 1, 4 and 5 are major, 2, 3 and 6 are minor. Once that sinks in, you'll know which chords to try when learning a song by ear."
+    },
+    {
+      "skills": [
+        "TH-011"
+      ],
+      "text": "Thousands of pop songs share I–V–vi–IV. Not a cheat: it's a foundation. Learn it in every common key and you can play along to half the radio."
+    },
+    {
+      "skills": [
+        "TH-012"
+      ],
+      "text": "Over any chord, its three notes are the safe landings. Everything else is a step on the way to them."
+    },
+    {
+      "skills": [
+        "TH-013"
+      ],
+      "text": "Numbers let you talk to other musicians fast: \"it's a 1-5-6-4 in D\". It's how session players chart songs in minutes."
+    },
+    {
+      "skills": [
+        "TH-018"
+      ],
+      "text": "Minor pentatonic over a major blues clashes on purpose; that rub is the blues. Bend the minor 3rd up a little and the rub turns into the sound."
+    },
+    {
+      "skills": [
+        "TH-019"
+      ],
+      "text": "The last chord of a song is usually the key. The chord that feels like \"home\" is usually the key."
+    },
+    {
+      "skills": [
+        "TH-024"
+      ],
+      "text": "Teach Indian concepts with respect for what they are. \"Sa\" is the home note, wherever you put it; a drone on Sa is a superb practice partner for ear and intonation."
+    }
+  ]
+}

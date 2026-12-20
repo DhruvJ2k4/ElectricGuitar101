@@ -10,6 +10,15 @@ hard-code lesson content.
   requires both when `status` is `reviewed`). An agent never sets them.
 - If a reviewed lesson's content changes, it goes back to `draft`.
 
+## Skill library links
+- `libraryNewSkill`: the skill library ID (`content/library/`) the lesson teaches as new. Its
+  teacher's notes feed the lesson's **teacher's whisper card** (one per lesson), so it must have at
+  least one note.
+- `librarySkills`: every library ID the lesson uses, including the new one. Each one's library
+  prerequisites must be taught by this lesson's day or earlier. `content/library/library.test.ts`
+  checks both.
+- The older slug fields (`newSkill`, `skills`) stay for now because the prototype imports them.
+
 ## Shape and timing
 
 | # | Section (`type`) | Target | Allowed | Hands on guitar? |

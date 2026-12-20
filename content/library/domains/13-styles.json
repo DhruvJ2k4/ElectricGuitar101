@@ -1,0 +1,425 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "ST",
+  "name": "Styles",
+  "doc": "13-styles",
+  "intro": "Each style is a toolkit: the techniques, tone, rhythm feel and vocabulary that make it sound\nright. Style tracks are where the \"per-genre world\" design lives. Listening references name\nartists only to describe the sound; no tab or recordings are used without a licence.",
+  "skills": [
+    {
+      "id": "ST-001",
+      "skill": "**Rock rhythm**: power-chord riffs, palm-muted eighths, accents, crunch on the bridge pickup",
+      "tier": "T1",
+      "needs": [
+        "CH-005",
+        "PK-007"
+      ],
+      "doneWhen": "Plays a full rock rhythm part at 100 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "ST-002",
+      "skill": "**Classic rock riffing**: riffs mixing single notes, double-stops and open strings (AC/DC, Zeppelin, Deep Purple school)",
+      "tier": "T2",
+      "needs": [
+        "ST-001",
+        "LX-014"
+      ],
+      "doneWhen": "Plays 3 original riffs in the style",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-003",
+      "skill": "**12-bar blues rhythm**: shuffle boogie pattern (5–6 shuffle) on I, IV, V",
+      "tier": "T2",
+      "needs": [
+        "RT-011",
+        "CH-004"
+      ],
+      "doneWhen": "2 choruses at 90 BPM in A and E",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-004",
+      "skill": "**Blues lead**: minor pentatonic, bends, vibrato, turnaround licks",
+      "tier": "T2",
+      "needs": [
+        "FB-010",
+        "LX-002",
+        "LX-009"
+      ],
+      "doneWhen": "2-chorus solo over a slow blues",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-005",
+      "skill": "**Blues turnarounds and intros**",
+      "tier": "T2",
+      "needs": [
+        "ST-003"
+      ],
+      "doneWhen": "Plays 3 turnarounds in A",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-006",
+      "skill": "**Punk / pop-punk**: fast downstroked power chords, palm-muted verses, open choruses",
+      "tier": "T2",
+      "needs": [
+        "PK-012",
+        "CH-005"
+      ],
+      "doneWhen": "Plays a pop-punk part at 170 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-007",
+      "skill": "**Grunge / alt-rock**: drop D riffs, loud-quiet dynamics, fuzz",
+      "tier": "T2",
+      "needs": [
+        "GR-019",
+        "TN-001"
+      ],
+      "doneWhen": "Plays a quiet verse/loud chorus switch in Drop D",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-008",
+      "skill": "**Metal rhythm**: tight palm mutes, gallops, downpicking, high gain with a gate, drop tunings",
+      "tier": "T2",
+      "needs": [
+        "PK-023",
+        "TN-019"
+      ],
+      "doneWhen": "Gallop riff at 140 BPM, no ringing between hits",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-009",
+      "skill": "**Metal lead**: harmonic minor, legato, tremolo, sweep taste",
+      "tier": "T3",
+      "needs": [
+        "ST-008",
+        "FB-022",
+        "FH-016"
+      ],
+      "doneWhen": "8-bar metal solo",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-010",
+      "skill": "**Indie / jangle**: clean or edge-of-breakup arpeggios, open strings up the neck, chorus/reverb",
+      "tier": "T2",
+      "needs": [
+        "PK-022",
+        "CH-026"
+      ],
+      "doneWhen": "Plays a ringing arpeggio part",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-011",
+      "skill": "**Funk**: 16th scratch strumming, 9th chords, muted single-note lines, tight clean tone",
+      "tier": "T3",
+      "needs": [
+        "PK-013",
+        "CH-023"
+      ],
+      "doneWhen": "8 bars of 16th funk rhythm at 95 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-012",
+      "skill": "**R&B / neo-soul taste**: double-stops, hammer-on embellished triads, Hendrix-style chord fills",
+      "tier": "T3",
+      "needs": [
+        "CH-019",
+        "CH-025"
+      ],
+      "doneWhen": "Plays a neo-soul fill pattern",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-013",
+      "skill": "**Pop rhythm guitar**: clean strums, sus chords, capo parts, staying out of the vocal's way",
+      "tier": "T1",
+      "needs": [
+        "CH-010",
+        "RT-015"
+      ],
+      "doneWhen": "Plays a 4-chord pop song in time",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "ST-014",
+      "skill": "**Country electric**: chicken picking, hybrid picking, double-stop bends, Telecaster twang",
+      "tier": "T3",
+      "needs": [
+        "PK-015",
+        "LX-006"
+      ],
+      "doneWhen": "Plays a chicken-picking lick at 90 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-015",
+      "skill": "**Reggae / ska**: off-beat \"skank\" chops, muted upstrokes",
+      "tier": "T2",
+      "needs": [
+        "RT-008",
+        "PK-011"
+      ],
+      "doneWhen": "Skank for 16 bars, locked to the off-beat",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-016",
+      "skill": "**Surf / rockabilly**: tremolo picking, spring reverb, slapback, travis-ish patterns",
+      "tier": "T3",
+      "needs": [
+        "PK-017",
+        "TN-014"
+      ],
+      "doneWhen": "Plays a surf melody with tremolo picking",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-017",
+      "skill": "**Hard rock / 80s lead**: pentatonic + major, tapping, whammy, harmonics",
+      "tier": "T3",
+      "needs": [
+        "LX-023",
+        "PK-025"
+      ],
+      "doneWhen": "8-bar solo using 2 of the techniques",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-018",
+      "skill": "**Shoegaze / ambient**: volume swells, big reverb/delay, open voicings, whammy",
+      "tier": "T3",
+      "needs": [
+        "PK-026",
+        "TN-014"
+      ],
+      "doneWhen": "Builds an ambient pad",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-019",
+      "skill": "**Jazz taste**: shell voicings, ii–V–I comping, chord tones over changes",
+      "tier": "T4",
+      "needs": [
+        "CH-022",
+        "LX-026"
+      ],
+      "doneWhen": "Comps and solos one chorus of a jazz blues",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-020",
+      "skill": "**Bollywood / Indian film guitar**: clean arpeggio intros, melody lines with slides and grace notes, strummed rhythm in keherwa/dadra feel",
+      "tier": "T2",
+      "needs": [
+        "LX-031",
+        "RT-019"
+      ],
+      "doneWhen": "Plays an original film-style intro and strummed verse",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-021",
+      "skill": "**Indian rock** (Indian Ocean / Parikrama / Euphoria / Rockstar-era film rock school): crunchy riffs mixed with Indian melodic phrasing, drones",
+      "tier": "T2",
+      "needs": [
+        "ST-001",
+        "ST-020"
+      ],
+      "doneWhen": "Plays an original riff mixing a power-chord groove and a raga-flavoured line",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-022",
+      "skill": "**Sufi rock / qawwali-inspired** guitar: drone-based riffs, repetitive builds, call-and-response with the voice",
+      "tier": "T3",
+      "needs": [
+        "ST-021",
+        "TH-024"
+      ],
+      "doneWhen": "Plays a building 16-bar part over a drone",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-023",
+      "skill": "**Hip-hop / lo-fi guitar loops**: short clean loops, jazzy chords, behind-the-beat feel",
+      "tier": "T3",
+      "needs": [
+        "RT-022",
+        "CH-014"
+      ],
+      "doneWhen": "Records a 4-bar loop",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-024",
+      "skill": "**Prog / math taste**: odd meters, tapping, clean arpeggios",
+      "tier": "T4",
+      "needs": [
+        "RT-020",
+        "PK-025"
+      ],
+      "doneWhen": "Plays a 7/8 tapped figure",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-025",
+      "skill": "**Acoustic-to-electric transfer**: playing campfire songs on electric so they sound good (cleaner, fewer strums, arpeggios)",
+      "tier": "T1",
+      "needs": [
+        "ST-013"
+      ],
+      "doneWhen": "Plays an acoustic-style song arranged for electric",
+      "check": "self",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "ST-001"
+      ],
+      "text": "Rock rhythm lives in the right hand. Same chords, different accents and mutes, and you've got a different song."
+    },
+    {
+      "skills": [
+        "ST-002"
+      ],
+      "text": "Classic rock riffs often use open strings ringing against fretted notes. Let them ring; that's the sound."
+    },
+    {
+      "skills": [
+        "ST-003"
+      ],
+      "text": "The shuffle is a lazy, rolling feel: long-short, long-short. Say \"hump-ty dump-ty\"."
+    },
+    {
+      "skills": [
+        "ST-004"
+      ],
+      "text": "Blues is about a few notes played with total conviction. Bend, hold, vibrato, leave space."
+    },
+    {
+      "skills": [
+        "ST-004"
+      ],
+      "text": "End your blues phrases where the singer would breathe."
+    },
+    {
+      "skills": [
+        "ST-006"
+      ],
+      "text": "Pop-punk speed comes from downpicking endurance. Build it over weeks; your forearm will tell you when you're overdoing it."
+    },
+    {
+      "skills": [
+        "ST-007"
+      ],
+      "text": "Loud-quiet is a dynamic choice, not a pedal. Practise playing quiet with the gain on."
+    },
+    {
+      "skills": [
+        "ST-008"
+      ],
+      "text": "Metal's tightness is muting. Every gap between chugs must be dead silent. High gain makes every mistake louder, so slow down."
+    },
+    {
+      "skills": [
+        "ST-008"
+      ],
+      "text": "Downtuned strings flop; go up a gauge when you drop tune."
+    },
+    {
+      "skills": [
+        "ST-010"
+      ],
+      "text": "Indie parts are often simple shapes higher up the neck with open strings ringing. The magic is in letting notes overlap."
+    },
+    {
+      "skills": [
+        "ST-011"
+      ],
+      "text": "Funk is about the notes you don't play. Hand moving in 16ths all the time; only some strokes hit. Keep the fretting hand ready to mute instantly."
+    },
+    {
+      "skills": [
+        "ST-011"
+      ],
+      "text": "Funk tone: clean, bright, neck or middle pickup, compressor if you have one."
+    },
+    {
+      "skills": [
+        "ST-013"
+      ],
+      "text": "In pop, the guitar is usually a supporting part. Strum lighter, leave the vocal space, and the song sounds more \"produced\"."
+    },
+    {
+      "skills": [
+        "ST-014"
+      ],
+      "text": "Chicken picking: mute the string with the fretting hand, then pluck it with a finger for that cluck. Hybrid picking makes it possible."
+    },
+    {
+      "skills": [
+        "ST-015"
+      ],
+      "text": "Reggae: the guitar plays only on the off-beats, short and dry. Let go of the chord right after the hit."
+    },
+    {
+      "skills": [
+        "ST-020"
+      ],
+      "text": "Many film songs open with a clean guitar arpeggio or a melodic hook. Clean tone, a little reverb and chorus, neck pickup."
+    },
+    {
+      "skills": [
+        "ST-020"
+      ],
+      "text": "Indian film rhythms often sit in 6 (dadra) or 8 (keherwa) with a lilting feel. Count with the tabla pattern, not just a click."
+    },
+    {
+      "skills": [
+        "ST-021"
+      ],
+      "text": "Indian rock blends a heavy rhythm groove with melodic lines that slide and ornament. A drone (open D or A string ringing) instantly gives that flavour."
+    },
+    {
+      "skills": [
+        "ST-025"
+      ],
+      "text": "Most people who played acoustic first strum too hard and too often on an electric. Fewer, lighter strums, and let the amp do the work."
+    }
+  ]
+}

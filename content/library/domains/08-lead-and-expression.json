@@ -1,0 +1,478 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "LX",
+  "name": "Lead and expression",
+  "doc": "08-lead-and-expression",
+  "intro": "Bends, vibrato, slides and phrasing. This is where an electric guitar starts to sing, and where\na teacher's ear matters most: a bend that's a little flat is the difference between \"pro\" and \"almost\".",
+  "skills": [
+    {
+      "id": "LX-001",
+      "skill": "Half-step bend in tune (fret 7, G string, with support fingers)",
+      "tier": "T1",
+      "needs": [
+        "FH-022"
+      ],
+      "doneWhen": "Bend reaches target within ±15 cents, 4 of 5",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "LX-002",
+      "skill": "Whole-step bend in tune",
+      "tier": "T1",
+      "needs": [
+        "LX-001"
+      ],
+      "doneWhen": "Within ±15 cents, 4 of 5",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-003",
+      "skill": "Reference the target: play the target note, then bend to match",
+      "tier": "T1",
+      "needs": [
+        "LX-001"
+      ],
+      "doneWhen": "Matches target by ear without the tuner",
+      "check": "both",
+      "inJourney": true
+    },
+    {
+      "id": "LX-004",
+      "skill": "Release a bend in time and in tune (bend and release)",
+      "tier": "T1",
+      "needs": [
+        "LX-001"
+      ],
+      "doneWhen": "Release lands back on the start pitch",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "LX-005",
+      "skill": "Pre-bend and release",
+      "tier": "T2",
+      "needs": [
+        "LX-004"
+      ],
+      "doneWhen": "Silent pre-bend, picked note is on pitch",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-006",
+      "skill": "Unison bends and oblique bends (bend against a held note)",
+      "tier": "T2",
+      "needs": [
+        "LX-002"
+      ],
+      "doneWhen": "Unison bend in tune with the held note",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-007",
+      "skill": "1½ and 2-step bends",
+      "tier": "T3",
+      "needs": [
+        "LX-002"
+      ],
+      "doneWhen": "Reaches target ±20 cents",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-008",
+      "skill": "Quarter-tone \"curl\" bends (blues inflection)",
+      "tier": "T2",
+      "needs": [
+        "LX-001"
+      ],
+      "doneWhen": "Bends minor 3rd slightly sharp on purpose",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-009",
+      "skill": "Vibrato: narrow and even, from the wrist",
+      "tier": "T1",
+      "needs": [
+        "LX-001"
+      ],
+      "doneWhen": "Steady vibrato, rate 4–7 Hz, width under a quarter tone",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "LX-010",
+      "skill": "Wide rock vibrato, and vibrato on a bent note",
+      "tier": "T2",
+      "needs": [
+        "LX-009",
+        "LX-002"
+      ],
+      "doneWhen": "Vibrato on a whole-step bend stays above the start pitch",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-011",
+      "skill": "Choose vibrato speed to match the song's tempo/feel",
+      "tier": "T3",
+      "needs": [
+        "LX-010"
+      ],
+      "doneWhen": "Plays slow and fast vibrato on request",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-012",
+      "skill": "Slides into and out of notes (from nowhere, to nowhere)",
+      "tier": "T1",
+      "needs": [
+        "FH-005"
+      ],
+      "doneWhen": "Slide-in lands on beat",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "LX-013",
+      "skill": "Hammer-on and pull-off licks in the pentatonic",
+      "tier": "T1",
+      "needs": [
+        "FH-014",
+        "FB-010"
+      ],
+      "doneWhen": "Plays a hammer/pull pentatonic lick at 80 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "LX-014",
+      "skill": "Double-stops (two notes together, incl. Chuck-Berry-style)",
+      "tier": "T2",
+      "needs": [
+        "FB-010"
+      ],
+      "doneWhen": "Double-stop lick in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-015",
+      "skill": "Phrasing: call and response, leaving space",
+      "tier": "T1",
+      "needs": [
+        "FB-010"
+      ],
+      "doneWhen": "Plays a 4-bar call and a 4-bar answer over a track",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "LX-016",
+      "skill": "Start and end phrases on chord tones",
+      "tier": "T3",
+      "needs": [
+        "TH-012"
+      ],
+      "doneWhen": "Lands phrase endings on chord tones over changes",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-017",
+      "skill": "Repetition and variation: build a solo from one motif",
+      "tier": "T2",
+      "needs": [
+        "LX-015"
+      ],
+      "doneWhen": "12-bar solo from one motif, varied three times",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "LX-018",
+      "skill": "Dynamics in a solo: build, peak, release",
+      "tier": "T3",
+      "needs": [
+        "LX-017"
+      ],
+      "doneWhen": "Solo has audible build-up across 3 choruses",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-019",
+      "skill": "Rhythm in solos: mix of long notes, eighths, triplets, rests",
+      "tier": "T2",
+      "needs": [
+        "RT-010"
+      ],
+      "doneWhen": "Solo uses 3 rhythm values audibly",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-020",
+      "skill": "Licks as vocabulary: learn, vary, move to other keys",
+      "tier": "T2",
+      "needs": [
+        "FB-010"
+      ],
+      "doneWhen": "Plays 10 licks in 2 keys",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-021",
+      "skill": "Target the \"money notes\": the bend from 4th to 5th, the b3 curl, root resolution",
+      "tier": "T2",
+      "needs": [
+        "LX-002",
+        "FB-010"
+      ],
+      "doneWhen": "Uses each in a solo",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "LX-022",
+      "skill": "Slide guitar taste (bottleneck, open tuning)",
+      "tier": "T4",
+      "needs": [
+        "GR-020"
+      ],
+      "doneWhen": "Plays a slide lick in open G",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-023",
+      "skill": "Whammy bar: dips, scoops, vibrato, flutter",
+      "tier": "T3",
+      "needs": [
+        "GR-029"
+      ],
+      "doneWhen": "Uses the bar in time without detuning",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-024",
+      "skill": "Artificial and tapped harmonics",
+      "tier": "T3",
+      "needs": [
+        "FH-021"
+      ],
+      "doneWhen": "Sounds 3 of 5 tapped harmonics 12 frets up",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-025",
+      "skill": "Melodic soloing: play the vocal melody, then embellish it",
+      "tier": "T2",
+      "needs": [
+        "EA-010"
+      ],
+      "doneWhen": "Plays a melody, then a decorated version",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "LX-026",
+      "skill": "Outlining changes: switch scales/arpeggios as chords change",
+      "tier": "T3",
+      "needs": [
+        "FB-019",
+        "LX-016"
+      ],
+      "doneWhen": "Solo over a I–vi–IV–V that follows the chords",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-027",
+      "skill": "Speed bursts: short fast runs inside a slower phrase",
+      "tier": "T3",
+      "needs": [
+        "PK-017",
+        "FH-016"
+      ],
+      "doneWhen": "6-note burst in time, landing on beat",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-028",
+      "skill": "Sustain and note length: let long notes ring with vibrato",
+      "tier": "T2",
+      "needs": [
+        "LX-009"
+      ],
+      "doneWhen": "Holds a note 2 bars with vibrato, no dying",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-029",
+      "skill": "Raking, slides and grace notes as ornaments",
+      "tier": "T3",
+      "needs": [
+        "PK-020"
+      ],
+      "doneWhen": "Ornamented lick in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-030",
+      "skill": "Own voice: favourite moves, a recognisable sound",
+      "tier": "T4",
+      "needs": [
+        "LX-018"
+      ],
+      "doneWhen": "Writes their \"five signature moves\" and uses them",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "LX-031",
+      "skill": "Indian-melody ornaments on guitar: meend-like slides, gamak-like shakes, kan (grace) notes",
+      "tier": "T2",
+      "needs": [
+        "LX-012",
+        "LX-009"
+      ],
+      "doneWhen": "Plays a film-style melody line with slides and grace notes",
+      "check": "self",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "LX-001"
+      ],
+      "text": "Most beginner bends are flat. Always know the target note: play it fretted first, then bend up to it."
+    },
+    {
+      "skills": [
+        "LX-001"
+      ],
+      "text": "Push from the wrist, turning like a doorknob, with two fingers behind the bending finger. The thumb can hook over the neck for leverage."
+    },
+    {
+      "skills": [
+        "LX-001"
+      ],
+      "text": "Mute the strings you're pushing into with the side of your fretting fingers and picking hand. Bends with gain make every other string ring."
+    },
+    {
+      "skills": [
+        "LX-002"
+      ],
+      "text": "Higher on the neck bends are easier; lower they need more push. Strings 1–3 bend up (toward the ceiling); on strings 5–6 you usually pull down."
+    },
+    {
+      "skills": [
+        "LX-004"
+      ],
+      "text": "The release counts as much as the bend. A sloppy release sounds like falling off a chair."
+    },
+    {
+      "skills": [
+        "LX-009"
+      ],
+      "text": "Vibrato is a person's fingerprint. Even and controlled first, then wide. A shaky, random wobble is nerves, not vibrato."
+    },
+    {
+      "skills": [
+        "LX-009"
+      ],
+      "text": "Vibrato from the wrist rotating, like the bend, not from the finger wiggling."
+    },
+    {
+      "skills": [
+        "LX-009"
+      ],
+      "text": "Wait a beat before adding vibrato to a long note. Straight note, then vibrato: it sounds more vocal."
+    },
+    {
+      "skills": [
+        "LX-010"
+      ],
+      "text": "Vibrato on a bent note: release a little and push back, always staying above the unbent pitch. Dropping below it sounds sour."
+    },
+    {
+      "skills": [
+        "LX-015"
+      ],
+      "text": "Play like you're talking. Say a phrase, stop, let it land. Most beginner solos have no full stops."
+    },
+    {
+      "skills": [
+        "LX-015"
+      ],
+      "text": "Leave space for the band. A solo with no gaps tires the ear."
+    },
+    {
+      "skills": [
+        "LX-016"
+      ],
+      "text": "Ending a phrase on the root or the chord's 3rd is what makes a solo sound \"right\". Ending on random notes is what makes it sound like a scale."
+    },
+    {
+      "skills": [
+        "LX-017"
+      ],
+      "text": "One good lick played three ways beats ten licks played once."
+    },
+    {
+      "skills": [
+        "LX-019"
+      ],
+      "text": "Change the rhythm before you change the notes. The same five notes in a new rhythm sounds like a new idea."
+    },
+    {
+      "skills": [
+        "LX-020"
+      ],
+      "text": "Learn a lick, then make three versions of it. The originals are someone else's; the variations are yours."
+    },
+    {
+      "skills": [
+        "LX-021"
+      ],
+      "text": "In minor pentatonic, the bend from the 4th up to the 5th is the most-used bend in rock and blues. Learn it first, and get it in tune."
+    },
+    {
+      "skills": [
+        "LX-025"
+      ],
+      "text": "Can you sing it? Then you can play it. The best soloists hum what they play."
+    },
+    {
+      "skills": [
+        "LX-028"
+      ],
+      "text": "A single long note with great vibrato beats a fast run that's a little messy."
+    },
+    {
+      "skills": [
+        "LX-031"
+      ],
+      "text": "A lot of Indian film melody lives in the slides and the little shakes between notes, not the notes alone. Slide into long notes from a fret below; add a quick grace note before the main note."
+    },
+    {
+      "skills": [
+        "LX-031"
+      ],
+      "text": "Hindi film songs often sit in a major or minor scale with a raised or flattened note borrowed from a raga. Learn the melody by ear (EA-010) rather than forcing a scale on it."
+    }
+  ]
+}

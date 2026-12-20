@@ -18,6 +18,8 @@
     "play-through-no-stops",
     "tune-standard"
   ],
+  "libraryNewSkill": "RT-006",
+  "librarySkills": ["RT-006", "PK-005", "PK-004", "PC-013", "MU-001", "PC-008", "GR-006"],
   "reviewOf": [
     { "skill": "string-crossing-e-a", "fromLesson": "L1-03-string-crossing-first-riff", "daysSince": 1 },
     { "skill": "alternate-picking-eighths", "fromLesson": "L1-02-alternate-picking", "daysSince": 2 },

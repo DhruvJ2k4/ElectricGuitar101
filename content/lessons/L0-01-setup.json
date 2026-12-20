@@ -17,6 +17,8 @@
     "hold-guitar",
     "hold-pick"
   ],
+  "libraryNewSkill": "GR-006",
+  "librarySkills": ["GR-002", "GR-004", "GR-006", "GR-007", "TN-002", "BD-001", "BD-003", "PK-001", "PK-002", "RT-001"],
   "reviewOf": [],
   "sections": [
     {

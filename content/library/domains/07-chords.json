@@ -1,0 +1,476 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "CH",
+  "name": "Chords",
+  "doc": "07-chords",
+  "intro": "From two-finger power chords to voicings that make a part sound like a pro wrote it. Order\nfollows the journey decision: power chords before open chords (see `docs/curriculum/map.md`).",
+  "skills": [
+    {
+      "id": "CH-001",
+      "skill": "Two-note power chord (root + 5th), 6th-string root",
+      "tier": "T1",
+      "needs": [
+        "FH-009"
+      ],
+      "doneWhen": "Clean 5 chord, no other strings ringing",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-002",
+      "skill": "Move a power chord along the string to named frets",
+      "tier": "T1",
+      "needs": [
+        "CH-001",
+        "FB-002"
+      ],
+      "doneWhen": "Plays E5–G5–A5 in time at 80 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-003",
+      "skill": "5th-string root power chords",
+      "tier": "T1",
+      "needs": [
+        "CH-001"
+      ],
+      "doneWhen": "Plays A5–C5–D5 in time",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-004",
+      "skill": "Switch between 6th- and 5th-string roots",
+      "tier": "T1",
+      "needs": [
+        "CH-003"
+      ],
+      "doneWhen": "4-chord riff across both strings at 80 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-005",
+      "skill": "Three-note power chord (adds the octave)",
+      "tier": "T1",
+      "needs": [
+        "CH-004",
+        "FH-010"
+      ],
+      "doneWhen": "Clean 3-note 5 chords in a riff",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-006",
+      "skill": "Inverted / 4th power chords and octave shapes",
+      "tier": "T2",
+      "needs": [
+        "CH-005"
+      ],
+      "doneWhen": "Plays octave shapes in a riff, muting the middle string",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-007",
+      "skill": "First open chords: Em, E, A, Am",
+      "tier": "T1",
+      "needs": [
+        "FH-004"
+      ],
+      "doneWhen": "Each chord: all strings ring clean",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-008",
+      "skill": "D and Dm",
+      "tier": "T1",
+      "needs": [
+        "CH-007"
+      ],
+      "doneWhen": "Each chord clean, strummed from the 4th string",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-009",
+      "skill": "Strum only the right strings for each chord (D from the 4th, A from the 5th, C from the 5th)",
+      "tier": "T1",
+      "needs": [
+        "CH-007",
+        "PK-009"
+      ],
+      "doneWhen": "No wrong bass strings in a strum test",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-010",
+      "skill": "Chord changes in time: one-minute changes, pairs then progressions",
+      "tier": "T1",
+      "needs": [
+        "CH-007"
+      ],
+      "doneWhen": "30+ clean changes per minute for a key pair",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-011",
+      "skill": "Common G and C variations (G with 3rd+4th fingers, Cadd9) that make changes easier",
+      "tier": "T1",
+      "needs": [
+        "CH-010",
+        "CH-031"
+      ],
+      "doneWhen": "Changes G–Cadd9–D–Em at 80 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-012",
+      "skill": "Sus2, sus4 and add9 colours on open chords (Dsus2, Dsus4, Asus2, Asus4)",
+      "tier": "T2",
+      "needs": [
+        "CH-008"
+      ],
+      "doneWhen": "Decorates a D chord with sus moves in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-013",
+      "skill": "Open seventh chords: E7, A7, D7, G7, B7, C7",
+      "tier": "T2",
+      "needs": [
+        "CH-008",
+        "CH-031"
+      ],
+      "doneWhen": "Each clean; uses B7 in an E-minor progression",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-014",
+      "skill": "Minor sevenths and major sevenths open: Am7, Em7, Dm7, Cmaj7, Fmaj7",
+      "tier": "T2",
+      "needs": [
+        "CH-013"
+      ],
+      "doneWhen": "Each clean",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-015",
+      "skill": "Mini F and other small barres (F, Bm on 4 strings)",
+      "tier": "T1",
+      "needs": [
+        "FH-018"
+      ],
+      "doneWhen": "Plays a song section with mini F",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-016",
+      "skill": "E-shape barre: major, minor, 7, m7",
+      "tier": "T2",
+      "needs": [
+        "FH-017"
+      ],
+      "doneWhen": "F, Fm, F7, Fm7 clean",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-017",
+      "skill": "A-shape barre: major, minor, 7, m7",
+      "tier": "T2",
+      "needs": [
+        "CH-016"
+      ],
+      "doneWhen": "Bb, Bbm, Bb7, Bbm7 clean",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-018",
+      "skill": "Find any major/minor barre chord by its root on string 6 or 5",
+      "tier": "T2",
+      "needs": [
+        "CH-017",
+        "FB-003"
+      ],
+      "doneWhen": "Names and plays 10 random chords in under 60 s",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-019",
+      "skill": "Triads on the top three strings: major and minor, all three inversions",
+      "tier": "T2",
+      "needs": [
+        "FB-008"
+      ],
+      "doneWhen": "Plays C, F, G triads up the neck in 3 inversions",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-020",
+      "skill": "Triads on the middle string sets (D-G-B, A-D-G)",
+      "tier": "T3",
+      "needs": [
+        "CH-019"
+      ],
+      "doneWhen": "Plays a progression with middle-string triads",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-021",
+      "skill": "Diminished and augmented triads",
+      "tier": "T3",
+      "needs": [
+        "CH-019",
+        "TH-006"
+      ],
+      "doneWhen": "Plays and names both",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-022",
+      "skill": "Shell voicings / drop-2 sevenths (maj7, m7, 7, m7b5)",
+      "tier": "T3",
+      "needs": [
+        "CH-016",
+        "TH-007"
+      ],
+      "doneWhen": "Plays a ii–V–I with drop-2 voicings",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-023",
+      "skill": "Dominant 9, 13, 7#9 (\"Hendrix chord\")",
+      "tier": "T3",
+      "needs": [
+        "CH-022"
+      ],
+      "doneWhen": "Plays each in a funk or blues context",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-024",
+      "skill": "Slash chords and moving bass lines (G/B, C/E, D/F#)",
+      "tier": "T2",
+      "needs": [
+        "CH-010"
+      ],
+      "doneWhen": "Plays a walk-down progression with slash chords",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-025",
+      "skill": "Chord embellishments: hammer-on decorations within open chords",
+      "tier": "T2",
+      "needs": [
+        "FH-013",
+        "CH-008"
+      ],
+      "doneWhen": "Decorates a D and A chord in a strum",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-026",
+      "skill": "Open-string drone voicings up the neck (the \"chime\" chords)",
+      "tier": "T2",
+      "needs": [
+        "CH-016"
+      ],
+      "doneWhen": "Moves a shape over open B and E strings in a progression",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-027",
+      "skill": "Partial chords and double-stops for rhythm fills",
+      "tier": "T2",
+      "needs": [
+        "CH-019"
+      ],
+      "doneWhen": "Fills between chord hits with double-stops",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-028",
+      "skill": "Choose a voicing to fit the band: register, avoiding the bass's space",
+      "tier": "T3",
+      "needs": [
+        "CH-020"
+      ],
+      "doneWhen": "Rewrites an open-chord part as upper-register triads",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "CH-029",
+      "skill": "Chord-melody taste: melody on top string of a chord",
+      "tier": "T4",
+      "needs": [
+        "CH-022",
+        "EA-010"
+      ],
+      "doneWhen": "Plays 8 bars of a simple tune with chords under it",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "CH-030",
+      "skill": "Chord families by key: the six chords that go together",
+      "tier": "T2",
+      "needs": [
+        "TH-010"
+      ],
+      "doneWhen": "Lists and plays I–ii–iii–IV–V–vi in G, C, D, A, E",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-031",
+      "skill": "G and C (the two hardest first chords)",
+      "tier": "T1",
+      "needs": [
+        "CH-007"
+      ],
+      "doneWhen": "Each chord clean; G to C change in under 2 s",
+      "check": "mic",
+      "inJourney": true
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "CH-001"
+      ],
+      "text": "A power chord is just two notes. If it sounds messy, it's other strings ringing. Mute them (FH-008, PK-008) before you blame the fingers."
+    },
+    {
+      "skills": [
+        "CH-002"
+      ],
+      "text": "Power chords work with gain; open major chords with lots of gain turn to mud. That's why rock riffs use 5 chords."
+    },
+    {
+      "skills": [
+        "CH-005"
+      ],
+      "text": "The ring finger can barre the octave and the fifth together; many players find it easier than two fingers. Either is fine."
+    },
+    {
+      "skills": [
+        "CH-007"
+      ],
+      "text": "Place fingers in the order that's fastest for you, then practise placing them all at once like a stamp. Building a chord finger by finger is fine for week one, not for songs."
+    },
+    {
+      "skills": [
+        "CH-007"
+      ],
+      "text": "Press, strum, and pick each string one by one. Fix the one that's dead before moving on."
+    },
+    {
+      "skills": [
+        "CH-031"
+      ],
+      "text": "C and G are the two that make people want to quit. Usually it takes a few weeks of short daily practice for the change to feel normal. That's not slow, that's normal."
+    },
+    {
+      "skills": [
+        "CH-010"
+      ],
+      "text": "Practise the change, not the chord. Lift and land all fingers together, even if it's wrong at first."
+    },
+    {
+      "skills": [
+        "CH-010"
+      ],
+      "text": "Look at the next chord before you need it, in your mind's eye. Hands follow pictures."
+    },
+    {
+      "skills": [
+        "CH-011"
+      ],
+      "text": "The \"rock G\" (with 3rd finger on the B string, 4th on high E) makes G–C–D changes far easier, because two fingers stay put. Most pros use it."
+    },
+    {
+      "skills": [
+        "CH-012"
+      ],
+      "text": "Sus chords make simple progressions sound like a record. Lifting and adding a finger on a D chord is half of the \"pretty\" in pop strumming."
+    },
+    {
+      "skills": [
+        "CH-013"
+      ],
+      "text": "B7 is the one that opens up the E-minor family. It's worth the extra week."
+    },
+    {
+      "skills": [
+        "CH-016"
+      ],
+      "text": "Learn barre chords as \"a shape plus a root\". Once the root's name is known, every chord on the neck is free."
+    },
+    {
+      "skills": [
+        "CH-016"
+      ],
+      "text": "On electric with a little gain, you can drop the top strings of a barre. Rock players often play just the bottom 3–4 notes."
+    },
+    {
+      "skills": [
+        "CH-019"
+      ],
+      "text": "Triads are the secret door: three notes, small shapes, everywhere on the neck, and they sit above the bass and keys in a band. Many players say triads changed everything for them."
+    },
+    {
+      "skills": [
+        "CH-022"
+      ],
+      "text": "Jazz chords on an electric: neck pickup, tone rolled off, no gain. Don't skip the ugly ones; they become your favourite sounds."
+    },
+    {
+      "skills": [
+        "CH-024"
+      ],
+      "text": "A moving bass note under steady chords is the oldest \"make it sound pro\" trick."
+    },
+    {
+      "skills": [
+        "CH-026"
+      ],
+      "text": "Keeping the top two open strings ringing while moving a shape up the neck makes four chords sound like an orchestra."
+    },
+    {
+      "skills": [
+        "CH-028"
+      ],
+      "text": "Two guitars playing the same open chords sounds big alone and messy together. One plays open, the other plays triads higher up. Instant arrangement."
+    },
+    {
+      "skills": [
+        "CH-030"
+      ],
+      "text": "Learn chords in families. If a song's in G, the chords are almost always from G, C, D, Em, Am, Bm. You'll guess songs by ear far faster."
+    }
+  ]
+}

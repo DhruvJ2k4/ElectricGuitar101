@@ -15,6 +15,8 @@
     "playingMinutes",
     "newSkill",
     "skills",
+    "libraryNewSkill",
+    "librarySkills",
     "reviewOf",
     "sections",
     "rigNotes",
@@ -50,6 +52,18 @@
       "minItems": 1,
       "uniqueItems": true,
       "items": { "$ref": "#/$defs/skillId" }
+    },
+    "libraryNewSkill": {
+      "description": "The skill library ID (content/library) this lesson teaches as new. Must be in librarySkills.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}-\\d{3}$"
+    },
+    "librarySkills": {
+      "description": "Every skill library ID this lesson uses. Each one's library prerequisites must be covered by this or an earlier lesson (checked in content/library/library.test.ts).",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Z]{2}-\\d{3}$" }
     },
     "reviewOf": {
       "type": "array",

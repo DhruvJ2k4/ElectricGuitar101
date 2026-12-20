@@ -1,0 +1,419 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "TN",
+  "name": "Tone",
+  "doc": "02-tone",
+  "intro": "Dialling the sound in. On an electric, tone is half the instrument: the same notes sound like a\nbeginner or like a record depending on gain, pickup and touch.",
+  "skills": [
+    {
+      "id": "TN-001",
+      "skill": "Hear the difference between clean, crunch, overdrive, high gain and fuzz",
+      "tier": "T1",
+      "needs": [
+        "GR-004"
+      ],
+      "doneWhen": "Labels 8 of 10 clips",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "TN-002",
+      "skill": "Dial a clean tone: gain low, EQ noon, Volume and Tone on 10",
+      "tier": "T0",
+      "needs": [
+        "GR-004"
+      ],
+      "doneWhen": "Clean tone with no breakup on hard strums",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "TN-003",
+      "skill": "Dial a crunch: just enough gain to sustain a power chord",
+      "tier": "T1",
+      "needs": [
+        "TN-002"
+      ],
+      "doneWhen": "Power chord sustains 2+ s with clear note separation",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "TN-004",
+      "skill": "Gain staging habit: set gain, then turn it down a notch and play again",
+      "tier": "T1",
+      "needs": [
+        "TN-003"
+      ],
+      "doneWhen": "Plays the riff cleanly at the lower setting",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "TN-005",
+      "skill": "Neck vs bridge pickup: warm/round vs bright/cutting; when to use each",
+      "tier": "T0",
+      "needs": [
+        "GR-005"
+      ],
+      "doneWhen": "Picks the right pickup for rhythm, lead, chugs in a quiz",
+      "check": "both",
+      "inJourney": true
+    },
+    {
+      "id": "TN-006",
+      "skill": "Middle and in-between positions (2 and 4 on a 5-way: \"quack\")",
+      "tier": "T1",
+      "needs": [
+        "TN-005"
+      ],
+      "doneWhen": "Identifies position 2/4 from a clip",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-007",
+      "skill": "EQ: Bass = weight, Mid = presence in a band, Treble = bite; scoop vs mid-forward",
+      "tier": "T1",
+      "needs": [
+        "TN-002"
+      ],
+      "doneWhen": "Makes a tone \"warmer\", \"brighter\", \"fatter\" on request",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-008",
+      "skill": "Presence and resonance knobs (if fitted)",
+      "tier": "T2",
+      "needs": [
+        "TN-007"
+      ],
+      "doneWhen": "Explains the difference from Treble/Bass",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-009",
+      "skill": "Guitar Tone knob as a sound: rolled back for warm leads and \"woman tone\"",
+      "tier": "T1",
+      "needs": [
+        "TN-005"
+      ],
+      "doneWhen": "Plays a lead line with Tone at 10 and at 4 and hears the change",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "TN-010",
+      "skill": "Guitar Volume as a gain control: roll back to clean up, roll up for drive",
+      "tier": "T1",
+      "needs": [
+        "TN-003"
+      ],
+      "doneWhen": "Moves between clean and crunch with the Volume only, in time",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "TN-011",
+      "skill": "Pick attack as tone: soft = clean, hard = drive; pick position near neck vs near bridge",
+      "tier": "T1",
+      "needs": [
+        "PK-002"
+      ],
+      "doneWhen": "Plays one riff with two attacks the app can tell apart",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "TN-012",
+      "skill": "Match a tone from a recording: genre, gain amount, pickup, EQ, effects",
+      "tier": "T2",
+      "needs": [
+        "TN-007",
+        "TN-001"
+      ],
+      "doneWhen": "Gets within \"close enough\" on 3 reference clips",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-013",
+      "skill": "Reverb: room vs hall vs spring vs plate; how much is too much",
+      "tier": "T1",
+      "needs": [
+        "TN-002"
+      ],
+      "doneWhen": "Sets reverb that sounds \"in a room\", not \"in a cave\"",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-014",
+      "skill": "Delay: slapback (80–140 ms), dotted-eighth, ambient; mix and feedback",
+      "tier": "T2",
+      "needs": [
+        "TN-013"
+      ],
+      "doneWhen": "Sets a dotted-eighth delay in time with a track",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-015",
+      "skill": "Modulation: chorus, flanger, phaser, tremolo, vibrato; subtle vs obvious",
+      "tier": "T2",
+      "needs": [
+        "GR-022"
+      ],
+      "doneWhen": "Names each in a clip",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-016",
+      "skill": "Wah: rocking in time, fixed-wah as a filter",
+      "tier": "T3",
+      "needs": [
+        "RT-004"
+      ],
+      "doneWhen": "Rocks the wah on beats in a funk groove",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-017",
+      "skill": "Compressor: sustain for clean, evening out funk/country picking",
+      "tier": "T3",
+      "needs": [
+        "TN-007"
+      ],
+      "doneWhen": "Hears the effect on/off on a clean part",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-018",
+      "skill": "Boost into a driven amp vs adding more gain",
+      "tier": "T3",
+      "needs": [
+        "TN-004"
+      ],
+      "doneWhen": "Explains why a boost tightens a dirty amp",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-019",
+      "skill": "Noise gate: threshold set just above hiss so chugs stop dead",
+      "tier": "T2",
+      "needs": [
+        "TN-003"
+      ],
+      "doneWhen": "Gate cuts hiss without cutting sustain",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "TN-020",
+      "skill": "Tone for the room: less bass and more mids when playing with a band",
+      "tier": "T3",
+      "needs": [
+        "MU-003"
+      ],
+      "doneWhen": "Sets a band tone that cuts without being louder",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-021",
+      "skill": "Bedroom-volume tone: why amps sound thin quiet; using headphones/modeller wisely",
+      "tier": "T1",
+      "needs": [
+        "GR-012"
+      ],
+      "doneWhen": "Finds a tone that sounds full at low volume",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-022",
+      "skill": "Build a 3-preset \"home base\": clean, crunch, lead",
+      "tier": "T1",
+      "needs": [
+        "TN-003",
+        "TN-009"
+      ],
+      "doneWhen": "Saves (or writes down) three settings and uses them for a week",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "TN-023",
+      "skill": "Pickup types: single coil, P-90, humbucker; active vs passive",
+      "tier": "T2",
+      "needs": [
+        "TN-005"
+      ],
+      "doneWhen": "Hears the difference in an A/B",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-024",
+      "skill": "Coil split / tap if the guitar has it",
+      "tier": "T3",
+      "needs": [
+        "TN-023"
+      ],
+      "doneWhen": "Uses it intentionally in a part",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-025",
+      "skill": "Feedback on purpose: controlled sustain-to-feedback at a sweet spot",
+      "tier": "T4",
+      "needs": [
+        "TN-019"
+      ],
+      "doneWhen": "Holds a note into controlled feedback",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-026",
+      "skill": "Signal chain thinking: hands → guitar → pedals → amp → speaker → mic → room",
+      "tier": "T3",
+      "needs": [
+        "GR-024"
+      ],
+      "doneWhen": "Diagnoses where a bad sound comes from",
+      "check": "self",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "TN-002"
+      ],
+      "text": "Clean tone shows you everything. If a part sounds bad clean, it isn't really learnt yet."
+    },
+    {
+      "skills": [
+        "TN-003"
+      ],
+      "text": "Crunch is \"just enough to sing\". The moment chords turn to mush, you've passed it."
+    },
+    {
+      "skills": [
+        "TN-004"
+      ],
+      "text": "Most beginners use about twice the gain they need. High gain hides sloppy timing and muddy fretting, and you'll find out the day you play clean. Practise a notch cleaner than you perform."
+    },
+    {
+      "skills": [
+        "TN-004"
+      ],
+      "text": "Gain also adds noise and makes muting harder. Less gain, less to tame."
+    },
+    {
+      "skills": [
+        "TN-005"
+      ],
+      "text": "Rhythm on the bridge pickup cuts through. Smooth leads often live on the neck. But plenty of great solos are on the bridge; it's a choice, not a rule."
+    },
+    {
+      "skills": [
+        "TN-007"
+      ],
+      "text": "\"Scooped\" (low mids) sounds huge on your own and disappears in a band. The mids are where the guitar lives."
+    },
+    {
+      "skills": [
+        "TN-007"
+      ],
+      "text": "Turning a knob up isn't the only move. If it's too boomy, take bass out before adding treble."
+    },
+    {
+      "skills": [
+        "TN-009"
+      ],
+      "text": "Most players set the Tone knob to 10 and forget it. Roll it to 6–7 on the bridge pickup and the harshness goes but the bite stays."
+    },
+    {
+      "skills": [
+        "TN-010"
+      ],
+      "text": "Set the amp so it's crunchy with the guitar Volume on 10, then roll it back to 6–7: it cleans up. That's a whole second channel on your guitar. Many classic players play this way."
+    },
+    {
+      "skills": [
+        "TN-011"
+      ],
+      "text": "Pick nearer the neck for a round, soft sound; nearer the bridge for a snappy, bright one. Your hand is a tone control."
+    },
+    {
+      "skills": [
+        "TN-011"
+      ],
+      "text": "Dig in and the amp breaks up; play light and it cleans up. A good amp follows your hands. Practise dynamics on purpose."
+    },
+    {
+      "skills": [
+        "TN-012"
+      ],
+      "text": "When matching a record, there's usually less gain on it than you think. Layered guitars and mixing make it sound heavier."
+    },
+    {
+      "skills": [
+        "TN-013"
+      ],
+      "text": "Reverb is easy to overdo when playing alone; it's flattering. Turn it down until you barely notice it, then a touch more."
+    },
+    {
+      "skills": [
+        "TN-014"
+      ],
+      "text": "The classic \"dotted-eighth\" delay: at 120 BPM, 375 ms. Repeats fill the gaps between your notes and make simple eighth notes sound busy."
+    },
+    {
+      "skills": [
+        "TN-019"
+      ],
+      "text": "Set the gate threshold with your hands off the strings: raise it until the hiss stops, then a hair more. Too high and the ends of notes get chopped."
+    },
+    {
+      "skills": [
+        "TN-020"
+      ],
+      "text": "What sounds good alone isn't what sounds good in a mix. Less bass, more mids, less gain: you'll sound bigger in the band, not smaller."
+    },
+    {
+      "skills": [
+        "TN-021"
+      ],
+      "text": "Amps sound thin at bedroom volume because our ears hear less bass and treble when it's quiet. Add a little of both at low volume and take them back out when it's loud."
+    },
+    {
+      "skills": [
+        "TN-022"
+      ],
+      "text": "Pick three sounds and live with them for a while. Endless knob-twisting is the electric player's favourite way to avoid practising."
+    },
+    {
+      "skills": [
+        "TN-023"
+      ],
+      "text": "Single coils are clear and can hum; humbuckers are thicker and quiet. P-90s sit in between, with a bark."
+    },
+    {
+      "skills": [
+        "TN-025"
+      ],
+      "text": "Controlled feedback is about where you stand: a step toward the amp, angle the guitar, find the note that blooms. Use high gain at a volume your ears can handle (BD-010)."
+    }
+  ]
+}

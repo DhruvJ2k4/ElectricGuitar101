@@ -1,0 +1,266 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "BD",
+  "name": "Body and health",
+  "doc": "03-body-and-health",
+  "intro": "Posture, tension and looking after hands and ears. Teachers spend more lesson time on \"relax\nyour shoulder\" than on any scale. Bad tension habits cap speed and can cause injury.",
+  "skills": [
+    {
+      "id": "BD-001",
+      "skill": "Seated posture: guitar on the right leg (or left for classical position), back straight, neck angled up a little",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Matches the posture photo check",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "BD-002",
+      "skill": "Fretting-hand thumb behind the neck, roughly opposite the middle finger; wrist not sharply bent",
+      "tier": "T0",
+      "needs": [
+        "BD-001"
+      ],
+      "doneWhen": "Thumb position check from the front-camera / mirror",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "BD-003",
+      "skill": "Arm placement: picking forearm resting on the body's upper edge, elbow free",
+      "tier": "T0",
+      "needs": [
+        "BD-001"
+      ],
+      "doneWhen": "Can pick without the shoulder lifting",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "BD-004",
+      "skill": "Classical position as an option (guitar on the left leg, neck higher) for stretches",
+      "tier": "T2",
+      "needs": [
+        "BD-001"
+      ],
+      "doneWhen": "Plays a 4-fret stretch in both positions and compares",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-005",
+      "skill": "Standing posture with a strap: same guitar height as seated",
+      "tier": "T1",
+      "needs": [
+        "GR-030"
+      ],
+      "doneWhen": "Plays a riff standing at the same accuracy as seated",
+      "check": "both",
+      "inJourney": true
+    },
+    {
+      "id": "BD-006",
+      "skill": "Grip pressure: the least pressure that gives a clean note",
+      "tier": "T1",
+      "needs": [
+        "FH-002"
+      ],
+      "doneWhen": "Finds the buzz point and plays just above it",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "BD-007",
+      "skill": "Tension check: shoulders, jaw, breath, thumb squeeze",
+      "tier": "T1",
+      "needs": [
+        "BD-006"
+      ],
+      "doneWhen": "Runs the 4-point check between sections without prompting",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-008",
+      "skill": "Warm up hands before hard practice (gentle playing, not stretching cold)",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Uses a 2-minute warm-up before speed or stretch work",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-009",
+      "skill": "Know the difference between good soreness (fingertips) and bad pain (wrist, forearm, sharp, numbness)",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Answers the \"stop or continue\" quiz correctly",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "BD-010",
+      "skill": "Protect hearing: practice volume, earplugs at rehearsals, headphone limits",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Owns/uses earplugs for band or loud practice",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-011",
+      "skill": "Fingernails short on the fretting hand",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Nails don't touch the fretboard when fretting",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-012",
+      "skill": "Breaks: 5 minutes per 25–30 of playing; stop on fatigue, not just pain",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Uses a break timer in long sessions",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-013",
+      "skill": "Endurance: play a whole 4-minute song without hand cramp",
+      "tier": "T1",
+      "needs": [
+        "BD-006"
+      ],
+      "doneWhen": "Plays a full song at tempo with no stop",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "BD-014",
+      "skill": "Endurance for a set: 30–45 minutes standing",
+      "tier": "T3",
+      "needs": [
+        "BD-013"
+      ],
+      "doneWhen": "Plays a 30-min set standing",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-015",
+      "skill": "Sore fingertips plan: short daily sessions, no soaking hands before playing, don't pick at calluses",
+      "tier": "T0",
+      "needs": [
+        "BD-009"
+      ],
+      "doneWhen": "Follows the plan through week 2",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "BD-016",
+      "skill": "Relaxed stage presence: breathing, moving with the beat without losing posture",
+      "tier": "T3",
+      "needs": [
+        "BD-005",
+        "MU-030"
+      ],
+      "doneWhen": "Plays while moving to the beat, timing holds",
+      "check": "mic",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "BD-001"
+      ],
+      "text": "Sit forward on the chair, not slumped back. A chair without arms helps more than any exercise."
+    },
+    {
+      "skills": [
+        "BD-001"
+      ],
+      "text": "Angle the neck up a little. A flat or dropping neck bends your fretting wrist and makes every chord harder."
+    },
+    {
+      "skills": [
+        "BD-002"
+      ],
+      "text": "When chords feel impossible, check the thumb. It's usually creeping over the top of the neck, which flattens the fingers onto other strings. For chords, thumb lower; for bends and some rock rhythm, thumb over the top is fine. Both are tools."
+    },
+    {
+      "skills": [
+        "BD-002"
+      ],
+      "text": "Don't look at the fretboard by leaning over it. Tilt the guitar a touch or tilt your head, not your whole back."
+    },
+    {
+      "skills": [
+        "BD-003"
+      ],
+      "text": "If your shoulder creeps up while picking, you're tensing to control the pick. Drop it, breathe out, play slower."
+    },
+    {
+      "skills": [
+        "BD-006"
+      ],
+      "text": "Press until the buzz stops, then stop pressing harder. Squeezing past that point bends notes sharp, tires the hand and doesn't sound better. Test it: fret a note, slowly ease off until it buzzes, then add just a little back."
+    },
+    {
+      "skills": [
+        "BD-006"
+      ],
+      "text": "Press with arm weight (a slight pull back from the shoulder/arm) as well as the thumb squeeze. The thumb-clamp grip is what makes hands ache."
+    },
+    {
+      "skills": [
+        "BD-007"
+      ],
+      "text": "Tension creeps in as soon as something gets hard. A great habit: at every repeat, breathe out and drop the shoulders. If your jaw is clenched, your hands are too."
+    },
+    {
+      "skills": [
+        "BD-008"
+      ],
+      "text": "Warm up by playing, slowly. Don't yank fingers back in stretches when your hands are cold."
+    },
+    {
+      "skills": [
+        "BD-009"
+      ],
+      "text": "Sore fingertips: normal. Pain in the wrist, forearm or thumb joint, tingling or numbness: stop for the day. If it keeps coming back, see a doctor or physio, and check posture and string gauge."
+    },
+    {
+      "skills": [
+        "BD-010"
+      ],
+      "text": "Hearing damage is permanent and builds slowly. If your ears ring after practice, it was too loud. Musician's earplugs keep the sound balanced, so they don't ruin tone."
+    },
+    {
+      "skills": [
+        "BD-012"
+      ],
+      "text": "You learn in the breaks too. A short pause and a second go often beats grinding."
+    },
+    {
+      "skills": [
+        "BD-013"
+      ],
+      "text": "If your fretting hand cramps in a song, you're gripping between notes. Release the pressure the instant a chord's time is up, even if the fingers stay on the strings."
+    },
+    {
+      "skills": [
+        "BD-015"
+      ],
+      "text": "Calluses come from short, frequent sessions. Long sessions with gaps make blisters instead. Don't play straight after a long shower or washing up; soft fingertips hurt more."
+    },
+    {
+      "skills": [
+        "BD-015"
+      ],
+      "text": "Don't pick or peel calluses. If one gets rough, a light file smooths it."
+    }
+  ]
+}

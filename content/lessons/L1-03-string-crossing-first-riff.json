@@ -18,6 +18,8 @@
     "play-with-click",
     "slide-one-finger-low-e"
   ],
+  "libraryNewSkill": "PK-005",
+  "librarySkills": ["PK-005", "PK-004", "FH-003", "FH-008", "FH-027", "RT-004", "RT-005", "GR-006"],
   "reviewOf": [
     { "skill": "alternate-picking-eighths", "fromLesson": "L1-02-alternate-picking", "daysSince": 1 },
     { "skill": "slide-one-finger-low-e", "fromLesson": "L1-05-slide-up-the-string", "daysSince": 3 }

@@ -1,0 +1,515 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "GR",
+  "name": "Rig and gear",
+  "doc": "01-rig-and-gear",
+  "intro": "The guitar, the amp and everything between them. Most beginner frustration that gets blamed on\n\"my hands\" is actually the rig: bad tuning, high action, dead strings, a noisy cable, gain on 10.",
+  "skills": [
+    {
+      "id": "GR-001",
+      "skill": "Name the parts: headstock, tuners, nut, neck, frets, inlays, body, pickups, selector, Volume/Tone, bridge, saddles, output jack, strap buttons",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Points to each part when the app names it",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "GR-002",
+      "skill": "Safe plug-in order: amp volume at 0 and amp off, cable into guitar, then amp, power on, volume up slowly. Reverse to unplug",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Does it in order three sessions running without a pop",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "GR-003",
+      "skill": "Hold, carry and rest the guitar safely (stand, case, never leaning on an amp or wall unattended)",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Has a safe resting place set up",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-004",
+      "skill": "Amp front panel: Gain/Drive, Volume/Master, Bass/Mid/Treble, channel switch, headphone out, aux in",
+      "tier": "T0",
+      "needs": [
+        "GR-002"
+      ],
+      "doneWhen": "Sets a given \"clean\" and \"crunch\" recipe from words alone",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "GR-005",
+      "skill": "Guitar controls: Volume, Tone, pickup selector positions on their own guitar (2-way, 3-way, 5-way)",
+      "tier": "T0",
+      "needs": [
+        "GR-001"
+      ],
+      "doneWhen": "Names which pickup(s) each selector position uses",
+      "check": "both",
+      "inJourney": true
+    },
+    {
+      "id": "GR-006",
+      "skill": "Tune with a clip-on or app tuner, always tuning **up** to the note",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "All six strings within ±5 cents in under 2 minutes",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "GR-007",
+      "skill": "Know standard tuning E A D G B E (low to high) and string numbers 6→1",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Names any string by number and letter",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "GR-008",
+      "skill": "Stretch new strings and re-tune until they hold",
+      "tier": "T1",
+      "needs": [
+        "GR-006"
+      ],
+      "doneWhen": "Tuning holds for a full 15-minute lesson on new strings",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "GR-009",
+      "skill": "Change a full set of strings (locking wrap, 2–3 winds on wound strings, more on plain), cut ends safely",
+      "tier": "T1",
+      "needs": [
+        "GR-008"
+      ],
+      "doneWhen": "Restrings in under 30 minutes, guitar holds tune",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-010",
+      "skill": "Tell when strings are dead: dull, won't intonate, rust, grey feel",
+      "tier": "T1",
+      "needs": [
+        "GR-009"
+      ],
+      "doneWhen": "Spots dead strings by ear in an A/B",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-011",
+      "skill": "Pick a string gauge for their style (9s vs 10s vs 11s) and know the trade-off",
+      "tier": "T1",
+      "needs": [
+        "GR-009"
+      ],
+      "doneWhen": "Can explain why they use their gauge",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-012",
+      "skill": "Use headphones / amp modeller / audio interface for silent practice",
+      "tier": "T0",
+      "needs": [
+        "GR-004"
+      ],
+      "doneWhen": "Practises a full lesson on headphones without help",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "GR-013",
+      "skill": "Diagnose noise: hum (single coils, screens, chargers), crackle (cable/jack), hiss (gain), feedback (too close to amp)",
+      "tier": "T1",
+      "needs": [
+        "GR-005"
+      ],
+      "doneWhen": "Fixes each kind of noise in a guided check",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "GR-014",
+      "skill": "Cable care: over-under coiling, never yank from the jack, carry a spare",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Coils a cable over-under",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-015",
+      "skill": "Basic wipe-down after playing (strings, neck), keep away from heat, humidity awareness",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Has the habit for 2 weeks (log)",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-016",
+      "skill": "Read their own action and relief by eye/feel; know when a setup is needed",
+      "tier": "T2",
+      "needs": [
+        "GR-009"
+      ],
+      "doneWhen": "Measures action at the 12th fret with a ruler",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-017",
+      "skill": "Get (or do) a basic setup: truss rod quarter-turns, action, intonation, pickup height",
+      "tier": "T2",
+      "needs": [
+        "GR-016"
+      ],
+      "doneWhen": "Intonation within ±5 cents at the 12th fret on every string",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "GR-018",
+      "skill": "Check intonation: 12th-fret harmonic vs 12th-fret note",
+      "tier": "T2",
+      "needs": [
+        "GR-006"
+      ],
+      "doneWhen": "Reports which strings are sharp/flat",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "GR-019",
+      "skill": "Drop D and half-step down (Eb) tuning, and back",
+      "tier": "T1",
+      "needs": [
+        "GR-006"
+      ],
+      "doneWhen": "Retunes to Drop D in under 60 s",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "GR-020",
+      "skill": "Other common tunings: D standard, Drop C, open G, open D, DADGAD",
+      "tier": "T3",
+      "needs": [
+        "GR-019"
+      ],
+      "doneWhen": "Retunes and plays a test riff in each",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "GR-021",
+      "skill": "Use a capo on electric and know when it helps (bright, open voicings; key change)",
+      "tier": "T2",
+      "needs": [
+        "CH-010"
+      ],
+      "doneWhen": "Plays a progression in two keys with one shape",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-022",
+      "skill": "Pedal basics: what a drive, fuzz, distortion, delay, reverb, chorus, wah, compressor, tuner pedal does",
+      "tier": "T2",
+      "needs": [
+        "TN-001"
+      ],
+      "doneWhen": "Names the effect from a 5-second clip (8 of 10)",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-023",
+      "skill": "Pedal order and power: tuner → wah/filter → comp → drive → mod → delay → reverb; isolated power, no daisy-chain hum",
+      "tier": "T2",
+      "needs": [
+        "GR-022"
+      ],
+      "doneWhen": "Sets up a 4-pedal board without noise",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-024",
+      "skill": "Effects loop: what goes in front of the amp vs in the loop",
+      "tier": "T3",
+      "needs": [
+        "GR-023"
+      ],
+      "doneWhen": "Explains where delay sits and why",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-025",
+      "skill": "Amp types: solid state, modelling, tube; watts vs loudness; why a 15 W tube amp is loud",
+      "tier": "T2",
+      "needs": [
+        "GR-004"
+      ],
+      "doneWhen": "Picks the right amp type for three scenarios",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-026",
+      "skill": "Mic an amp or go direct (DI, IR/cab sim) for recording",
+      "tier": "T3",
+      "needs": [
+        "MU-020"
+      ],
+      "doneWhen": "Records a clean, unclipped take both ways",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "GR-027",
+      "skill": "Gig bag essentials: spare strings, picks, cable, tuner, 9 V/adapter, strap locks, small screwdriver",
+      "tier": "T2",
+      "needs": [],
+      "doneWhen": "Packs the list from memory",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-028",
+      "skill": "Buying gear sensibly: try before buying, used market, what matters (neck feel, setup) vs what doesn't (brand)",
+      "tier": "T2",
+      "needs": [
+        "GR-016"
+      ],
+      "doneWhen": "Can name 3 checks for a used guitar",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-029",
+      "skill": "Floyd Rose / tremolo basics: blocking, retuning order, why bends detune other strings",
+      "tier": "T3",
+      "needs": [
+        "GR-017"
+      ],
+      "doneWhen": "Restrings a trem guitar and gets it to stay in tune",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "GR-030",
+      "skill": "Strap locks and strap height so the guitar sits the same sitting and standing",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Strap set so the body is at the same height standing as seated",
+      "check": "self",
+      "inJourney": true
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "GR-002"
+      ],
+      "text": "Amp volume is the last thing up and the first thing down. That single habit saves speakers, ears and family patience."
+    },
+    {
+      "skills": [
+        "GR-002"
+      ],
+      "text": "If the amp pops when you plug in, it was on and turned up. Don't blame the cable yet."
+    },
+    {
+      "skills": [
+        "GR-004"
+      ],
+      "text": "Start every amp at \"noon on everything, gain low, volume low\". Change one knob at a time and listen. Twisting three knobs at once teaches you nothing."
+    },
+    {
+      "skills": [
+        "GR-004"
+      ],
+      "text": "The \"Volume\" next to the Gain on a two-knob amp is not the same as the Master. Gain sets how hard the preamp is pushed; Master sets how loud the whole thing is."
+    },
+    {
+      "skills": [
+        "GR-005"
+      ],
+      "text": "Most beginners never touch the guitar's Volume knob. Leave it on 10 to start, but know it's there; later it becomes your best effect (see TN-010)."
+    },
+    {
+      "skills": [
+        "GR-006"
+      ],
+      "text": "Always tune up to the note. If you go sharp, drop below and come back up. The gear in the tuner settles against the string's pull that way and stays put."
+    },
+    {
+      "skills": [
+        "GR-006"
+      ],
+      "text": "Tune with the pickup selector and the Volume where you'll actually play; some tuners read a weak signal badly."
+    },
+    {
+      "skills": [
+        "GR-006"
+      ],
+      "text": "Tune every single time you pick the guitar up. A guitar that's slightly out makes correct playing sound wrong, and you'll start doubting your hands instead of your tuning."
+    },
+    {
+      "skills": [
+        "GR-006"
+      ],
+      "text": "Pluck the string once, gently, and let the tuner read the sustain. Hammering it makes the note go sharp for the first half-second."
+    },
+    {
+      "skills": [
+        "GR-008"
+      ],
+      "text": "New strings stretch for a day or two. Pull each one gently away from the fretboard along its length, retune, repeat three times. It saves you retuning every five minutes."
+    },
+    {
+      "skills": [
+        "GR-009"
+      ],
+      "text": "Change one string at a time on a guitar with a floating bridge, so the neck and the bridge don't shift."
+    },
+    {
+      "skills": [
+        "GR-009"
+      ],
+      "text": "Bend the string end sharply at the tuner post before winding; it locks and stops slipping. Two or three wraps on the wound strings, a few more on the plain ones."
+    },
+    {
+      "skills": [
+        "GR-009"
+      ],
+      "text": "Snip the leftover ends; those spikes find fingertips and gig bags."
+    },
+    {
+      "skills": [
+        "GR-010"
+      ],
+      "text": "Strings don't die by date, they die by sweat. Some people kill a set in two weeks, some in three months. Wipe them after playing and they last much longer."
+    },
+    {
+      "skills": [
+        "GR-011"
+      ],
+      "text": "Lighter strings (9s) make bends and fretting easier, which matters in the first months. Heavier strings sound fuller but hurt more. There's no prize for suffering."
+    },
+    {
+      "skills": [
+        "GR-012"
+      ],
+      "text": "Headphones lie about loudness. Keep the volume low enough that you can hear someone speak to you."
+    },
+    {
+      "skills": [
+        "GR-013"
+      ],
+      "text": "Single-coil hum changes when you turn your body. That's how you know it's the pickup hearing your laptop or phone charger, not a fault. Turn until it's quietest."
+    },
+    {
+      "skills": [
+        "GR-013"
+      ],
+      "text": "If the hum stops when you touch the strings or bridge, the guitar's grounding is working as designed. If it gets louder when you touch them, get it checked."
+    },
+    {
+      "skills": [
+        "GR-013"
+      ],
+      "text": "A crackle when you wiggle the cable is the cable or the jack, not the amp. Swap the cable first: it's the cheapest fix."
+    },
+    {
+      "skills": [
+        "GR-014"
+      ],
+      "text": "Over-under coiling keeps a cable from twisting and dying early. Wrapping it round your elbow is how cables end up in the bin."
+    },
+    {
+      "skills": [
+        "GR-016"
+      ],
+      "text": "A cheap guitar with a proper setup plays better than an expensive one with a bad one. If fretting feels like a fight, high action is the usual culprit, not your fingers."
+    },
+    {
+      "skills": [
+        "GR-017"
+      ],
+      "text": "Truss rods move in small turns (an eighth to a quarter) and need a day to settle. If it won't turn, stop and take it to a tech."
+    },
+    {
+      "skills": [
+        "GR-018"
+      ],
+      "text": "If the 12th-fret note is sharp of the harmonic, the saddle moves back (away from the neck). Flat: forward. \"Sharp: back, flat: forward.\""
+    },
+    {
+      "skills": [
+        "GR-019"
+      ],
+      "text": "Drop D: only the 6th string goes down a whole step. Check it against the 4th string an octave up; they should sound like the same note, lower and higher."
+    },
+    {
+      "skills": [
+        "GR-021"
+      ],
+      "text": "A capo on an electric is not cheating. Lots of pop and indie parts are open shapes with a capo; it keeps the open-string jangle in a different key."
+    },
+    {
+      "skills": [
+        "GR-023"
+      ],
+      "text": "Put the tuner first in the chain, and use its mute: silent tuning on stage."
+    },
+    {
+      "skills": [
+        "GR-023"
+      ],
+      "text": "Most pedal hum is power, not pedals. Isolated outputs fix it; daisy chains cause it."
+    },
+    {
+      "skills": [
+        "GR-025"
+      ],
+      "text": "Watts don't scale loudness the way you think. A 50 W tube amp isn't five times as loud as a 5 W one; it's louder, but mostly it has more clean headroom."
+    },
+    {
+      "skills": [
+        "GR-027"
+      ],
+      "text": "Spare strings, spare cable, spare picks, and a 9 V battery. The night you skip them is the night you need them."
+    },
+    {
+      "skills": [
+        "GR-028"
+      ],
+      "text": "Play a used guitar unplugged first: a good guitar rings and sustains acoustically. Then check the neck by sighting down it, and that every fret plays clean."
+    },
+    {
+      "skills": [
+        "GR-029"
+      ],
+      "text": "On a floating trem, tune in passes: each string pulls the others out, so you go round three or four times. A block of wood behind the bridge (blocking) stops it if you don't use the bar."
+    },
+    {
+      "skills": [
+        "GR-030"
+      ],
+      "text": "Set the strap so the guitar sits where it does when you're seated. Low-slung looks cool and makes everything harder."
+    }
+  ]
+}

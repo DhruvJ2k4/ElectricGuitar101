@@ -12,6 +12,8 @@
   "playingMinutes": 22,
   "newSkill": "slide-one-finger-low-e",
   "skills": ["slide-one-finger-low-e", "fret-low-e-one-finger-per-fret", "play-with-click", "tune-standard"],
+  "libraryNewSkill": "FH-005",
+  "librarySkills": ["FH-005", "FH-002", "FH-003", "RT-002", "GR-006"],
   "reviewOf": [
     { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 1 },
     { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 2 }

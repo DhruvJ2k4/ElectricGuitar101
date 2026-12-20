@@ -1,0 +1,422 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "RT",
+  "name": "Rhythm and time",
+  "doc": "06-rhythm-and-time",
+  "intro": "The most important and most skipped domain. A wrong note in time sounds like a choice; a right\nnote out of time sounds like a mistake. Every check in the app measures timing.",
+  "skills": [
+    {
+      "id": "RT-001",
+      "skill": "Feel the pulse: tap a foot / nod to a track",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Taps within ±40 ms of the beat for 8 bars",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-002",
+      "skill": "Play on the click: quarter notes",
+      "tier": "T0",
+      "needs": [
+        "RT-001",
+        "PK-002"
+      ],
+      "doneWhen": "8 bars of quarters within ±30 ms at 60 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-003",
+      "skill": "Count out loud \"1 2 3 4\" and \"1 & 2 &\" while playing",
+      "tier": "T1",
+      "needs": [
+        "RT-002"
+      ],
+      "doneWhen": "Counts and plays 4 bars together",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "RT-004",
+      "skill": "Eighth notes",
+      "tier": "T1",
+      "needs": [
+        "RT-003",
+        "PK-004"
+      ],
+      "doneWhen": "8 bars of even eighths at 70 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-005",
+      "skill": "Rests: silence on purpose, for the right length",
+      "tier": "T1",
+      "needs": [
+        "RT-004",
+        "FH-003"
+      ],
+      "doneWhen": "Rests land silent in a riff",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-006",
+      "skill": "Count-in and coming in with the band",
+      "tier": "T1",
+      "needs": [
+        "RT-003"
+      ],
+      "doneWhen": "Enters on beat 1 after a 4-count, 4 of 5",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-007",
+      "skill": "Ties and dotted notes (dotted quarter, dotted eighth)",
+      "tier": "T1",
+      "needs": [
+        "RT-004"
+      ],
+      "doneWhen": "Plays \"1 (2) & \" dotted rhythm in time",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-008",
+      "skill": "Syncopation: hits on the \"&\"",
+      "tier": "T1",
+      "needs": [
+        "RT-007"
+      ],
+      "doneWhen": "Off-beat chord stabs in time at 80 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-009",
+      "skill": "Sixteenth notes and counting \"1 e & a\"",
+      "tier": "T2",
+      "needs": [
+        "RT-004"
+      ],
+      "doneWhen": "4 bars of 16ths at 70 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-010",
+      "skill": "Triplets (eighth-note triplets, \"1-trip-let\")",
+      "tier": "T2",
+      "needs": [
+        "RT-004"
+      ],
+      "doneWhen": "Even triplets for 4 bars at 70 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-011",
+      "skill": "Shuffle / swing feel",
+      "tier": "T2",
+      "needs": [
+        "RT-010"
+      ],
+      "doneWhen": "Shuffle riff the app reads as swung (≈2:1)",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-012",
+      "skill": "Straight vs swung on the same riff",
+      "tier": "T2",
+      "needs": [
+        "RT-011"
+      ],
+      "doneWhen": "Plays both on request",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-013",
+      "skill": "Metronome on 2 and 4 only (backbeat click)",
+      "tier": "T2",
+      "needs": [
+        "RT-004"
+      ],
+      "doneWhen": "Holds time with the click on 2 and 4 for 16 bars",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-014",
+      "skill": "Metronome on beat 1 only, then every other bar",
+      "tier": "T3",
+      "needs": [
+        "RT-013"
+      ],
+      "doneWhen": "Holds 16 bars with click on bar 1 of each 2",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-015",
+      "skill": "Strumming grids: common patterns (D DU UDU, etc.) built from the 8th grid",
+      "tier": "T1",
+      "needs": [
+        "PK-010"
+      ],
+      "doneWhen": "3 patterns at 80 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-016",
+      "skill": "16th-note grid patterns (funk, reggae skank, pop)",
+      "tier": "T2",
+      "needs": [
+        "RT-009",
+        "PK-013"
+      ],
+      "doneWhen": "2 patterns at 85 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-017",
+      "skill": "Tempo control: steady through a whole song, no rushing in hard parts",
+      "tier": "T1",
+      "needs": [
+        "RT-006"
+      ],
+      "doneWhen": "Song tempo drift under 3%",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-018",
+      "skill": "Chord changes on time (change early, not late)",
+      "tier": "T1",
+      "needs": [
+        "CH-010"
+      ],
+      "doneWhen": "Changes land on beat 1 for 8 bars",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-019",
+      "skill": "3/4 and 6/8 time",
+      "tier": "T2",
+      "needs": [
+        "RT-010"
+      ],
+      "doneWhen": "Plays a 6/8 strum pattern for 8 bars",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-020",
+      "skill": "Odd meters (5/4, 7/8) basics",
+      "tier": "T4",
+      "needs": [
+        "RT-019"
+      ],
+      "doneWhen": "Plays a 7/8 riff for 8 bars",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-021",
+      "skill": "Pushes and anticipations (chord arrives an eighth early)",
+      "tier": "T2",
+      "needs": [
+        "RT-008"
+      ],
+      "doneWhen": "Pushed changes in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-022",
+      "skill": "Ahead, on, or behind the beat (feel / pocket)",
+      "tier": "T3",
+      "needs": [
+        "RT-013"
+      ],
+      "doneWhen": "Plays a groove laid back and pushed on request; app reads the offset",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-023",
+      "skill": "Lock with a drummer: kick and snare as the click",
+      "tier": "T2",
+      "needs": [
+        "RT-013"
+      ],
+      "doneWhen": "Plays a groove with a drum loop, no click",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-024",
+      "skill": "Lock with a bass line (rhythm guitar doubling or complementing)",
+      "tier": "T3",
+      "needs": [
+        "RT-023"
+      ],
+      "doneWhen": "Rhythm part complements a bass line",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RT-025",
+      "skill": "Stops, breaks and pickups: ending together, coming back in",
+      "tier": "T1",
+      "needs": [
+        "RT-006"
+      ],
+      "doneWhen": "Hits a band stop and re-entry in time",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-026",
+      "skill": "Half-time and double-time feel",
+      "tier": "T3",
+      "needs": [
+        "RT-013"
+      ],
+      "doneWhen": "Plays one riff in normal, half, double feel",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-027",
+      "skill": "Polyrhythm taste: 3 over 4 accents",
+      "tier": "T4",
+      "needs": [
+        "RT-010"
+      ],
+      "doneWhen": "Accents every 3rd 16th for 4 bars",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-028",
+      "skill": "Ghost notes in single-note rhythm parts",
+      "tier": "T3",
+      "needs": [
+        "PK-011"
+      ],
+      "doneWhen": "Funk line with audible ghosted notes",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-029",
+      "skill": "Rhythm guitar as a role: the job is the groove, not the notes",
+      "tier": "T2",
+      "needs": [
+        "RT-023"
+      ],
+      "doneWhen": "Explains and plays a \"less is more\" rhythm part",
+      "check": "self",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "RT-001"
+      ],
+      "text": "If you can't clap it, you can't play it. Clap or say rhythms before you play them."
+    },
+    {
+      "skills": [
+        "RT-002"
+      ],
+      "text": "Turn the metronome up loud enough that you hear it when you play. If it vanishes under your playing, you're probably right on it; if it pops out, you're off."
+    },
+    {
+      "skills": [
+        "RT-003"
+      ],
+      "text": "Counting out loud feels silly and works better than anything else. Say it, play it."
+    },
+    {
+      "skills": [
+        "RT-005"
+      ],
+      "text": "Rests are notes too. The space in a riff is what makes it a riff."
+    },
+    {
+      "skills": [
+        "RT-006"
+      ],
+      "text": "\"One, two, three, four\" and you play on the next \"one\". The count is not part of the song; it's the run-up."
+    },
+    {
+      "skills": [
+        "RT-013"
+      ],
+      "text": "Click on 2 and 4 feels like a snare drum. It's harder than a click on every beat and instantly makes you groove more."
+    },
+    {
+      "skills": [
+        "RT-014"
+      ],
+      "text": "The fewer clicks, the more the time has to come from you. That's the goal."
+    },
+    {
+      "skills": [
+        "RT-015"
+      ],
+      "text": "Every common strum pattern is the 8-note down-up grid with some strokes missed. Learn the grid, then miss strokes. Don't learn patterns as a string of random motions."
+    },
+    {
+      "skills": [
+        "RT-017"
+      ],
+      "text": "Most people speed up in the easy parts and slow down in the hard parts. Record yourself with the click and listen where you drifted."
+    },
+    {
+      "skills": [
+        "RT-018"
+      ],
+      "text": "Lift off the old chord on the last \"and\" of the bar and land the new one on \"one\". The last strum of a bar can be open strings; nobody notices. A late chord is much worse than a slightly messy one."
+    },
+    {
+      "skills": [
+        "RT-018"
+      ],
+      "text": "\"One-minute changes\": count how many clean switches between two chords you get in 60 seconds. Write it down. It goes up surprisingly fast, which is great proof of progress."
+    },
+    {
+      "skills": [
+        "RT-022"
+      ],
+      "text": "Laid back is late on purpose, not late by accident. You have to be able to play dead on before \"behind the beat\" is a feel and not a fault."
+    },
+    {
+      "skills": [
+        "RT-023"
+      ],
+      "text": "A drummer's hi-hat tells you the subdivision, kick and snare tell you the groove. Rock rhythm guitar often follows the kick."
+    },
+    {
+      "skills": [
+        "RT-025"
+      ],
+      "text": "A band stop is a held breath. Count through the silence; don't guess the return."
+    },
+    {
+      "skills": [
+        "RT-029"
+      ],
+      "text": "The best rhythm guitarists play fewer notes than you think. If the song feels busy, take something out."
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "$schema": "../../schema/library-domain.schema.json",
+  "code": "PK",
+  "name": "Picking hand",
+  "doc": "05-picking-hand",
+  "intro": "Pick grip, picking motion, strumming and muting. Most speed, groove and noise problems live in\nthis hand.",
+  "skills": [
+    {
+      "id": "PK-001",
+      "skill": "Pick grip: pick between thumb pad and side of index, small tip showing",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Matches the grip photo; pick doesn't slip in 30 s of strumming",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "PK-002",
+      "skill": "Downstrokes on one string, in time",
+      "tier": "T0",
+      "needs": [
+        "PK-001"
+      ],
+      "doneWhen": "8 downstrokes on the click at 60 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-003",
+      "skill": "Upstrokes on one string",
+      "tier": "T1",
+      "needs": [
+        "PK-002"
+      ],
+      "doneWhen": "8 upstrokes at 60 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-004",
+      "skill": "Alternate picking on one string (down on the beat, up on the \"&\")",
+      "tier": "T1",
+      "needs": [
+        "PK-003"
+      ],
+      "doneWhen": "8 bars of eighths at 70 BPM, even",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-005",
+      "skill": "String crossing with alternate picking (inside and outside picking)",
+      "tier": "T1",
+      "needs": [
+        "PK-004"
+      ],
+      "doneWhen": "Two-string pattern at 70 BPM eighths clean",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-006",
+      "skill": "Palm muting: side of palm on the strings just at the bridge saddles",
+      "tier": "T1",
+      "needs": [
+        "PK-002"
+      ],
+      "doneWhen": "Muted chugs sound tight but pitched",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-007",
+      "skill": "Palm mute on/off switching in time (chug then open accent)",
+      "tier": "T1",
+      "needs": [
+        "PK-006"
+      ],
+      "doneWhen": "Switches on the beat in a riff at 80 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-008",
+      "skill": "Picking-hand muting of lower strings (palm resting, or \"floating\" palm)",
+      "tier": "T1",
+      "needs": [
+        "PK-006"
+      ],
+      "doneWhen": "Only the intended string sounds on a high-string lick",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-009",
+      "skill": "Strumming from the wrist/forearm, loose, through targeted strings",
+      "tier": "T1",
+      "needs": [
+        "PK-001"
+      ],
+      "doneWhen": "Strums 4 strings without hitting the 6th at 70 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-010",
+      "skill": "Constant down-up motion; missing strings on purpose for rests",
+      "tier": "T1",
+      "needs": [
+        "PK-009",
+        "RT-005"
+      ],
+      "doneWhen": "Plays a pattern with ghosted strokes and steady hand",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-011",
+      "skill": "Muted (scratch) strums: percussive \"chk\" with the fretting hand",
+      "tier": "T2",
+      "needs": [
+        "PK-010",
+        "FH-008"
+      ],
+      "doneWhen": "Scratch on 2 and 4 in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-012",
+      "skill": "Downstroke-only eighths at speed (punk/metal endurance)",
+      "tier": "T2",
+      "needs": [
+        "PK-002"
+      ],
+      "doneWhen": "16 bars at 160 BPM eighths downstrokes, even",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-013",
+      "skill": "Sixteenth-note strumming (funk motion)",
+      "tier": "T2",
+      "needs": [
+        "PK-010"
+      ],
+      "doneWhen": "16ths at 90 BPM with accents on beats",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-014",
+      "skill": "Economy / sweep motion for crossing in the direction of travel",
+      "tier": "T3",
+      "needs": [
+        "PK-005"
+      ],
+      "doneWhen": "Clean 3-string economy run at 100 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-015",
+      "skill": "Hybrid picking (pick plus middle/ring finger)",
+      "tier": "T3",
+      "needs": [
+        "PK-005"
+      ],
+      "doneWhen": "Plays a pick-and-fingers pattern at 80 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-016",
+      "skill": "Fingerstyle on electric (thumb + fingers, no pick)",
+      "tier": "T2",
+      "needs": [
+        "PK-001"
+      ],
+      "doneWhen": "Plays an arpeggio pattern with p-i-m-a",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-017",
+      "skill": "Tremolo picking: fast single-string alternate picking",
+      "tier": "T3",
+      "needs": [
+        "PK-004"
+      ],
+      "doneWhen": "Steady tremolo for 4 bars, ~16ths at 140 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-018",
+      "skill": "Picking motion awareness: wrist vs forearm vs elbow; escaping the string (up/down escape)",
+      "tier": "T3",
+      "needs": [
+        "PK-005"
+      ],
+      "doneWhen": "Films self, names the motion, picks 2-string lick clean",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PK-019",
+      "skill": "Pinch harmonics",
+      "tier": "T2",
+      "needs": [
+        "TN-003"
+      ],
+      "doneWhen": "Squeals 3 of 5 on the G or D string",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-020",
+      "skill": "Pick slides, rakes and dead-note rakes into a note",
+      "tier": "T3",
+      "needs": [
+        "PK-008"
+      ],
+      "doneWhen": "Rake into a bend lands in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-021",
+      "skill": "Accents: louder strokes on chosen beats within a steady stream",
+      "tier": "T1",
+      "needs": [
+        "PK-004"
+      ],
+      "doneWhen": "Accents on chosen beats audible in the app, in a riff or a strum",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-022",
+      "skill": "Arpeggiated chords (pick each string, let ring)",
+      "tier": "T1",
+      "needs": [
+        "PK-005",
+        "CH-010"
+      ],
+      "doneWhen": "4-string arpeggio of each chord in a progression",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-023",
+      "skill": "Gallop and other picking rhythms (down-down-up / eighth-two-16ths)",
+      "tier": "T2",
+      "needs": [
+        "PK-012"
+      ],
+      "doneWhen": "Gallop at 120 BPM even",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-024",
+      "skill": "Swept arpeggios (3 and 5 strings)",
+      "tier": "T4",
+      "needs": [
+        "PK-014",
+        "FH-016"
+      ],
+      "doneWhen": "5-string sweep with no notes ringing together at 80 BPM 16ths",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-025",
+      "skill": "Two-hand tapping basics",
+      "tier": "T3",
+      "needs": [
+        "FH-014"
+      ],
+      "doneWhen": "Tapped triplet lick at 80 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-026",
+      "skill": "Volume swells with the pinky on the Volume knob",
+      "tier": "T3",
+      "needs": [
+        "TN-010"
+      ],
+      "doneWhen": "Swells chord in, no pick attack heard",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-027",
+      "skill": "Choose a pick: thickness, shape, material",
+      "tier": "T1",
+      "needs": [
+        "PK-001"
+      ],
+      "doneWhen": "Tries 3 picks and picks one with a reason",
+      "check": "self",
+      "inJourney": false
+    }
+  ],
+  "notes": [
+    {
+      "skills": [
+        "PK-001"
+      ],
+      "text": "Show only a little of the pick tip. The more pick you show, the more it flaps and the harder you'll hit the wrong string."
+    },
+    {
+      "skills": [
+        "PK-001"
+      ],
+      "text": "Grip just firm enough that it doesn't fly out. If your thumb joint is white, you're squeezing. Loose for strumming, a little firmer for single notes."
+    },
+    {
+      "skills": [
+        "PK-001"
+      ],
+      "text": "Dropped the pick mid-song? Keep strumming with your fingers. Never stop the song. Keep a spare tucked in the strap or mic-stand holder later."
+    },
+    {
+      "skills": [
+        "PK-002"
+      ],
+      "text": "Small motion. The pick should travel barely past the string. Big swings make you late."
+    },
+    {
+      "skills": [
+        "PK-004"
+      ],
+      "text": "Down on the beat, up on the \"and\". That rule makes almost every rhythm easier to read."
+    },
+    {
+      "skills": [
+        "PK-004"
+      ],
+      "text": "If the upstroke sounds weaker, it usually is. Practise upstrokes alone for a minute until they match."
+    },
+    {
+      "skills": [
+        "PK-005"
+      ],
+      "text": "String crossing is where alternate picking gets hard. Slow it right down and watch that the pick doesn't swing wide over the string you're leaving."
+    },
+    {
+      "skills": [
+        "PK-005"
+      ],
+      "text": "Some crossings are easier than others depending on which direction you move after the last note. If one lick feels awful and its mirror feels easy, that's motion, not talent. Work out where the pick escapes the strings (PK-018)."
+    },
+    {
+      "skills": [
+        "PK-006"
+      ],
+      "text": "Palm muting: too close to the neck and the notes go dead \"thuds\"; too far over the bridge and nothing's muted. Find the edge right at the saddles and move a millimetre at a time."
+    },
+    {
+      "skills": [
+        "PK-006"
+      ],
+      "text": "Palm mute is pressure plus position. Lighter = more pitch; heavier = more chug."
+    },
+    {
+      "skills": [
+        "PK-008"
+      ],
+      "text": "Rest the palm lightly on the lower strings when you play on the high ones. Unplayed strings ringing under a riff is the most common \"why does it sound messy?\" problem with gain."
+    },
+    {
+      "skills": [
+        "PK-009"
+      ],
+      "text": "Strum from the wrist and forearm like shaking water off your hand. A stiff arm strum sounds like a door slamming."
+    },
+    {
+      "skills": [
+        "PK-009"
+      ],
+      "text": "You don't have to hit all six strings on every strum. Downstrokes favour the bass strings, upstrokes the top three or four. That's how strumming gets its bounce."
+    },
+    {
+      "skills": [
+        "PK-010"
+      ],
+      "text": "The hand never stops: down-up-down-up in time. The rhythm comes from which strokes touch the strings. If the hand stops on rests, you'll drift."
+    },
+    {
+      "skills": [
+        "PK-012"
+      ],
+      "text": "For fast downpicking, use a small motion from the wrist and keep the forearm relaxed. If your forearm burns, back off the tempo; building endurance takes weeks, not a session."
+    },
+    {
+      "skills": [
+        "PK-016"
+      ],
+      "text": "Fingers on an electric sound warmer and rounder. Some classic soul and blues tone is fingers, not pick."
+    },
+    {
+      "skills": [
+        "PK-017"
+      ],
+      "text": "Tremolo picking comes from a relaxed, tiny motion. The tighter you clamp, the slower it gets."
+    },
+    {
+      "skills": [
+        "PK-019"
+      ],
+      "text": "Pinch harmonic: as the pick hits, let the side of your thumb graze the string. Move the picking spot around (between the pickups) to find where it squeals. More gain helps a lot."
+    },
+    {
+      "skills": [
+        "PK-021"
+      ],
+      "text": "Accents make a rhythm feel human. A strum pattern with no accents sounds like a machine counting."
+    },
+    {
+      "skills": [
+        "PK-022"
+      ],
+      "text": "Arpeggiated chords need fingers arched perfectly: each string is heard on its own, so every sloppy note shows."
+    },
+    {
+      "skills": [
+        "PK-027"
+      ],
+      "text": "Thicker picks (0.8–1.2 mm) give control for single notes and riffs; thin picks forgive strumming. Many players end up on medium-heavy. Grippy textures help sweaty hands."
+    }
+  ]
+}
