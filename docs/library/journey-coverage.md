@@ -16,13 +16,13 @@ Sources of the journey's skills:
 
 ## Result
 
-**124 library skills** are covered by Chapters 1–13 (lessons + plan + app features). The ★ in the
+**123 library skills** are covered by Chapters 1–13 (lessons + plan + app features). The ★ in the
 domain docs now means exactly this set, and a test keeps it in sync.
 
 | Check | Before the pass | After |
 |---|---|---|
-| Prerequisite taught too late | 8 | 1 (Ch 8 3/4 fallback song, see below) |
-| Skills above Foundation tier | 5 | 1 (same) |
+| Prerequisite taught too late | 8 | 0 |
+| Skills above Foundation tier | 5 | 0 |
 | Foundation skills with no home | 65 | 31, each with a proposed home below |
 
 ## Fixes made in the library (reversible)
@@ -54,9 +54,9 @@ chapter is written.
 | Ch 12 | `LX-003` reference the target, `LX-004` release, `LX-012` slide into notes, `RD-002` tab symbols | In-tune bends depend on hearing the target; h/p/b symbols appear in the lead tab |
 | Ch 13 | `PC-006` loop the hard bit, `BD-005` standing, `GR-030` strap height | The boss is "full stage": learnt section by section and played standing |
 
-**Still open: Ch 8's 3/4 fallback song.** `RT-019` (3/4 and 6/8) is T2 and needs triplets.
-Options: count it in 3 as a one-off tip with no new skill (Claude's pick), or swap the fallback
-for a 4/4 song. Left for the lessons thread.
+**Decided (Dhruv, 2026-12-20): Ch 8's 3/4 fallback song is a count-in-three tip, not a skill.**
+`RT-019` (3/4 and 6/8) stays T2 and out of the journey. Learners who get the 3/4 fallback see one
+step: "This song counts 1-2-3, not 1-2-3-4. Count it out loud for a bar before you start."
 
 ## Homes for the remaining 31 Foundation skills
 

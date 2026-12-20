@@ -25,7 +25,7 @@ note out of time sounds like a mistake. Every check in the app measures timing.
 | RT-016 | 16th-note grid patterns (funk, reggae skank, pop) | T2 | RT-009, PK-013 | 2 patterns at 85 BPM | mic |
 | RT-017 | Tempo control: steady through a whole song, no rushing in hard parts | T1 | RT-006 | Song tempo drift under 3% | mic ★ |
 | RT-018 | Chord changes on time (change early, not late) | T1 | CH-010 | Changes land on beat 1 for 8 bars | mic ★ |
-| RT-019 | 3/4 and 6/8 time | T2 | RT-010 | Plays a 6/8 strum pattern for 8 bars | mic ★ |
+| RT-019 | 3/4 and 6/8 time | T2 | RT-010 | Plays a 6/8 strum pattern for 8 bars | mic |
 | RT-020 | Odd meters (5/4, 7/8) basics | T4 | RT-019 | Plays a 7/8 riff for 8 bars | mic |
 | RT-021 | Pushes and anticipations (chord arrives an eighth early) | T2 | RT-008 | Pushed changes in time | mic |
 | RT-022 | Ahead, on, or behind the beat (feel / pocket) | T3 | RT-013 | Plays a groove laid back and pushed on request; app reads the offset | mic |

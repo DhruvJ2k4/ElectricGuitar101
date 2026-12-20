@@ -133,7 +133,7 @@ Soundfly "common electric guitar mistakes"; Reverb "volume and tone knobs"; r/gu
 
 ## Size
 
-15 domains, **389 skills** and **260 teacher's notes**. 124 skills are covered by the
+15 domains, **389 skills** and **260 teacher's notes**. 123 skills are covered by the
 90-day journey (★). T4 is thin on purpose: advanced players pick and choose, so it grows from
 learner demand rather than up front.
 

@@ -214,7 +214,7 @@
       ],
       "doneWhen": "Plays a 6/8 strum pattern for 8 bars",
       "check": "mic",
-      "inJourney": true
+      "inJourney": false
     },
     {
       "id": "RT-020",
