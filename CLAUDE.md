@@ -27,7 +27,7 @@ New sessions start by reading the newest file in `docs/plans/`.
 - Motion (motion.dev) for all animation and gestures
 - Kokonut UI (`@kokonutui` registry) and Bklit UI (`@bklit` registry, animated charts) as extra sources
 - Audio: Web Audio API + AudioWorklet, on-device pitch detection (YIN/McLeod), Tone.js playback
-- Tabs: alphaTab vs. our own SVG renderer (decision pending, see plan)
+- Tabs: our own SVG renderer (decided 2026-12-20, `docs/ROADMAP.md` D-6)
 - Supabase (auth, progress, RLS); Vercel hosting
 - PWA: service worker + Web Push. iPhone push works only after Add to Home Screen, so onboarding
   teaches it; email reminders are the backup
@@ -35,8 +35,12 @@ New sessions start by reading the newest file in `docs/plans/`.
 - See `docs/design-toolkit.md` for which UI library to pick when.
 
 ## Token rules (every session)
-- Once `graphify-out/` exists, answer "where is / what calls / how does X connect" with
-  `graphify query|path|explain` before any Read or Grep. Read a file only to change it.
+- Start of every session (cloud containers start empty): `uv tool install graphifyy` if
+  `graphify` is missing, then `graphify update .` (local, no LLM, a few seconds; `.graphifyignore`
+  keeps third-party skills out). `graphify-out/` is git-ignored, so rebuild it, don't commit it.
+- Then answer "where is / what calls / how does X connect" with `graphify def|callers|outline`
+  (cheapest) or `graphify query|path|explain` before any Read or Grep. Read a file only to change it.
+  Re-run `graphify update .` after a big merge or refactor.
 - Send broad searches to the `scout` agent; only its conclusion returns to the main context.
 - Plans live in `docs/plans/YYYY-MM-DD-<topic>.md`. New sessions start by reading the plan.
 - Never paste lockfiles, build output, big files or audio buffers into chat.
@@ -52,7 +56,12 @@ New sessions start by reading the newest file in `docs/plans/`.
 | UI build and polish | ui-craftsman | Opus / high |
 | Audio, DSP, latency | audio-engineer | Opus / xhigh |
 | Fresh-eyes review before merge | reviewer (never the author) | Sonnet / high |
-| Routine edits | main session | switch to Sonnet / medium |
+| Routine edits, roadmap and status upkeep | main session | switch to Sonnet / medium |
+| Rare hard calls, only when Dhruv says go (budget $5–10) | any agent, model override `fable` | Fable / high |
+
+Fable candidates, in order: (1) audio go/no-go from Dhruv's real rig report (detector choice,
+false-note risk, latency); (2) one architecture review of the production plan before code starts.
+Everything else stays on the table above.
 
 ## Design rules
 - Run `/unslop-anything` (review, then treat) on every new screen; brand rules live in
@@ -110,9 +119,9 @@ audio-engineer, reviewer. Route work per the table above.
 - Outside tools he uses himself (e.g. Manus) feed `docs/brand/` and `docs/research/` as references.
 
 ## Repo map
-_To fill in after scaffolding (run `/graphify .` then summarise top-level folders here)._
-
-- `.claude/` settings and subagents
-- `docs/` plans, research, curriculum, brand, UX, gear
-- `content/` curriculum data (planned)
-- `app/`, `components/`, `lib/` (planned, at scaffold time)
+- `app/design/` design prototype (genre worlds, onboarding, journey, lesson, tuner, rig); `app/wireframes/` low-fi
+- `app/lab/` audio spike lab (pitch, onset, power-chord detection)
+- `content/` lessons, chapters, badges and their JSON schemas + tests
+- `docs/ROADMAP.md` what's running and what needs Dhruv (only the roadmap thread edits it)
+- `docs/` plans, research, business, curriculum, library, brand, UX, gear
+- `.claude/` settings, subagents and design skills
