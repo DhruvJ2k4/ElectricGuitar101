@@ -8,8 +8,8 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   CircleCheckIcon,
-  GaugeIcon,
   KeyboardIcon,
+  MicIcon,
   MinusIcon,
   Music2Icon,
   PauseIcon,
@@ -19,8 +19,18 @@ import {
   RotateCcwIcon,
   SlidersHorizontalIcon,
   TriangleAlertIcon,
+  UsersIcon,
   XIcon,
 } from "lucide-react";
+import { HeadstockTuner } from "../_components/headstock-tuner";
+import { StageTab, type NoteVerdict, type StageTabHandle } from "../_components/stage-tab";
+import { WorldCanvas } from "../_components/world-canvas/world-canvas";
+import { playBandBeat, setBandLevel } from "../_lib/band";
+import { centsOff, startListening, stopListening, subscribe } from "../_lib/listen";
+import { mulberry32 } from "../_lib/music";
+import { SAMPLE_RUN, runAt } from "../_data/song-run";
+import { SAMPLE_GUITAR } from "../_theme/guitars";
+import { WORLDS, type WorldId } from "../_theme/worlds";
 import { Knob } from "../_components/knob";
 import { LessonComplete } from "../_components/lesson-complete";
 import { Pendulum } from "../_components/metronome";
@@ -28,10 +38,9 @@ import { PickReveal } from "../_components/pick-reveal";
 import { LessonReady } from "./lesson-ready";
 import { QuickNote } from "../_components/quick-note";
 import { Sheet } from "../_components/sheet";
-import { TabStaff, type TabHandle } from "../_components/tab-staff";
 import { CURRENT } from "../_data/journey";
 import { LESSON, SECTION_LABEL, exerciseFor, type Section } from "../_data/lesson";
-import { audibleNow, click, pluck, stringFreq, uiTick } from "../_lib/audio";
+import { audibleNow, audioNow, click, pluck, stringFreq, uiTick } from "../_lib/audio";
 import { BeatClock } from "../_lib/clock";
 import { usePrefersReducedMotion } from "../_lib/hooks";
 import { cn } from "@/lib/utils";
@@ -62,8 +71,6 @@ type Ev = { time: number; spb: number; kind: "count"; n: number } | { time: numb
 // The log section is retired in the design UI; its prompt became the Quick note.
 const sections = LESSON.sections.filter((s) => s.type !== "log");
 const nextLesson = CURRENT.chapter.lessons[CURRENT.index + 1];
-/** Tab aspect (one 8-beat row) so the staff can be capped by viewport height. */
-const TAB_RATIO = 1098 / 298;
 const COUNT_LABEL = ["Ready", "3", "2", "1"];
 const TIP_BARS = 4;
 const BREATHER_S = 12;
@@ -75,6 +82,14 @@ const BREATHER_TIPS = [
   "Look away from the screen for a second, then back.",
   "Check your fingertips: sore is normal, sharp pain means stop.",
 ];
+/** Song mode's world: the chapter song's genre (Western route = Arena for now). */
+const SONG_WORLD: WorldId = "arena";
+/** Listening windows (seconds): how far from the click a pick still counts, and "clean". */
+const JUDGE_WINDOW = 0.18;
+const CLEAN_WITHIN = 0.06;
+type Expected = { time: number; beat: number; freq: number };
+type ListenMode = "off" | "mic" | "demo";
+
 /** The part shown in the ready-screen demo: today's new skill, else the first exercise. */
 const demoSection = sections.find((s) => s.type === "new-skill" && s.exercise) ?? sections.find((s) => s.exercise);
 
@@ -130,7 +145,6 @@ export function LessonPlayer() {
   const [count, setCount] = useState<number | null>(null);
   const [done, setDone] = useState(0);
   const [tip, setTip] = useState(0);
-  const [beatsPerRow, setBeatsPerRow] = useState(8);
   const [verdict, setVerdict] = useState<"pass" | "again" | null>(null);
   // Demo: ?end=1 opens the lesson end directly; ?earned=1 means this lesson earned a new pick.
   const [finished, setFinished] = useState(() => params.get("end") === "1");
@@ -147,6 +161,16 @@ export function LessonPlayer() {
   // Timed warm-up state, tagged with the entry it belongs to (a fresh entry = a fresh countdown).
   const [warmEpoch, setWarmEpoch] = useState(0);
   const [warm, setWarm] = useState<{ key: string | null; left: number; running: boolean }>({ key: null, left: 0, running: false });
+  // v8: listening marks, song mode with the band, round score.
+  const [listen, setListen] = useState<ListenMode>(() => (params.get("listen") === "demo" ? "demo" : "off"));
+  const [bandOff, setBandOff] = useState(() => params.get("song") === "0");
+  const [bandLevel, setBandLvl] = useState(70);
+  const [score, setScore] = useState({ clean: 0, total: 0 });
+  const [lastScore, setLastScore] = useState<{ clean: number; total: number } | null>(null);
+  const [sweep, setSweep] = useState(0);
+  const [allTuned, setAllTuned] = useState(false);
+  const [runIdx, setRunIdx] = useState(0);
+  const [micNote, setMicNote] = useState<string | null>(null);
 
   const section = sections[step];
   const exercise = exerciseFor(section);
@@ -162,6 +186,8 @@ export function LessonPlayer() {
   const plannedBeats = roundPasses * totalBeats;
   const last = step === sections.length - 1;
   const isCheck = section.type === "check";
+  /** Song mode: the apply step plays the part with the band, in the song's world. */
+  const songMode = section.type === "apply" && !!exercise && !bandOff;
 
   const warmTotal = fast ? 10 : Math.round(section.minutes * 60);
   const warmKey = !ready && !exercise && handsFree ? `${warmEpoch}:${step}` : null;
@@ -172,8 +198,16 @@ export function LessonPlayer() {
     if (warmKey === null || warmLeft === null) return;
     setWarm({ key: warmKey, left: warmLeft, running: !warmRunning });
   }, [warmKey, warmLeft, warmRunning]);
-  const tabRef = useRef<TabHandle>(null);
-  const tabWrap = useRef<HTMLDivElement>(null);
+  const tabRef = useRef<StageTabHandle>(null);
+  const expected = useRef<Expected[]>([]);
+  const onsets = useRef<number[]>([]);
+  const pitches = useRef<{ time: number; freq: number }[]>([]);
+  const scoreRef = useRef({ clean: 0, total: 0 });
+  const rng = useRef(mulberry32(7));
+  const bandLevelRef = useRef(bandLevel);
+  useEffect(() => {
+    bandLevelRef.current = bandLevel;
+  }, [bandLevel]);
   const ringRef = useRef<SVGCircleElement>(null);
   const countRing = useRef<SVGCircleElement>(null);
   const clock = useRef<BeatClock | null>(null);
@@ -181,31 +215,48 @@ export function LessonPlayer() {
   const doneRef = useRef(0);
   const autoStart = useRef(false);
   const tipsLen = section.steps.length;
-  const live = useRef({ bpm, guide, loop, exercise, totalBeats, plannedBeats, handsFree, tipsLen });
+  const live = useRef({ bpm, guide, loop, exercise, totalBeats, plannedBeats, handsFree, tipsLen, listen, songMode });
   useEffect(() => {
-    live.current = { bpm, guide, loop, exercise, totalBeats, plannedBeats, handsFree, tipsLen };
+    live.current = { bpm, guide, loop, exercise, totalBeats, plannedBeats, handsFree, tipsLen, listen, songMode };
   });
 
-  // Phone: one bar per line. Laptop: both bars on one line.
+  // Mic listening: keep the last few seconds of pick attacks and pitch frames.
   useEffect(() => {
-    const el = tabWrap.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setBeatsPerRow(e.contentRect.width < 620 ? 4 : 8));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [exercise]);
+    if (listen !== "mic") return;
+    return subscribe({
+      onOnset(o) {
+        onsets.current.push(o.time);
+        if (onsets.current.length > 32) onsets.current.shift();
+      },
+      onPitch(f) {
+        if (!f.freq) return;
+        pitches.current.push({ time: f.time, freq: f.freq });
+        if (pitches.current.length > 240) pitches.current.shift();
+      },
+    });
+  }, [listen]);
+  useEffect(() => () => stopListening(), []);
+  useEffect(() => {
+    setBandLevel(bandLevel / 100);
+  }, [bandLevel]);
 
   const halt = useCallback(() => {
     clock.current?.stop();
     setActiveBeat(null);
     setCount(null);
-    tabRef.current?.setPlayhead(null);
+    tabRef.current?.setPos(null);
   }, []);
 
   const start = useCallback(() => {
     if (!live.current.exercise) return;
     clock.current?.stop();
     events.current = [];
+    expected.current = [];
+    scoreRef.current = { clean: 0, total: 0 };
+    setScore({ clean: 0, total: 0 });
+    tabRef.current?.clearMarks();
+    setRunIdx(0);
+    setBandLevel(bandLevelRef.current / 100);
     let ended = false;
     clock.current = new BeatClock(
       () => live.current.bpm,
@@ -228,9 +279,26 @@ export function LessonPlayer() {
           const a = L.loop.on ? L.loop.a : 0;
           const len = L.loop.on ? L.loop.b - L.loop.a : L.totalBeats;
           const pos = a + ((b.index - 4) % Math.max(1, len));
-          click(b.time, pos % 4 === 0, 0.45);
-          if (L.guide) {
-            ex.notes.filter((n) => n.beat === pos).forEach((n) => pluck(stringFreq(n.string, n.fret), { when: b.time, gain: 0.45, tone: 0.7 }));
+          click(b.time, pos % 4 === 0, L.songMode ? 0.3 : 0.45);
+          const here = ex.notes.filter((n) => n.beat === pos);
+          // Guide notes would leak into the mic and be judged, so they rest while listening.
+          if (L.guide && L.listen !== "mic") {
+            here.forEach((n) => pluck(stringFreq(n.string, n.fret), { when: b.time, gain: 0.45, tone: 0.7 }));
+          }
+          if (L.songMode) {
+            const barStart = pos - (pos % 4);
+            const lead = ex.notes.find((n) => n.beat >= barStart && n.beat < barStart + 4) ?? ex.notes[0];
+            const sec = runAt(SAMPLE_RUN, Math.floor(played / L.totalBeats)).section;
+            playBandBeat(b.time, b.secondsPerBeat, pos, stringFreq(lead.string, lead.fret) / 2, {
+              drums: sec.layers.includes("drums"),
+              bass: sec.layers.includes("bass"),
+              extra: sec.layers.includes("extra"),
+              kickOnly: sec.kickOnly,
+            });
+          }
+          if (L.listen !== "off") {
+            here.forEach((n) => expected.current.push({ time: b.time, beat: pos, freq: stringFreq(n.string, n.fret) }));
+            if (expected.current.length > 32) expected.current.shift();
           }
           events.current.push({ time: b.time, spb: b.secondsPerBeat, kind: "beat", pos, done: played + 1 });
         }
@@ -328,8 +396,46 @@ export function LessonPlayer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [warmRunning, warmKey, goto, step, tipsLen, warmTotal]);
 
+  /**
+   * Listening marks. Mic: the pick attack nearest each click (heard time, so output
+   * latency is added back) within 180 ms; within 60 ms is clean, else early or late;
+   * a pitch more than 70 cents off the written note is "fret?"; no attack is a miss.
+   * Demo: a seeded mix of results so the marks can be seen without a guitar.
+   */
+  const judge = useCallback((now: number) => {
+    const mode = live.current.listen;
+    if (mode === "off") return;
+    const outLat = Math.max(0, audioNow() - now);
+    const queue = expected.current;
+    while (queue.length && now >= queue[0].time + (mode === "mic" ? JUDGE_WINDOW + 0.05 : 0.04)) {
+      const e = queue.shift()!;
+      let v: NoteVerdict;
+      if (mode === "demo") {
+        const r = rng.current();
+        v = r < 0.78 ? "clean" : r < 0.86 ? "late" : r < 0.92 ? "early" : r < 0.96 ? "pitch" : "miss";
+      } else {
+        const heard = e.time + outLat;
+        let best: number | null = null;
+        for (const t of onsets.current) if (Math.abs(t - heard) <= JUDGE_WINDOW && (best === null || Math.abs(t - heard) < Math.abs(best - heard))) best = t;
+        if (best === null) v = "miss";
+        else {
+          const fs = pitches.current.filter((p) => p.time > best! + 0.03 && p.time < best! + 0.2).map((p) => p.freq).sort((a, b) => a - b);
+          const f = fs.length ? fs[Math.floor(fs.length / 2)] : null;
+          const off = best - heard;
+          v = f !== null && Math.abs(centsOff(f, e.freq)) > 70 ? "pitch" : off < -CLEAN_WITHIN ? "early" : off > CLEAN_WITHIN ? "late" : "clean";
+        }
+      }
+      tabRef.current?.mark(e.beat, v);
+      scoreRef.current = { clean: scoreRef.current.clean + (v === "clean" ? 1 : 0), total: scoreRef.current.total + 1 };
+      setScore(scoreRef.current);
+    }
+  }, []);
+
   const stepComplete = useCallback(() => {
     halt();
+    // Round-end energy: one light sweep, and the round's score if we were listening.
+    setSweep((k) => k + 1);
+    setLastScore(scoreRef.current.total > 0 ? scoreRef.current : null);
     if (roundNow < rounds - 1) {
       // Between rounds: a short breather, then the next round counts itself in.
       setBreatherLeft(fast ? 5 : BREATHER_S);
@@ -365,6 +471,7 @@ export function LessonPlayer() {
     let lastBeat: number | null = -1;
     let lastCount: number | null = -1;
     let lastDone = -1;
+    let lastRun = -1;
     const C = 2 * Math.PI * 46;
     const loopFn = () => {
       const now = audibleNow();
@@ -375,22 +482,31 @@ export function LessonPlayer() {
           break;
         }
       }
+      judge(now);
       if (ev?.kind === "end") {
         stepComplete();
         return;
       }
       if (ev?.kind === "count") {
         if (lastCount !== ev.n) setCount((lastCount = ev.n));
-        tabRef.current?.setPlayhead(null);
+        tabRef.current?.setPos(null);
         const frac = Math.min(1, (now - ev.time) / ev.spb);
         countRing.current?.setAttribute("stroke-dashoffset", String(((ev.n + frac) / 4) * 2 * Math.PI * 54));
       } else if (ev?.kind === "beat") {
         if (lastCount !== null) setCount((lastCount = null));
         const frac = Math.min(1, (now - ev.time) / ev.spb);
-        tabRef.current?.setPlayhead(reduced ? ev.pos + 0.5 : ev.pos + frac);
+        tabRef.current?.setPos(ev.pos + frac);
         if (lastBeat !== ev.pos) setActiveBeat((lastBeat = ev.pos));
         if (lastDone !== ev.done) {
           lastDone = ev.done;
+          if (live.current.songMode) {
+            const r = runAt(SAMPLE_RUN, Math.floor((ev.done - 1) / live.current.totalBeats)).index;
+            if (r !== lastRun) {
+              // Landing after a stop is the big moment: one light sweep.
+              if (lastRun >= 0 && SAMPLE_RUN[lastRun].stop) setSweep((k) => k + 1);
+              setRunIdx((lastRun = r));
+            }
+          }
           doneRef.current = ev.done;
           setDone(ev.done);
           // Tips turn over by themselves every few bars while you play.
@@ -403,9 +519,33 @@ export function LessonPlayer() {
     };
     raf = requestAnimationFrame(loopFn);
     return () => cancelAnimationFrame(raf);
-  }, [status, reduced, stepComplete]);
+  }, [status, reduced, stepComplete, judge]);
 
   useEffect(() => () => clock.current?.stop(), []);
+
+  /** Listen: try the mic; if it's blocked or missing, show the marks in demo mode. */
+  const toggleListen = useCallback(async () => {
+    uiTick();
+    if (live.current.listen !== "off") {
+      if (live.current.listen === "mic") stopListening();
+      setListen("off");
+      tabRef.current?.clearMarks();
+      return;
+    }
+    // No silent fallback to fake marks: if the mic is blocked, say so and keep the self-check.
+    const ok = await startListening();
+    setListen(ok ? "mic" : "off");
+    setMicNote(ok ? null : "Mic blocked or missing. The self-check still works; allow the mic in the browser to get note marks.");
+  }, []);
+
+  /** Inline tuner: all six in tune → the review counts itself in (hands-free). */
+  const tunedOnce = useRef(false);
+  const onAllTuned = useCallback(() => {
+    if (tunedOnce.current) return;
+    tunedOnce.current = true;
+    setAllTuned(true);
+    if (handsFree) window.setTimeout(() => goto(step + 1, { auto: true }), 1600);
+  }, [handsFree, goto, step]);
 
   const nudgeSpeed = useCallback((d: number) => setSpeed((s) => Math.max(50, Math.min(100, s + d))), []);
 
@@ -465,7 +605,6 @@ export function LessonPlayer() {
     if (!v) setSpeed(50);
   };
 
-  const setLoopRange = (a: number, b: number) => setLoop({ a, b, on: true });
   const rig = rigFor(section);
   const stepFrac = exercise
     ? (roundNow + (status === "breather" ? 1 : Math.min(1, done / Math.max(1, plannedBeats)))) / rounds
@@ -603,32 +742,52 @@ export function LessonPlayer() {
             </button>
           </div>
 
-          {/* The stage: tap anywhere on it to play or pause. A pointer convenience for hands on a
-              guitar; keyboard and screen readers use the Play button, Space or Enter (waived in the chart). */}
+          {/* The stage (v8): one surface, no card inside a card. Tap anywhere on it to play or pause, a
+              pointer convenience for hands on a guitar; keyboard and screen readers use the Play button,
+              Space or Enter (waived in the chart). Song mode puts the song's world behind it. */}
           {exercise ? (
-            <section aria-labelledby="part-title" onClick={onStageClick} className={cn("panel relative flex min-h-0 flex-1 cursor-pointer flex-col justify-center gap-1 p-3 [backdrop-filter:none] sm:p-4", awaitingCheck && "max-sm:flex-none")}>
-              <div className="flex items-center justify-between gap-3 px-1">
-                <p id="part-title" className="min-w-0 truncate text-[14px] text-(--c-muted)">
-                  <span className="font-semibold text-(--c-text)">{exercise.name}</span>
-                  <span className="hidden sm:inline"> · {exercise.bars} bars</span> ·{" "}
-                  {handsFree ? (
-                    <>
-                      {rounds > 1 ? `${rounds} rounds of ${clockText(roundSeconds)}` : `${passes} times${isCheck ? " through" : ""}`}
-                      {!isCheck && <span className="hidden sm:inline">, then {last ? "done" : SECTION_LABEL[nextSection.type].toLowerCase()}</span>}
-                    </>
-                  ) : (
-                    "loops until you press Next"
-                  )}
-                </p>
-                {rounds > 1 && <RoundDots rounds={rounds} current={roundNow} breather={status === "breather"} />}
+            <section
+              aria-labelledby="part-title"
+              onClick={onStageClick}
+              data-song={songMode || undefined}
+              className={cn("relative isolate flex min-h-0 flex-1 cursor-pointer flex-col justify-center gap-2 overflow-hidden rounded-[28px] border border-white/[0.06] px-3 pt-3 pb-3 sm:px-6 sm:pt-5", awaitingCheck && "max-sm:flex-none")}
+              style={{ ["--stage-bg" as string]: songMode ? "rgba(10,9,12,0.88)" : "#0c0b0e", ["--stage-2" as string]: songMode ? WORLDS[SONG_WORLD].palette.accent3 : "#7ce8ff" }}
+            >
+              <div aria-hidden className="absolute inset-0 -z-10 bg-[#0c0b0e]">
+                {songMode && (
+                  <>
+                    <WorldCanvas world={SONG_WORLD} className={cn("absolute inset-0 size-full transition-opacity duration-300", SAMPLE_RUN[runIdx].stop && status === "running" ? "opacity-10" : "opacity-70")} />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,8,11,0.35),rgba(9,8,11,0.82)_38%,rgba(9,8,11,0.82)_70%,rgba(9,8,11,0.5))]" />
+                  </>
+                )}
+                <div className="stage-light" />
+                {sweep > 0 && <div key={sweep} className="stage-sweep" />}
               </div>
-              <div
-                ref={tabWrap}
-                data-no-toggle={loop.on || undefined}
-                className={cn("relative mx-auto my-auto w-full py-1 lg:max-w-(--tabmax)", awaitingCheck && "max-sm:hidden")}
-                style={{ ["--tabmax" as string]: `min(100%, calc((100dvh - 500px) * ${TAB_RATIO.toFixed(3)}))` }}
-              >
-                <TabStaff exercise={exercise} beatsPerRow={beatsPerRow} activeBeat={activeBeat} loop={loop} onLoopSelect={loop.on ? setLoopRange : undefined} handleRef={tabRef} />
+
+              <div className="flex items-center justify-between gap-3">
+                <p id="part-title" className="min-w-0 truncate text-[14px] text-(--c-muted)">
+                  {songMode && <span className="mr-2 rounded-full bg-(--g-accent) px-2 py-0.5 text-[12px] font-bold text-[#140a00]">Song mode</span>}
+                  <span className="font-semibold text-(--c-text)">{exercise.name}</span>
+                  <span className="hidden sm:inline">
+                    {" · "}
+                    {handsFree ? (rounds > 1 ? `${rounds} rounds of ${clockText(roundSeconds)}` : `${passes} times${isCheck ? " through" : ""}`) : "loops until you press Next"}
+                  </span>
+                </p>
+                <div className="flex shrink-0 items-center gap-3">
+                  {listen !== "off" && score.total > 0 && (
+                    <span className="t-mono text-[15px]" aria-label={`${score.clean} of ${score.total} notes clean this round`}>
+                      <span className="font-bold text-(--c-good)">{score.clean}</span>
+                      <span className="text-(--c-muted)">/{score.total}</span>
+                    </span>
+                  )}
+                  {rounds > 1 && <RoundDots rounds={rounds} current={roundNow} breather={status === "breather"} />}
+                </div>
+              </div>
+
+              {songMode && <SongRun index={runIdx} started={status !== "idle"} />}
+
+              <div className={cn("relative my-auto w-full py-1", awaitingCheck && "max-sm:hidden")}>
+                <StageTab exercise={exercise} activeBeat={activeBeat} reduced={reduced} loop={loop} handleRef={tabRef} fretStrip={!songMode} />
 
                 {/* Count-in: Ready, 3, 2, 1 on the beat, with a ring running out over the bar */}
                 <AnimatePresence>
@@ -638,12 +797,17 @@ export function LessonPlayer() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.12 }}
-                      className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-xl bg-[rgba(9,8,11,0.78)]"
+                      className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-2xl bg-[rgba(9,8,11,0.8)]"
                       aria-hidden
                     >
                       <p className="text-[14px] text-(--c-muted)">
                         {arrivedAuto && done === 0 ? "Up next" : "Count-in"} · <span className="text-(--c-text)">{section.title}</span>
                       </p>
+                      {lastScore && arrivedAuto && done === 0 && (
+                        <p className="t-mono text-[13px] text-(--c-muted)">
+                          last part: <span className="text-(--c-good)">{lastScore.clean}</span>/{lastScore.total} clean
+                        </p>
+                      )}
                       <span className="relative flex size-[132px] items-center justify-center">
                         <svg viewBox="0 0 120 120" className="absolute inset-0 -rotate-90">
                           <circle cx="60" cy="60" r="54" fill="none" stroke="#2a272f" strokeWidth="6" />
@@ -665,11 +829,17 @@ export function LessonPlayer() {
 
                 {/* Breather between rounds: a short countdown and one line, then the next round counts in */}
                 {status === "breather" && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-[rgba(9,8,11,0.95)] px-4 text-center" role="status">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-2xl bg-[rgba(9,8,11,0.94)] px-4 text-center" role="status">
                     <p className="text-[14px] text-(--c-muted)">
                       Round {roundNow + 1} of {rounds} done · breather
                     </p>
-                    <span className="relative flex size-[104px] items-center justify-center sm:size-[120px]" aria-hidden>
+                    {lastScore && (
+                      <p className="flex items-baseline gap-2" aria-label={`${lastScore.clean} of ${lastScore.total} notes clean`}>
+                        <span className="t-display text-[44px] leading-none text-(--c-good) sm:text-[56px]">{lastScore.clean}</span>
+                        <span className="t-mono text-[16px] text-(--c-muted)">/ {lastScore.total} clean</span>
+                      </p>
+                    )}
+                    <span className={cn("relative flex items-center justify-center", lastScore ? "size-[56px]" : "size-[104px] sm:size-[120px]")} aria-hidden>
                       <svg viewBox="0 0 120 120" className="absolute inset-0 -rotate-90">
                         <circle cx="60" cy="60" r="54" fill="none" stroke="#2a272f" strokeWidth="6" />
                         <circle
@@ -685,7 +855,7 @@ export function LessonPlayer() {
                           className={reduced ? undefined : "transition-[stroke-dashoffset] duration-200 ease-linear"}
                         />
                       </svg>
-                      <span className="t-mono text-[40px] font-semibold">{breatherLeft}</span>
+                      {!lastScore && <span className="t-mono text-[40px] font-semibold">{breatherLeft}</span>}
                     </span>
                     <p className="max-w-[34ch] text-[17px] leading-snug font-semibold sm:text-[20px]">{BREATHER_TIPS[roundNow % BREATHER_TIPS.length]}</p>
                     <p className="sr-only">Round {roundNow + 2} starts in {breatherLeft} seconds.</p>
@@ -698,7 +868,7 @@ export function LessonPlayer() {
 
                 {/* Idle / paused: the whole stage is the button */}
                 {(status === "idle" || status === "paused") && count === null && (
-                  <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-[rgba(9,8,11,0.55)]">
+                  <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-2xl bg-[rgba(9,8,11,0.5)]">
                     <span className="flex items-center gap-3 rounded-full border border-(--c-rule-strong) bg-(--c-tolex-2)/90 px-5 py-3 text-[17px] font-semibold shadow-xl">
                       <PlayIcon className="size-5 fill-current text-(--g-accent)" />
                       {status === "paused" ? (rounds > 1 && done === 0 && roundNow > 0 ? `Paused. Tap to start round ${roundNow + 1}` : "Paused. Tap anywhere to carry on") : "Tap anywhere to start"}
@@ -710,8 +880,13 @@ export function LessonPlayer() {
                 </p>
               </div>
 
-              {/* Transport */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-(--c-rule) pt-3 sm:gap-x-4">
+              {micNote && (
+                <p role="status" data-no-toggle className="mx-auto max-w-[1040px] text-center text-[14px] text-(--c-muted)">
+                  {micNote}
+                </p>
+              )}
+              {/* Transport: one floating bar */}
+              <div data-no-toggle className="mx-auto flex w-full max-w-[1040px] flex-wrap items-center gap-x-3 gap-y-2 rounded-[22px] border border-white/[0.07] bg-[rgba(19,17,22,0.86)] p-2 pr-3 sm:gap-x-4">
                 <button
                   type="button"
                   onClick={toggle}
@@ -720,7 +895,6 @@ export function LessonPlayer() {
                   className="relative flex size-16 shrink-0 items-center justify-center rounded-full"
                   aria-label={playing || status === "breather" ? "Pause" : status === "complete" ? "Play it again" : "Play with click"}
                 >
-                  {/* step countdown ring: how much of this step is left */}
                   <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 -rotate-90">
                     <circle cx="50" cy="50" r="46" fill="none" stroke="#2a272f" strokeWidth="5" />
                     {handsFree && (
@@ -782,10 +956,54 @@ export function LessonPlayer() {
                   </span>
                 </div>
                 <div className="ml-auto flex items-center gap-1.5 sm:ml-0">
-                  <button type="button" aria-pressed={guide} aria-label="Guide notes" title="Guide notes" onClick={() => setGuide((v) => !v)} className="btn btn-quiet px-3 text-[13px] max-sm:w-11 max-sm:px-0">
-                    <Music2Icon aria-hidden className="size-4 sm:size-3.5" />
-                    <span className="hidden sm:inline">Guide notes</span>
+                  <button
+                    type="button"
+                    aria-pressed={listen !== "off"}
+                    aria-label={listen === "off" ? "Listen: mark each note as you play" : listen === "mic" ? "Listening with your mic. Turn off" : "Listening demo. Turn off"}
+                    title={listen === "demo" ? "Listening (demo)" : "Listen"}
+                    onClick={toggleListen}
+                    className={cn("btn btn-quiet px-3 text-[13px] max-sm:w-11 max-sm:px-0", listen !== "off" && "border-(--c-good)/50 text-(--c-good)")}
+                  >
+                    <MicIcon aria-hidden className="size-4 sm:size-3.5" />
+                    <span className="hidden sm:inline">{listen === "demo" ? "Listen · demo" : "Listen"}</span>
                   </button>
+                  {section.type === "apply" ? (
+                    <span className="flex items-center gap-2">
+                      <button type="button" aria-pressed={songMode} aria-label="Band" title="Band" onClick={() => (uiTick(), setBandOff((v) => !v))} className="btn btn-quiet px-3 text-[13px] max-sm:w-11 max-sm:px-0">
+                        <UsersIcon aria-hidden className="size-4 sm:size-3.5" />
+                        <span className="hidden sm:inline">Band</span>
+                      </button>
+                      {songMode && (
+                        <label className="hidden w-[92px] items-center lg:flex">
+                          <span className="sr-only">Band volume</span>
+                          <input
+                            type="range"
+                            min={0}
+                            max={100}
+                            step={5}
+                            value={bandLevel}
+                            onChange={(e) => setBandLvl(Number(e.target.value))}
+                            aria-valuetext={`Band volume ${bandLevel} percent`}
+                            className="dz-range"
+                            style={{ ["--fill" as string]: `${bandLevel}%` }}
+                          />
+                        </label>
+                      )}
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-pressed={guide && listen !== "mic"}
+                      disabled={listen === "mic"}
+                      aria-label="Guide notes"
+                      title={listen === "mic" ? "Guide notes rest while the mic listens" : "Guide notes"}
+                      onClick={() => setGuide((v) => !v)}
+                      className="btn btn-quiet px-3 text-[13px] disabled:opacity-40 max-sm:w-11 max-sm:px-0"
+                    >
+                      <Music2Icon aria-hidden className="size-4 sm:size-3.5" />
+                      <span className="hidden sm:inline">Guide notes</span>
+                    </button>
+                  )}
                   <button type="button" aria-pressed={loop.on} aria-label="Loop" title="Loop" onClick={() => setLoop((l) => ({ ...l, on: !l.on }))} className="btn btn-quiet px-3 text-[13px] max-sm:w-11 max-sm:px-0">
                     <RepeatIcon aria-hidden className="size-4 sm:size-3.5" />
                     <span className="hidden sm:inline">Loop</span>
@@ -818,45 +1036,35 @@ export function LessonPlayer() {
                       </button>
                     </div>
                   ))}
-                  <span className="hidden text-(--c-muted) sm:inline">Or drag across the tab.</span>
+                  <span className="hidden text-(--c-muted) sm:inline">Set where the loop starts and ends.</span>
                 </div>
               )}
             </section>
           ) : (
-            <section className="panel flex min-h-[260px] flex-1 flex-col items-center justify-center gap-5 p-6 text-center">
-              <GaugeIcon aria-hidden className="size-12 text-(--g-accent)" strokeWidth={1.5} />
-              <p className="t-head max-w-[22ch] text-[26px] sm:text-[32px]">Tune all six strings first</p>
-              {warmLeft !== null ? (
-                <>
-                  <p className="t-mono text-[48px] leading-none font-semibold sm:text-[64px]" aria-hidden>
-                    {clockText(warmLeft)}
-                  </p>
-                  <p className="max-w-[40ch] text-[15px] text-(--c-muted)">
-                    {warmRunning
-                      ? `Then wake up the fingers. At 0:00 the ${SECTION_LABEL[nextSection.type].toLowerCase()} counts you in by itself.`
-                      : "Paused. Press Space or Resume to carry on."}
-                  </p>
-                  <p className="sr-only" aria-live="polite">
-                    {warmLeft % 30 === 0 ? `${clockText(warmLeft)} left in the warm-up` : ""}
-                  </p>
-                </>
-              ) : (
-                <p className="max-w-[40ch] text-[15px] text-(--c-muted)">Then press Next.</p>
-              )}
-              <div className="flex w-full max-w-[460px] flex-col gap-2 sm:flex-row sm:justify-center">
-                <button type="button" onClick={() => goto(step + 1, { auto: handsFree })} className="btn btn-primary min-h-14 flex-1 px-6 text-[17px]">
-                  <PlayIcon aria-hidden className="size-5 fill-current" />
-                  {handsFree ? "Tuned, start now" : "In tune, start"}
-                </button>
+            <section aria-label="Tune up" className="relative isolate flex min-h-0 flex-1 flex-col items-center justify-center gap-4 overflow-hidden rounded-[28px] border border-white/[0.06] p-4 sm:p-6">
+              <div aria-hidden className="absolute inset-0 -z-10 bg-[#0c0b0e]">
+                <div className="stage-light" />
+              </div>
+              <HeadstockTuner guitar={SAMPLE_GUITAR} variant="inline" reduced={reduced} onAllTuned={onAllTuned} />
+              <div className="flex w-full max-w-[640px] flex-wrap items-center justify-center gap-2 border-t border-white/[0.06] pt-3">
                 {warmLeft !== null && (
-                  <button type="button" onClick={toggleWarm} aria-pressed={!warmRunning} className="btn btn-quiet min-h-14 px-6">
+                  <p className="t-mono mr-auto text-[14px] text-(--c-muted)" aria-hidden>
+                    {allTuned ? "starting…" : warmRunning ? `${clockText(warmLeft)} left` : "paused"}
+                  </p>
+                )}
+                <p className="sr-only" aria-live="polite">
+                  {warmLeft !== null && warmLeft % 30 === 0 ? `${clockText(warmLeft)} left in the warm-up` : ""}
+                </p>
+                {warmLeft !== null && (
+                  <button type="button" onClick={toggleWarm} aria-pressed={!warmRunning} className="btn btn-quiet px-4">
                     {warmRunning ? <PauseIcon aria-hidden className="size-4 fill-current" /> : <PlayIcon aria-hidden className="size-4 fill-current" />}
                     {warmRunning ? "Pause" : "Resume"}
                   </button>
                 )}
-                <Link href="/design/tuner" className="btn btn-quiet min-h-14 px-6">
-                  Open the tuner
-                </Link>
+                <button type="button" onClick={() => goto(step + 1, { auto: handsFree })} className="btn btn-primary px-6">
+                  <PlayIcon aria-hidden className="size-4 fill-current" />
+                  {handsFree ? "Tuned, start now" : "In tune, start"}
+                </button>
               </div>
             </section>
           )}
@@ -911,7 +1119,7 @@ export function LessonPlayer() {
               )}
             </section>
           ) : (
-            <section aria-label="How to play this step" className="flex min-h-[76px] shrink-0 items-center gap-2 rounded-2xl border border-(--c-rule) bg-(--c-tolex)/70 py-2 pr-1 pl-3 sm:gap-3 sm:pl-4">
+            <section aria-label="How to play this step" className="flex min-h-[64px] shrink-0 items-center gap-2 py-1 pr-1 pl-1 sm:gap-3 sm:pl-2">
               <span className="t-mono shrink-0 text-[14px] text-(--g-accent)">
                 {tip + 1}/{tipsLen}
               </span>
@@ -1074,5 +1282,37 @@ function RoundDots({ rounds, current, breather }: { rounds: number; current: num
         />
       ))}
     </span>
+  );
+}
+
+/**
+ * Song mode's run strip: the sections of the play-through, the one playing lit,
+ * and its cue line. A stop (the band drops out) is called out before it lands.
+ */
+function SongRun({ index, started }: { index: number; started: boolean }) {
+  const now = SAMPLE_RUN[index];
+  const next = SAMPLE_RUN[index + 1];
+  return (
+    <div className="flex flex-col gap-1.5">
+      <ol aria-label="Song run" className="flex gap-1">
+        {SAMPLE_RUN.map((s, i) => (
+          <li key={s.section} style={{ flexGrow: s.repeats }} className="flex min-w-0 basis-0 flex-col gap-1" aria-current={started && i === index ? "step" : undefined}>
+            <span
+              className={cn(
+                "h-1.5 rounded-full",
+                started && i < index ? "bg-(--g-accent)" : started && i === index ? "bg-(--c-text)" : s.stop ? "border border-dashed border-white/30" : "bg-white/15",
+              )}
+            />
+            <span className={cn("truncate text-[12px]", started && i === index ? "font-semibold text-(--c-text)" : "text-(--c-muted)")}>
+              {s.stop ? `${s.section} · stop` : s.section}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p aria-live="polite" className={cn("text-[15px] font-semibold sm:text-[17px]", now.stop && started && "text-(--g-accent)")}>
+        {started ? now.cue : `${SAMPLE_RUN.length} sections with the band`}
+        {started && next?.stop && <span className="ml-2 text-[13px] font-normal text-(--c-muted)">Up next: the band stops</span>}
+      </p>
+    </div>
   );
 }
