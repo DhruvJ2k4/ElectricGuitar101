@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated 2026-12-20 · Dhruv decides, the roadmap thread keeps this file up to date.
+Last updated 2026-12-20 (12:05 IST) · Dhruv decides, the roadmap thread keeps this file up to date.
 
 Read top to bottom: **what's running**, **what needs you**, **what's decided**, then the backlog.
 
@@ -14,7 +14,7 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 | **Skill library** | Draft v1: 388 skills in 15 domains, with 260 teacher's notes | Answer its 6 questions and skim it | `feat/skill-library` |
 | **Design prototype** | Round 3: photo guitars with hotspots, 60 BPM onboarding, lesson ready screen | Review on the preview | `feat/design-v2` |
 | **Art** | Daily run, about 10 images a day; 24 of about 75 done | Current AI art is a **placeholder**. You'll share real photos at the audits (see D-8) | `feat/art-pack` |
-| **Competitor check** (W10) | Started 2026-12-20 | Nothing yet | – |
+| **Competitor check** (W10) | Drafted: `docs/research/competitors.md`, PR #2 (clean) | Optional: send screenshots of the first screen, the paywall and the Indian store price for Yousician and Fender Play | `feat/competitor-scan` |
 | **Beta recruit + Instagram plan** (W9) | Started 2026-12-20 | Nothing yet | – |
 
 ## 2. What needs you (short list)
@@ -80,17 +80,17 @@ S = under a day · M = 1–3 days · L = a week or more.
 
 ## 6. Branches waiting to merge into `main`
 
-`main` = all Phase 0 planning up to 2026-12-19 + this roadmap. These branches are pushed but **not merged yet**.
+`main` = all Phase 0 planning up to 2026-12-19 + this roadmap (PR #1 merged 2026-12-20). These branches are pushed but **not merged yet**.
 Each one should come in as its own PR:
 
 | Branch | What it adds |
 |---|---|
-| `feat/roadmap-decisions` | This update |
 | `feat/audio-spike` | Listening lab + results doc |
 | `feat/chapter-1-lessons` | Ch 1–2 lessons, chapter files, content test |
 | `feat/pricing-study` | Pricing study v3 |
 | `feat/skill-library` | Skill library draft v1 |
 | `feat/design-v2` (includes `feat/art-pack`) | Design round 3 + art drops |
+| `feat/competitor-scan` | Competitor research doc (PR #2, clean) |
 
 To keep merges clean, **only the roadmap thread edits this file** from now on. Other threads send it
 their status. If a branch above conflicts on `docs/ROADMAP.md`, keep `main`'s version; this file
@@ -108,3 +108,5 @@ already includes their status.
 | 2026-12-20 | `feat/skill-library` | Skill library draft v1 |
 | 2026-12-20 | `feat/art-pack`, `feat/design-v2` | Art drop 2 (guitars, amps, 3 badge picks); design round 3 |
 | 2026-12-20 | `feat/roadmap-decisions` | Rewrote roadmap around "running / needs you / decided"; recorded D-4 to D-9 |
+| 2026-12-20 | `feat/competitor-scan` | a87117f competitor doc; 7d94cf3 merged main (kept main's roadmap) |
+| 2026-12-20 | `feat/roadmap-w10` | W10 status, branch list |
