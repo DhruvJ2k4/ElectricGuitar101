@@ -4,7 +4,7 @@
   "level": 1,
   "chapter": 2,
   "kind": "lesson",
-  "day": 8,
+  "day": 6,
   "title": "Cross strings: your first riff",
   "summary": "Move cleanly between the low E and A strings and play the Monsoon Riff, an original two-bar riff, in time at 60 BPM.",
   "status": "draft",
@@ -14,13 +14,13 @@
   "skills": [
     "string-crossing-e-a",
     "alternate-picking-eighths",
-    "open-strings-on-demand",
     "fret-low-e-one-finger-per-fret",
-    "play-with-click"
+    "play-with-click",
+    "slide-one-finger-low-e"
   ],
   "reviewOf": [
     { "skill": "alternate-picking-eighths", "fromLesson": "L1-02-alternate-picking", "daysSince": 1 },
-    { "skill": "open-strings-on-demand", "fromLesson": "L0-02-open-strings", "daysSince": 6 }
+    { "skill": "slide-one-finger-low-e", "fromLesson": "L1-05-slide-up-the-string", "daysSince": 3 }
   ],
   "theory": [
     "The A string uses the same fret numbers and fingers as low E: fret 2 with finger 2, fret 3 with finger 3.",
@@ -39,13 +39,13 @@
     },
     {
       "type": "review",
-      "title": "Down-up engine plus a string hop",
+      "title": "Down-up engine and a slide",
       "minutes": 4,
       "playing": true,
       "tempoBpm": 60,
       "steps": [
         "Down-up eighths on open string 6 for 4 bars at 60 BPM.",
-        "Then String hop once, saying the names. Keep your picking-hand anchor near the bridge."
+        "Reach Riff once. Then pick open string 5, the A, and say its name. That's today's second string."
       ],
       "exercise": {
         "id": "down-up-engine",
@@ -109,10 +109,9 @@
       "targetTempoBpm": 70,
       "steps": [
         "Learn bar 1 slowly without the click: E, E-G, A, G-F sharp. Pairs are down-up.",
-        "Then bar 2: E, E-G, B, A. The last two notes are on the A string.",
-        "Join both bars with the click at 60 BPM. Loop it 6 times.",
-        "Clean pass, then switch to the bridge pickup and add a little Gain for one pass. Notice how it sounds more like rock.",
-        "Back to clean for the check. If 60 feels solid, try one pass at 70."
+        "Then bar 2: E, E-G, B, A. The last two notes are on the A string. Join both bars at 60, 4 times.",
+        "Song mode: the band comes in for your song's next piece, the part that crosses to the A string.",
+        "Four times with the band. Back to clean for the check."
       ],
       "exercise": {
         "id": "monsoon-riff",
@@ -139,16 +138,12 @@
       },
       "rigCallouts": [
         {
-          "control": "pickup-selector",
-          "setting": "Neck for the clean passes, bridge for the crunch pass",
-          "why": "Hear how pickup choice changes the same riff."
-        },
-        {
           "control": "amp-gain",
-          "setting": "One pass with Gain raised to about 12 o'clock, then back down",
-          "why": "First taste of crunch. Gain also hides mistakes, so the check stays clean."
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
         }
-      ]
+      ],
+      "songPiece": { "order": 2, "label": "The part that crosses to the A string, with the band at Slow." }
     },
     {
       "type": "check",

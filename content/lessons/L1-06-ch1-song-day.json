@@ -4,9 +4,9 @@
   "level": 1,
   "chapter": 1,
   "kind": "song-day",
-  "day": 6,
+  "day": 4,
   "title": "Song day: your first song",
-  "summary": "Chapter 1 song day. Glue this week's pieces into your chapter song and play it through at Slow with the band. Clearing Slow opens Chapter 2.",
+  "summary": "Chapter 1 song day. Glue the three pieces into your song and play it through with the band, in song mode. Clearing Slow opens Chapter 2.",
   "status": "draft",
   "durationMinutes": 20,
   "playingMinutes": 19.5,
@@ -14,15 +14,14 @@
   "skills": [
     "play-through-no-stops",
     "slide-one-finger-low-e",
-    "stop-notes-on-rests",
     "fret-low-e-one-finger-per-fret",
     "play-with-click",
     "tune-standard"
   ],
   "reviewOf": [
     { "skill": "slide-one-finger-low-e", "fromLesson": "L1-05-slide-up-the-string", "daysSince": 1 },
-    { "skill": "stop-notes-on-rests", "fromLesson": "L1-04-stop-the-ring", "daysSince": 2 },
-    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 5 }
+    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 2 },
+    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 3 }
   ],
   "sections": [
     {
@@ -33,13 +32,6 @@
       "steps": [
         "Tune all six strings. The tuner shows only a tick when each string is in. No steps today.",
         "Then the Reach Riff once at 60 to wake the hand up."
-      ],
-      "rigCallouts": [
-        {
-          "control": "amp-gain",
-          "setting": "Optional: a touch more, about 10 o'clock, for the song only",
-          "why": "A little grit makes the song feel big. Turn it back down if notes start to blur."
-        }
       ]
     },
     {
@@ -48,7 +40,7 @@
       "minutes": 4,
       "playing": true,
       "steps": [
-        "Each piece of your song once, with the backing track at Slow: opening, rhythm, stops, reach.",
+        "Each piece of your song once with the band: opening, second phrase, reach.",
         "Don't fix anything yet. Just notice which piece feels shakiest."
       ]
     },
@@ -66,14 +58,15 @@
     },
     {
       "type": "apply",
-      "title": "Run it three times",
+      "title": "Run it, then hear yourself",
       "minutes": 4,
       "playing": true,
       "steps": [
-        "Three full runs at Slow with the backing track. Short shake-out between runs.",
-        "Pick the run that felt best. That's the one you'll play for the check."
+        "Three full runs with the band, song mode on. Short shake-out between runs.",
+        "The app plays your best run back, mixed with the band. Listen. That's you.",
+        "The take stays on your phone unless you choose to share it."
       ],
-      "songPiece": { "order": 6, "label": "The whole song at Slow, start to finish, with the backing track." },
+      "songPiece": { "order": 4, "label": "The whole song at Slow, start to finish, with the backing track." },
       "exercise": {
         "id": "ode-to-joy-low-e",
         "name": "Ode to Joy, low E",
@@ -115,7 +108,14 @@
           { "string": 6, "fret": 0, "beat": 29.5, "duration": 0.5, "finger": 0, "pick": "down" },
           { "string": 6, "fret": 0, "beat": 30, "duration": 2, "finger": 0, "pick": "down" }
         ]
-      }
+      },
+      "rigCallouts": [
+        {
+          "control": "amp-gain",
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
+        }
+      ]
     },
     {
       "type": "check",

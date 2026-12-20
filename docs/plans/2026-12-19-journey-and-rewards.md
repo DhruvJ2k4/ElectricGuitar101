@@ -40,10 +40,10 @@ Each phase is a place a guitarist actually plays, so the map art changes as you 
 
 | Phase | Venue | Skill | Chapters | Days (target) | Phase stage |
 |---|---|---|---|---|---|
-| 1 | **Bedroom** | Plug in, first riffs | 1–2 | 1–12 | Ch 2 song |
-| 2 | **Garage** | Power chords and muting | 3–5 | 13–33 | Ch 5 song |
-| 3 | **Club** | Open chords and strumming | 6–10 | 34–68 | Ch 10 song |
-| 4 | **Stage** | Lead basics and full songs | 11–13 | 69–90 | Ch 13 song (journey boss) |
+| 1 | **Bedroom** | Plug in, first riffs | 1–2 | 1–7 (short, see chapter-1-lessons plan) | Ch 2 song |
+| 2 | **Garage** | Power chords and muting | 3–5 | 8–28 | Ch 5 song |
+| 3 | **Club** | Open chords and strumming | 6–10 | 29–63 | Ch 10 song |
+| 4 | **Stage** | Lead basics and full songs | 11–13 | 64–85 | Ch 13 song (journey boss) |
 | 5 | **Arena** (later) | Barre chords, more boxes, faster rhythm | 14+ | 91+ | sketched only |
 
 Phase 3 is the longest because open chords are where most early quitting happens (`pain-points.md`). So it

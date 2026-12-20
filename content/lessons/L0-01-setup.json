@@ -6,17 +6,12 @@
   "kind": "lesson",
   "day": 1,
   "title": "First sound, tune up, first riff",
-  "summary": "Chapter 1, lesson 1. Hands only: a sound in the first two minutes, tune all six strings, and play two bars of your first riff on the low E.",
+  "summary": "Chapter 1, lesson 1. A sound in the first two minutes, tune all six strings, then play the opening of your chapter song with the band.",
   "status": "draft",
   "durationMinutes": 20.5,
   "playingMinutes": 20,
   "newSkill": "tune-standard",
-  "skills": [
-    "tune-standard",
-    "rig-setup-clean",
-    "hold-guitar",
-    "hold-pick"
-  ],
+  "skills": ["tune-standard", "rig-setup-clean", "hold-guitar", "hold-pick"],
   "reviewOf": [],
   "sections": [
     {
@@ -79,9 +74,9 @@
       "steps": [
         "Watch the tab: the bottom line is the thickest string, the number is the fret. 0 means open.",
         "Press fret 3 with your first finger, fingertip just behind the metal fret. Pick it. Then fret 5 with your third finger.",
-        "Play the riff slowly with no click. Downstrokes only. Let each note ring until the next.",
-        "Now with the click at 60 BPM: one note per click. Keep going even if a note buzzes.",
-        "Play it four times in a row. These two bars open your Chapter 1 song."
+        "Play the riff slowly with the click at 60. Downstrokes only. Keep going even if a note buzzes.",
+        "Now song mode: a little Gain, and the band comes in. Play the opening of your Chapter 1 song with them.",
+        "Four times with the band. That's you, playing a real song, on day one."
       ],
       "exercise": {
         "id": "first-riff-low-e",
@@ -93,60 +88,22 @@
         "loop": true,
         "countInBars": 1,
         "notes": [
-          {
-            "string": 6,
-            "fret": 0,
-            "beat": 0,
-            "duration": 1,
-            "pick": "down",
-            "finger": 0
-          },
-          {
-            "string": 6,
-            "fret": 0,
-            "beat": 1,
-            "duration": 1,
-            "pick": "down",
-            "finger": 0
-          },
-          {
-            "string": 6,
-            "fret": 3,
-            "beat": 2,
-            "duration": 1,
-            "pick": "down",
-            "finger": 1
-          },
-          {
-            "string": 6,
-            "fret": 5,
-            "beat": 3,
-            "duration": 1,
-            "pick": "down",
-            "finger": 3
-          },
-          {
-            "string": 6,
-            "fret": 3,
-            "beat": 4,
-            "duration": 1,
-            "pick": "down",
-            "finger": 1
-          },
-          {
-            "string": 6,
-            "fret": 0,
-            "beat": 5,
-            "duration": 3,
-            "pick": "down",
-            "finger": 0
-          }
+          { "string": 6, "fret": 0, "beat": 0, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 0, "beat": 1, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 2, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 5, "beat": 3, "duration": 1, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 3, "beat": 4, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 0, "beat": 5, "duration": 3, "pick": "down", "finger": 0 }
         ]
       },
-      "songPiece": {
-        "order": 1,
-        "label": "The opening: the first two bars of your song, slowly, no backing track yet."
-      }
+      "songPiece": { "order": 1, "label": "The opening, first two bars, with the band at Slow." },
+      "rigCallouts": [
+        {
+          "control": "amp-gain",
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
+        }
+      ]
     },
     {
       "type": "check",
@@ -163,28 +120,14 @@
       "title": "Quick note",
       "minutes": 0.5,
       "playing": false,
-      "steps": [
-        "Tap one, or say it out loud. Skip it if you like."
-      ],
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
       "logPrompt": "How did your first session feel?",
-      "noteChips": [
-        "Fun",
-        "Fiddly",
-        "Sore fingers"
-      ]
+      "noteChips": ["Fun", "Fiddly", "Sore fingers"]
     }
   ],
   "rigNotes": [
-    {
-      "control": "guitar-volume",
-      "setting": "Full (10)",
-      "why": "We control loudness at the amp for now."
-    },
-    {
-      "control": "guitar-tone",
-      "setting": "Full (10)",
-      "why": "Full tone is the reference sound we start from."
-    },
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "We control loudness at the amp for now." },
+    { "control": "guitar-tone", "setting": "Full (10)", "why": "Full tone is the reference sound we start from." },
     {
       "control": "amp-volume",
       "setting": "Start at zero, raise until it's clear but not loud",
@@ -210,14 +153,8 @@
   },
   "check": {
     "mode": "listen-tuning",
-    "instructions": [
-      "Pluck each string in turn, from 6 to 1, and hold it until the tuner turns steady."
-    ],
-    "passCriteria": {
-      "centsTolerance": 5,
-      "holdSeconds": 1,
-      "stringsRequired": 6
-    },
+    "instructions": ["Pluck each string in turn, from 6 to 1, and hold it until the tuner turns steady."],
+    "passCriteria": { "centsTolerance": 5, "holdSeconds": 1, "stringsRequired": 6 },
     "onPass": "All six strings are in tune, and you did it on your own. You'll start every lesson this way.",
     "onMiss": "Some strings are still off. The tuner shows which ones. Tune those up to the note and pluck again.",
     "selfCheckAlternative": {
@@ -241,11 +178,7 @@
     "advancesMap": false
   },
   "songs": [
-    {
-      "title": "First riff",
-      "licence": "original",
-      "role": "apply"
-    },
+    { "title": "First riff", "licence": "original", "role": "apply" },
     {
       "title": "Seven Nation Army",
       "artist": "The White Stripes",
@@ -260,11 +193,6 @@
       "role": "listen",
       "verifyNote": "Ch 1 Hindi pick. Range check needed to keep it within frets 0-5. Dev builds only."
     },
-    {
-      "title": "Ode to Joy",
-      "artist": "Beethoven",
-      "licence": "public-domain",
-      "role": "listen"
-    }
+    { "title": "Ode to Joy", "artist": "Beethoven", "licence": "public-domain", "role": "listen" }
   ]
 }

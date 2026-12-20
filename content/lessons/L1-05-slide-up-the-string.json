@@ -4,24 +4,17 @@
   "level": 1,
   "chapter": 1,
   "kind": "lesson",
-  "day": 5,
+  "day": 3,
   "title": "Slide up the string",
-  "summary": "Chapter 1, lesson 5. Move your hand up and down the low E with a one-finger slide, so higher notes are in reach without a stretch.",
+  "summary": "Chapter 1, lesson 3. Move up and down the low E with a one-finger slide, so your song's top note is in reach without a stretch.",
   "status": "draft",
-  "durationMinutes": 24.5,
-  "playingMinutes": 24,
+  "durationMinutes": 22.5,
+  "playingMinutes": 22,
   "newSkill": "slide-one-finger-low-e",
-  "skills": [
-    "slide-one-finger-low-e",
-    "stop-notes-on-rests",
-    "fret-low-e-one-finger-per-fret",
-    "play-with-click",
-    "tune-standard"
-  ],
+  "skills": ["slide-one-finger-low-e", "fret-low-e-one-finger-per-fret", "play-with-click", "tune-standard"],
   "reviewOf": [
-    { "skill": "stop-notes-on-rests", "fromLesson": "L1-04-stop-the-ring", "daysSince": 1 },
-    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 2 },
-    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 4 }
+    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 1 },
+    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 2 }
   ],
   "theory": ["The dots on the neck mark frets 3, 5, 7 and 9, and the double dot marks 12. Use them to land without staring."],
   "sections": [
@@ -31,26 +24,23 @@
       "minutes": 3,
       "playing": true,
       "tempoBpm": 60,
-      "steps": [
-        "Tune up. Try it without looking at the steps.",
-        "Spider climb on low E at 60, stopping each note before the next. Twice."
-      ]
+      "steps": ["Tune up without the steps.", "Spider climb on low E at 60, stopping each note before the next. Twice."]
     },
     {
       "type": "review",
-      "title": "Stop-and-Go, then your first riff",
-      "minutes": 5,
+      "title": "Low E Stomp, then your song so far",
+      "minutes": 4,
       "playing": true,
       "tempoBpm": 60,
       "steps": [
-        "Stop-and-Go Riff at 60, 4 times. Listen for clean gaps.",
-        "Your first riff from lesson 1, 4 times. Notice how much easier it feels than on day 1."
+        "Low E Stomp at 60, twice. Clean gaps between notes.",
+        "Your song's first two pieces with the band, twice. Song mode on."
       ]
     },
     {
       "type": "new-skill",
       "title": "One finger, up the neck",
-      "minutes": 9,
+      "minutes": 8,
       "playing": true,
       "tempoBpm": 60,
       "steps": [
@@ -58,7 +48,7 @@
         "Lighter pressure than for a fretted note, but never lift. Your thumb travels with the hand.",
         "Look at the dot on fret 5 before you move. Your eyes lead, the finger follows.",
         "Click on at 60. Play Elevator: pick, slide, pick, slide, then glide back down home.",
-        "6 times through. If the note dies in the slide, press a touch harder.",
+        "5 times through. If the note dies in the slide, press a touch harder.",
         "Now finger 3: pick fret 5, slide to 8 and back. Same motion, one more fret."
       ],
       "exercise": {
@@ -96,11 +86,11 @@
       "playing": true,
       "tempoBpm": 60,
       "steps": [
-        "Play the Reach Riff with the click at 60. The slide to 8 is the only new move.",
-        "Then the reach in your chapter song: its highest note, with the backing track at Slow.",
-        "4 times through without stopping. Land the slide on the beat."
+        "Reach Riff with the click at 60. The slide to 8 is the only new move.",
+        "Then song mode: the band plays and you add the reach, your song's top note.",
+        "Four times through without stopping. Land the slide on the beat."
       ],
-      "songPiece": { "order": 5, "label": "The reach: the song's highest note, played as a one-finger slide, at Slow." },
+      "songPiece": { "order": 3, "label": "The reach: the song's top note as a one-finger slide, with the band at Slow." },
       "exercise": {
         "id": "reach-riff-low-e",
         "name": "Reach Riff",
@@ -119,7 +109,14 @@
           { "string": 6, "fret": 3, "beat": 5, "duration": 1, "pick": "down", "finger": 1 },
           { "string": 6, "fret": 0, "beat": 6, "duration": 2, "pick": "down", "finger": 0 }
         ]
-      }
+      },
+      "rigCallouts": [
+        {
+          "control": "amp-gain",
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
+        }
+      ]
     },
     {
       "type": "check",

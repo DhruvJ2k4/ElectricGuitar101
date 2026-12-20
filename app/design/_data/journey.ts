@@ -4,7 +4,7 @@
  * city stop whose look follows its chapter song; inside a chapter there are five
  * lessons, then the song day. Structure from the journey and rewards plan.
  *
- * Lesson ids L0-01 … L1-03 match content/lessons; every other lesson title is a
+ * Chapter 1–2 lesson ids match content/lessons (Ch 1 = 3 lessons, Ch 2 = 2, then a song day); every other lesson title is a
  * draft taken from the chapter's skills in docs/curriculum/map.md.
  *
  * TODO(song-picks): cities, vibes and songs are DRAFTS pending the song-picks
@@ -80,11 +80,9 @@ export const PHASES: Phase[] = [
         n: 1,
         title: "First Sound",
         lessons: [
-          L("L0-01", "Plug in, get a clean sound, tune up", 21),
-          L("L0-02", "Open strings on demand", 23),
-          L("L1-01", "First fretted notes, on the click", 24),
-          L("C1-04", "Frets 3 and 5 on the low E"),
-          L("C1-05", "The riff, slowly, on one string"),
+          L("L0-01", "First sound, tune up, first riff", 21),
+          L("L1-01", "First fretted notes, on the click", 22),
+          L("L1-05", "Slide up the string", 23),
         ],
         song: dev("Seven Nation Army", "The White Stripes", 1),
         fallback: "Ode to Joy (public domain)",
@@ -95,11 +93,8 @@ export const PHASES: Phase[] = [
         n: 2,
         title: "Riffs in Time",
         lessons: [
-          L("L1-02", "Down-up: alternate picking", 23),
+          L("L1-02", "Down-up: alternate picking", 22),
           L("L1-03", "Cross strings: your first riff", 24),
-          L("C2-03", "Lock to the click"),
-          L("C2-04", "Quiet the strings you aren't playing"),
-          L("C2-05", "Frets 0 to 5"),
         ],
         song: dev("Come As You Are", "Nirvana", 2),
         fallback: "Monsoon Riff (original)",
@@ -246,7 +241,7 @@ export interface Progress {
 }
 
 /** Sample learner position, shared with Today and the lesson player (L1-01). */
-export const SAMPLE_PROGRESS: Progress = { chapter: 1, lesson: 2 };
+export const SAMPLE_PROGRESS: Progress = { chapter: 1, lesson: 1 };
 
 export function chapterState(c: Chapter, p: Progress): ChapterState {
   return c.n < p.chapter ? "done" : c.n === p.chapter ? "current" : "ahead";
