@@ -40,7 +40,7 @@ to run the audio spike, Chapter 1–5 content and the business studies in parall
 | Art | 14 of ~75 images (worlds 5/5, onboarding 7/7, 1 guitar, textures) | `public/art/`, `docs/brand/art-status.md` | **Daily run at 05:35 IST, ~10 images/day on free Figma credits** (already scheduled) | Credits; Dhruv flags any image he dislikes |
 | Brand name | Parked; placeholder "XYZ" in copy until Dhruv decides | `docs/brand/name-check.md` | Dhruv gathers inspiration | Dhruv |
 | Rig reference | Template only, blank | `docs/gear.md`, `docs/gear-photos/` | Dhruv fills in his guitar + amp | Dhruv |
-| Research | Competitor claims are unverified hypotheses | (no `docs/research/` yet) | W10 | – |
+| Research | W10 competitor check drafted (desk research, sourced) | `docs/research/competitors.md` | Optional hands-on screenshots from India stores | Dhruv (optional) |
 | Audio | W1 spike started 2026-12-19 | `app/lab/` (planned) | Results doc + test page | – |
 | Preview hosting | Private Vercel project, login required | electricguitar101-preview.vercel.app | Redeploy after consolidation | – |
 
@@ -72,7 +72,7 @@ Size: **S** = one thread, under a day · **M** = 1–3 days · **L** = a week or
 | W3 | **Lesson authoring, Chapters 1–5** · *in progress (Ch 1 first)* | ~25 new draft lessons + 5 song days + side quests, all on the lesson template, `status: draft` | W2 helps; song picks (done) | L (one chapter per thread is M) | One review page per chapter (artifact) + `content/lessons/*.json`; he marks each `reviewed` |
 | W4 | **Song arrangements Ch 1–5** | Beginner arrangements for each picked song + original fallbacks, with tempo tiers and Gain score | Song picks (done) | M | Tab sheets per song on a review page; ear-check list for him |
 | W9 | **Beta recruit + Instagram launch plan** | 30–50 beta learners in India from his Instagram/Twitter; waitlist, posting calendar, interview script | Brand name helps but not required | M | Plan doc, 2 weeks of post drafts and a Reddit/Instagram ask he runs himself; nothing is posted by Claude |
-| W10 | **Competitor verification** | Turn the brief's competitor table from hypotheses into sourced facts | Nothing | S | `docs/research/competitors.md` with sources |
+| W10 | **Competitor verification** · *drafted 2026-12-20* | Turn the brief's competitor table from hypotheses into sourced facts | Nothing | S | `docs/research/competitors.md` with sources |
 | W11 | **Pricing study** · *in progress* | India-first pricing options: competitor prices (INR/USD), purchasing-power view, free vs paid line, Van Westendorp survey draft for beta | W10 helps | M | `docs/business/pricing-study.md` with 2–3 priced options and the survey he can send |
 | W12 | **Design: lesson player + tuner hi-fi** | Finish the two core screens in design v3, with unslop review | Design review (done) | M | Private preview links for both screens at 375 px and 1440 px |
 | W13 | **Art** | Rest of the art pack | Free Figma credits | ongoing | Daily batch with a preview sheet (already running) |
@@ -134,3 +134,4 @@ Consolidation (approved 2026-12-19; creating main is Dhruv's step):
 |---|---|---|
 | 2026-12-19 | `feat/roadmap` | Merged curriculum-journey-align, song-picks, lesson1-and-brief, badge-catalogue into art-pack; added this roadmap |
 | 2026-12-19 | `feat/roadmap` | Recorded Dhruv's decisions: main from feat/roadmap, first wave W1/W3/W11 started, audio spike as throwaway lab page, Google-only beta sign-in, brand name parked as "XYZ" |
+| 2026-12-20 | `feat/competitor-scan` | W10 competitor check: `docs/research/competitors.md` (8 apps + India, feature grid, what it changes) |
