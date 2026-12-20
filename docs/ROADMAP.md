@@ -8,7 +8,7 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 
 | Work | Where it is | What you need to do | Branch |
 |---|---|---|---|
-| **Audio spike** (gate 4) | Tested on real guitar recordings (GuitarSet, CC BY 4.0): right note 96.2% on the pickup, 93.0% on the mic, on par with pitchy and pYIN. New "Beginner check" lab tab | **Run the Beginner check (about 3 min) against your own tuner and paste the report.** Distorted guitar is untested (only dataset is non-commercial): your call | `feat/tuner-real-guitar` (PR #8) |
+| **Audio spike** (gate 4) | Real recordings: 93–96% right notes. Your first Beginner check (Android mic): 3 of 6 strings within 5 cents, jumpy needle (our smoothing, now fixed); other gaps may be GuitarTuna without Pro accuracy. Lab v2: steady tuner, Self-test tab, settled check, half the CPU. Phone latency about 60 ms, over the 50 ms target | **Run the Beginner check again on lab v2 and paste the report.** Distorted guitar still untested (your call) | `feat/tuner-steady` (PR #10) |
 | **Content schemas** (W2) | Done: 7 schemas, 388 skills as data, side quests, test-outs, free/paywall access | – | merged (PR #5) |
 | **Song arrangements** (W4) | Bedroom done: 6 Ch 1–2 songs + 3 free one-string riffs, band backing, tone presets | Ear check before your Ch 1–2 test; hum a voice memo for Dhoom Machale and Pehla Nasha; confirm the Saadda Haq rhythm | merged (PR #6) |
 | **Lesson player and tuner design** (W12) | Drafted: scrolling stage tab, per-note listening marks, headstock tuner, song mode with a synth band | Review on the preview and answer batch W12-1 (6 questions) | `feat/lesson-player-tuner` (PR #7) |
@@ -23,9 +23,9 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 
 ## 2. What needs you (short list)
 
-1. **Merge PR #7 and PR #8** (either order; see section 6).
+1. **Merge PR #7 and PR #10** (see section 6).
 2. Approve gate 2: read `docs/plans/2026-12-20-gate-2-summary.md` and say "approved".
-3. Run the lab's Beginner check (about 3 min) and paste the report (unblocks gate 4).
+3. Run the Beginner check again on lab v2 and paste the report (unblocks gate 4).
 4. Answer the skill library's 6 questions.
 5. Ear-check the Bedroom songs and send a hummed voice memo for Dhoom Machale and Pehla Nasha.
 6. Review the lesson player and tuner design and answer batch W12-1.
@@ -62,7 +62,7 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 | 1 | Brainstorm | Passed |
 | 2 | Brief + curriculum + game design | All answers in; one-page summary in `docs/plans/2026-12-20-gate-2-summary.md`, needs Dhruv's "approved" |
 | 3 | UX + brand | Design round 3 is live. The name is parked, and final art waits on Dhruv's photos |
-| 4 | Audio spike | Real-recording accuracy 93–96%; waiting on Dhruv's Beginner check report |
+| 4 | Audio spike | Real-recording accuracy 93–96%; lab v2 fixes the jumpy needle; waiting on Dhruv's second Beginner check. Phone latency ~60 ms vs 50 ms target |
 | – | Plan approval | After gates 2–4. Production code starts then |
 
 ## 5. Backlog (not started)
@@ -86,13 +86,13 @@ S = under a day · M = 1–3 days · L = a week or more.
 ## 6. Branches waiting to merge into `main`
 
 Merged on 2026-12-20: PR #4 (wave 1: design, lessons, audio lab, pricing, skill library, beta plan),
-PR #5 (content schemas), PR #6 (song arrangements).
+PR #5 (content schemas), PR #6 (song arrangements), PR #8 (real-guitar tuner), PR #9 (roadmap).
 
 | PR | Branch | Adds |
 |---|---|---|
 | #7 | `feat/lesson-player-tuner` | Lesson player + tuner hi-fi design |
-| #8 | `feat/tuner-real-guitar` | Tuner tested on real recordings, Beginner check lab tab |
-| #9 | `feat/roadmap-w1-real` | This roadmap update |
+| #10 | `feat/tuner-steady` | Lab v2: steady tuner, Self-test tab, settled Beginner check, half the CPU |
+| #11 | `feat/roadmap-w1-v2` | This roadmap update |
 
 `feat/art-pack` keeps getting daily art and comes in as its own small PR later.
 
@@ -115,3 +115,4 @@ PR #5 (content schemas), PR #6 (song arrangements).
 | 2026-12-20 | `feat/song-arrangements` | W4: 46abdfd, b797ac6 (merged content-schemas), 7c4f4a0 (PR #6) |
 | 2026-12-20 | `feat/lesson-player-tuner` | W12: a5ad5e8 (merged main), ce57446 (PR #7) |
 | 2026-12-20 | `feat/roadmap-w1-real` | W1 real-recording results, merged PRs #4–#6, new merge list |
+| 2026-12-20 | `feat/roadmap-w1-v2` | W1 first beginner-check result, lab v2, latency note |
