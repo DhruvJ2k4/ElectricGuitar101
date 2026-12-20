@@ -1,6 +1,6 @@
 # W2 · Content schemas
 
-Status: **draft for review** · 2026-12-20 · branch `feat/content-schemas` (PR into `main`)
+Status: **draft for review** · 2026-12-20 · branch `feat/content-schemas` (PR #5 into `main`, merge after PR #4)
 
 ## Goal
 
@@ -23,7 +23,7 @@ side quests, test-outs and the paywall all read from these, never from hard-code
 | **Test-out** | `test-out.schema.json` | `content/test-outs/*.json` (Ch 2, Ch 3, Garage phase) | new |
 | **Access (free + paywall)** | `access.schema.json` | `content/access/access.json` | new |
 
-Tests: `content/content.test.ts` (new) + the existing lesson and badge tests. 155 pass.
+Tests: `content/content.test.ts` (new) + the existing lesson, badge and lab tests. 240 pass, 1 skipped.
 
 ## Key decisions (Claude's, reversible)
 
@@ -67,8 +67,7 @@ Tests: `content/content.test.ts` (new) + the existing lesson and badge tests. 15
   Re-run the script after library edits.
 - **W3 lessons:** new skill slugs need a line in `lesson-skills.json`.
 - **Badges:** `first-sound` now points at `L0-01-setup` (was `L0-01`).
-- `npm run typecheck` fails on `app/` (`PageProps`/`LayoutProps` come from `next typegen`). Not from
-  this branch; content files type-check.
+- Type check needs `npx next typegen` first on a fresh clone (`PageProps`/`LayoutProps` are generated).
 
 ## Open / next
 
