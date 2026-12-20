@@ -14,7 +14,7 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 | **Skill library** | Draft v1: 388 skills in 15 domains, with 260 teacher's notes | Answer its 6 questions and skim it | `feat/skill-library` |
 | **Design prototype** | Round 3: photo guitars with hotspots, 60 BPM onboarding, lesson ready screen | Review on the preview | `feat/design-v2` |
 | **Art** | Daily run, about 10 images a day; 24 of about 75 done | Current AI art is a **placeholder**. You'll share real photos at the audits (see D-8) | `feat/art-pack` |
-| **Competitor check** (W10) | Drafted: `docs/research/competitors.md`, PR #2 (clean) | Optional: send screenshots of the first screen, the paywall and the Indian store price for Yousician and Fender Play | `feat/competitor-scan` |
+| **Competitor check** (W10) | **Done.** `docs/research/competitors.md` merged to main (PR #2) | Optional: send screenshots of the first screen, the paywall and the Indian store price for Yousician and Fender Play | `feat/competitor-scan` |
 | **Beta recruit + Instagram plan** (W9) | Started 2026-12-20 | Nothing yet | – |
 
 ## 2. What needs you (short list)
@@ -80,7 +80,7 @@ S = under a day · M = 1–3 days · L = a week or more.
 
 ## 6. Branches waiting to merge into `main`
 
-`main` = all Phase 0 planning up to 2026-12-19 + this roadmap (PR #1 merged 2026-12-20). These branches are pushed but **not merged yet**.
+`main` = all Phase 0 planning up to 2026-12-19 + this roadmap (PRs #1 and #2 merged 2026-12-20). These branches are pushed but **not merged yet**.
 Each one should come in as its own PR:
 
 | Branch | What it adds |
@@ -90,7 +90,6 @@ Each one should come in as its own PR:
 | `feat/pricing-study` | Pricing study v3 |
 | `feat/skill-library` | Skill library draft v1 |
 | `feat/design-v2` (includes `feat/art-pack`) | Design round 3 + art drops |
-| `feat/competitor-scan` | Competitor research doc (PR #2, clean) |
 
 To keep merges clean, **only the roadmap thread edits this file** from now on. Other threads send it
 their status. If a branch above conflicts on `docs/ROADMAP.md`, keep `main`'s version; this file
