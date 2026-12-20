@@ -46,6 +46,8 @@ export class ListeningEngine {
   private framesIn = 0;
   /** Optional tap on the 2:1 decimated stream (used by the power-chord check). */
   onDecimated?: (d: Float32Array) => void;
+  /** YIN costs as much as McLeod; run it only when the lab compares the two. */
+  runYin = true;
 
   constructor(o: EngineOptions) {
     this.sampleRate = o.sampleRate;
@@ -106,7 +108,7 @@ export class ListeningEngine {
     let y: PitchResult = null, m: PitchResult = null;
     if (rmsDb > this.opts.gateDb) {
       const o = { sampleRate: this.decRate, minFreq: this.opts.minFreq, maxFreq: this.opts.maxFreq };
-      y = yin(this.lin, o);
+      y = this.runYin ? yin(this.lin, o) : null;
       m = mpm(this.lin, o);
     }
     return { frame, rmsDb, yin: y, mpm: m, cpuMs: now() - t0 };

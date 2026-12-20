@@ -1,0 +1,23 @@
+{
+  "dataset": "GuitarSet solo takes, mic, notes > 0.9 s with nothing else sounding",
+  "spreadIs": "p10 to p90 of the displayed reading over the steady part of each note, cents",
+  "errorIs": "median displayed reading vs labelled pitch, cents",
+  "results": {
+    "mic: old lab display": {
+      "notes": 112,
+      "medianSpread": 7.9,
+      "medianError": 1.2,
+      "within5": 90.2,
+      "medianSigned": 0.9,
+      "earlyMinusLate": 2.7
+    },
+    "mic: tuner mode": {
+      "notes": 112,
+      "medianSpread": 5.1,
+      "medianError": 2,
+      "within5": 76.8,
+      "medianSigned": 1.6,
+      "earlyMinusLate": 1.7
+    }
+  }
+}
