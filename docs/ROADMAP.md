@@ -10,7 +10,7 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 |---|---|---|---|
 | **Audio spike** (gate 4) | Lab is live and passed every test on synthetic guitar sounds | **Play into `/lab` for about 15 min and paste the report** | in `feat/merge-wave-1` |
 | **Content schemas** (W2) | Drafted: 7 new schemas, 388 skills as data, 6 Bedroom song files, side quests, test-outs, free/paywall access; 240 tests pass | Merge PR #5 after PR #4 | `feat/content-schemas` |
-| **Song arrangements** (W4) | Starting in its own thread | Nothing yet | – |
+| **Song arrangements** (W4) | Bedroom drafted: 6 Ch 1–2 songs + 3 free one-string Library riffs, band backing, tone presets, tests | Ear check before your Ch 1–2 test; hum a voice memo for Dhoom Machale and Pehla Nasha (pitch placeholders); confirm the Saadda Haq rhythm. Merge PR #6 after #5 | `feat/song-arrangements` |
 | **Lesson player** (W5) + **lesson player and tuner design** (W12) | Starting in their own threads | Nothing yet | – |
 | **Design prototype** | Round 3: photo guitars with hotspots, 60 BPM onboarding, lesson ready screen | Review on the preview | in `feat/merge-wave-1` |
 | **Art** | Daily run, about 10 images a day. **Placeholder** until your photos arrive | Share photos at the audits | `feat/art-pack` |
@@ -22,11 +22,12 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 
 ## 2. What needs you (short list)
 
-1. **Merge PR #4 (`feat/merge-wave-1`), then PR #5 (`feat/content-schemas`)** (see section 6).
+1. **Merge PR #4, then #5, then #6** in that order (see section 6).
 2. Approve gate 2: read `docs/plans/2026-12-20-gate-2-summary.md` and say "approved".
 3. Play into the audio lab and paste the report (unblocks gate 4).
 4. Answer the skill library's 6 questions.
-5. Fill in your guitar and amp in `docs/gear.md`.
+5. Ear-check the Bedroom songs and send a hummed voice memo for Dhoom Machale and Pehla Nasha.
+6. Fill in your guitar and amp in `docs/gear.md`.
 
 ## 3. Decisions
 
@@ -96,7 +97,7 @@ Types, 151 tests and lint all pass on the merged tree.
 | 7 | `feat/beta-recruiting` | W9 beta + Instagram plan | roadmap only (kept main's) |
 | + | this branch | Gate 2 summary, brief aligned to decisions, graphify setup in CLAUDE.md, Fable row in model routing | – |
 
-Then **PR #5** (`feat/content-schemas`, built on this branch) merges cleanly on top. After that, threads branch fresh from `main`. `feat/art-pack` keeps getting daily art, so it comes in as its own small PR later.
+Then **PR #5** (`feat/content-schemas`, built on this branch) merges cleanly on top, then **PR #6** (`feat/song-arrangements`). After that, threads branch fresh from `main`. `feat/art-pack` keeps getting daily art, so it comes in as its own small PR later.
 
 ## 7. Push log
 
@@ -114,3 +115,4 @@ Then **PR #5** (`feat/content-schemas`, built on this branch) merges cleanly on 
 | 2026-12-20 | `feat/roadmap-w10` | W10 status, branch list |
 | 2026-12-20 | `feat/merge-wave-1` | Merged 7 branches into one PR; gate 2 summary; brief aligned; graphify + Fable routing in CLAUDE.md |
 | 2026-12-20 | `feat/content-schemas` | W2: d402ff5 schemas + data + tests, 4b24d3e merged wave-1, 32593a1 plan (PR #5) |
+| 2026-12-20 | `feat/song-arrangements` | W4: 46abdfd, b797ac6 (merged content-schemas), 7c4f4a0 (PR #6) |
