@@ -26,7 +26,7 @@ treatment first. If something has to be rough in the MVP, it's after Chapter 2, 
 
 ## 2. The stretch, step by step
 
-About 10 to 14 days for a beginner at the default pace. Placed learners (intermediate or advanced)
+About 7 to 8 days for a beginner at the default pace (Bedroom shortened 2026-12-20 so the paywall comes right after the fun part: Ch 1 = 3 lessons + song day, Ch 2 = 2 lessons + song day; source of truth `docs/plans/2026-12-19-chapter-1-lessons.md` on `feat/chapter-1-lessons`). Placed learners (intermediate or advanced)
 jump ahead, so section 6 covers them.
 
 | When | Step | The moment that has to land | What could go wrong, and the fix |
@@ -38,14 +38,12 @@ jump ahead, so section 6 covers them.
 | Minutes 4–20 | **Lesson 1 (Ch 1)** | First sound by minute 2 of the lesson; ends on 2 bars of the chapter song | Too much talk → hands-only, theory banned in L1 |
 | End of Lesson 1 | **Reveal card + sign in** | One real fact ("You hit 14 of 16 notes on the click"), then Google sign-in to save it | Sign-in wall feels like a trap → it's framed as "save today's progress" |
 | Same session | **Add to Home Screen** | Short, visual steps; reminders start tomorrow | iPhone users skip → email reminder backup, banner on Journey |
-| Days 2–3 | **Lessons 2–3** | Lesson 2: string names and one line of tab, 3 minutes, then playing | Sore fingertips day 2–4 → expected and named in the lesson ("this is normal, here's why") |
-| Day 3–4 | **First side quest** | A 5-minute quest on a tired day still keeps the streak | Missed day → "Pick up where you left off", never "You broke your streak!" |
-| Days 4–5 | **Lessons 4–5** | Each lesson adds one piece of the chapter song; the song poster fills up | Slow progress feeling → reveal card compares today with Lesson 1 |
-| Day 6 | **Ch 1 song day** | Song at Slow tempo, cleared. **Cinematic unlock**: Ch 2 poster, first tone preset | Can't clear → section 4 |
-| Day 7 | Rest or side quest | Optional jam over a backing track | – |
-| Days 8–12 | **Ch 2 lessons** | Alternate picking, string crossing, muting: first "riff that sounds like a record" | Plateau → the 3 free Library songs give variety (section 3) |
-| ~Day 13 | **Ch 2 song day = Bedroom stage** | The biggest moment so far: first phase cleared, Bedroom → Garage | – |
-| Right after | **Paywall** | Shown only after the celebration ends. Garage poster at the top | Feels like a bait-and-switch → the Welcome screen and the journey map show from day 1 that Chapters 1–2 are free |
+| Days 2–3 | **Lessons 2–3** | Each lesson adds a piece of the song, played in song mode (band + a little crunch) | Sore fingertips day 2–4 → expected and named in the lesson ("this is normal, here's why") |
+| Day 3 | **First side quest** | A 5-minute quest on a tired day still keeps the streak | Missed day → "Pick up where you left off", never "You broke your streak!" |
+| Day 4 | **Ch 1 song day** | Song at Slow tempo with the band, then your take played back in the mix. **Cinematic unlock**: Ch 2 poster, first tone preset | Can't clear → section 4 |
+| Days 5–6 | **Ch 2 lessons (2)** | Alternate picking, string crossing, muting: first "riff that sounds like a record" | Plateau → the 3 free Library songs give variety (section 3) |
+| ~Day 7 | **Ch 2 song day = Bedroom stage** | The biggest moment so far: your take mixed with the band, first phase cleared, Bedroom → Garage | – |
+| Right after (~day 8) | **Paywall** | Shown only after the celebration ends. Garage poster at the top | Feels like a bait-and-switch → the Welcome screen and the journey map show from day 1 that Chapters 1–2 are free |
 
 ## 3. The 3 free Library songs
 
@@ -115,7 +113,7 @@ Dhruv will run the price survey "once I have a proper MVP to show to somebody". 
 | Piece | Workstream | State today |
 |---|---|---|
 | Onboarding (guitar, amp, listen, tune, level, play check) | W12 design, W5 build | Designed in v3, not built |
-| Lessons for Chapters 1–2 (10 lessons + 2 song days) | W3 | 5 lesson drafts exist |
+| Lessons for Chapters 1–2 (5 lessons + 2 song days) | W3 | Being rewritten on `feat/chapter-1-lessons` |
 | Listening feedback for single notes and timing | W1 spike → W14 | Spike started |
 | Tuner and metronome | W14 | Not built |
 | Journey map (Bedroom), reveal card, song unlock | W15 | Planned |

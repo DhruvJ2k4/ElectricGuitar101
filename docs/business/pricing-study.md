@@ -135,7 +135,7 @@ Rules for the founding offer:
 ## 4. The paywall screen
 
 ### When it shows
-- After the Chapter 2 song is cleared **and** its celebration has finished. The win always plays
+- After the Chapter 2 song is cleared (around day 8) **and** its celebration has finished. The win always plays
   out in full first. The next screen is the Garage poster with the paywall under it.
 - Never in the middle of a lesson, never on app open, never as a pop-up on top of other screens.
 - If the learner closes it, they land on Today with their free features. The paywall shows again
