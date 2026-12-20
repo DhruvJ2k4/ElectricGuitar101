@@ -1,42 +1,82 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   CircleCheckIcon,
   GaugeIcon,
   KeyboardIcon,
   MinusIcon,
+  Music2Icon,
   PauseIcon,
   PlayIcon,
   PlusIcon,
   RepeatIcon,
+  RotateCcwIcon,
   SlidersHorizontalIcon,
   TriangleAlertIcon,
   XIcon,
 } from "lucide-react";
 import { Knob } from "../_components/knob";
 import { LessonComplete } from "../_components/lesson-complete";
+import { Pendulum } from "../_components/metronome";
 import { PickReveal } from "../_components/pick-reveal";
+import { LessonReady } from "./lesson-ready";
+import { QuickNote } from "../_components/quick-note";
 import { Sheet } from "../_components/sheet";
 import { TabStaff, type TabHandle } from "../_components/tab-staff";
 import { CURRENT } from "../_data/journey";
 import { LESSON, SECTION_LABEL, exerciseFor, type Section } from "../_data/lesson";
-import { audioNow, click, pluck, stringFreq, tick } from "../_lib/audio";
+import { audibleNow, click, pluck, stringFreq, uiTick } from "../_lib/audio";
 import { BeatClock } from "../_lib/clock";
 import { usePrefersReducedMotion } from "../_lib/hooks";
+import { cn } from "@/lib/utils";
 
-type Event = { time: number; spb: number; kind: "count"; n: number } | { time: number; spb: number; kind: "beat"; pos: number };
+/**
+ * Performance: no backdrop blur on this screen. Blurring over the moving playhead
+ * and pendulum halved the frame rate in testing, and frames are what the beat
+ * visuals are judged on.
+ *
+ * Hands-free lesson player (founder round 3): a learner holding a guitar can't
+ * keep tapping Next. Each playing step runs for its planned passes on the click,
+ * then the next step counts itself in (Ready, 3, 2, 1 on the beat) and starts.
+ * Pause any time: tap anywhere on the stage, or Space / Enter. Hands-free can be
+ * turned off, which makes each step loop until you press Next.
+ *
+ * The practice log is gone: an optional one-line Quick note lives in the footer
+ * and on the lesson end.
+ *
+ * v7 (founder): the lesson opens on a ready screen with a short "watch it first"
+ * demo; nothing runs until "I've got my guitar, start". From that tap on it is
+ * hands-free, including the warm-up (a timed tune-up with "Tuned, start now").
+ * Long steps play in rounds of about 2 minutes with a short breather between them,
+ * shown as round dots; the top bar stays the only overall progress indicator.
+ */
 
-const sections = LESSON.sections;
+type Ev = { time: number; spb: number; kind: "count"; n: number } | { time: number; spb: number; kind: "beat"; pos: number; done: number } | { time: number; spb: number; kind: "end" };
+
+// The log section is retired in the design UI; its prompt became the Quick note.
+const sections = LESSON.sections.filter((s) => s.type !== "log");
 const nextLesson = CURRENT.chapter.lessons[CURRENT.index + 1];
 /** Tab aspect (one 8-beat row) so the staff can be capped by viewport height. */
 const TAB_RATIO = 1098 / 298;
+const COUNT_LABEL = ["Ready", "3", "2", "1"];
+const TIP_BARS = 4;
+const BREATHER_S = 12;
+/** One line per breather, in order. */
+const BREATHER_TIPS = [
+  "Shake out your fretting hand and let the arm hang.",
+  "Loosen your thumb. It only rests behind the neck.",
+  "Roll your shoulders and breathe out.",
+  "Look away from the screen for a second, then back.",
+  "Check your fingertips: sore is normal, sharp pain means stop.",
+];
+/** The part shown in the ready-screen demo: today's new skill, else the first exercise. */
+const demoSection = sections.find((s) => s.type === "new-skill" && s.exercise) ?? sections.find((s) => s.exercise);
 
 function rigFor(section: Section) {
   const pickup = section.rigCallouts?.find((c) => c.control === "pickup-selector");
@@ -45,42 +85,105 @@ function rigFor(section: Section) {
   return { pickup, gain, vol };
 }
 
+/** How many times through the part this step asks for. */
+function passesFor(section: Section, fast: boolean) {
+  const ex = exerciseFor(section);
+  if (!ex) return 0;
+  if (section.type === "check") return fast ? 2 : 4; // "Low E Stomp, 4 times"
+  if (fast) return 2;
+  const bpm = section.tempoBpm ?? 60;
+  const passSeconds = ex.bars * 4 * (60 / bpm);
+  return Math.max(2, Math.round((section.minutes * 60) / passSeconds));
+}
+
+/**
+ * Rounds for a step (v7): the content can set `rounds`; otherwise any playing step of
+ * 6 minutes or more splits into rounds of about 2 minutes, at most 4. The check never does.
+ */
+function roundsFor(section: Section) {
+  if (!exerciseFor(section) || section.type === "check") return 1;
+  if (section.rounds) return section.rounds;
+  if (section.minutes < 6) return 1;
+  return Math.max(2, Math.min(4, Math.round(section.minutes / 2)));
+}
+
+function clockText(seconds: number) {
+  const s = Math.max(0, Math.ceil(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function initialStep(param: string | null) {
+  const n = Number(param);
+  return Number.isInteger(n) && n >= 1 && n <= sections.length ? n - 1 : 0;
+}
+
 export function LessonPlayer() {
-  const [step, setStep] = useState(2); // open on "New skill", the heart of the lesson
-  const [playing, setPlaying] = useState(false);
+  const params = useSearchParams();
+  const fast = params.get("fast") === "1";
+  const [step, setStep] = useState(() => initialStep(params.get("step")));
+  const [status, setStatus] = useState<"idle" | "running" | "paused" | "breather" | "complete">("idle");
+  const [handsFree, setHandsFree] = useState(true);
   const [speed, setSpeed] = useState(100);
-  const [countIn, setCountIn] = useState(true);
   const [guide, setGuide] = useState(true);
   const [loop, setLoop] = useState({ a: 0, b: 8, on: false });
   const [activeBeat, setActiveBeat] = useState<number | null>(null);
   const [count, setCount] = useState<number | null>(null);
+  const [done, setDone] = useState(0);
+  const [tip, setTip] = useState(0);
   const [beatsPerRow, setBeatsPerRow] = useState(8);
-  const [answers, setAnswers] = useState<(boolean | null)[]>([null, null, null]);
-  const params = useSearchParams();
+  const [verdict, setVerdict] = useState<"pass" | "again" | null>(null);
   // Demo: ?end=1 opens the lesson end directly; ?earned=1 means this lesson earned a new pick.
   const [finished, setFinished] = useState(() => params.get("end") === "1");
   const earned = params.get("earned") === "1";
-  const [log, setLog] = useState("");
-  const [sub, setSub] = useState(0);
-  const [question, setQuestion] = useState(0);
   const [rigOpen, setRigOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
+  const [arrivedAuto, setArrivedAuto] = useState(false);
   const reduced = usePrefersReducedMotion();
   const firstLesson = params.get("first") === "1";
+  // v7: open on the ready screen, unless a demo link jumps to a step or the end.
+  const [ready, setReady] = useState(() => !params.get("step") && params.get("end") !== "1" && params.get("ready") !== "0");
+  const [round, setRound] = useState(0);
+  const [breatherLeft, setBreatherLeft] = useState(0);
+  // Timed warm-up state, tagged with the entry it belongs to (a fresh entry = a fresh countdown).
+  const [warmEpoch, setWarmEpoch] = useState(0);
+  const [warm, setWarm] = useState<{ key: string | null; left: number; running: boolean }>({ key: null, left: 0, running: false });
 
   const section = sections[step];
   const exercise = exerciseFor(section);
   const target = section.tempoBpm ?? 60;
   const bpm = Math.round((target * speed) / 100);
   const totalBeats = exercise ? exercise.bars * 4 : 8;
+  const passes = passesFor(section, fast);
+  // Hands-free off loops one step until Next, so rounds only apply hands-free.
+  const rounds = handsFree ? roundsFor(section) : 1;
+  const roundNow = Math.min(round, rounds - 1);
+  const roundPasses = Math.ceil(passes / rounds);
+  /** Beats in one run of the clock: the whole step, or one round of it. */
+  const plannedBeats = roundPasses * totalBeats;
+  const last = step === sections.length - 1;
+  const isCheck = section.type === "check";
 
+  const warmTotal = fast ? 10 : Math.round(section.minutes * 60);
+  const warmKey = !ready && !exercise && handsFree ? `${warmEpoch}:${step}` : null;
+  const warmFresh = warm.key !== warmKey;
+  const warmLeft = warmKey === null ? null : warmFresh ? warmTotal : warm.left;
+  const warmRunning = warmKey !== null && (warmFresh || warm.running);
+  const toggleWarm = useCallback(() => {
+    if (warmKey === null || warmLeft === null) return;
+    setWarm({ key: warmKey, left: warmLeft, running: !warmRunning });
+  }, [warmKey, warmLeft, warmRunning]);
   const tabRef = useRef<TabHandle>(null);
   const tabWrap = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<SVGCircleElement>(null);
+  const countRing = useRef<SVGCircleElement>(null);
   const clock = useRef<BeatClock | null>(null);
-  const events = useRef<Event[]>([]);
-  const live = useRef({ bpm, countIn, guide, loop, exercise, totalBeats });
+  const events = useRef<Ev[]>([]);
+  const doneRef = useRef(0);
+  const autoStart = useRef(false);
+  const tipsLen = section.steps.length;
+  const live = useRef({ bpm, guide, loop, exercise, totalBeats, plannedBeats, handsFree, tipsLen });
   useEffect(() => {
-    live.current = { bpm, countIn, guide, loop, exercise, totalBeats };
+    live.current = { bpm, guide, loop, exercise, totalBeats, plannedBeats, handsFree, tipsLen };
   });
 
   // Phone: one bar per line. Laptop: both bars on one line.
@@ -92,9 +195,8 @@ export function LessonPlayer() {
     return () => ro.disconnect();
   }, [exercise]);
 
-  const stop = useCallback(() => {
+  const halt = useCallback(() => {
     clock.current?.stop();
-    setPlaying(false);
     setActiveBeat(null);
     setCount(null);
     tabRef.current?.setPlayhead(null);
@@ -102,95 +204,226 @@ export function LessonPlayer() {
 
   const start = useCallback(() => {
     if (!live.current.exercise) return;
+    clock.current?.stop();
     events.current = [];
+    let ended = false;
     clock.current = new BeatClock(
       () => live.current.bpm,
       (b) => {
+        if (ended) return;
         const L = live.current;
         const ex = L.exercise!;
-        const countBeats = L.countIn ? 4 * (ex.countInBars ?? 1) : 0;
-        if (b.index < countBeats) {
-          click(b.time, b.index % 4 === 0, 0.55);
-          events.current.push({ time: b.time, spb: b.secondsPerBeat, kind: "count", n: (b.index % 4) + 1 });
+        // One bar of count-in on the beat: Ready, 3, 2, 1.
+        if (b.index < 4) {
+          click(b.time, b.index === 0, 0.55);
+          events.current.push({ time: b.time, spb: b.secondsPerBeat, kind: "count", n: b.index });
         } else {
+          const played = doneRef.current + (b.index - 4);
+          if (L.handsFree && played >= L.plannedBeats) {
+            // The planned passes are done: end exactly on this downbeat.
+            ended = true;
+            events.current.push({ time: b.time, spb: b.secondsPerBeat, kind: "end" });
+            return;
+          }
           const a = L.loop.on ? L.loop.a : 0;
           const len = L.loop.on ? L.loop.b - L.loop.a : L.totalBeats;
-          const pos = a + ((b.index - countBeats) % Math.max(1, len));
+          const pos = a + ((b.index - 4) % Math.max(1, len));
           click(b.time, pos % 4 === 0, 0.45);
           if (L.guide) {
             ex.notes.filter((n) => n.beat === pos).forEach((n) => pluck(stringFreq(n.string, n.fret), { when: b.time, gain: 0.45, tone: 0.7 }));
           }
-          events.current.push({ time: b.time, spb: b.secondsPerBeat, kind: "beat", pos });
+          events.current.push({ time: b.time, spb: b.secondsPerBeat, kind: "beat", pos, done: played + 1 });
         }
         if (events.current.length > 48) events.current.shift();
       },
     );
-    if (clock.current.start()) setPlaying(true);
+    if (clock.current.start()) setStatus("running");
   }, []);
 
-  const toggle = useCallback(() => (clock.current?.running ? stop() : start()), [start, stop]);
+  const pause = useCallback(() => {
+    halt();
+    setStatus("paused");
+  }, [halt]);
 
-  // Visual sync: read the audio clock each frame, find the sounding beat.
+  /** Move on to the next round; `play` starts it (with its count-in), otherwise it waits paused. */
+  const nextRound = useCallback(
+    (play: boolean) => {
+      setRound((r) => r + 1);
+      doneRef.current = 0;
+      setDone(0);
+      if (play) start();
+      else setStatus("paused");
+    },
+    [start],
+  );
+
+  const toggle = useCallback(() => {
+    if (!exercise) {
+      // Timed warm-up: Space / Enter pause and resume its countdown.
+      toggleWarm();
+      return;
+    }
+    if (status === "breather") {
+      nextRound(false); // pause during a breather: the next round waits for you
+      return;
+    }
+    if (clock.current?.running) pause();
+    else {
+      if (status === "complete") {
+        doneRef.current = 0;
+        setDone(0);
+        setRound(0);
+        setVerdict(null);
+      }
+      start();
+    }
+  }, [exercise, pause, start, status, nextRound, toggleWarm]);
+
+  const goto = useCallback(
+    (i: number, opts: { auto?: boolean } = {}) => {
+      const next = Math.max(0, Math.min(sections.length - 1, i));
+      if (next === step) return;
+      halt();
+      setStep(next);
+      setStatus("idle");
+      doneRef.current = 0;
+      setDone(0);
+      setTip(0);
+      setVerdict(null);
+      setRound(0);
+      setWarmEpoch((e) => e + 1);
+      setLoop({ a: 0, b: (exerciseFor(sections[next])?.bars ?? 2) * 4, on: false });
+      autoStart.current = !!opts.auto && !!exerciseFor(sections[next]);
+      setArrivedAuto(!!opts.auto);
+    },
+    [step, halt],
+  );
+
+  // Auto-advance: the next step starts itself once it has rendered.
   useEffect(() => {
-    if (!playing) return;
+    if (!autoStart.current) return;
+    autoStart.current = false;
+    start();
+  }, [step, start]);
+
+  // The tune-up (a step without an exercise) is timed when hands-free: at 0:00 the
+  // first exercise counts itself in. "Tuned, start now" goes early; Space pauses.
+  useEffect(() => {
+    if (!warmRunning || warmLeft === null || warmKey === null) return;
+    const ends = performance.now() + warmLeft * 1000;
+    let lastTip = -1;
+    const id = window.setInterval(() => {
+      const left = Math.max(0, (ends - performance.now()) / 1000);
+      setWarm({ key: warmKey, left: Math.ceil(left), running: true });
+      // Tips turn over through the warm-up so nobody has to tap for the next one.
+      const t = Math.min(tipsLen - 1, Math.floor((1 - left / warmTotal) * tipsLen));
+      if (t !== lastTip) setTip((lastTip = t));
+      if (left <= 0) {
+        window.clearInterval(id);
+        goto(step + 1, { auto: true });
+      }
+    }, 250);
+    return () => window.clearInterval(id);
+    // warmLeft is read once when the countdown (re)starts
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [warmRunning, warmKey, goto, step, tipsLen, warmTotal]);
+
+  const stepComplete = useCallback(() => {
+    halt();
+    if (roundNow < rounds - 1) {
+      // Between rounds: a short breather, then the next round counts itself in.
+      setBreatherLeft(fast ? 5 : BREATHER_S);
+      setStatus("breather");
+      return;
+    }
+    setStatus("complete");
+    if (isCheck) return; // the check waits for the self-check answer
+    if (!last) goto(step + 1, { auto: true });
+  }, [halt, roundNow, rounds, fast, isCheck, last, goto, step]);
+
+  // Breather countdown on the wall clock; at zero the next round starts by itself.
+  useEffect(() => {
+    if (status !== "breather") return;
+    const ends = performance.now() + breatherLeft * 1000;
+    const id = window.setInterval(() => {
+      const left = Math.max(0, Math.ceil((ends - performance.now()) / 1000));
+      setBreatherLeft(left);
+      if (left === 0) {
+        window.clearInterval(id);
+        nextRound(true);
+      }
+    }, 200);
+    return () => window.clearInterval(id);
+    // breatherLeft is read once when the breather starts
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, nextRound]);
+
+  // Visual sync: read the audio clock each frame and find the sounding event.
+  useEffect(() => {
+    if (status !== "running") return;
     let raf = 0;
     let lastBeat: number | null = -1;
     let lastCount: number | null = -1;
+    let lastDone = -1;
+    const C = 2 * Math.PI * 46;
     const loopFn = () => {
-      const now = audioNow();
-      let ev: Event | null = null;
+      const now = audibleNow();
+      let ev: Ev | null = null;
       for (let i = events.current.length - 1; i >= 0; i--) {
         if (events.current[i].time <= now) {
           ev = events.current[i];
           break;
         }
       }
+      if (ev?.kind === "end") {
+        stepComplete();
+        return;
+      }
       if (ev?.kind === "count") {
         if (lastCount !== ev.n) setCount((lastCount = ev.n));
         tabRef.current?.setPlayhead(null);
+        const frac = Math.min(1, (now - ev.time) / ev.spb);
+        countRing.current?.setAttribute("stroke-dashoffset", String(((ev.n + frac) / 4) * 2 * Math.PI * 54));
       } else if (ev?.kind === "beat") {
         if (lastCount !== null) setCount((lastCount = null));
         const frac = Math.min(1, (now - ev.time) / ev.spb);
         tabRef.current?.setPlayhead(reduced ? ev.pos + 0.5 : ev.pos + frac);
         if (lastBeat !== ev.pos) setActiveBeat((lastBeat = ev.pos));
+        if (lastDone !== ev.done) {
+          lastDone = ev.done;
+          doneRef.current = ev.done;
+          setDone(ev.done);
+          // Tips turn over by themselves every few bars while you play.
+          if (ev.done % (TIP_BARS * 4) === 0) setTip((t) => (t + 1) % live.current.tipsLen);
+        }
+        const p = Math.min(1, (ev.done - 1 + frac) / Math.max(1, live.current.plannedBeats));
+        ringRef.current?.setAttribute("stroke-dashoffset", String(C * (1 - p)));
       }
       raf = requestAnimationFrame(loopFn);
     };
     raf = requestAnimationFrame(loopFn);
     return () => cancelAnimationFrame(raf);
-  }, [playing, reduced]);
+  }, [status, reduced, stepComplete]);
 
   useEffect(() => () => clock.current?.stop(), []);
 
-  const goto = useCallback(
-    (i: number) => {
-      const next = Math.max(0, Math.min(sections.length - 1, i));
-      if (next === step) return;
-      stop();
-      setStep(next);
-      setSub(0);
-      setQuestion(0);
-      setLoop({ a: 0, b: (exerciseFor(sections[next])?.bars ?? 2) * 4, on: false });
-    },
-    [step, stop],
-  );
-
   const nudgeSpeed = useCallback((d: number) => setSpeed((s) => Math.max(50, Math.min(100, s + d))), []);
 
-  // Laptop-on-a-stand shortcuts.
+  // Laptop-on-a-stand shortcuts. Space or Enter play and pause from anywhere.
   useEffect(() => {
+    if (ready) return; // the ready screen has its own buttons only
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest("input, textarea, select, [contenteditable='true']")) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (t.closest("dialog, [role='dialog']")) return;
-      if (e.key === " ") {
+      if (e.key === " " || (e.key === "Enter" && !t.closest("button, a"))) {
         e.preventDefault();
         if (!e.repeat) toggle();
-      } else if (e.key === "ArrowRight" && !t.closest("[role='slider'],[role='tab'],[role='radio']")) {
+      } else if (e.key === "ArrowRight" && !t.closest("[role='slider'],[role='tab'],[role='radio'],input")) {
         e.preventDefault();
         goto(step + 1);
-      } else if (e.key === "ArrowLeft" && !t.closest("[role='slider'],[role='tab'],[role='radio']")) {
+      } else if (e.key === "ArrowLeft" && !t.closest("[role='slider'],[role='tab'],[role='radio'],input")) {
         e.preventDefault();
         goto(step - 1);
       } else if (e.key === "[") {
@@ -210,20 +443,7 @@ export function LessonPlayer() {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("keyup", onKeyUp);
     };
-  }, [toggle, goto, step, nudgeSpeed]);
-
-  const setLoopRange = (a: number, b: number) => setLoop({ a, b, on: true });
-  const rig = rigFor(section);
-  const selfCheck = LESSON.check.selfCheckAlternative;
-  const yesCount = answers.filter(Boolean).length;
-  const checkPassed = answers.every((a) => a !== null) && yesCount >= 2 && answers[1] === true;
-
-  const steps = section.steps;
-  const progress = Math.min(1, (step + (sub + 1) / Math.max(1, steps.length)) / sections.length);
-  const rigSummary = `Gain 2${rig.pickup ? ", bridge" : ""}`;
-  const last = step === sections.length - 1;
-  const allAnswered = answers.every((a) => a !== null);
-  const ease = [0.22, 1, 0.36, 1] as const;
+  }, [ready, toggle, goto, step, nudgeSpeed]);
 
   useEffect(() => {
     if (!keysOpen) return;
@@ -232,17 +452,43 @@ export function LessonPlayer() {
     return () => window.removeEventListener("keydown", onKey);
   }, [keysOpen]);
 
-  const answer = (i: number, v: boolean) => {
-    tick(0.15);
-    setAnswers((a) => a.map((x, j) => (j === i ? v : x)));
-    if (i < selfCheck.questions.length - 1) window.setTimeout(() => setQuestion(i + 1), reduced ? 0 : 220);
+  /** Tap anywhere on the stage to play or pause (not on its own controls). */
+  const onStageClick = (e: MouseEvent<HTMLElement>) => {
+    const t = e.target as HTMLElement;
+    if (t.closest("button, a, input, select, label, [data-no-toggle]")) return;
+    toggle();
   };
+
+  const answer = (v: boolean) => {
+    uiTick();
+    setVerdict(v ? "pass" : "again");
+    if (!v) setSpeed(50);
+  };
+
+  const setLoopRange = (a: number, b: number) => setLoop({ a, b, on: true });
+  const rig = rigFor(section);
+  const stepFrac = exercise
+    ? (roundNow + (status === "breather" ? 1 : Math.min(1, done / Math.max(1, plannedBeats)))) / rounds
+    : warmLeft !== null
+      ? 1 - warmLeft / warmTotal
+      : 0;
+  const progress = ready ? 0 : Math.min(1, (step + stepFrac) / sections.length);
+  const rigSummary = `Gain 2${rig.pickup ? ", bridge" : ""}`;
+  const ease = [0.22, 1, 0.36, 1] as const;
+  const playing = status === "running";
+  /** Time left in this run (one round when the step has rounds). */
+  const remaining = Math.max(0, plannedBeats - done) * (60 / bpm);
+  const roundSeconds = plannedBeats * (60 / bpm);
+  const passNow = Math.min(passes, Math.floor(done / totalBeats) + 1);
+  // Hands-free: the check asks once its passes are done. Off: it's always there to answer.
+  const awaitingCheck = isCheck && (status === "complete" || (!handsFree && status !== "running") || verdict !== null);
+  const nextSection = sections[step + 1];
 
   return (
     <>
       <div inert={finished || undefined} className="flex min-h-dvh flex-col [--tab-bg:#121015] lg:h-dvh lg:min-h-0 lg:overflow-hidden">
         {/* Top bar with the one thin progress bar */}
-        <header className="relative z-30 shrink-0 border-b border-white/[0.06] bg-[rgba(9,8,11,0.82)] backdrop-blur-md">
+        <header className="relative z-30 shrink-0 border-b border-white/[0.06] bg-[rgba(9,8,11,0.94)]">
           <div
             role="progressbar"
             aria-label="Lesson progress"
@@ -254,8 +500,8 @@ export function LessonPlayer() {
             <motion.div className="h-full origin-left bg-(--g-accent)" initial={false} animate={{ scaleX: progress }} transition={{ duration: reduced ? 0 : 0.45, ease }} />
           </div>
           <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-2 px-2 sm:px-4 lg:px-8">
-            <Link href="/design/today" aria-label="Close lesson, back to Today" className="btn btn-icon shrink-0 text-(--c-muted) hover:text-(--c-text)">
-              <XIcon aria-hidden className="size-5" />
+            <Link href="/design/today" aria-label="Close lesson, back to Today" title="Close lesson" className="btn btn-icon shrink-0 text-(--c-text)">
+              <XIcon aria-hidden className="size-6" />
             </Link>
             <p className="min-w-0 flex-1 truncate text-[15px] font-semibold">{LESSON.title}</p>
             <div className="relative hidden lg:block">
@@ -270,12 +516,13 @@ export function LessonPlayer() {
                 <KeyboardIcon aria-hidden className="size-5" />
               </button>
               {keysOpen && (
-                <div id="keys-pop" className="absolute top-full right-0 z-40 mt-2 w-[260px] rounded-2xl border border-(--c-rule-strong) bg-(--c-tolex-2) p-4 shadow-2xl">
+                <div id="keys-pop" className="absolute top-full right-0 z-40 mt-2 w-[270px] rounded-2xl border border-(--c-rule-strong) bg-(--c-tolex-2) p-4 shadow-2xl">
                   <dl className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2.5 text-[14px] text-(--c-muted)">
-                    <dt>
+                    <dt className="flex gap-1">
                       <span className="kbd">Space</span>
+                      <span className="kbd">Enter</span>
                     </dt>
-                    <dd>Play or stop</dd>
+                    <dd>Play or pause</dd>
                     <dt className="flex gap-1">
                       <span className="kbd">←</span>
                       <span className="kbd">→</span>
@@ -298,52 +545,168 @@ export function LessonPlayer() {
           </div>
         </header>
 
+        {ready && demoSection ? (
+          <LessonReady
+            exercise={exerciseFor(demoSection)!}
+            bpm={demoSection.tempoBpm ?? 60}
+            lessonLabel={`Lesson ${CURRENT.index + 1}`}
+            minutes={LESSON.durationMinutes}
+            outline={sections.map((s) => {
+              const r = roundsFor(s);
+              return { label: SECTION_LABEL[s.type], minutes: s.minutes, note: s.type === "warmup" ? "tune up" : r > 1 ? `${r} rounds with breathers` : undefined };
+            })}
+            reduced={reduced}
+            onStart={() => {
+              setReady(false);
+              // Focus the first step's heading once it renders.
+              window.setTimeout(() => document.getElementById("step-title")?.focus(), 60);
+            }}
+          />
+        ) : (
+        <>
         <div className="mx-auto flex min-h-0 w-full max-w-[1240px] flex-1 flex-col gap-2.5 px-4 pt-3 pb-2.5 sm:gap-3 sm:px-6 lg:gap-4 lg:px-10 lg:pt-6">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={step}
-              initial={reduced ? { opacity: 0 } : { opacity: 0, x: 18 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={reduced ? { opacity: 0 } : { opacity: 0, x: -18 }}
-              transition={{ duration: 0.22, ease }}
-              className="shrink-0"
+          <div className="flex shrink-0 items-end justify-between gap-3">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={step}
+                initial={reduced ? { opacity: 0 } : { opacity: 0, x: 18 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, x: -18 }}
+                transition={{ duration: 0.22, ease }}
+                className="min-w-0"
+              >
+                <p className="text-[14px] text-(--c-muted)">
+                  Step {step + 1} of {sections.length} · {SECTION_LABEL[section.type]}
+                </p>
+                <h1 id="step-title" tabIndex={-1} className="t-display mt-0.5 text-[24px] outline-none sm:text-[40px] lg:text-[44px]">
+                  {section.title}
+                </h1>
+              </motion.div>
+            </AnimatePresence>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={handsFree}
+              aria-label="Hands-free: each part moves on by itself"
+              onClick={() => {
+                uiTick();
+                setHandsFree((v) => !v);
+                setWarmEpoch((e) => e + 1);
+              }}
+              className="flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 pl-3 text-[14px] font-semibold"
             >
-              <p className="text-[14px] text-(--c-muted)">
-                Step {step + 1} of {sections.length} · {SECTION_LABEL[section.type]}
-              </p>
-              <h1 className="t-display mt-0.5 text-[26px] sm:text-[40px] lg:text-[44px]">{section.title}</h1>
-            </motion.div>
-          </AnimatePresence>
+              <span className="hidden sm:inline">Hands-free</span>
+              <span className="sm:hidden">Auto</span>
+              <span aria-hidden className={cn("relative h-7 w-12 rounded-full border transition-colors", handsFree ? "border-(--g-accent) bg-(--g-accent)" : "border-(--c-rule-strong) bg-(--c-tolex-2)")}>
+                <span className={cn("absolute top-[3px] left-[3px] size-5 rounded-full transition-transform", handsFree ? "translate-x-[21px] bg-[#140a00]" : "bg-(--c-muted)")} />
+              </span>
+            </button>
+          </div>
 
-          {/* The stage: tab + transport, the tuner, or the log */}
+          {/* The stage: tap anywhere on it to play or pause. A pointer convenience for hands on a
+              guitar; keyboard and screen readers use the Play button, Space or Enter (waived in the chart). */}
           {exercise ? (
-            <section aria-labelledby="part-title" className="panel relative flex min-h-0 flex-1 flex-col justify-center gap-1 p-3 sm:p-4">
-              <p id="part-title" className="px-1 text-[14px] text-(--c-muted)">
-                <span className="font-semibold text-(--c-text)">{exercise.name}</span> · {exercise.bars} bars{exercise.loop ? ", repeat" : ""}
-              </p>
+            <section aria-labelledby="part-title" onClick={onStageClick} className={cn("panel relative flex min-h-0 flex-1 cursor-pointer flex-col justify-center gap-1 p-3 [backdrop-filter:none] sm:p-4", awaitingCheck && "max-sm:flex-none")}>
+              <div className="flex items-center justify-between gap-3 px-1">
+                <p id="part-title" className="min-w-0 truncate text-[14px] text-(--c-muted)">
+                  <span className="font-semibold text-(--c-text)">{exercise.name}</span>
+                  <span className="hidden sm:inline"> · {exercise.bars} bars</span> ·{" "}
+                  {handsFree ? (
+                    <>
+                      {rounds > 1 ? `${rounds} rounds of ${clockText(roundSeconds)}` : `${passes} times${isCheck ? " through" : ""}`}
+                      {!isCheck && <span className="hidden sm:inline">, then {last ? "done" : SECTION_LABEL[nextSection.type].toLowerCase()}</span>}
+                    </>
+                  ) : (
+                    "loops until you press Next"
+                  )}
+                </p>
+                {rounds > 1 && <RoundDots rounds={rounds} current={roundNow} breather={status === "breather"} />}
+              </div>
               <div
                 ref={tabWrap}
-                className="relative mx-auto my-auto w-full py-1 lg:max-w-(--tabmax)"
+                data-no-toggle={loop.on || undefined}
+                className={cn("relative mx-auto my-auto w-full py-1 lg:max-w-(--tabmax)", awaitingCheck && "max-sm:hidden")}
                 style={{ ["--tabmax" as string]: `min(100%, calc((100dvh - 500px) * ${TAB_RATIO.toFixed(3)}))` }}
               >
-                <TabStaff exercise={exercise} beatsPerRow={beatsPerRow} activeBeat={activeBeat} loop={loop} onLoopSelect={setLoopRange} handleRef={tabRef} />
+                <TabStaff exercise={exercise} beatsPerRow={beatsPerRow} activeBeat={activeBeat} loop={loop} onLoopSelect={loop.on ? setLoopRange : undefined} handleRef={tabRef} />
+
+                {/* Count-in: Ready, 3, 2, 1 on the beat, with a ring running out over the bar */}
                 <AnimatePresence>
                   {count !== null && (
                     <motion.div
-                      key={count}
-                      initial={{ opacity: 0, scale: reduced ? 1 : 1.3 }}
-                      animate={{ opacity: 1, scale: 1 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.12 }}
-                      className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-[rgba(9,8,11,0.55)]"
+                      className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-xl bg-[rgba(9,8,11,0.78)]"
                       aria-hidden
                     >
-                      <span className="t-display text-[120px] text-(--g-accent) [text-shadow:0_0_40px_var(--g-accent)]">{count}</span>
+                      <p className="text-[14px] text-(--c-muted)">
+                        {arrivedAuto && done === 0 ? "Up next" : "Count-in"} · <span className="text-(--c-text)">{section.title}</span>
+                      </p>
+                      <span className="relative flex size-[132px] items-center justify-center">
+                        <svg viewBox="0 0 120 120" className="absolute inset-0 -rotate-90">
+                          <circle cx="60" cy="60" r="54" fill="none" stroke="#2a272f" strokeWidth="6" />
+                          <circle ref={countRing} cx="60" cy="60" r="54" fill="none" stroke="var(--g-accent)" strokeWidth="6" strokeLinecap="round" strokeDasharray={2 * Math.PI * 54} strokeDashoffset="0" />
+                        </svg>
+                        <motion.span
+                          key={count}
+                          initial={{ scale: reduced ? 1 : 1.25, opacity: 0.4 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={{ duration: 0.14 }}
+                          className={cn("t-display text-(--g-accent)", count === 0 ? "text-[32px]" : "text-[72px]")}
+                        >
+                          {COUNT_LABEL[count]}
+                        </motion.span>
+                      </span>
                     </motion.div>
                   )}
                 </AnimatePresence>
+
+                {/* Breather between rounds: a short countdown and one line, then the next round counts in */}
+                {status === "breather" && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-[rgba(9,8,11,0.95)] px-4 text-center" role="status">
+                    <p className="text-[14px] text-(--c-muted)">
+                      Round {roundNow + 1} of {rounds} done · breather
+                    </p>
+                    <span className="relative flex size-[104px] items-center justify-center sm:size-[120px]" aria-hidden>
+                      <svg viewBox="0 0 120 120" className="absolute inset-0 -rotate-90">
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="#2a272f" strokeWidth="6" />
+                        <circle
+                          cx="60"
+                          cy="60"
+                          r="54"
+                          fill="none"
+                          stroke="var(--g-accent)"
+                          strokeWidth="6"
+                          strokeLinecap="round"
+                          strokeDasharray={2 * Math.PI * 54}
+                          strokeDashoffset={2 * Math.PI * 54 * (1 - breatherLeft / (fast ? 5 : BREATHER_S))}
+                          className={reduced ? undefined : "transition-[stroke-dashoffset] duration-200 ease-linear"}
+                        />
+                      </svg>
+                      <span className="t-mono text-[40px] font-semibold">{breatherLeft}</span>
+                    </span>
+                    <p className="max-w-[34ch] text-[17px] leading-snug font-semibold sm:text-[20px]">{BREATHER_TIPS[roundNow % BREATHER_TIPS.length]}</p>
+                    <p className="sr-only">Round {roundNow + 2} starts in {breatherLeft} seconds.</p>
+                    <button type="button" onClick={() => nextRound(true)} className="btn btn-quiet mt-1 px-5 text-[15px]">
+                      <PlayIcon aria-hidden className="size-4 fill-current" />
+                      Start round {roundNow + 2} now
+                    </button>
+                  </div>
+                )}
+
+                {/* Idle / paused: the whole stage is the button */}
+                {(status === "idle" || status === "paused") && count === null && (
+                  <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-[rgba(9,8,11,0.55)]">
+                    <span className="flex items-center gap-3 rounded-full border border-(--c-rule-strong) bg-(--c-tolex-2)/90 px-5 py-3 text-[17px] font-semibold shadow-xl">
+                      <PlayIcon className="size-5 fill-current text-(--g-accent)" />
+                      {status === "paused" ? (rounds > 1 && done === 0 && roundNow > 0 ? `Paused. Tap to start round ${roundNow + 1}` : "Paused. Tap anywhere to carry on") : "Tap anywhere to start"}
+                    </span>
+                  </div>
+                )}
                 <p className="sr-only" aria-live="assertive">
-                  {count !== null ? `Count in ${count}` : ""}
+                  {count !== null ? COUNT_LABEL[count] : ""}
                 </p>
               </div>
 
@@ -352,18 +715,46 @@ export function LessonPlayer() {
                 <button
                   type="button"
                   onClick={toggle}
-                  aria-pressed={playing}
-                  aria-keyshortcuts="Space"
-                  className="btn btn-primary size-14 shrink-0 rounded-full p-0"
-                  aria-label={playing ? "Stop" : "Play with click"}
+                  aria-pressed={playing || status === "breather"}
+                  aria-keyshortcuts="Space Enter"
+                  className="relative flex size-16 shrink-0 items-center justify-center rounded-full"
+                  aria-label={playing || status === "breather" ? "Pause" : status === "complete" ? "Play it again" : "Play with click"}
                 >
-                  {playing ? <PauseIcon aria-hidden className="size-6 fill-current" /> : <PlayIcon aria-hidden className="ml-0.5 size-6 fill-current" />}
+                  {/* step countdown ring: how much of this step is left */}
+                  <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 -rotate-90">
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="#2a272f" strokeWidth="5" />
+                    {handsFree && (
+                      <circle
+                        ref={ringRef}
+                        cx="50"
+                        cy="50"
+                        r="46"
+                        fill="none"
+                        stroke="var(--g-accent)"
+                        strokeWidth="5"
+                        strokeLinecap="round"
+                        strokeDasharray={2 * Math.PI * 46}
+                        strokeDashoffset={2 * Math.PI * 46 * (1 - Math.min(1, done / Math.max(1, plannedBeats)))}
+                      />
+                    )}
+                  </svg>
+                  <span className="flex size-12 items-center justify-center rounded-full bg-(--g-accent) text-[#140a00] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+                    {playing || status === "breather" ? <PauseIcon aria-hidden className="size-6 fill-current" /> : status === "complete" ? <RotateCcwIcon aria-hidden className="size-5" /> : <PlayIcon aria-hidden className="ml-0.5 size-6 fill-current" />}
+                  </span>
                 </button>
-                <div className="flex w-[4.5rem] flex-col">
-                  <span className="t-mono text-[26px] leading-none font-semibold">{bpm}</span>
-                  <span className="text-[12px] text-(--c-muted)">BPM of {target}</span>
+                <div className="flex items-center gap-2.5">
+                  <Pendulum clock={clock} running={playing} bpm={bpm} className="h-[46px] w-auto shrink-0 sm:h-[52px]" />
+                  <div className="flex w-[5.5rem] flex-col">
+                    <span className="t-mono text-[24px] leading-none font-semibold">{bpm}</span>
+                    <span className="text-[12px] text-(--c-muted)">BPM of {target}</span>
+                    {handsFree && (
+                      <span className="t-mono mt-0.5 text-[12px] text-(--c-muted)" aria-live="off">
+                        {isCheck ? `pass ${passNow}/${passes}` : rounds > 1 ? status === "breather" ? `next: R${roundNow + 2}` : `R${roundNow + 1} · ${clockText(remaining)}` : `${clockText(remaining)} left`}
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <div className="flex min-w-[130px] flex-1 items-center gap-1">
+                <div className="order-last flex min-w-[130px] basis-full items-center gap-1 sm:order-none sm:basis-auto sm:flex-1">
                   <span className="hidden sm:contents">
                     <button type="button" onClick={() => nudgeSpeed(-5)} aria-label="Slower, 5 percent" aria-keyshortcuts="[" className="btn btn-icon shrink-0 text-(--c-muted) hover:text-(--c-text)">
                       <MinusIcon aria-hidden className="size-4" />
@@ -390,18 +781,14 @@ export function LessonPlayer() {
                     </button>
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <button type="button" aria-pressed={countIn} onClick={() => setCountIn((v) => !v)} className="btn btn-quiet px-3 text-[13px]">
-                    {countIn && <CheckIcon aria-hidden className="size-3.5" />}
-                    Count-in
+                <div className="ml-auto flex items-center gap-1.5 sm:ml-0">
+                  <button type="button" aria-pressed={guide} aria-label="Guide notes" title="Guide notes" onClick={() => setGuide((v) => !v)} className="btn btn-quiet px-3 text-[13px] max-sm:w-11 max-sm:px-0">
+                    <Music2Icon aria-hidden className="size-4 sm:size-3.5" />
+                    <span className="hidden sm:inline">Guide notes</span>
                   </button>
-                  <button type="button" aria-pressed={guide} onClick={() => setGuide((v) => !v)} className="btn btn-quiet px-3 text-[13px]">
-                    {guide && <CheckIcon aria-hidden className="size-3.5" />}
-                    Guide
-                  </button>
-                  <button type="button" aria-pressed={loop.on} onClick={() => setLoop((l) => ({ ...l, on: !l.on }))} className="btn btn-quiet px-3 text-[13px]">
-                    <RepeatIcon aria-hidden className="size-3.5" />
-                    Loop
+                  <button type="button" aria-pressed={loop.on} aria-label="Loop" title="Loop" onClick={() => setLoop((l) => ({ ...l, on: !l.on }))} className="btn btn-quiet px-3 text-[13px] max-sm:w-11 max-sm:px-0">
+                    <RepeatIcon aria-hidden className="size-4 sm:size-3.5" />
+                    <span className="hidden sm:inline">Loop</span>
                   </button>
                 </div>
               </div>
@@ -435,101 +822,102 @@ export function LessonPlayer() {
                 </div>
               )}
             </section>
-          ) : section.type === "warmup" ? (
+          ) : (
             <section className="panel flex min-h-[260px] flex-1 flex-col items-center justify-center gap-5 p-6 text-center">
               <GaugeIcon aria-hidden className="size-12 text-(--g-accent)" strokeWidth={1.5} />
               <p className="t-head max-w-[22ch] text-[26px] sm:text-[32px]">Tune all six strings first</p>
-              <div className="flex flex-wrap justify-center gap-2">
-                <Link href="/design/tuner" className="btn btn-primary min-h-12 px-6">
+              {warmLeft !== null ? (
+                <>
+                  <p className="t-mono text-[48px] leading-none font-semibold sm:text-[64px]" aria-hidden>
+                    {clockText(warmLeft)}
+                  </p>
+                  <p className="max-w-[40ch] text-[15px] text-(--c-muted)">
+                    {warmRunning
+                      ? `Then wake up the fingers. At 0:00 the ${SECTION_LABEL[nextSection.type].toLowerCase()} counts you in by itself.`
+                      : "Paused. Press Space or Resume to carry on."}
+                  </p>
+                  <p className="sr-only" aria-live="polite">
+                    {warmLeft % 30 === 0 ? `${clockText(warmLeft)} left in the warm-up` : ""}
+                  </p>
+                </>
+              ) : (
+                <p className="max-w-[40ch] text-[15px] text-(--c-muted)">Then press Next.</p>
+              )}
+              <div className="flex w-full max-w-[460px] flex-col gap-2 sm:flex-row sm:justify-center">
+                <button type="button" onClick={() => goto(step + 1, { auto: handsFree })} className="btn btn-primary min-h-14 flex-1 px-6 text-[17px]">
+                  <PlayIcon aria-hidden className="size-5 fill-current" />
+                  {handsFree ? "Tuned, start now" : "In tune, start"}
+                </button>
+                {warmLeft !== null && (
+                  <button type="button" onClick={toggleWarm} aria-pressed={!warmRunning} className="btn btn-quiet min-h-14 px-6">
+                    {warmRunning ? <PauseIcon aria-hidden className="size-4 fill-current" /> : <PlayIcon aria-hidden className="size-4 fill-current" />}
+                    {warmRunning ? "Pause" : "Resume"}
+                  </button>
+                )}
+                <Link href="/design/tuner" className="btn btn-quiet min-h-14 px-6">
                   Open the tuner
                 </Link>
-                <button type="button" onClick={() => goto(step + 1)} className="btn btn-quiet min-h-12">
-                  Already in tune
-                </button>
               </div>
             </section>
-          ) : section.type === "log" ? (
-            <section className="panel flex min-h-[260px] flex-1 flex-col justify-center gap-3 p-5 sm:p-8">
-              <label htmlFor="log" className="t-head text-[24px] sm:text-[30px]">
-                One line about today
-              </label>
-              <textarea
-                id="log"
-                name="practice-log"
-                autoComplete="off"
-                value={log}
-                onChange={(e) => setLog(e.target.value)}
-                placeholder={section.logPrompt}
-                rows={3}
-                className="w-full max-w-[720px] rounded-xl border border-(--c-rule-strong) bg-(--c-ink)/70 p-3 text-[16px] placeholder:text-(--c-muted)"
-              />
-            </section>
-          ) : null}
+          )}
 
-          {/* One instruction at a time, or the self-check one question at a time */}
-          {section.type === "check" ? (
-            <section aria-labelledby="selfcheck-title" className="min-h-[76px] shrink-0 rounded-2xl border border-(--c-rule) bg-(--c-tolex)/70 p-3 sm:px-4">
-              {allAnswered ? (
-                <div role="status" className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <p className="flex flex-1 items-start gap-2 text-[15px] sm:text-[16px]">
-                    {checkPassed ? (
-                      <CircleCheckIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-(--c-good)" />
+          {/* One instruction at a time; on the check, one big Yes / Not yet */}
+          {awaitingCheck ? (
+            <section aria-labelledby="selfcheck-title" className="shrink-0 rounded-2xl border border-(--c-rule) bg-(--c-tolex)/70 p-3 sm:p-4">
+              {verdict === null ? (
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
+                  <div className="flex-1">
+                    <p id="selfcheck-title" className="t-head text-[20px] leading-snug sm:text-[24px]">
+                      Did it land on the click, all {passes} times?
+                    </p>
+                    <p className="mt-1 text-[14px] text-(--c-muted)">Count it if most notes rang clean and you didn&apos;t stop.</p>
+                  </div>
+                  <div className="grid shrink-0 grid-cols-2 gap-2 lg:w-[380px]">
+                    <button type="button" onClick={() => answer(true)} className="btn btn-primary min-h-16 text-[19px]">
+                      <CircleCheckIcon aria-hidden className="size-5" />
+                      Yes
+                    </button>
+                    <button type="button" onClick={() => answer(false)} className="btn btn-quiet min-h-16 text-[19px]">
+                      Not yet
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div role="status" className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <p className="flex flex-1 items-start gap-2 text-[16px]">
+                    {verdict === "pass" ? (
+                      <CircleCheckIcon aria-hidden className="mt-0.5 size-6 shrink-0 text-(--c-good)" />
                     ) : (
-                      <TriangleAlertIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-(--c-bad)" />
+                      <TriangleAlertIcon aria-hidden className="mt-0.5 size-6 shrink-0 text-(--c-bad)" />
                     )}
                     <span>
                       <span id="selfcheck-title" className="font-semibold">
-                        {checkPassed ? "Passed, self-checked. " : "Not yet. "}
+                        {verdict === "pass" ? "Passed, self-checked. " : "Not yet, and that's normal. "}
                       </span>
-                      {checkPassed ? LESSON.check.onPass : "Drop to 50% and play it again. Landing on the click matters most."}
+                      {verdict === "pass" ? LESSON.check.onPass : "Speed is down to 50%. Play it again; landing on the click matters most."}
                     </span>
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAnswers([null, null, null]);
-                      setQuestion(0);
-                    }}
-                    className="btn btn-quiet shrink-0 self-start text-[14px] sm:self-auto"
-                  >
-                    Check again
-                  </button>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-                  <p id="selfcheck-title" className="flex-1 text-[16px] leading-snug sm:text-[18px]">
-                    <span className="t-mono mr-2 text-[14px] text-(--g-accent)">
-                      {question + 1}/{selfCheck.questions.length}
-                    </span>
-                    <span className="sr-only">Self-check question: </span>
-                    {selfCheck.questions[question]}
-                  </p>
-                  <div role="radiogroup" aria-labelledby="selfcheck-title" className="flex shrink-0 gap-2">
-                    {[true, false].map((v) => (
-                      <button
-                        key={String(v)}
-                        type="button"
-                        role="radio"
-                        aria-checked={answers[question] === v}
-                        onClick={() => answer(question, v)}
-                        className="btn btn-quiet min-w-24 text-[15px]"
-                      >
-                        {answers[question] === v && <CheckIcon aria-hidden className="size-4" />}
-                        {v ? "Yes" : "Not yet"}
-                      </button>
-                    ))}
-                  </div>
+                  {verdict === "pass" ? (
+                    <button type="button" onClick={() => setFinished(true)} className="btn btn-primary min-h-14 shrink-0 px-8 text-[17px]">
+                      Finish lesson
+                    </button>
+                  ) : (
+                    <button type="button" onClick={toggle} className="btn btn-primary min-h-14 shrink-0 px-8 text-[17px]">
+                      <RotateCcwIcon aria-hidden className="size-5" />
+                      Play it again
+                    </button>
+                  )}
                 </div>
               )}
             </section>
-          ) : section.type !== "log" ? (
+          ) : (
             <section aria-label="How to play this step" className="flex min-h-[76px] shrink-0 items-center gap-2 rounded-2xl border border-(--c-rule) bg-(--c-tolex)/70 py-2 pr-1 pl-3 sm:gap-3 sm:pl-4">
               <span className="t-mono shrink-0 text-[14px] text-(--g-accent)">
-                {sub + 1}/{steps.length}
+                {tip + 1}/{tipsLen}
               </span>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.p
-                  key={`${step}-${sub}`}
+                  key={`${step}-${tip}`}
                   aria-live="polite"
                   initial={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -537,17 +925,17 @@ export function LessonPlayer() {
                   transition={{ duration: 0.18 }}
                   className="min-w-0 flex-1 text-[15px] leading-snug sm:text-[18px]"
                 >
-                  {steps[sub]}
+                  {section.steps[tip]}
                 </motion.p>
               </AnimatePresence>
               <div className="flex shrink-0">
-                <button type="button" onClick={() => setSub((v) => Math.max(0, v - 1))} disabled={sub === 0} aria-label="Previous tip" className="btn btn-icon text-(--c-muted) hover:text-(--c-text) disabled:opacity-30">
+                <button type="button" onClick={() => setTip((v) => Math.max(0, v - 1))} disabled={tip === 0} aria-label="Previous tip" className="btn btn-icon text-(--c-muted) hover:text-(--c-text) disabled:opacity-30">
                   <ChevronLeftIcon aria-hidden className="size-5" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSub((v) => Math.min(steps.length - 1, v + 1))}
-                  disabled={sub === steps.length - 1}
+                  onClick={() => setTip((v) => Math.min(tipsLen - 1, v + 1))}
+                  disabled={tip === tipsLen - 1}
                   aria-label="Next tip"
                   className="btn btn-icon text-(--c-text) disabled:opacity-30"
                 >
@@ -555,27 +943,31 @@ export function LessonPlayer() {
                 </button>
               </div>
             </section>
-          ) : null}
+          )}
         </div>
 
-        <footer className="sticky bottom-0 z-20 shrink-0 border-t border-white/[0.06] bg-[rgba(9,8,11,0.9)] backdrop-blur-md">
-          <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-2 sm:px-6 sm:py-3 lg:px-10">
-            <button type="button" onClick={() => goto(step - 1)} disabled={step === 0} aria-keyshortcuts="ArrowLeft" className="btn btn-quiet disabled:opacity-40">
+        <footer className="sticky bottom-0 z-20 shrink-0 border-t border-white/[0.06] bg-[rgba(9,8,11,0.95)]">
+          <div className="mx-auto flex max-w-[1240px] items-start justify-between gap-3 px-4 py-2 sm:px-6 lg:px-10">
+            <button type="button" onClick={() => goto(step - 1)} disabled={step === 0} aria-keyshortcuts="ArrowLeft" className="btn btn-quiet mt-0.5 shrink-0 disabled:opacity-40">
               <ChevronLeftIcon aria-hidden className="size-4" />
               Back
             </button>
+            <QuickNote lessonId={LESSON.id} className="min-w-0 flex-1 [&>div]:w-full [&>div]:max-w-[520px]" />
             {last ? (
-              <button type="button" onClick={() => setFinished(true)} className="btn btn-primary min-h-12 px-6">
-                Finish lesson
+              <button type="button" onClick={() => setFinished(true)} className={cn("btn mt-0.5 shrink-0 px-5", verdict === "pass" ? "btn-primary" : "btn-quiet")}>
+                Finish
               </button>
             ) : (
-              <button type="button" onClick={() => goto(step + 1)} aria-keyshortcuts="ArrowRight" className="btn btn-primary min-h-12 px-6">
-                Next: {SECTION_LABEL[sections[step + 1].type]}
+              <button type="button" onClick={() => goto(step + 1)} aria-keyshortcuts="ArrowRight" className={cn("btn mt-0.5 shrink-0 px-5", handsFree ? "btn-quiet" : "btn-primary")}>
+                <span className="sr-only sm:not-sr-only">{handsFree ? "Skip to" : "Next:"}&nbsp;</span>
+                {SECTION_LABEL[nextSection.type]}
                 <ChevronRightIcon aria-hidden className="size-4" />
               </button>
             )}
           </div>
         </footer>
+        </>
+        )}
 
         <Sheet
           open={rigOpen}
@@ -624,16 +1016,10 @@ export function LessonPlayer() {
       </div>
 
       {/* Only a real unlock gets the reveal; every other lesson ends quietly. */}
-      <PickReveal
-        open={finished && earned}
-        tier={1}
-        name="First frets"
-        minutes={LESSON.playingMinutes}
-        firstLesson={firstLesson}
-        onClose={() => setFinished(false)}
-      />
+      <PickReveal open={finished && earned} lessonId={LESSON.id} tier={1} name="First frets" minutes={LESSON.playingMinutes} firstLesson={firstLesson} onClose={() => setFinished(false)} />
       <LessonComplete
         open={finished && !earned}
+        lessonId={LESSON.id}
         lessonLabel={`Lesson ${CURRENT.index + 1}`}
         minutes={LESSON.playingMinutes}
         xp={LESSON.playingMinutes * 10}
@@ -662,8 +1048,31 @@ function PickupMini({ position }: { position: "bridge" | "any" }) {
       ) : (
         <rect x="26" y="30" width="20" height="12" rx="6" fill="#c9ced6" opacity="0.6" />
       )}
-      <text x="56" y="60" fontSize="9" fill="var(--c-muted)">B</text>
-      <text x="56" y="18" fontSize="9" fill="var(--c-muted)">N</text>
+      <text x="56" y="60" fontSize="9" fill="var(--c-muted)">
+        B
+      </text>
+      <text x="56" y="18" fontSize="9" fill="var(--c-muted)">
+        N
+      </text>
     </svg>
+  );
+}
+
+/** Rounds within one step: filled = done, ringed and larger = now, outline = to come. */
+function RoundDots({ rounds, current, breather }: { rounds: number; current: number; breather: boolean }) {
+  const doneCount = current + (breather ? 1 : 0);
+  const now = breather ? current + 1 : current; // in a breather the ring moves to the round coming up
+  return (
+    <span className="flex shrink-0 items-center gap-1.5" role="img" aria-label={`Round ${current + 1} of ${rounds}${breather ? ", breather" : ""}`}>
+      {Array.from({ length: rounds }, (_, i) => (
+        <span
+          key={i}
+          className={cn(
+            "rounded-full",
+            i < doneCount ? "size-2.5 bg-(--g-accent)" : i === now ? "size-3.5 border-2 border-(--g-accent) bg-transparent" : "size-2.5 border border-(--c-muted)",
+          )}
+        />
+      ))}
+    </span>
   );
 }

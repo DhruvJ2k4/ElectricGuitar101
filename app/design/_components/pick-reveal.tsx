@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { audioUnlocked, chime, pluck, stringFreq } from "../_lib/audio";
+import { SHAPES, audioUnlocked, strum } from "../_lib/audio";
 import { usePrefersReducedMotion } from "../_lib/hooks";
+import { QuickNote } from "./quick-note";
 import { PickBadge, PICK_TIERS, type PickTier } from "./pick-badge";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +24,7 @@ export function PickReveal({
   firstLesson = false,
   onClose,
   doneHref = "/design/today",
+  lessonId,
 }: {
   open: boolean;
   tier: PickTier;
@@ -31,6 +33,8 @@ export function PickReveal({
   firstLesson?: boolean;
   onClose: () => void;
   doneHref?: string;
+  /** For the optional Quick note (saved on this device). */
+  lessonId?: string;
 }) {
   const reduced = usePrefersReducedMotion();
   const [stage, setStage] = useState<"reveal" | "save">("reveal");
@@ -43,13 +47,8 @@ export function PickReveal({
     // Sound lands as the pick turns face-on.
     const id = window.setTimeout(() => {
       if (!audioUnlocked() && !navigator.userActivation?.isActive) return;
-      [
-        [6, 0],
-        [5, 2],
-        [4, 2],
-        [3, 1],
-      ].forEach(([s, f], i) => pluck(stringFreq(s, f), { gain: 0.42, tone: 0.6, when: undefined, seconds: 2.4 + i * 0.1 }));
-      chime();
+      // One open E major downstroke, let ring: a real chord, not a jingle.
+      strum(SHAPES.E, { gain: 0.75, tone: 0.55, seconds: 3, spread: 0.022 });
     }, reduced ? 0 : 520);
     headingRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -129,6 +128,7 @@ export function PickReveal({
                   <p className="mt-5 text-[15px] text-(--c-muted)">
                     <span className="t-mono text-[20px] font-semibold text-(--c-text)">{minutes}</span> playing minutes today
                   </p>
+                  {lessonId && <QuickNote lessonId={lessonId} className="mt-3 w-full max-w-[380px] [&>button]:self-center [&>div]:w-full" />}
                   {firstLesson ? (
                     <button type="button" onClick={() => setStage("save")} className="btn btn-primary mt-7 min-h-13 px-8 text-[17px]">
                       Keep it

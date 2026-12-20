@@ -38,5 +38,11 @@ Self-taught beginner electric guitarists, guitar in hand, phone or laptop on a s
   - status-dot: the route's start marker (a map marker, aria-hidden) and the outlined licence dot that always sits beside its text.
 - focus-removed (v4): the `LessonComplete` heading (`tabIndex={-1}` programmatic focus target), same rule as the pick-reveal heading.
 
+- v5 (founder round 3), Claude (ui-craftsman), 2026-12-19, pending Dhruv's review:
+  - clickable-div (`lesson/lesson-player.tsx`, the stage section): tap anywhere on the stage to play or pause, so a learner holding a guitar has a big target. Not the only path: the Play button, Space and Enter do the same, and controls inside the stage keep their own handlers.
+  - glow-shadow and status-dot (`onboarding/backdrops.tsx`): amp pilot lights, the lit string and the open stage door in the drawn scenes. The glow is the light source itself; decorative, `aria-hidden`.
+  - placeholder-label (`_components/quick-note.tsx`): false positive. The input has a real `<label htmlFor>` (visually hidden) plus the button that opens it; the placeholder is an example only.
+  - focus-removed: same `tabIndex={-1}` heading targets as before (onboarding steps, lesson end, pick reveal).
+
 ## Off limits
 - `/wireframes`: low-fi structure reference, kept as is.

@@ -1,4 +1,4 @@
-import { ensureAudio, getMaster, pluck, stringFreq } from "./audio";
+import { SHAPES, ensureAudio, getMaster, pluck, strum, stringFreq } from "./audio";
 
 /**
  * A tiny Web Audio rig: guitar (volume, tone, pickup) → drive pedal → delay pedal →
@@ -191,12 +191,8 @@ export function playThroughRig(s: RigState, what: "chord" | "note" | "riff") {
   if (what === "note") {
     pluck(stringFreq(6), { destination: n.input, tone, gain: 0.8, when: t });
   } else if (what === "chord") {
-    // E5: low E open, A string fret 2, D string fret 2
-    [
-      [6, 0],
-      [5, 2],
-      [4, 2],
-    ].forEach(([str, fret], i) => pluck(stringFreq(str, fret), { destination: n.input, tone, gain: 0.7, when: t + i * 0.018 }));
+    // E5 power chord, one quick downstroke: the voice of the guitar or amp you picked.
+    strum(SHAPES.E5, { destination: n.input, tone, gain: 1.15, when: t, spread: 0.012, seconds: 1.8 });
   } else {
     // Low E Stomp, first bar: 0 0 3 0
     [0, 0, 3, 0, 2, 0, 3, 0].forEach((fret, i) =>

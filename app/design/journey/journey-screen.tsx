@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { CheckIcon, Music2Icon, PlayIcon } from "lucide-react";
 import { Art } from "../_components/art/art";
 import { Sheet } from "../_components/sheet";
@@ -14,10 +14,13 @@ import {
   chapterState,
   lessonState,
   phaseOf,
+  ROUTES,
+  stopOf,
   type Chapter,
   type Progress,
+  type Route,
 } from "../_data/journey";
-import { chime, pluck, stringFreq } from "../_lib/audio";
+import { uiTick } from "../_lib/audio";
 import { usePrefersReducedMotion } from "../_lib/hooks";
 import { cn } from "@/lib/utils";
 import { CityScene } from "./city-scene";
@@ -26,12 +29,6 @@ import { tallLayout, wideLayout, type Band, type RouteLayout, type Stop } from "
 const EASE = [0.22, 1, 0.36, 1] as const;
 const WIDE = wideLayout();
 const TALL = tallLayout();
-
-/** Each stop is a note: the route climbs the low E string, one fret per city. */
-function stopNote(n: number) {
-  pluck(stringFreq(6, n - 1), { gain: 0.5, tone: 0.7 });
-  window.setTimeout(() => pluck(stringFreq(5, n - 1), { gain: 0.38, tone: 0.7 }), 70);
-}
 
 /** How far along the road into the current city you are: lessons done out of lessons + song day. */
 function segTarget(i: number, p: Progress) {
@@ -68,18 +65,16 @@ function BandBack({ band }: { band: Band }) {
   );
 }
 
-function CityStop({ stop, layout, progress, onOpen }: { stop: Stop; layout: RouteLayout; progress: Progress; onOpen: (c: Chapter) => void }) {
+function CityStop({ stop, layout, progress, route, onOpen }: { stop: Stop; layout: RouteLayout; progress: Progress; route: Route; onOpen: (c: Chapter) => void }) {
   const reduced = usePrefersReducedMotion();
   const c = stop.chapter;
   const state = chapterState(c, progress);
+  const here = stopOf(c, route);
   return (
     <li className="absolute w-[136px] -translate-x-1/2 -translate-y-8 @min-[600px]:-translate-y-9" style={{ left: `${(stop.x / layout.w) * 100}%`, top: stop.y }}>
       <button
         type="button"
-        onClick={() => {
-          stopNote(c.n);
-          onOpen(c);
-        }}
+        onClick={() => onOpen(c)}
         aria-haspopup="dialog"
         className="group flex w-full flex-col items-center gap-2 rounded-2xl pb-1 text-center"
       >
@@ -101,7 +96,18 @@ function CityStop({ stop, layout, progress, onOpen }: { stop: Stop; layout: Rout
               state === "ahead" && "border-(--c-rule-strong) [filter:saturate(0.6)_brightness(0.85)] group-hover:[filter:none]",
             )}
           >
-            <Art id={`cities/${c.city.slug}`} sizes="72px" fallback={<CityScene city={c.city} />} />
+            <AnimatePresence initial={false}>
+              <motion.span
+                key={here.city.slug}
+                className="absolute inset-0"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduced ? 0 : 0.35 }}
+              >
+                <Art id={`cities/${here.city.slug}`} sizes="72px" fallback={<CityScene city={here.city} />} />
+              </motion.span>
+            </AnimatePresence>
           </span>
           {state === "done" && (
             <span aria-hidden className="absolute -right-1 -bottom-1 flex size-6 items-center justify-center rounded-full border-2 border-(--c-ink) bg-(--g-accent) text-[#140a00]">
@@ -115,8 +121,9 @@ function CityStop({ stop, layout, progress, onOpen }: { stop: Stop; layout: Rout
           )}
         </span>
         <span className="flex flex-col items-center">
-          <span className="t-head text-[16px] leading-tight">{c.city.name}</span>
-          <span className="line-clamp-2 text-[13px] leading-snug text-(--c-muted) group-hover:text-(--c-text)">{c.song.title}</span>
+          <span className="t-head text-[16px] leading-tight">{here.city.name}</span>
+          <span className="line-clamp-2 text-[13px] leading-snug text-(--c-muted) group-hover:text-(--c-text)">{here.song.title}</span>
+          {here.shared && <span className="mt-0.5 text-[12px] text-(--c-muted)">shared stop</span>}
         </span>
         <span className="sr-only">
           , chapter {c.n}, {c.title}. {state === "done" ? "Cleared." : state === "current" ? `You're here, lesson ${Math.min(progress.lesson + 1, c.lessons.length)} of ${c.lessons.length}.` : "Ahead."}
@@ -126,7 +133,7 @@ function CityStop({ stop, layout, progress, onOpen }: { stop: Stop; layout: Rout
   );
 }
 
-function RouteMap({ layout, progress, from, onOpen }: { layout: RouteLayout; progress: Progress; from: number; onOpen: (c: Chapter) => void }) {
+function RouteMap({ layout, progress, from, route, onOpen }: { layout: RouteLayout; progress: Progress; from: number; route: Route; onOpen: (c: Chapter) => void }) {
   const reduced = usePrefersReducedMotion();
   const gid = useId().replace(/:/g, "");
   const arena = layout.bands[layout.bands.length - 1];
@@ -200,7 +207,7 @@ function RouteMap({ layout, progress, from, onOpen }: { layout: RouteLayout; pro
 
       <ol aria-label="Tour route, chapter by chapter" className="contents">
         {layout.stops.map((s) => (
-          <CityStop key={s.chapter.id} stop={s} layout={layout} progress={progress} onOpen={onOpen} />
+          <CityStop key={s.chapter.id} stop={s} layout={layout} progress={progress} route={route} onOpen={onOpen} />
         ))}
       </ol>
     </div>
@@ -248,13 +255,15 @@ function LessonDots({ chapter, progress }: { chapter: Chapter; progress: Progres
   );
 }
 
-function CitySheet({ chapter, progress, onClose }: { chapter: Chapter | null; progress: Progress; onClose: () => void }) {
+function CitySheet({ chapter, progress, route, onClose }: { chapter: Chapter | null; progress: Progress; route: Route; onClose: () => void }) {
   const [shown, setShown] = useState<Chapter | null>(chapter);
   if (chapter && chapter !== shown) setShown(chapter);
   const c = chapter ?? shown;
   const state = c ? chapterState(c, progress) : "ahead";
   const prev = c && c.n > 1 ? CHAPTERS[c.n - 2] : null;
   const onLesson = c && state === "current" ? c.lessons[progress.lesson] : null;
+  const here = c ? stopOf(c, route) : null;
+  const prevSong = prev ? stopOf(prev, route).song : null;
   return (
     <Sheet
       open={!!chapter}
@@ -264,7 +273,7 @@ function CitySheet({ chapter, progress, onClose }: { chapter: Chapter | null; pr
         c && (
           <div>
             <p className="text-[14px] text-(--c-muted)">
-              Chapter {c.n} · {c.city.name}
+              Chapter {c.n} · {here!.city.name}
             </p>
             <h2 id="city-title" className="t-head text-[26px] leading-tight">
               {c.title}
@@ -273,10 +282,10 @@ function CitySheet({ chapter, progress, onClose }: { chapter: Chapter | null; pr
         )
       }
     >
-      {c && (
+      {c && here && (
         <div className="flex flex-col gap-5 pt-2">
           <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-(--c-rule)">
-            <Art id={`cities/${c.city.slug}`} sizes="(min-width: 1024px) 400px, 100vw" alt={`${c.city.name}: ${c.city.vibe}`} fallback={<CityScene city={c.city} />} />
+            <Art id={`cities/${here.city.slug}`} sizes="(min-width: 1024px) 400px, 100vw" alt={`${here.city.name}: ${here.city.vibe}`} fallback={<CityScene city={here.city} />} />
           </div>
 
           <div className="flex items-start gap-3">
@@ -284,11 +293,14 @@ function CitySheet({ chapter, progress, onClose }: { chapter: Chapter | null; pr
               <Music2Icon aria-hidden className="size-5" />
             </span>
             <div className="min-w-0">
-              <p className="text-[17px] leading-snug font-semibold">{c.song.title}</p>
+              <p className="text-[17px] leading-snug font-semibold">{here.song.title}</p>
               <p className="text-[14px] text-(--c-muted)">
-                {c.song.by} · Gain <span className="t-mono text-(--c-text)">{c.song.gain}</span>
+                {here.song.by} · Gain <span className="t-mono text-(--c-text)">{here.song.gain}</span>
+                {here.song.arranged && " · arranged for guitar"}
               </p>
-              {c.song.licence === "unlicensed-dev-only" && (
+              <p className="mt-1 text-[14px] text-(--c-muted)">{here.city.vibe}</p>
+              {here.shared && <p className="mt-1.5 text-[13px] leading-snug text-(--c-muted)">No Hindi pick fits this chapter&apos;s chords yet, so the Hindi route shares this Western stop.</p>}
+              {here.song.licence === "unlicensed-dev-only" && (
                 <p className="mt-1.5 flex items-start gap-1.5 text-[13px] leading-snug text-(--c-muted)">
                   <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full border border-(--c-muted)" />
                   Not licensed yet, dev builds only. Fallback: {c.fallback}
@@ -317,11 +329,11 @@ function CitySheet({ chapter, progress, onClose }: { chapter: Chapter | null; pr
           <div className="flex flex-col gap-2">
             {state === "ahead" ? (
               <>
-                <Link href="/design/lesson" onClick={() => chime()} className="btn btn-primary min-h-12 text-[16px]">
+                <Link href="/design/lesson" className="btn btn-primary min-h-12 text-[16px]">
                   Test out
                 </Link>
                 <p className="text-[14px] leading-snug text-(--c-muted)">
-                  About 4 minutes: {prev ? <span className="text-(--c-text)">{prev.song.title}</span> : "the last song"} at Slow tempo, plus two quick checks.
+                  About 4 minutes: {prevSong ? <span className="text-(--c-text)">{prevSong.title}</span> : "the last song"} at Slow tempo, plus two quick checks.
                 </p>
                 <Link href="/design/lesson" className="btn btn-quiet min-h-11 text-[15px]">
                   Start from lesson 1
@@ -351,11 +363,10 @@ function SideQuests({ className }: { className?: string }) {
       </div>
       <p className="mt-1 text-[14px] text-(--c-muted)">Any one keeps your streak.</p>
       <ul className="scrollbar-none -mx-4 mt-3 flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 xl:mx-0 xl:flex-col xl:overflow-visible xl:px-0">
-        {SIDE_QUESTS.map((q, i) => (
+        {SIDE_QUESTS.map((q) => (
           <li key={q.title} className="w-[272px] shrink-0 snap-start xl:w-auto">
             <Link
               href="/design/lesson"
-              onClick={() => pluck(stringFreq(3 + (i % 3), 2), { gain: 0.4, tone: 0.7 })}
               className="group flex min-h-[76px] items-center gap-3 rounded-2xl border border-(--c-rule) bg-(--c-tolex)/75 p-3 pr-4 hover:border-(--c-rule-strong)"
             >
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-(--c-rule-strong) text-(--g-accent) transition-colors group-hover:border-(--g-accent)">
@@ -374,6 +385,52 @@ function SideQuests({ className }: { className?: string }) {
   );
 }
 
+/**
+ * Western or Hindi tour. The chapters and lessons are the same; only the song,
+ * the city and its scene change. Ch 6–7 have no Hindi pick yet and share the stop.
+ */
+function RouteToggle({ route, onChange }: { route: Route; onChange: (r: Route) => void }) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const pick = (r: Route, focus = false) => {
+    if (r !== route) uiTick();
+    onChange(r);
+    if (focus) refs.current[ROUTES.findIndex((x) => x.id === r)]?.focus();
+  };
+  return (
+    <div role="radiogroup" aria-label="Tour route" className="flex rounded-full border border-(--c-rule-strong) bg-(--c-tolex)/70 p-1">
+      {ROUTES.map((r, i) => {
+        const on = r.id === route;
+        return (
+          <button
+            key={r.id}
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            tabIndex={on ? 0 : -1}
+            onClick={() => pick(r.id)}
+            onKeyDown={(e) => {
+              const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+              if (!d) return;
+              e.preventDefault();
+              pick(ROUTES[(i + d + ROUTES.length) % ROUTES.length].id, true);
+            }}
+            className={cn(
+              "flex min-h-11 items-center gap-1.5 rounded-full px-4 text-[15px] font-semibold transition-colors",
+              on ? "bg-(--c-text) text-(--c-ink)" : "text-(--c-muted) hover:text-(--c-text)",
+            )}
+          >
+            {on && <CheckIcon aria-hidden className="size-4" strokeWidth={3} />}
+            {r.name} route
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function initialProgress(param: string | null): Progress {
   const n = Number(param);
   if (Number.isInteger(n) && n >= 1 && n <= CHAPTERS.length) return { chapter: n, lesson: 2 };
@@ -388,6 +445,7 @@ export function JourneyScreen() {
     const c = Number(params.get("open"));
     return Number.isInteger(c) && c >= 1 && c <= CHAPTERS.length ? CHAPTERS[c - 1] : null;
   });
+  const [route, setRoute] = useState<Route>(() => (params.get("route") === "hindi" ? "hindi" : "western"));
   const current = CHAPTERS[progress.chapter - 1];
   const phase = phaseOf(current);
   const onSongDay = progress.lesson >= current.lessons.length;
@@ -400,9 +458,10 @@ export function JourneyScreen() {
             <div>
               <h1 className="t-display text-[48px] sm:text-[64px]">Journey</h1>
               <p className="mt-1 text-[16px] text-(--c-muted)">
-                {phase.title} · on the road to <span className="font-semibold text-(--c-text)">{current.city.name}</span>
+                {phase.title} · on the road to <span className="font-semibold text-(--c-text)">{stopOf(current, route).city.name}</span>
               </p>
             </div>
+            <RouteToggle route={route} onChange={setRoute} />
             <Link href="/design/lesson" className="btn btn-primary min-h-12 px-6 text-[16px]">
               <PlayIcon aria-hidden className="size-4 fill-current" />
               {onSongDay ? "Play the song" : `Continue lesson ${progress.lesson + 1}`}
@@ -413,10 +472,10 @@ export function JourneyScreen() {
 
           <div className="@container">
             <div className="@min-[600px]:hidden">
-              <RouteMap layout={TALL} progress={progress} from={from} onOpen={setOpen} />
+              <RouteMap layout={TALL} progress={progress} from={from} route={route} onOpen={setOpen} />
             </div>
             <div className="hidden @min-[600px]:block">
-              <RouteMap layout={WIDE} progress={progress} from={from} onOpen={setOpen} />
+              <RouteMap layout={WIDE} progress={progress} from={from} route={route} onOpen={setOpen} />
             </div>
           </div>
 
@@ -429,13 +488,12 @@ export function JourneyScreen() {
                 const n = Number(e.target.value);
                 setFrom(Math.min(n, progress.chapter) - 1);
                 setProgress({ chapter: n, lesson: 2 });
-                stopNote(n);
               }}
               className="min-h-11 rounded-full border border-(--c-rule-strong) bg-(--c-tolex) px-4 text-[14px] text-(--c-text)"
             >
               {CHAPTERS.map((c) => (
                 <option key={c.id} value={c.n}>
-                  Chapter {c.n}, {c.city.name}
+                  Chapter {c.n}, {stopOf(c, route).city.name}
                 </option>
               ))}
             </select>
@@ -449,7 +507,7 @@ export function JourneyScreen() {
         </aside>
       </div>
 
-      <CitySheet chapter={open} progress={progress} onClose={() => setOpen(null)} />
+      <CitySheet chapter={open} progress={progress} route={route} onClose={() => setOpen(null)} />
     </div>
   );
 }

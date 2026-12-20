@@ -6,19 +6,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRightIcon } from "lucide-react";
 import { WORLDS, WORLD_ORDER, worldVars, type WorldId } from "../_theme/worlds";
 import { LIBRARY } from "../_data/library";
-import { pluck } from "../_lib/audio";
+import { uiTick } from "../_lib/audio";
 import { WorldCanvas } from "./world-canvas/world-canvas";
 import { WorldTitle } from "./world-title";
 import { cn } from "@/lib/utils";
-
-// Each world answers with its own open chord root when you pick it.
-const WORLD_NOTE: Record<WorldId, number> = {
-  "bombay-fuzz": 146.83,
-  arena: 110,
-  iron: 82.41,
-  "juke-joint": 110,
-  "fuzz-zine": 196,
-};
 
 export function WorldSwitcher() {
   const [active, setActive] = useState<WorldId>("bombay-fuzz");
@@ -28,7 +19,7 @@ export function WorldSwitcher() {
 
   const select = (id: WorldId) => {
     setActive(id);
-    pluck(WORLD_NOTE[id], { gain: 0.35, tone: 0.5 });
+    uiTick();
   };
 
   const onKey = (e: React.KeyboardEvent, i: number) => {
