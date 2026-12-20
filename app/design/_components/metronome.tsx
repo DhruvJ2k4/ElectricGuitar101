@@ -233,7 +233,7 @@ export function useMetronome(bpm: number, beatsPerBar = 4) {
 }
 
 /** The full object with its own play button: onboarding and demo pages. */
-export function Metronome({ bpm = 80, className, size = 180, compactLabel = false }: { bpm?: number; className?: string; size?: number; compactLabel?: boolean }) {
+export function Metronome({ bpm = 60, className, size = 180, compactLabel = false }: { bpm?: number; className?: string; size?: number; compactLabel?: boolean }) {
   const m = useMetronome(bpm);
   return (
     <div className={cn("flex flex-col items-center gap-2", className)}>

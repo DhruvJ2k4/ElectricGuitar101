@@ -159,6 +159,12 @@
         },
         "tempoBpm": { "type": "integer", "minimum": 30, "maximum": 240 },
         "targetTempoBpm": { "type": "integer", "minimum": 30, "maximum": 240 },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Optional. Split this step's playing time into short rounds with a 10-15 s breather between them. When absent the player derives it: playing steps of 6 minutes or more become rounds of about 2 minutes (at most 4)."
+        },
         "exercise": { "$ref": "#/$defs/exercise" },
         "rigCallouts": {
           "type": "array",

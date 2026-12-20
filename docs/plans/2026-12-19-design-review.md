@@ -157,3 +157,34 @@ break: split into rounds?).
   use the photo picks.
 - **Amp photos** on the onboarding amp cards and as the Rig amp hero above the knob panel (practice amp).
 - **Superstrat is now HH, 3-way** (the art prompt and photo both show two humbuckers; data said HSH, 5-way).
+
+## Design v7 pass (2026-12-20, ui-craftsman): founder decisions on tempo, ready screen, rounds
+- **Onboarding metronome at 60 BPM** (`ONBOARDING_BPM` in `onboarding/steps.tsx`; `Metronome` default is now 60 too). The
+  weight on the pendulum slides to the 60 position by itself. No other onboarding tempo references existed.
+- **Lesson ready screen** (`lesson/lesson-ready.tsx`): every lesson opens here and nothing starts by itself except a
+  ~12 s "watch it first" demo of today's new-skill part (one count-in bar, then once through at lesson tempo through the
+  existing pluck synth), with the playhead on the tab and the fretting finger on a nut-to-fret-5 neck at 12-TET
+  spacing. Skip demo / Watch again (one button, so focus stays), part outline with minutes on laptop, and a big
+  "I've got my guitar, start". Audio autoplays only when the page already has user activation (arriving from Today
+  or the journey); a cold load plays the picture silently and offers "Play with sound". `?step=N`, `?end=1` or
+  `?ready=0` skip the ready screen. The keyboard shortcuts are off on this screen.
+- **Hands-free from that tap on, including the warm-up**: the tune-up is now a timed step (its planned 3 minutes;
+  10 s with `?fast=1`) with "Tuned, start now", Pause/Resume (also Space) and tips that turn over by themselves; at
+  0:00 the review counts itself in. Hands-free off keeps the old "In tune, start" button.
+- **Rounds**: playing steps of 6+ minutes (today only the 8-minute new skill) split into rounds of about 2 minutes
+  (at most 4), derived in the player; content can override with the new optional `rounds` field in
+  `content/schema/lesson.schema.json` (integer 1-6). All five lessons still validate (Draft 2020-12). Between rounds
+  a 12 s breather (5 s with `?fast=1`) shows a countdown ring, one hand-care line and "Start round N now"; then the
+  next round counts itself in. Pause during a breather parks the next round. Round dots sit on the part line (filled =
+  done, ringed = now or next, outline = to come); the transport shows `R2 · 1:43`. The top bar is still the only
+  overall progress. Rounds apply hands-free only (hands-free off loops the step).
+- Checked: typegen, tsc, eslint, production build, 5 lessons against the schema; Playwright at 375x812 and 1440x900
+  (ready screen with demo playing, breather, timed warm-up, onboarding metronome running at 60), tab order on the
+  ready screen matches visual order, focus moves to the step heading after start, reduced-motion cold load (discrete
+  playhead, silent demo with "Play with sound"), warm-up pause and auto-advance; no console errors. Screens in
+  `/tmp/v7-shots/`.
+- Not checked: real-device audio autoplay on iOS Safari; demo audio/visual drift (the demo uses the same `BeatClock`
+  + `audibleNow()` path as the player, not separately measured); screen-reader pass; the `/unslop-anything` skill run
+  (manual review against the chart only).
+- Open for Dhruv: breather lines are UI copy in the player (move to `content/` if he wants them curated per lesson);
+  the onboarding rhythm backdrop photo still shows a metronome behind the drawn one.

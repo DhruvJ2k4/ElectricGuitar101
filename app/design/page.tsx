@@ -12,7 +12,7 @@ const SCREENS = [
   { href: "/design/today", name: "Today", note: "One lesson, one number, one button. A side quest and the tools, folded small." },
   { href: "/design/journey", name: "Journey", note: "A tour, city to city, on a Western or a Hindi route. Every chapter ends on a song." },
   { href: "/design/library", name: "Library", note: "Songs as genre playlists. Each one opens into its own world." },
-  { href: "/design/lesson?fast=1", name: "Lesson player", note: "Hands-free: each part counts you in and moves on by itself; tap anywhere to pause. Demo steps are two passes long." },
+  { href: "/design/lesson?fast=1", name: "Lesson player", note: "Opens on a ready screen with a short watch-it-first demo; after \"I've got my guitar, start\" it runs hands-free. The new skill plays in rounds with breathers. Demo steps are short (?fast=1)." },
   { href: "/design/tuner", name: "Tuner", note: "Needle and strobe modes, string by string. A demo pitch until the mic is wired up." },
   { href: "/design/rig", name: "Rig", note: "Guitar, two pedals and an amp. Real knobs, a pickup switch you can hear, and a short tour." },
   { href: "/design/you", name: "You", note: "Your player, your guitar, badges you earned by playing, and minutes played." },

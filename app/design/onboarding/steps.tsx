@@ -529,6 +529,8 @@ export function TuneStep({ tuned, onTuned }: { tuned: boolean; onTuned: () => vo
 /* ------------------------------------------------------------------ */
 /* Rhythm                                                               */
 /* ------------------------------------------------------------------ */
+/** Founder decision (v7): the onboarding metronome sits at 60 BPM, the tempo of the first lessons. */
+const ONBOARDING_BPM = 60;
 const GOALS = ["10", "15", "20", "25"] as const;
 const DAYS = ["daily", "weekdays", "weekends", "custom"] as const;
 const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -545,7 +547,7 @@ export function RhythmStep({ a, set }: { a: Answers; set: (p: Partial<Answers>) 
           <span className="ml-2 text-[22px] font-normal text-(--c-muted)">min a day</span>
         </p>
         {/* Phone: the same metronome, smaller, beside the number */}
-        <Metronome bpm={80} size={112} className="-mb-1 lg:hidden" compactLabel />
+        <Metronome bpm={ONBOARDING_BPM} size={112} className="-mb-1 lg:hidden" compactLabel />
       </div>
       <div role="radiogroup" aria-label="Daily goal in minutes" className="mt-5 flex flex-wrap gap-2">
         {GOALS.map((m, i) => (
@@ -582,7 +584,7 @@ export function RhythmStep({ a, set }: { a: Answers; set: (p: Partial<Answers>) 
         </div>
       )}
       </div>
-      <Metronome bpm={80} size={300} className="hidden lg:flex" />
+      <Metronome bpm={ONBOARDING_BPM} size={300} className="hidden lg:flex" />
     </div>
   );
 }

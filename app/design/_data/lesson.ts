@@ -28,6 +28,8 @@ export interface Section {
   minutes: number;
   playing: boolean;
   tempoBpm?: number;
+  /** Optional override; otherwise the player derives rounds for long steps. */
+  rounds?: number;
   steps: string[];
   exercise?: Exercise;
   rigCallouts?: RigCallout[];

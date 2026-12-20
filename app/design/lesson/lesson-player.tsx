@@ -25,6 +25,7 @@ import { Knob } from "../_components/knob";
 import { LessonComplete } from "../_components/lesson-complete";
 import { Pendulum } from "../_components/metronome";
 import { PickReveal } from "../_components/pick-reveal";
+import { LessonReady } from "./lesson-ready";
 import { QuickNote } from "../_components/quick-note";
 import { Sheet } from "../_components/sheet";
 import { TabStaff, type TabHandle } from "../_components/tab-staff";
@@ -48,6 +49,12 @@ import { cn } from "@/lib/utils";
  *
  * The practice log is gone: an optional one-line Quick note lives in the footer
  * and on the lesson end.
+ *
+ * v7 (founder): the lesson opens on a ready screen with a short "watch it first"
+ * demo; nothing runs until "I've got my guitar, start". From that tap on it is
+ * hands-free, including the warm-up (a timed tune-up with "Tuned, start now").
+ * Long steps play in rounds of about 2 minutes with a short breather between them,
+ * shown as round dots; the top bar stays the only overall progress indicator.
  */
 
 type Ev = { time: number; spb: number; kind: "count"; n: number } | { time: number; spb: number; kind: "beat"; pos: number; done: number } | { time: number; spb: number; kind: "end" };
@@ -59,6 +66,17 @@ const nextLesson = CURRENT.chapter.lessons[CURRENT.index + 1];
 const TAB_RATIO = 1098 / 298;
 const COUNT_LABEL = ["Ready", "3", "2", "1"];
 const TIP_BARS = 4;
+const BREATHER_S = 12;
+/** One line per breather, in order. */
+const BREATHER_TIPS = [
+  "Shake out your fretting hand and let the arm hang.",
+  "Loosen your thumb. It only rests behind the neck.",
+  "Roll your shoulders and breathe out.",
+  "Look away from the screen for a second, then back.",
+  "Check your fingertips: sore is normal, sharp pain means stop.",
+];
+/** The part shown in the ready-screen demo: today's new skill, else the first exercise. */
+const demoSection = sections.find((s) => s.type === "new-skill" && s.exercise) ?? sections.find((s) => s.exercise);
 
 function rigFor(section: Section) {
   const pickup = section.rigCallouts?.find((c) => c.control === "pickup-selector");
@@ -78,6 +96,17 @@ function passesFor(section: Section, fast: boolean) {
   return Math.max(2, Math.round((section.minutes * 60) / passSeconds));
 }
 
+/**
+ * Rounds for a step (v7): the content can set `rounds`; otherwise any playing step of
+ * 6 minutes or more splits into rounds of about 2 minutes, at most 4. The check never does.
+ */
+function roundsFor(section: Section) {
+  if (!exerciseFor(section) || section.type === "check") return 1;
+  if (section.rounds) return section.rounds;
+  if (section.minutes < 6) return 1;
+  return Math.max(2, Math.min(4, Math.round(section.minutes / 2)));
+}
+
 function clockText(seconds: number) {
   const s = Math.max(0, Math.ceil(seconds));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -92,7 +121,7 @@ export function LessonPlayer() {
   const params = useSearchParams();
   const fast = params.get("fast") === "1";
   const [step, setStep] = useState(() => initialStep(params.get("step")));
-  const [status, setStatus] = useState<"idle" | "running" | "paused" | "complete">("idle");
+  const [status, setStatus] = useState<"idle" | "running" | "paused" | "breather" | "complete">("idle");
   const [handsFree, setHandsFree] = useState(true);
   const [speed, setSpeed] = useState(100);
   const [guide, setGuide] = useState(true);
@@ -111,6 +140,13 @@ export function LessonPlayer() {
   const [arrivedAuto, setArrivedAuto] = useState(false);
   const reduced = usePrefersReducedMotion();
   const firstLesson = params.get("first") === "1";
+  // v7: open on the ready screen, unless a demo link jumps to a step or the end.
+  const [ready, setReady] = useState(() => !params.get("step") && params.get("end") !== "1" && params.get("ready") !== "0");
+  const [round, setRound] = useState(0);
+  const [breatherLeft, setBreatherLeft] = useState(0);
+  // Timed warm-up state, tagged with the entry it belongs to (a fresh entry = a fresh countdown).
+  const [warmEpoch, setWarmEpoch] = useState(0);
+  const [warm, setWarm] = useState<{ key: string | null; left: number; running: boolean }>({ key: null, left: 0, running: false });
 
   const section = sections[step];
   const exercise = exerciseFor(section);
@@ -118,10 +154,24 @@ export function LessonPlayer() {
   const bpm = Math.round((target * speed) / 100);
   const totalBeats = exercise ? exercise.bars * 4 : 8;
   const passes = passesFor(section, fast);
-  const plannedBeats = passes * totalBeats;
+  // Hands-free off loops one step until Next, so rounds only apply hands-free.
+  const rounds = handsFree ? roundsFor(section) : 1;
+  const roundNow = Math.min(round, rounds - 1);
+  const roundPasses = Math.ceil(passes / rounds);
+  /** Beats in one run of the clock: the whole step, or one round of it. */
+  const plannedBeats = roundPasses * totalBeats;
   const last = step === sections.length - 1;
   const isCheck = section.type === "check";
 
+  const warmTotal = fast ? 10 : Math.round(section.minutes * 60);
+  const warmKey = !ready && !exercise && handsFree ? `${warmEpoch}:${step}` : null;
+  const warmFresh = warm.key !== warmKey;
+  const warmLeft = warmKey === null ? null : warmFresh ? warmTotal : warm.left;
+  const warmRunning = warmKey !== null && (warmFresh || warm.running);
+  const toggleWarm = useCallback(() => {
+    if (warmKey === null || warmLeft === null) return;
+    setWarm({ key: warmKey, left: warmLeft, running: !warmRunning });
+  }, [warmKey, warmLeft, warmRunning]);
   const tabRef = useRef<TabHandle>(null);
   const tabWrap = useRef<HTMLDivElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
@@ -195,18 +245,39 @@ export function LessonPlayer() {
     setStatus("paused");
   }, [halt]);
 
+  /** Move on to the next round; `play` starts it (with its count-in), otherwise it waits paused. */
+  const nextRound = useCallback(
+    (play: boolean) => {
+      setRound((r) => r + 1);
+      doneRef.current = 0;
+      setDone(0);
+      if (play) start();
+      else setStatus("paused");
+    },
+    [start],
+  );
+
   const toggle = useCallback(() => {
-    if (!exercise) return;
+    if (!exercise) {
+      // Timed warm-up: Space / Enter pause and resume its countdown.
+      toggleWarm();
+      return;
+    }
+    if (status === "breather") {
+      nextRound(false); // pause during a breather: the next round waits for you
+      return;
+    }
     if (clock.current?.running) pause();
     else {
       if (status === "complete") {
         doneRef.current = 0;
         setDone(0);
+        setRound(0);
         setVerdict(null);
       }
       start();
     }
-  }, [exercise, pause, start, status]);
+  }, [exercise, pause, start, status, nextRound, toggleWarm]);
 
   const goto = useCallback(
     (i: number, opts: { auto?: boolean } = {}) => {
@@ -219,6 +290,8 @@ export function LessonPlayer() {
       setDone(0);
       setTip(0);
       setVerdict(null);
+      setRound(0);
+      setWarmEpoch((e) => e + 1);
       setLoop({ a: 0, b: (exerciseFor(sections[next])?.bars ?? 2) * 4, on: false });
       autoStart.current = !!opts.auto && !!exerciseFor(sections[next]);
       setArrivedAuto(!!opts.auto);
@@ -233,12 +306,57 @@ export function LessonPlayer() {
     start();
   }, [step, start]);
 
+  // The tune-up (a step without an exercise) is timed when hands-free: at 0:00 the
+  // first exercise counts itself in. "Tuned, start now" goes early; Space pauses.
+  useEffect(() => {
+    if (!warmRunning || warmLeft === null || warmKey === null) return;
+    const ends = performance.now() + warmLeft * 1000;
+    let lastTip = -1;
+    const id = window.setInterval(() => {
+      const left = Math.max(0, (ends - performance.now()) / 1000);
+      setWarm({ key: warmKey, left: Math.ceil(left), running: true });
+      // Tips turn over through the warm-up so nobody has to tap for the next one.
+      const t = Math.min(tipsLen - 1, Math.floor((1 - left / warmTotal) * tipsLen));
+      if (t !== lastTip) setTip((lastTip = t));
+      if (left <= 0) {
+        window.clearInterval(id);
+        goto(step + 1, { auto: true });
+      }
+    }, 250);
+    return () => window.clearInterval(id);
+    // warmLeft is read once when the countdown (re)starts
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [warmRunning, warmKey, goto, step, tipsLen, warmTotal]);
+
   const stepComplete = useCallback(() => {
     halt();
+    if (roundNow < rounds - 1) {
+      // Between rounds: a short breather, then the next round counts itself in.
+      setBreatherLeft(fast ? 5 : BREATHER_S);
+      setStatus("breather");
+      return;
+    }
     setStatus("complete");
     if (isCheck) return; // the check waits for the self-check answer
     if (!last) goto(step + 1, { auto: true });
-  }, [halt, isCheck, last, goto, step]);
+  }, [halt, roundNow, rounds, fast, isCheck, last, goto, step]);
+
+  // Breather countdown on the wall clock; at zero the next round starts by itself.
+  useEffect(() => {
+    if (status !== "breather") return;
+    const ends = performance.now() + breatherLeft * 1000;
+    const id = window.setInterval(() => {
+      const left = Math.max(0, Math.ceil((ends - performance.now()) / 1000));
+      setBreatherLeft(left);
+      if (left === 0) {
+        window.clearInterval(id);
+        nextRound(true);
+      }
+    }, 200);
+    return () => window.clearInterval(id);
+    // breatherLeft is read once when the breather starts
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, nextRound]);
 
   // Visual sync: read the audio clock each frame and find the sounding event.
   useEffect(() => {
@@ -293,6 +411,7 @@ export function LessonPlayer() {
 
   // Laptop-on-a-stand shortcuts. Space or Enter play and pause from anywhere.
   useEffect(() => {
+    if (ready) return; // the ready screen has its own buttons only
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest("input, textarea, select, [contenteditable='true']")) return;
@@ -324,7 +443,7 @@ export function LessonPlayer() {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("keyup", onKeyUp);
     };
-  }, [toggle, goto, step, nudgeSpeed]);
+  }, [ready, toggle, goto, step, nudgeSpeed]);
 
   useEffect(() => {
     if (!keysOpen) return;
@@ -348,11 +467,18 @@ export function LessonPlayer() {
 
   const setLoopRange = (a: number, b: number) => setLoop({ a, b, on: true });
   const rig = rigFor(section);
-  const progress = Math.min(1, (step + (plannedBeats ? Math.min(1, done / plannedBeats) : 0)) / sections.length);
+  const stepFrac = exercise
+    ? (roundNow + (status === "breather" ? 1 : Math.min(1, done / Math.max(1, plannedBeats)))) / rounds
+    : warmLeft !== null
+      ? 1 - warmLeft / warmTotal
+      : 0;
+  const progress = ready ? 0 : Math.min(1, (step + stepFrac) / sections.length);
   const rigSummary = `Gain 2${rig.pickup ? ", bridge" : ""}`;
   const ease = [0.22, 1, 0.36, 1] as const;
   const playing = status === "running";
+  /** Time left in this run (one round when the step has rounds). */
   const remaining = Math.max(0, plannedBeats - done) * (60 / bpm);
+  const roundSeconds = plannedBeats * (60 / bpm);
   const passNow = Math.min(passes, Math.floor(done / totalBeats) + 1);
   // Hands-free: the check asks once its passes are done. Off: it's always there to answer.
   const awaitingCheck = isCheck && (status === "complete" || (!handsFree && status !== "running") || verdict !== null);
@@ -419,6 +545,25 @@ export function LessonPlayer() {
           </div>
         </header>
 
+        {ready && demoSection ? (
+          <LessonReady
+            exercise={exerciseFor(demoSection)!}
+            bpm={demoSection.tempoBpm ?? 60}
+            lessonLabel={`Lesson ${CURRENT.index + 1}`}
+            minutes={LESSON.durationMinutes}
+            outline={sections.map((s) => {
+              const r = roundsFor(s);
+              return { label: SECTION_LABEL[s.type], minutes: s.minutes, note: s.type === "warmup" ? "tune up" : r > 1 ? `${r} rounds with breathers` : undefined };
+            })}
+            reduced={reduced}
+            onStart={() => {
+              setReady(false);
+              // Focus the first step's heading once it renders.
+              window.setTimeout(() => document.getElementById("step-title")?.focus(), 60);
+            }}
+          />
+        ) : (
+        <>
         <div className="mx-auto flex min-h-0 w-full max-w-[1240px] flex-1 flex-col gap-2.5 px-4 pt-3 pb-2.5 sm:gap-3 sm:px-6 lg:gap-4 lg:px-10 lg:pt-6">
           <div className="flex shrink-0 items-end justify-between gap-3">
             <AnimatePresence mode="wait" initial={false}>
@@ -433,7 +578,9 @@ export function LessonPlayer() {
                 <p className="text-[14px] text-(--c-muted)">
                   Step {step + 1} of {sections.length} · {SECTION_LABEL[section.type]}
                 </p>
-                <h1 className="t-display mt-0.5 text-[24px] sm:text-[40px] lg:text-[44px]">{section.title}</h1>
+                <h1 id="step-title" tabIndex={-1} className="t-display mt-0.5 text-[24px] outline-none sm:text-[40px] lg:text-[44px]">
+                  {section.title}
+                </h1>
               </motion.div>
             </AnimatePresence>
             <button
@@ -444,6 +591,7 @@ export function LessonPlayer() {
               onClick={() => {
                 uiTick();
                 setHandsFree((v) => !v);
+                setWarmEpoch((e) => e + 1);
               }}
               className="flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 pl-3 text-[14px] font-semibold"
             >
@@ -459,17 +607,21 @@ export function LessonPlayer() {
               guitar; keyboard and screen readers use the Play button, Space or Enter (waived in the chart). */}
           {exercise ? (
             <section aria-labelledby="part-title" onClick={onStageClick} className={cn("panel relative flex min-h-0 flex-1 cursor-pointer flex-col justify-center gap-1 p-3 [backdrop-filter:none] sm:p-4", awaitingCheck && "max-sm:flex-none")}>
-              <p id="part-title" className="truncate px-1 text-[14px] text-(--c-muted)">
-                <span className="font-semibold text-(--c-text)">{exercise.name}</span> · {exercise.bars} bars ·{" "}
-                {handsFree ? (
-                  <>
-                    {passes} times{isCheck ? " through" : ""}
-                    {!isCheck && <span className="hidden sm:inline">, then {last ? "done" : SECTION_LABEL[nextSection.type].toLowerCase()}</span>}
-                  </>
-                ) : (
-                  "loops until you press Next"
-                )}
-              </p>
+              <div className="flex items-center justify-between gap-3 px-1">
+                <p id="part-title" className="min-w-0 truncate text-[14px] text-(--c-muted)">
+                  <span className="font-semibold text-(--c-text)">{exercise.name}</span>
+                  <span className="hidden sm:inline"> · {exercise.bars} bars</span> ·{" "}
+                  {handsFree ? (
+                    <>
+                      {rounds > 1 ? `${rounds} rounds of ${clockText(roundSeconds)}` : `${passes} times${isCheck ? " through" : ""}`}
+                      {!isCheck && <span className="hidden sm:inline">, then {last ? "done" : SECTION_LABEL[nextSection.type].toLowerCase()}</span>}
+                    </>
+                  ) : (
+                    "loops until you press Next"
+                  )}
+                </p>
+                {rounds > 1 && <RoundDots rounds={rounds} current={roundNow} breather={status === "breather"} />}
+              </div>
               <div
                 ref={tabWrap}
                 data-no-toggle={loop.on || undefined}
@@ -511,12 +663,45 @@ export function LessonPlayer() {
                   )}
                 </AnimatePresence>
 
+                {/* Breather between rounds: a short countdown and one line, then the next round counts in */}
+                {status === "breather" && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-[rgba(9,8,11,0.95)] px-4 text-center" role="status">
+                    <p className="text-[14px] text-(--c-muted)">
+                      Round {roundNow + 1} of {rounds} done · breather
+                    </p>
+                    <span className="relative flex size-[104px] items-center justify-center sm:size-[120px]" aria-hidden>
+                      <svg viewBox="0 0 120 120" className="absolute inset-0 -rotate-90">
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="#2a272f" strokeWidth="6" />
+                        <circle
+                          cx="60"
+                          cy="60"
+                          r="54"
+                          fill="none"
+                          stroke="var(--g-accent)"
+                          strokeWidth="6"
+                          strokeLinecap="round"
+                          strokeDasharray={2 * Math.PI * 54}
+                          strokeDashoffset={2 * Math.PI * 54 * (1 - breatherLeft / (fast ? 5 : BREATHER_S))}
+                          className={reduced ? undefined : "transition-[stroke-dashoffset] duration-200 ease-linear"}
+                        />
+                      </svg>
+                      <span className="t-mono text-[40px] font-semibold">{breatherLeft}</span>
+                    </span>
+                    <p className="max-w-[34ch] text-[17px] leading-snug font-semibold sm:text-[20px]">{BREATHER_TIPS[roundNow % BREATHER_TIPS.length]}</p>
+                    <p className="sr-only">Round {roundNow + 2} starts in {breatherLeft} seconds.</p>
+                    <button type="button" onClick={() => nextRound(true)} className="btn btn-quiet mt-1 px-5 text-[15px]">
+                      <PlayIcon aria-hidden className="size-4 fill-current" />
+                      Start round {roundNow + 2} now
+                    </button>
+                  </div>
+                )}
+
                 {/* Idle / paused: the whole stage is the button */}
                 {(status === "idle" || status === "paused") && count === null && (
                   <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-[rgba(9,8,11,0.55)]">
                     <span className="flex items-center gap-3 rounded-full border border-(--c-rule-strong) bg-(--c-tolex-2)/90 px-5 py-3 text-[17px] font-semibold shadow-xl">
                       <PlayIcon className="size-5 fill-current text-(--g-accent)" />
-                      {status === "paused" ? "Paused. Tap anywhere to carry on" : "Tap anywhere to start"}
+                      {status === "paused" ? (rounds > 1 && done === 0 && roundNow > 0 ? `Paused. Tap to start round ${roundNow + 1}` : "Paused. Tap anywhere to carry on") : "Tap anywhere to start"}
                     </span>
                   </div>
                 )}
@@ -530,10 +715,10 @@ export function LessonPlayer() {
                 <button
                   type="button"
                   onClick={toggle}
-                  aria-pressed={playing}
+                  aria-pressed={playing || status === "breather"}
                   aria-keyshortcuts="Space Enter"
                   className="relative flex size-16 shrink-0 items-center justify-center rounded-full"
-                  aria-label={playing ? "Pause" : status === "complete" ? "Play it again" : "Play with click"}
+                  aria-label={playing || status === "breather" ? "Pause" : status === "complete" ? "Play it again" : "Play with click"}
                 >
                   {/* step countdown ring: how much of this step is left */}
                   <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 -rotate-90">
@@ -554,7 +739,7 @@ export function LessonPlayer() {
                     )}
                   </svg>
                   <span className="flex size-12 items-center justify-center rounded-full bg-(--g-accent) text-[#140a00] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
-                    {playing ? <PauseIcon aria-hidden className="size-6 fill-current" /> : status === "complete" ? <RotateCcwIcon aria-hidden className="size-5" /> : <PlayIcon aria-hidden className="ml-0.5 size-6 fill-current" />}
+                    {playing || status === "breather" ? <PauseIcon aria-hidden className="size-6 fill-current" /> : status === "complete" ? <RotateCcwIcon aria-hidden className="size-5" /> : <PlayIcon aria-hidden className="ml-0.5 size-6 fill-current" />}
                   </span>
                 </button>
                 <div className="flex items-center gap-2.5">
@@ -564,7 +749,7 @@ export function LessonPlayer() {
                     <span className="text-[12px] text-(--c-muted)">BPM of {target}</span>
                     {handsFree && (
                       <span className="t-mono mt-0.5 text-[12px] text-(--c-muted)" aria-live="off">
-                        {isCheck ? `pass ${passNow}/${passes}` : `${clockText(remaining)} left`}
+                        {isCheck ? `pass ${passNow}/${passes}` : rounds > 1 ? status === "breather" ? `next: R${roundNow + 2}` : `R${roundNow + 1} · ${clockText(remaining)}` : `${clockText(remaining)} left`}
                       </span>
                     )}
                   </div>
@@ -641,14 +826,34 @@ export function LessonPlayer() {
             <section className="panel flex min-h-[260px] flex-1 flex-col items-center justify-center gap-5 p-6 text-center">
               <GaugeIcon aria-hidden className="size-12 text-(--g-accent)" strokeWidth={1.5} />
               <p className="t-head max-w-[22ch] text-[26px] sm:text-[32px]">Tune all six strings first</p>
-              <p className="max-w-[40ch] text-[15px] text-(--c-muted)">
-                {handsFree ? "When you're in tune, the lesson runs by itself: each part counts you in and moves on when it's done." : "Then press Next."}
-              </p>
-              <div className="flex w-full max-w-[420px] flex-col gap-2 sm:flex-row sm:justify-center">
+              {warmLeft !== null ? (
+                <>
+                  <p className="t-mono text-[48px] leading-none font-semibold sm:text-[64px]" aria-hidden>
+                    {clockText(warmLeft)}
+                  </p>
+                  <p className="max-w-[40ch] text-[15px] text-(--c-muted)">
+                    {warmRunning
+                      ? `Then wake up the fingers. At 0:00 the ${SECTION_LABEL[nextSection.type].toLowerCase()} counts you in by itself.`
+                      : "Paused. Press Space or Resume to carry on."}
+                  </p>
+                  <p className="sr-only" aria-live="polite">
+                    {warmLeft % 30 === 0 ? `${clockText(warmLeft)} left in the warm-up` : ""}
+                  </p>
+                </>
+              ) : (
+                <p className="max-w-[40ch] text-[15px] text-(--c-muted)">Then press Next.</p>
+              )}
+              <div className="flex w-full max-w-[460px] flex-col gap-2 sm:flex-row sm:justify-center">
                 <button type="button" onClick={() => goto(step + 1, { auto: handsFree })} className="btn btn-primary min-h-14 flex-1 px-6 text-[17px]">
                   <PlayIcon aria-hidden className="size-5 fill-current" />
-                  In tune, start
+                  {handsFree ? "Tuned, start now" : "In tune, start"}
                 </button>
+                {warmLeft !== null && (
+                  <button type="button" onClick={toggleWarm} aria-pressed={!warmRunning} className="btn btn-quiet min-h-14 px-6">
+                    {warmRunning ? <PauseIcon aria-hidden className="size-4 fill-current" /> : <PlayIcon aria-hidden className="size-4 fill-current" />}
+                    {warmRunning ? "Pause" : "Resume"}
+                  </button>
+                )}
                 <Link href="/design/tuner" className="btn btn-quiet min-h-14 px-6">
                   Open the tuner
                 </Link>
@@ -761,6 +966,8 @@ export function LessonPlayer() {
             )}
           </div>
         </footer>
+        </>
+        )}
 
         <Sheet
           open={rigOpen}
@@ -848,5 +1055,24 @@ function PickupMini({ position }: { position: "bridge" | "any" }) {
         N
       </text>
     </svg>
+  );
+}
+
+/** Rounds within one step: filled = done, ringed and larger = now, outline = to come. */
+function RoundDots({ rounds, current, breather }: { rounds: number; current: number; breather: boolean }) {
+  const doneCount = current + (breather ? 1 : 0);
+  const now = breather ? current + 1 : current; // in a breather the ring moves to the round coming up
+  return (
+    <span className="flex shrink-0 items-center gap-1.5" role="img" aria-label={`Round ${current + 1} of ${rounds}${breather ? ", breather" : ""}`}>
+      {Array.from({ length: rounds }, (_, i) => (
+        <span
+          key={i}
+          className={cn(
+            "rounded-full",
+            i < doneCount ? "size-2.5 bg-(--g-accent)" : i === now ? "size-3.5 border-2 border-(--g-accent) bg-transparent" : "size-2.5 border border-(--c-muted)",
+          )}
+        />
+      ))}
+    </span>
   );
 }
