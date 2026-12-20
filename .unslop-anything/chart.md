@@ -46,3 +46,8 @@ Self-taught beginner electric guitarists, guitar in hand, phone or laptop on a s
 
 ## Off limits
 - `/wireframes`: low-fi structure reference, kept as is.
+
+- v8 lesson player + tuner (W12), Claude, 2026-12-20, pending Dhruv's review:
+  - decorative-pulse (`_components/headstock-tuner.tsx`): the glow on the peg to turn marks the one thing to do; `motion-safe` only, and the arrow plus the Tighten/Loosen line carry the same meaning without it.
+  - clickable-div and focus-removed in `lesson/lesson-player.tsx`: same stage tap target and `tabIndex={-1}` step heading as v5.
+  - Song mode's world canvas behind the stage is that screen's one hero effect; the run strip and playhead carry no extra glow.
