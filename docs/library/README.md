@@ -1,6 +1,6 @@
 # The Skill Library
 
-Status: **draft v1** · started 2026-12-20 · owner: Claude (upkeep), Dhruv (decisions)
+Status: **draft v1.1** (journey links + gap pass) · started 2026-12-20 · owner: Claude (upkeep), Dhruv (decisions)
 
 The library is the master list of everything an electric guitarist needs, from "just unboxed it"
 to "can hold their own in a band". Lessons, side quests, test-outs, tips and badges are **pulled
@@ -10,6 +10,17 @@ It is written the way a teacher with 40 years on the instrument would pass it on
 order they click in, what "done" really sounds like, and the small things a teacher says across
 the room that you rarely find in a video ("your thumb's creeping over the neck again",
 "turn the gain down, you're hiding behind it").
+
+## Where it lives
+
+- **These docs are the readable source.** `node scripts/library-to-json.mjs` builds
+  `content/library/skills.json`, which lessons, songs, side quests and test-outs point at. Re-run it
+  after any edit here.
+- **Lessons link in** through `content/library/lesson-skills.json` (lesson skill slug → library ids).
+- **Journey coverage:** `content/library/journey-chapters.json` (planned skills for unwritten
+  chapters + app features) and the gap report [journey-coverage.md](journey-coverage.md).
+  `node scripts/library-coverage.mjs --sync` refreshes the ★; tests in
+  `content/library/library.test.ts` keep it honest.
 
 ## How the library is organised
 
@@ -75,8 +86,13 @@ card or a side-quest twist.
 4. Skills already taught go into the spaced review pool.
 5. Badges and test-outs reference skill IDs, so they never drift from what was taught.
 
-The existing curriculum map (`docs/curriculum/map.md`) covers T0–T1. Skills it already uses are
-marked **★ in journey** in the domain files so we can see what's covered and what's waiting.
+The existing curriculum map (`docs/curriculum/map.md`) covers T0–T1. Skills the journey covers
+(written lessons, planned chapters, app features) are marked **★** in the domain files.
+
+In the lesson player, one teacher's note for the lesson's new skill shows as the **teacher's
+whisper card** (Dhruv, 2026-12-20). Reading music beyond tab, rhythm and chord charts (`RD-008`,
+`RD-011`) is an **optional track**, and Indian music is its own **style track** (`ST-020`–`ST-022`,
+with `LX-031`, `FB-027`, `TH-024`, `MU-028`).
 
 ## What we benchmarked against
 
@@ -117,15 +133,9 @@ Soundfly "common electric guitar mistakes"; Reverb "volume and tone knobs"; r/gu
   teaching experience and are labelled that way.
 - Copyrighted songs are named only as listening references for a style ("think of the riff
   style of..."), never as tab content, until licensing is decided.
-- Once Dhruv approves the shape, the library moves to data: `content/library/*.json` with a
-  schema and a test that every lesson's `skills[]` exist here and respect **Needs**.
 
-## Size of v1
+## Size
 
-15 domains, **388 skills** (T0 29 · T1 120 · T2 140 · T3 86 · T4 13) and **260 teacher's notes**.
-83 skills are already used by the journey (★). T4 is thin on purpose: advanced players pick and
-choose, so it grows from learner demand rather than up front.
-
-Integrity: every **Needs** ID exists, no skill needs a higher-tier skill, and there are no
-prerequisite loops (checked 2026-12-20 with a throwaway script; becomes a Vitest test when the
-library moves to `content/library/`).
+15 domains, **389 skills** and **260 teacher's notes**. 122 skills are covered by the 90-day
+journey (★). T4 is thin on purpose: advanced players pick and choose, so it grows from learner
+demand rather than up front.

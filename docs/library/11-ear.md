@@ -9,9 +9,9 @@ needs a little every week, not a module once.
 | EA-002 | Hear "same or different" between a played note and a reference | T1 | EA-001 | 9 of 10 | mic |
 | EA-003 | Hear in-tune vs out-of-tune (sharp vs flat) | T1 | EA-002 | Spots a string 15+ cents off, says which way | mic |
 | EA-004 | Tune by ear: 5th-fret method and harmonics | T2 | EA-003 | Tunes to within ±10 cents without a tuner | mic |
-| EA-005 | Major vs minor chord by ear | T1 | EA-001 | 9 of 10 | self |
+| EA-005 | Major vs minor chord by ear | T1 | EA-001 | 9 of 10 | self ★ |
 | EA-006 | Find the root / key note of a song by humming it and finding it on the low E | T2 | EA-002, FB-002 | Finds the key note of 5 songs | self |
-| EA-007 | Count bars and hear song sections change | T1 | RT-003, TH-022 | Counts the bars of a verse | self |
+| EA-007 | Count bars and hear song sections change | T1 | RT-003, TH-022 | Counts the bars of a verse | self ★ |
 | EA-008 | Hear chord changes happen (even if not which chord) | T1 | EA-007 | Taps on each change in a song | mic |
 | EA-009 | Identify I, IV, V in a simple song | T2 | TH-010, EA-008 | Names the chords of 3 three-chord songs | self |
 | EA-010 | Learn a simple melody by ear on one string | T2 | EA-002 | Plays a nursery/folk melody by ear | mic |
@@ -29,22 +29,13 @@ needs a little every week, not a module once.
 
 ## Teacher's notes
 
-- **EA-002** Your ear grows on its own while you tune. Tune by ear first, then check with the
-  tuner. Over weeks, the "close enough" gets closer.
-- **EA-004** Use harmonics to tune: the 5th-fret harmonic on one string matches the 7th-fret
-  harmonic on the next (except the G to B pair). Listen for the "wah-wah" beating to slow down
-  and stop.
-- **EA-006** Hum the note the song feels like it's resting on. Find that note on the low E string.
-  You just found the key.
-- **EA-010** Learning by ear is a skill, not a gift. Start with songs you can hum. Slow it down,
-  loop one phrase, and it's not magic anymore.
+- **EA-002** Your ear grows on its own while you tune. Tune by ear first, then check with the tuner. Over weeks, the "close enough" gets closer.
+- **EA-004** Use harmonics to tune: the 5th-fret harmonic on one string matches the 7th-fret harmonic on the next (except the G to B pair). Listen for the "wah-wah" beating to slow down and stop.
+- **EA-006** Hum the note the song feels like it's resting on. Find that note on the low E string. You just found the key.
+- **EA-010** Learning by ear is a skill, not a gift. Start with songs you can hum. Slow it down, loop one phrase, and it's not magic anymore.
 - **EA-011** Riffs first: they repeat, they're loud, and the bass often plays them too.
-- **EA-012** Find the bass note first. The bass note usually tells you the chord's name; then
-  try major or minor.
-- **EA-013** Use song starts for intervals: a well-known tune's first two notes for each interval.
-  Use songs you know, not someone else's list.
-- **EA-016** Transcribing even 8 bars teaches more than a month of tabs. You'll hear phrasing and
-  vibrato details that no tab shows.
+- **EA-012** Find the bass note first. The bass note usually tells you the chord's name; then try major or minor.
+- **EA-013** Use song starts for intervals: a well-known tune's first two notes for each interval. Use songs you know, not someone else's list.
+- **EA-016** Transcribing even 8 bars teaches more than a month of tabs. You'll hear phrasing and vibrato details that no tab shows.
 - **EA-016** Write it down even if you'll never look at it again. Writing forces precision.
-- **EA-018** Singing along (even badly) connects your ear to your fingers. It's the fastest way
-  to solo melodically.
+- **EA-018** Singing along (even badly) connects your ear to your fingers. It's the fastest way to solo melodically.

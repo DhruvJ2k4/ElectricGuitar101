@@ -15,7 +15,7 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 | **Lesson player** (W5) | Starting in its own thread | Nothing yet | – |
 | **Design prototype** | Round 3: photo guitars with hotspots, 60 BPM onboarding, lesson ready screen | Review on the preview | merged (PR #4) |
 | **Art** | Daily run, about 10 images a day. **Placeholder** until your photos arrive | Share photos at the audits | `feat/art-pack` |
-| **Skill library** | Draft v1: 388 skills, 15 domains | Answer its 6 questions | merged (PR #4) |
+| **Skill library** (W16) | v1.1: lessons linked, gap pass done (122 skills in the 90-day journey), map changes proposed in `docs/library/journey-coverage.md` | Skim the review page; merge the PR | `feat/skill-library-links` |
 | **Chapter 1–2 lessons** | Done | Read through | merged (PR #4) |
 | **Pricing study** | Done | – | merged (PR #4) |
 | **Competitor check** (W10) | Done, on `main` | Optional: screenshots of the Yousician and Fender Play first screen, paywall and Indian store price | merged |
@@ -26,10 +26,9 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 1. **Merge PR #7 and PR #10** (see section 6).
 2. Approve gate 2: read `docs/plans/2026-12-20-gate-2-summary.md` and say "approved".
 3. Run the Beginner check again on lab v2 and paste the report (unblocks gate 4).
-4. Answer the skill library's 6 questions.
-5. Ear-check the Bedroom songs and send a hummed voice memo for Dhoom Machale and Pehla Nasha.
-6. Review the lesson player and tuner design and answer batch W12-1.
-7. Fill in your guitar and amp in `docs/gear.md`.
+4. Ear-check the Bedroom songs and send a hummed voice memo for Dhoom Machale and Pehla Nasha.
+5. Review the lesson player and tuner design and answer batch W12-1.
+6. Fill in your guitar and amp in `docs/gear.md`.
 
 ## 3. Decisions
 
@@ -48,12 +47,12 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 | D-10 | Pricing | Free / Basic ₹199/mo or ₹1,499/yr ($9.99 / $59.99) / Premium ₹299/mo or ₹2,499/yr ($12.99 / $79.99). Founding price on every paywall while seats last. 7-day full refund on yearly. First offer after Lesson 1, hard paywall after Ch 2 (`docs/business/pricing-study.md`) |
 | – | Audio spike | May run before plan approval, as a throwaway lab page |
 | – | First wave | W1, W3, W11 started 2026-12-19; W9, W10 started 2026-12-20 |
+| – | Skill library (W16) | All recommended picks (2026-12-20): library as data, gap pass first, Indian style track, one teacher's whisper card per lesson, reading optional; Ch 8 3/4 fallback = count-in-three tip |
 
 ### Still open
 | # | Decision | Waiting on |
 |---|---|---|
 | D-2 | Brand name | Dhruv, when ready |
-| – | Skill library format and depth | Dhruv, in the skill library thread |
 
 ## 4. Gates
 
@@ -116,3 +115,4 @@ PR #5 (content schemas), PR #6 (song arrangements), PR #8 (real-guitar tuner), P
 | 2026-12-20 | `feat/lesson-player-tuner` | W12: a5ad5e8 (merged main), ce57446 (PR #7) |
 | 2026-12-20 | `feat/roadmap-w1-real` | W1 real-recording results, merged PRs #4–#6, new merge list |
 | 2026-12-20 | `feat/roadmap-w1-v2` | W1 first beginner-check result, lab v2, latency note |
+| 2026-12-20 | `feat/skill-library-links` | W16 v1.1: lesson links, journey gap pass, coverage script, decisions recorded |

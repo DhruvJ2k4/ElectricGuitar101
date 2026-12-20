@@ -89,7 +89,7 @@
       "needs": [],
       "doneWhen": "Points to each part when the app names it",
       "check": "self",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "GR-002",
@@ -120,7 +120,9 @@
       "domain": "GR",
       "name": "Amp front panel: Gain/Drive, Volume/Master, Bass/Mid/Treble, channel switch, headphone out, aux in",
       "tier": "T0",
-      "needs": ["GR-002"],
+      "needs": [
+        "GR-002"
+      ],
       "doneWhen": "Sets a given \"clean\" and \"crunch\" recipe from words alone",
       "check": "self",
       "inJourney": true,
@@ -134,7 +136,9 @@
       "domain": "GR",
       "name": "Guitar controls: Volume, Tone, pickup selector positions on their own guitar (2-way, 3-way, 5-way)",
       "tier": "T0",
-      "needs": ["GR-001"],
+      "needs": [
+        "GR-001"
+      ],
       "doneWhen": "Names which pickup(s) each selector position uses",
       "check": "both",
       "inJourney": true,
@@ -173,7 +177,9 @@
       "domain": "GR",
       "name": "Stretch new strings and re-tune until they hold",
       "tier": "T1",
-      "needs": ["GR-006"],
+      "needs": [
+        "GR-006"
+      ],
       "doneWhen": "Tuning holds for a full 15-minute lesson on new strings",
       "check": "mic",
       "inJourney": false,
@@ -186,7 +192,9 @@
       "domain": "GR",
       "name": "Change a full set of strings (locking wrap, 2–3 winds on wound strings, more on plain), cut ends safely",
       "tier": "T1",
-      "needs": ["GR-008"],
+      "needs": [
+        "GR-008"
+      ],
       "doneWhen": "Restrings in under 30 minutes, guitar holds tune",
       "check": "self",
       "inJourney": false,
@@ -201,7 +209,9 @@
       "domain": "GR",
       "name": "Tell when strings are dead: dull, won't intonate, rust, grey feel",
       "tier": "T1",
-      "needs": ["GR-009"],
+      "needs": [
+        "GR-009"
+      ],
       "doneWhen": "Spots dead strings by ear in an A/B",
       "check": "self",
       "inJourney": false,
@@ -214,7 +224,9 @@
       "domain": "GR",
       "name": "Pick a string gauge for their style (9s vs 10s vs 11s) and know the trade-off",
       "tier": "T1",
-      "needs": ["GR-009"],
+      "needs": [
+        "GR-009"
+      ],
       "doneWhen": "Can explain why they use their gauge",
       "check": "self",
       "inJourney": false,
@@ -227,7 +239,9 @@
       "domain": "GR",
       "name": "Use headphones / amp modeller / audio interface for silent practice",
       "tier": "T0",
-      "needs": ["GR-004"],
+      "needs": [
+        "GR-004"
+      ],
       "doneWhen": "Practises a full lesson on headphones without help",
       "check": "self",
       "inJourney": true,
@@ -240,10 +254,12 @@
       "domain": "GR",
       "name": "Diagnose noise: hum (single coils, screens, chargers), crackle (cable/jack), hiss (gain), feedback (too close to amp)",
       "tier": "T1",
-      "needs": ["GR-005"],
+      "needs": [
+        "GR-005"
+      ],
       "doneWhen": "Fixes each kind of noise in a guided check",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Single-coil hum changes when you turn your body. That's how you know it's the pickup hearing your laptop or phone charger, not a fault. Turn until it's quietest.",
         "If the hum stops when you touch the strings or bridge, the guitar's grounding is working as designed. If it gets louder when you touch them, get it checked.",
@@ -278,7 +294,9 @@
       "domain": "GR",
       "name": "Read their own action and relief by eye/feel; know when a setup is needed",
       "tier": "T2",
-      "needs": ["GR-009"],
+      "needs": [
+        "GR-009"
+      ],
       "doneWhen": "Measures action at the 12th fret with a ruler",
       "check": "self",
       "inJourney": false,
@@ -291,7 +309,9 @@
       "domain": "GR",
       "name": "Get (or do) a basic setup: truss rod quarter-turns, action, intonation, pickup height",
       "tier": "T2",
-      "needs": ["GR-016"],
+      "needs": [
+        "GR-016"
+      ],
       "doneWhen": "Intonation within ±5 cents at the 12th fret on every string",
       "check": "mic",
       "inJourney": false,
@@ -304,7 +324,9 @@
       "domain": "GR",
       "name": "Check intonation: 12th-fret harmonic vs 12th-fret note",
       "tier": "T2",
-      "needs": ["GR-006"],
+      "needs": [
+        "GR-006"
+      ],
       "doneWhen": "Reports which strings are sharp/flat",
       "check": "mic",
       "inJourney": false,
@@ -317,7 +339,9 @@
       "domain": "GR",
       "name": "Drop D and half-step down (Eb) tuning, and back",
       "tier": "T1",
-      "needs": ["GR-006"],
+      "needs": [
+        "GR-006"
+      ],
       "doneWhen": "Retunes to Drop D in under 60 s",
       "check": "mic",
       "inJourney": false,
@@ -330,7 +354,9 @@
       "domain": "GR",
       "name": "Other common tunings: D standard, Drop C, open G, open D, DADGAD",
       "tier": "T3",
-      "needs": ["GR-019"],
+      "needs": [
+        "GR-019"
+      ],
       "doneWhen": "Retunes and plays a test riff in each",
       "check": "mic",
       "inJourney": false
@@ -340,7 +366,9 @@
       "domain": "GR",
       "name": "Use a capo on electric and know when it helps (bright, open voicings; key change)",
       "tier": "T2",
-      "needs": ["CH-010"],
+      "needs": [
+        "CH-010"
+      ],
       "doneWhen": "Plays a progression in two keys with one shape",
       "check": "self",
       "inJourney": false,
@@ -353,7 +381,9 @@
       "domain": "GR",
       "name": "Pedal basics: what a drive, fuzz, distortion, delay, reverb, chorus, wah, compressor, tuner pedal does",
       "tier": "T2",
-      "needs": ["TN-001"],
+      "needs": [
+        "TN-001"
+      ],
       "doneWhen": "Names the effect from a 5-second clip (8 of 10)",
       "check": "self",
       "inJourney": false
@@ -363,7 +393,9 @@
       "domain": "GR",
       "name": "Pedal order and power: tuner → wah/filter → comp → drive → mod → delay → reverb; isolated power, no daisy-chain hum",
       "tier": "T2",
-      "needs": ["GR-022"],
+      "needs": [
+        "GR-022"
+      ],
       "doneWhen": "Sets up a 4-pedal board without noise",
       "check": "self",
       "inJourney": false,
@@ -377,7 +409,9 @@
       "domain": "GR",
       "name": "Effects loop: what goes in front of the amp vs in the loop",
       "tier": "T3",
-      "needs": ["GR-023"],
+      "needs": [
+        "GR-023"
+      ],
       "doneWhen": "Explains where delay sits and why",
       "check": "self",
       "inJourney": false
@@ -387,7 +421,9 @@
       "domain": "GR",
       "name": "Amp types: solid state, modelling, tube; watts vs loudness; why a 15 W tube amp is loud",
       "tier": "T2",
-      "needs": ["GR-004"],
+      "needs": [
+        "GR-004"
+      ],
       "doneWhen": "Picks the right amp type for three scenarios",
       "check": "self",
       "inJourney": false,
@@ -400,7 +436,9 @@
       "domain": "GR",
       "name": "Mic an amp or go direct (DI, IR/cab sim) for recording",
       "tier": "T3",
-      "needs": ["MU-020"],
+      "needs": [
+        "MU-020"
+      ],
       "doneWhen": "Records a clean, unclipped take both ways",
       "check": "mic",
       "inJourney": false
@@ -423,7 +461,9 @@
       "domain": "GR",
       "name": "Buying gear sensibly: try before buying, used market, what matters (neck feel, setup) vs what doesn't (brand)",
       "tier": "T2",
-      "needs": ["GR-016"],
+      "needs": [
+        "GR-016"
+      ],
       "doneWhen": "Can name 3 checks for a used guitar",
       "check": "self",
       "inJourney": false,
@@ -436,7 +476,9 @@
       "domain": "GR",
       "name": "Floyd Rose / tremolo basics: blocking, retuning order, why bends detune other strings",
       "tier": "T3",
-      "needs": ["GR-017"],
+      "needs": [
+        "GR-017"
+      ],
       "doneWhen": "Restrings a trem guitar and gets it to stay in tune",
       "check": "mic",
       "inJourney": false,
@@ -452,7 +494,7 @@
       "needs": [],
       "doneWhen": "Strap set so the body is at the same height standing as seated",
       "check": "self",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Set the strap so the guitar sits where it does when you're seated. Low-slung looks cool and makes everything harder."
       ]
@@ -462,7 +504,9 @@
       "domain": "TN",
       "name": "Hear the difference between clean, crunch, overdrive, high gain and fuzz",
       "tier": "T1",
-      "needs": ["GR-004"],
+      "needs": [
+        "GR-004"
+      ],
       "doneWhen": "Labels 8 of 10 clips",
       "check": "self",
       "inJourney": true
@@ -472,7 +516,9 @@
       "domain": "TN",
       "name": "Dial a clean tone: gain low, EQ noon, Volume and Tone on 10",
       "tier": "T0",
-      "needs": ["GR-004"],
+      "needs": [
+        "GR-004"
+      ],
       "doneWhen": "Clean tone with no breakup on hard strums",
       "check": "mic",
       "inJourney": true,
@@ -485,7 +531,9 @@
       "domain": "TN",
       "name": "Dial a crunch: just enough gain to sustain a power chord",
       "tier": "T1",
-      "needs": ["TN-002"],
+      "needs": [
+        "TN-002"
+      ],
       "doneWhen": "Power chord sustains 2+ s with clear note separation",
       "check": "mic",
       "inJourney": true,
@@ -498,7 +546,9 @@
       "domain": "TN",
       "name": "Gain staging habit: set gain, then turn it down a notch and play again",
       "tier": "T1",
-      "needs": ["TN-003"],
+      "needs": [
+        "TN-003"
+      ],
       "doneWhen": "Plays the riff cleanly at the lower setting",
       "check": "self",
       "inJourney": true,
@@ -512,7 +562,9 @@
       "domain": "TN",
       "name": "Neck vs bridge pickup: warm/round vs bright/cutting; when to use each",
       "tier": "T0",
-      "needs": ["GR-005"],
+      "needs": [
+        "GR-005"
+      ],
       "doneWhen": "Picks the right pickup for rhythm, lead, chugs in a quiz",
       "check": "both",
       "inJourney": true,
@@ -525,7 +577,9 @@
       "domain": "TN",
       "name": "Middle and in-between positions (2 and 4 on a 5-way: \"quack\")",
       "tier": "T1",
-      "needs": ["TN-005"],
+      "needs": [
+        "TN-005"
+      ],
       "doneWhen": "Identifies position 2/4 from a clip",
       "check": "self",
       "inJourney": false
@@ -535,7 +589,9 @@
       "domain": "TN",
       "name": "EQ: Bass = weight, Mid = presence in a band, Treble = bite; scoop vs mid-forward",
       "tier": "T1",
-      "needs": ["TN-002"],
+      "needs": [
+        "TN-002"
+      ],
       "doneWhen": "Makes a tone \"warmer\", \"brighter\", \"fatter\" on request",
       "check": "self",
       "inJourney": false,
@@ -549,7 +605,9 @@
       "domain": "TN",
       "name": "Presence and resonance knobs (if fitted)",
       "tier": "T2",
-      "needs": ["TN-007"],
+      "needs": [
+        "TN-007"
+      ],
       "doneWhen": "Explains the difference from Treble/Bass",
       "check": "self",
       "inJourney": false
@@ -559,10 +617,12 @@
       "domain": "TN",
       "name": "Guitar Tone knob as a sound: rolled back for warm leads and \"woman tone\"",
       "tier": "T1",
-      "needs": ["TN-005"],
+      "needs": [
+        "TN-005"
+      ],
       "doneWhen": "Plays a lead line with Tone at 10 and at 4 and hears the change",
       "check": "self",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Most players set the Tone knob to 10 and forget it. Roll it to 6–7 on the bridge pickup and the harshness goes but the bite stays."
       ]
@@ -571,11 +631,13 @@
       "id": "TN-010",
       "domain": "TN",
       "name": "Guitar Volume as a gain control: roll back to clean up, roll up for drive",
-      "tier": "T2",
-      "needs": ["TN-003"],
+      "tier": "T1",
+      "needs": [
+        "TN-003"
+      ],
       "doneWhen": "Moves between clean and crunch with the Volume only, in time",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Set the amp so it's crunchy with the guitar Volume on 10, then roll it back to 6–7: it cleans up. That's a whole second channel on your guitar. Many classic players play this way."
       ]
@@ -585,7 +647,9 @@
       "domain": "TN",
       "name": "Pick attack as tone: soft = clean, hard = drive; pick position near neck vs near bridge",
       "tier": "T1",
-      "needs": ["PK-002"],
+      "needs": [
+        "PK-002"
+      ],
       "doneWhen": "Plays one riff with two attacks the app can tell apart",
       "check": "mic",
       "inJourney": false,
@@ -599,7 +663,10 @@
       "domain": "TN",
       "name": "Match a tone from a recording: genre, gain amount, pickup, EQ, effects",
       "tier": "T2",
-      "needs": ["TN-007", "TN-001"],
+      "needs": [
+        "TN-007",
+        "TN-001"
+      ],
       "doneWhen": "Gets within \"close enough\" on 3 reference clips",
       "check": "self",
       "inJourney": false,
@@ -612,7 +679,9 @@
       "domain": "TN",
       "name": "Reverb: room vs hall vs spring vs plate; how much is too much",
       "tier": "T1",
-      "needs": ["TN-002"],
+      "needs": [
+        "TN-002"
+      ],
       "doneWhen": "Sets reverb that sounds \"in a room\", not \"in a cave\"",
       "check": "self",
       "inJourney": false,
@@ -625,7 +694,9 @@
       "domain": "TN",
       "name": "Delay: slapback (80–140 ms), dotted-eighth, ambient; mix and feedback",
       "tier": "T2",
-      "needs": ["TN-013"],
+      "needs": [
+        "TN-013"
+      ],
       "doneWhen": "Sets a dotted-eighth delay in time with a track",
       "check": "self",
       "inJourney": false,
@@ -638,7 +709,9 @@
       "domain": "TN",
       "name": "Modulation: chorus, flanger, phaser, tremolo, vibrato; subtle vs obvious",
       "tier": "T2",
-      "needs": ["GR-022"],
+      "needs": [
+        "GR-022"
+      ],
       "doneWhen": "Names each in a clip",
       "check": "self",
       "inJourney": false
@@ -648,7 +721,9 @@
       "domain": "TN",
       "name": "Wah: rocking in time, fixed-wah as a filter",
       "tier": "T3",
-      "needs": ["RT-004"],
+      "needs": [
+        "RT-004"
+      ],
       "doneWhen": "Rocks the wah on beats in a funk groove",
       "check": "self",
       "inJourney": false
@@ -658,7 +733,9 @@
       "domain": "TN",
       "name": "Compressor: sustain for clean, evening out funk/country picking",
       "tier": "T3",
-      "needs": ["TN-007"],
+      "needs": [
+        "TN-007"
+      ],
       "doneWhen": "Hears the effect on/off on a clean part",
       "check": "self",
       "inJourney": false
@@ -668,7 +745,9 @@
       "domain": "TN",
       "name": "Boost into a driven amp vs adding more gain",
       "tier": "T3",
-      "needs": ["TN-004"],
+      "needs": [
+        "TN-004"
+      ],
       "doneWhen": "Explains why a boost tightens a dirty amp",
       "check": "self",
       "inJourney": false
@@ -678,7 +757,9 @@
       "domain": "TN",
       "name": "Noise gate: threshold set just above hiss so chugs stop dead",
       "tier": "T2",
-      "needs": ["TN-003"],
+      "needs": [
+        "TN-003"
+      ],
       "doneWhen": "Gate cuts hiss without cutting sustain",
       "check": "mic",
       "inJourney": false,
@@ -691,7 +772,9 @@
       "domain": "TN",
       "name": "Tone for the room: less bass and more mids when playing with a band",
       "tier": "T3",
-      "needs": ["MU-003"],
+      "needs": [
+        "MU-003"
+      ],
       "doneWhen": "Sets a band tone that cuts without being louder",
       "check": "self",
       "inJourney": false,
@@ -704,7 +787,9 @@
       "domain": "TN",
       "name": "Bedroom-volume tone: why amps sound thin quiet; using headphones/modeller wisely",
       "tier": "T1",
-      "needs": ["GR-012"],
+      "needs": [
+        "GR-012"
+      ],
       "doneWhen": "Finds a tone that sounds full at low volume",
       "check": "self",
       "inJourney": false,
@@ -716,11 +801,14 @@
       "id": "TN-022",
       "domain": "TN",
       "name": "Build a 3-preset \"home base\": clean, crunch, lead",
-      "tier": "T2",
-      "needs": ["TN-003", "TN-009"],
+      "tier": "T1",
+      "needs": [
+        "TN-003",
+        "TN-009"
+      ],
       "doneWhen": "Saves (or writes down) three settings and uses them for a week",
       "check": "self",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Pick three sounds and live with them for a while. Endless knob-twisting is the electric player's favourite way to avoid practising."
       ]
@@ -730,7 +818,9 @@
       "domain": "TN",
       "name": "Pickup types: single coil, P-90, humbucker; active vs passive",
       "tier": "T2",
-      "needs": ["TN-005"],
+      "needs": [
+        "TN-005"
+      ],
       "doneWhen": "Hears the difference in an A/B",
       "check": "self",
       "inJourney": false,
@@ -743,7 +833,9 @@
       "domain": "TN",
       "name": "Coil split / tap if the guitar has it",
       "tier": "T3",
-      "needs": ["TN-023"],
+      "needs": [
+        "TN-023"
+      ],
       "doneWhen": "Uses it intentionally in a part",
       "check": "self",
       "inJourney": false
@@ -753,7 +845,9 @@
       "domain": "TN",
       "name": "Feedback on purpose: controlled sustain-to-feedback at a sweet spot",
       "tier": "T4",
-      "needs": ["TN-019"],
+      "needs": [
+        "TN-019"
+      ],
       "doneWhen": "Holds a note into controlled feedback",
       "check": "self",
       "inJourney": false,
@@ -766,7 +860,9 @@
       "domain": "TN",
       "name": "Signal chain thinking: hands → guitar → pedals → amp → speaker → mic → room",
       "tier": "T3",
-      "needs": ["GR-024"],
+      "needs": [
+        "GR-024"
+      ],
       "doneWhen": "Diagnoses where a bad sound comes from",
       "check": "self",
       "inJourney": false
@@ -790,7 +886,9 @@
       "domain": "BD",
       "name": "Fretting-hand thumb behind the neck, roughly opposite the middle finger; wrist not sharply bent",
       "tier": "T0",
-      "needs": ["BD-001"],
+      "needs": [
+        "BD-001"
+      ],
       "doneWhen": "Thumb position check from the front-camera / mirror",
       "check": "self",
       "inJourney": true,
@@ -804,7 +902,9 @@
       "domain": "BD",
       "name": "Arm placement: picking forearm resting on the body's upper edge, elbow free",
       "tier": "T0",
-      "needs": ["BD-001"],
+      "needs": [
+        "BD-001"
+      ],
       "doneWhen": "Can pick without the shoulder lifting",
       "check": "self",
       "inJourney": true,
@@ -817,7 +917,9 @@
       "domain": "BD",
       "name": "Classical position as an option (guitar on the left leg, neck higher) for stretches",
       "tier": "T2",
-      "needs": ["BD-001"],
+      "needs": [
+        "BD-001"
+      ],
       "doneWhen": "Plays a 4-fret stretch in both positions and compares",
       "check": "self",
       "inJourney": false
@@ -827,20 +929,24 @@
       "domain": "BD",
       "name": "Standing posture with a strap: same guitar height as seated",
       "tier": "T1",
-      "needs": ["GR-030"],
+      "needs": [
+        "GR-030"
+      ],
       "doneWhen": "Plays a riff standing at the same accuracy as seated",
       "check": "both",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "BD-006",
       "domain": "BD",
       "name": "Grip pressure: the least pressure that gives a clean note",
       "tier": "T1",
-      "needs": ["FH-002"],
+      "needs": [
+        "FH-002"
+      ],
       "doneWhen": "Finds the buzz point and plays just above it",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Press until the buzz stops, then stop pressing harder. Squeezing past that point bends notes sharp, tires the hand and doesn't sound better. Test it: fret a note, slowly ease off until it buzzes, then add just a little back.",
         "Press with arm weight (a slight pull back from the shoulder/arm) as well as the thumb squeeze. The thumb-clamp grip is what makes hands ache."
@@ -851,7 +957,9 @@
       "domain": "BD",
       "name": "Tension check: shoulders, jaw, breath, thumb squeeze",
       "tier": "T1",
-      "needs": ["BD-006"],
+      "needs": [
+        "BD-006"
+      ],
       "doneWhen": "Runs the 4-point check between sections without prompting",
       "check": "self",
       "inJourney": false,
@@ -867,7 +975,7 @@
       "needs": [],
       "doneWhen": "Uses a 2-minute warm-up before speed or stretch work",
       "check": "self",
-      "inJourney": true,
+      "inJourney": false,
       "notes": [
         "Warm up by playing, slowly. Don't yank fingers back in stretches when your hands are cold."
       ]
@@ -926,10 +1034,12 @@
       "domain": "BD",
       "name": "Endurance: play a whole 4-minute song without hand cramp",
       "tier": "T1",
-      "needs": ["BD-006"],
+      "needs": [
+        "BD-006"
+      ],
       "doneWhen": "Plays a full song at tempo with no stop",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "If your fretting hand cramps in a song, you're gripping between notes. Release the pressure the instant a chord's time is up, even if the fingers stay on the strings."
       ]
@@ -939,7 +1049,9 @@
       "domain": "BD",
       "name": "Endurance for a set: 30–45 minutes standing",
       "tier": "T3",
-      "needs": ["BD-013"],
+      "needs": [
+        "BD-013"
+      ],
       "doneWhen": "Plays a 30-min set standing",
       "check": "self",
       "inJourney": false
@@ -949,7 +1061,9 @@
       "domain": "BD",
       "name": "Sore fingertips plan: short daily sessions, no soaking hands before playing, don't pick at calluses",
       "tier": "T0",
-      "needs": ["BD-009"],
+      "needs": [
+        "BD-009"
+      ],
       "doneWhen": "Follows the plan through week 2",
       "check": "self",
       "inJourney": true,
@@ -963,7 +1077,10 @@
       "domain": "BD",
       "name": "Relaxed stage presence: breathing, moving with the beat without losing posture",
       "tier": "T3",
-      "needs": ["BD-005", "MU-030"],
+      "needs": [
+        "BD-005",
+        "MU-030"
+      ],
       "doneWhen": "Plays while moving to the beat, timing holds",
       "check": "mic",
       "inJourney": false
@@ -973,7 +1090,9 @@
       "domain": "FH",
       "name": "Fret a single note with the fingertip just behind the fret",
       "tier": "T0",
-      "needs": ["BD-002"],
+      "needs": [
+        "BD-002"
+      ],
       "doneWhen": "5 clean notes in a row on frets 1–5",
       "check": "mic",
       "inJourney": true,
@@ -987,7 +1106,9 @@
       "domain": "FH",
       "name": "One finger per fret in a 4-fret box (index to pinky)",
       "tier": "T1",
-      "needs": ["FH-001"],
+      "needs": [
+        "FH-001"
+      ],
       "doneWhen": "Plays frets 1-2-3-4 on each string clean at 60 BPM",
       "check": "mic",
       "inJourney": true,
@@ -1000,7 +1121,9 @@
       "domain": "FH",
       "name": "Stop notes cleanly: ease pressure off, don't lift off",
       "tier": "T0",
-      "needs": ["FH-001"],
+      "needs": [
+        "FH-001"
+      ],
       "doneWhen": "Notes stop in the gaps (no ringing past the rest)",
       "check": "mic",
       "inJourney": true,
@@ -1013,10 +1136,12 @@
       "domain": "FH",
       "name": "Fingertip arch so the finger doesn't touch the string below",
       "tier": "T1",
-      "needs": ["FH-001"],
+      "needs": [
+        "FH-001"
+      ],
       "doneWhen": "Open string below a fretted note rings clear",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "If an open string next to your note dies, a fingertip is lying on it. Play more on the very tip, closer to the nail, and bring your thumb a little lower behind the neck."
       ]
@@ -1026,7 +1151,9 @@
       "domain": "FH",
       "name": "Slide with one finger, keeping pressure, landing on the target fret",
       "tier": "T0",
-      "needs": ["FH-001"],
+      "needs": [
+        "FH-001"
+      ],
       "doneWhen": "Slides fret 3→8 landing in tune 4 of 5",
       "check": "mic",
       "inJourney": true,
@@ -1040,10 +1167,12 @@
       "domain": "FH",
       "name": "Pinky strength: use the 4th finger, not avoid it",
       "tier": "T1",
-      "needs": ["FH-002"],
+      "needs": [
+        "FH-002"
+      ],
       "doneWhen": "Plays a pinky line at 60 BPM clean",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Players who skip the pinky early hit a wall later. Give it small jobs from week one."
       ]
@@ -1053,7 +1182,9 @@
       "domain": "FH",
       "name": "Finger independence: \"spider\" / 1-2-3-4 permutations",
       "tier": "T2",
-      "needs": ["FH-002"],
+      "needs": [
+        "FH-002"
+      ],
       "doneWhen": "6 permutations across 6 strings at 80 BPM eighths",
       "check": "mic",
       "inJourney": false
@@ -1063,7 +1194,9 @@
       "domain": "FH",
       "name": "Fretting-hand muting: lift-off mute, flat-finger mute of strings below and above",
       "tier": "T1",
-      "needs": ["FH-003"],
+      "needs": [
+        "FH-003"
+      ],
       "doneWhen": "Only the intended strings sound in a strum test",
       "check": "mic",
       "inJourney": true,
@@ -1077,7 +1210,9 @@
       "domain": "FH",
       "name": "Two-finger power-chord shape on 6th and 5th string roots",
       "tier": "T1",
-      "needs": ["FH-002"],
+      "needs": [
+        "FH-002"
+      ],
       "doneWhen": "Shape in place in under 1 s, both notes clean",
       "check": "mic",
       "inJourney": true
@@ -1087,17 +1222,21 @@
       "domain": "FH",
       "name": "Third finger barring two strings (power chord octave, A-shape)",
       "tier": "T1",
-      "needs": ["FH-009"],
+      "needs": [
+        "FH-009"
+      ],
       "doneWhen": "Barred notes ring clean",
       "check": "mic",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "FH-011",
       "domain": "FH",
       "name": "Shift positions along the neck without looking (eyes to target, slide guide finger)",
       "tier": "T1",
-      "needs": ["FH-005"],
+      "needs": [
+        "FH-005"
+      ],
       "doneWhen": "Moves a shape 5 frets and lands 4 of 5",
       "check": "mic",
       "inJourney": true,
@@ -1111,10 +1250,12 @@
       "domain": "FH",
       "name": "Guide finger / anchor finger between chord changes",
       "tier": "T1",
-      "needs": ["CH-010"],
+      "needs": [
+        "CH-010"
+      ],
       "doneWhen": "Uses a common finger in G–D, C–Am changes",
       "check": "self",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "If one finger stays on the same string and fret in both chords, keep it down and pivot around it. That's half the change done for free."
       ]
@@ -1124,10 +1265,12 @@
       "domain": "FH",
       "name": "Hammer-on from open and from fretted notes",
       "tier": "T1",
-      "needs": ["FH-002"],
+      "needs": [
+        "FH-002"
+      ],
       "doneWhen": "Hammered note matches picked note volume ±6 dB",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "A hammer-on comes from the fingertip landing hard and fast, like a little hammer, not from pressing slowly."
       ]
@@ -1137,10 +1280,12 @@
       "domain": "FH",
       "name": "Pull-off (pluck the string sideways slightly as you leave)",
       "tier": "T1",
-      "needs": ["FH-013"],
+      "needs": [
+        "FH-013"
+      ],
       "doneWhen": "Pulled note is clearly audible, in time",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "A pull-off is a tiny pluck with the fretting finger, down toward the floor. Just lifting gives you silence."
       ]
@@ -1150,7 +1295,9 @@
       "domain": "FH",
       "name": "Trills: fast hammer/pull pairs for 4 beats",
       "tier": "T2",
-      "needs": ["FH-014"],
+      "needs": [
+        "FH-014"
+      ],
       "doneWhen": "Even trill for 4 beats at 16ths, 70 BPM",
       "check": "mic",
       "inJourney": false
@@ -1160,7 +1307,9 @@
       "domain": "FH",
       "name": "Legato runs: 3-notes-per-string with one pick stroke",
       "tier": "T3",
-      "needs": ["FH-015"],
+      "needs": [
+        "FH-015"
+      ],
       "doneWhen": "3nps scale ascending/descending at 90 BPM 16ths",
       "check": "mic",
       "inJourney": false,
@@ -1173,7 +1322,10 @@
       "domain": "FH",
       "name": "Full barre (index across 6 strings)",
       "tier": "T2",
-      "needs": ["FH-010", "BD-006"],
+      "needs": [
+        "FH-010",
+        "BD-006"
+      ],
       "doneWhen": "F barre (E-shape, fret 1) with all 6 notes clean",
       "check": "mic",
       "inJourney": false,
@@ -1188,17 +1340,21 @@
       "domain": "FH",
       "name": "Partial barres (mini-F, 2–4 strings)",
       "tier": "T1",
-      "needs": ["FH-004"],
+      "needs": [
+        "FH-004"
+      ],
       "doneWhen": "Mini-F with 4 clean notes",
       "check": "mic",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "FH-019",
       "domain": "FH",
       "name": "Stretch: 5-fret span low on the neck, 6-fret span higher",
       "tier": "T2",
-      "needs": ["FH-002"],
+      "needs": [
+        "FH-002"
+      ],
       "doneWhen": "Plays fret 1 to 5 with fingers 1 and 4, clean",
       "check": "mic",
       "inJourney": false,
@@ -1211,7 +1367,9 @@
       "domain": "FH",
       "name": "Hammer-ons from nowhere (fretting hand sounds a note on a new string with no pick)",
       "tier": "T3",
-      "needs": ["FH-016"],
+      "needs": [
+        "FH-016"
+      ],
       "doneWhen": "Notes sound without picking at even volume",
       "check": "mic",
       "inJourney": false
@@ -1221,7 +1379,9 @@
       "domain": "FH",
       "name": "Natural harmonics at frets 12, 7, 5",
       "tier": "T1",
-      "needs": ["FH-001"],
+      "needs": [
+        "FH-001"
+      ],
       "doneWhen": "All three sound clear on 3 strings",
       "check": "mic",
       "inJourney": false,
@@ -1234,10 +1394,12 @@
       "domain": "FH",
       "name": "Bend with the ring finger supported by 2nd and 1st fingers",
       "tier": "T1",
-      "needs": ["FH-002"],
+      "needs": [
+        "FH-002"
+      ],
       "doneWhen": "See LX-001",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Bend with three fingers behind each other, push with the forearm turning like turning a doorknob, not with finger strength alone."
       ]
@@ -1247,7 +1409,9 @@
       "domain": "FH",
       "name": "Thumb-over technique (thumb on 6th string for chords, or to mute)",
       "tier": "T3",
-      "needs": ["BD-002"],
+      "needs": [
+        "BD-002"
+      ],
       "doneWhen": "Plays a thumb-over chord and mute",
       "check": "self",
       "inJourney": false
@@ -1257,7 +1421,9 @@
       "domain": "FH",
       "name": "Moving a chord shape while keeping fingers in contact (glide)",
       "tier": "T2",
-      "needs": ["FH-011"],
+      "needs": [
+        "FH-011"
+      ],
       "doneWhen": "Slides an A-shape barre 2 frets without lift",
       "check": "mic",
       "inJourney": false
@@ -1267,7 +1433,9 @@
       "domain": "FH",
       "name": "Synchronisation: fretting lands exactly with the pick",
       "tier": "T2",
-      "needs": ["PK-005"],
+      "needs": [
+        "PK-005"
+      ],
       "doneWhen": "No \"flam\" between fret and pick at 100 BPM 8ths",
       "check": "mic",
       "inJourney": false,
@@ -1280,7 +1448,9 @@
       "domain": "FH",
       "name": "Fretting dynamics: release fully between staccato chords",
       "tier": "T2",
-      "needs": ["FH-003"],
+      "needs": [
+        "FH-003"
+      ],
       "doneWhen": "Staccato chord stabs with silent gaps",
       "check": "mic",
       "inJourney": false
@@ -1290,7 +1460,9 @@
       "domain": "FH",
       "name": "Chromatic warm-up across all strings, ascending and descending",
       "tier": "T1",
-      "needs": ["FH-002"],
+      "needs": [
+        "FH-002"
+      ],
       "doneWhen": "Clean at 70 BPM eighths",
       "check": "mic",
       "inJourney": false,
@@ -1318,7 +1490,9 @@
       "domain": "PK",
       "name": "Downstrokes on one string, in time",
       "tier": "T0",
-      "needs": ["PK-001"],
+      "needs": [
+        "PK-001"
+      ],
       "doneWhen": "8 downstrokes on the click at 60 BPM",
       "check": "mic",
       "inJourney": true,
@@ -1331,7 +1505,9 @@
       "domain": "PK",
       "name": "Upstrokes on one string",
       "tier": "T1",
-      "needs": ["PK-002"],
+      "needs": [
+        "PK-002"
+      ],
       "doneWhen": "8 upstrokes at 60 BPM",
       "check": "mic",
       "inJourney": true
@@ -1341,7 +1517,9 @@
       "domain": "PK",
       "name": "Alternate picking on one string (down on the beat, up on the \"&\")",
       "tier": "T1",
-      "needs": ["PK-003"],
+      "needs": [
+        "PK-003"
+      ],
       "doneWhen": "8 bars of eighths at 70 BPM, even",
       "check": "mic",
       "inJourney": true,
@@ -1355,7 +1533,9 @@
       "domain": "PK",
       "name": "String crossing with alternate picking (inside and outside picking)",
       "tier": "T1",
-      "needs": ["PK-004"],
+      "needs": [
+        "PK-004"
+      ],
       "doneWhen": "Two-string pattern at 70 BPM eighths clean",
       "check": "mic",
       "inJourney": true,
@@ -1369,7 +1549,9 @@
       "domain": "PK",
       "name": "Palm muting: side of palm on the strings just at the bridge saddles",
       "tier": "T1",
-      "needs": ["PK-002"],
+      "needs": [
+        "PK-002"
+      ],
       "doneWhen": "Muted chugs sound tight but pitched",
       "check": "mic",
       "inJourney": true,
@@ -1383,7 +1565,9 @@
       "domain": "PK",
       "name": "Palm mute on/off switching in time (chug then open accent)",
       "tier": "T1",
-      "needs": ["PK-006"],
+      "needs": [
+        "PK-006"
+      ],
       "doneWhen": "Switches on the beat in a riff at 80 BPM",
       "check": "mic",
       "inJourney": true
@@ -1393,10 +1577,12 @@
       "domain": "PK",
       "name": "Picking-hand muting of lower strings (palm resting, or \"floating\" palm)",
       "tier": "T1",
-      "needs": ["PK-006"],
+      "needs": [
+        "PK-006"
+      ],
       "doneWhen": "Only the intended string sounds on a high-string lick",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Rest the palm lightly on the lower strings when you play on the high ones. Unplayed strings ringing under a riff is the most common \"why does it sound messy?\" problem with gain."
       ]
@@ -1406,7 +1592,9 @@
       "domain": "PK",
       "name": "Strumming from the wrist/forearm, loose, through targeted strings",
       "tier": "T1",
-      "needs": ["PK-001"],
+      "needs": [
+        "PK-001"
+      ],
       "doneWhen": "Strums 4 strings without hitting the 6th at 70 BPM",
       "check": "mic",
       "inJourney": true,
@@ -1420,7 +1608,10 @@
       "domain": "PK",
       "name": "Constant down-up motion; missing strings on purpose for rests",
       "tier": "T1",
-      "needs": ["PK-009", "RT-005"],
+      "needs": [
+        "PK-009",
+        "RT-005"
+      ],
       "doneWhen": "Plays a pattern with ghosted strokes and steady hand",
       "check": "mic",
       "inJourney": true,
@@ -1433,7 +1624,10 @@
       "domain": "PK",
       "name": "Muted (scratch) strums: percussive \"chk\" with the fretting hand",
       "tier": "T2",
-      "needs": ["PK-010", "FH-008"],
+      "needs": [
+        "PK-010",
+        "FH-008"
+      ],
       "doneWhen": "Scratch on 2 and 4 in time",
       "check": "mic",
       "inJourney": false
@@ -1443,7 +1637,9 @@
       "domain": "PK",
       "name": "Downstroke-only eighths at speed (punk/metal endurance)",
       "tier": "T2",
-      "needs": ["PK-002"],
+      "needs": [
+        "PK-002"
+      ],
       "doneWhen": "16 bars at 160 BPM eighths downstrokes, even",
       "check": "mic",
       "inJourney": false,
@@ -1456,7 +1652,9 @@
       "domain": "PK",
       "name": "Sixteenth-note strumming (funk motion)",
       "tier": "T2",
-      "needs": ["PK-010"],
+      "needs": [
+        "PK-010"
+      ],
       "doneWhen": "16ths at 90 BPM with accents on beats",
       "check": "mic",
       "inJourney": false
@@ -1466,7 +1664,9 @@
       "domain": "PK",
       "name": "Economy / sweep motion for crossing in the direction of travel",
       "tier": "T3",
-      "needs": ["PK-005"],
+      "needs": [
+        "PK-005"
+      ],
       "doneWhen": "Clean 3-string economy run at 100 BPM",
       "check": "mic",
       "inJourney": false
@@ -1476,7 +1676,9 @@
       "domain": "PK",
       "name": "Hybrid picking (pick plus middle/ring finger)",
       "tier": "T3",
-      "needs": ["PK-005"],
+      "needs": [
+        "PK-005"
+      ],
       "doneWhen": "Plays a pick-and-fingers pattern at 80 BPM",
       "check": "mic",
       "inJourney": false
@@ -1486,7 +1688,9 @@
       "domain": "PK",
       "name": "Fingerstyle on electric (thumb + fingers, no pick)",
       "tier": "T2",
-      "needs": ["PK-001"],
+      "needs": [
+        "PK-001"
+      ],
       "doneWhen": "Plays an arpeggio pattern with p-i-m-a",
       "check": "mic",
       "inJourney": false,
@@ -1499,7 +1703,9 @@
       "domain": "PK",
       "name": "Tremolo picking: fast single-string alternate picking",
       "tier": "T3",
-      "needs": ["PK-004"],
+      "needs": [
+        "PK-004"
+      ],
       "doneWhen": "Steady tremolo for 4 bars, ~16ths at 140 BPM",
       "check": "mic",
       "inJourney": false,
@@ -1512,7 +1718,9 @@
       "domain": "PK",
       "name": "Picking motion awareness: wrist vs forearm vs elbow; escaping the string (up/down escape)",
       "tier": "T3",
-      "needs": ["PK-005"],
+      "needs": [
+        "PK-005"
+      ],
       "doneWhen": "Films self, names the motion, picks 2-string lick clean",
       "check": "self",
       "inJourney": false
@@ -1522,7 +1730,9 @@
       "domain": "PK",
       "name": "Pinch harmonics",
       "tier": "T2",
-      "needs": ["TN-003"],
+      "needs": [
+        "TN-003"
+      ],
       "doneWhen": "Squeals 3 of 5 on the G or D string",
       "check": "mic",
       "inJourney": false,
@@ -1535,7 +1745,9 @@
       "domain": "PK",
       "name": "Pick slides, rakes and dead-note rakes into a note",
       "tier": "T3",
-      "needs": ["PK-008"],
+      "needs": [
+        "PK-008"
+      ],
       "doneWhen": "Rake into a bend lands in time",
       "check": "mic",
       "inJourney": false
@@ -1545,10 +1757,12 @@
       "domain": "PK",
       "name": "Accents: louder strokes on chosen beats within a steady stream",
       "tier": "T1",
-      "needs": ["PK-010"],
-      "doneWhen": "Accents on 2 and 4 audible in the app",
+      "needs": [
+        "PK-004"
+      ],
+      "doneWhen": "Accents on chosen beats audible in the app, in a riff or a strum",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Accents make a rhythm feel human. A strum pattern with no accents sounds like a machine counting."
       ]
@@ -1558,7 +1772,10 @@
       "domain": "PK",
       "name": "Arpeggiated chords (pick each string, let ring)",
       "tier": "T1",
-      "needs": ["PK-005", "CH-010"],
+      "needs": [
+        "PK-005",
+        "CH-010"
+      ],
       "doneWhen": "4-string arpeggio of each chord in a progression",
       "check": "mic",
       "inJourney": false,
@@ -1571,7 +1788,9 @@
       "domain": "PK",
       "name": "Gallop and other picking rhythms (down-down-up / eighth-two-16ths)",
       "tier": "T2",
-      "needs": ["PK-012"],
+      "needs": [
+        "PK-012"
+      ],
       "doneWhen": "Gallop at 120 BPM even",
       "check": "mic",
       "inJourney": false
@@ -1581,7 +1800,10 @@
       "domain": "PK",
       "name": "Swept arpeggios (3 and 5 strings)",
       "tier": "T4",
-      "needs": ["PK-014", "FH-016"],
+      "needs": [
+        "PK-014",
+        "FH-016"
+      ],
       "doneWhen": "5-string sweep with no notes ringing together at 80 BPM 16ths",
       "check": "mic",
       "inJourney": false
@@ -1591,7 +1813,9 @@
       "domain": "PK",
       "name": "Two-hand tapping basics",
       "tier": "T3",
-      "needs": ["FH-014"],
+      "needs": [
+        "FH-014"
+      ],
       "doneWhen": "Tapped triplet lick at 80 BPM",
       "check": "mic",
       "inJourney": false
@@ -1601,7 +1825,9 @@
       "domain": "PK",
       "name": "Volume swells with the pinky on the Volume knob",
       "tier": "T3",
-      "needs": ["TN-010"],
+      "needs": [
+        "TN-010"
+      ],
       "doneWhen": "Swells chord in, no pick attack heard",
       "check": "mic",
       "inJourney": false
@@ -1611,7 +1837,9 @@
       "domain": "PK",
       "name": "Choose a pick: thickness, shape, material",
       "tier": "T1",
-      "needs": ["PK-001"],
+      "needs": [
+        "PK-001"
+      ],
       "doneWhen": "Tries 3 picks and picks one with a reason",
       "check": "self",
       "inJourney": false,
@@ -1637,7 +1865,10 @@
       "domain": "RT",
       "name": "Play on the click: quarter notes",
       "tier": "T0",
-      "needs": ["RT-001", "PK-002"],
+      "needs": [
+        "RT-001",
+        "PK-002"
+      ],
       "doneWhen": "8 bars of quarters within ±30 ms at 60 BPM",
       "check": "mic",
       "inJourney": true,
@@ -1650,7 +1881,9 @@
       "domain": "RT",
       "name": "Count out loud \"1 2 3 4\" and \"1 & 2 &\" while playing",
       "tier": "T1",
-      "needs": ["RT-002"],
+      "needs": [
+        "RT-002"
+      ],
       "doneWhen": "Counts and plays 4 bars together",
       "check": "self",
       "inJourney": true,
@@ -1663,7 +1896,10 @@
       "domain": "RT",
       "name": "Eighth notes",
       "tier": "T1",
-      "needs": ["RT-003", "PK-004"],
+      "needs": [
+        "RT-003",
+        "PK-004"
+      ],
       "doneWhen": "8 bars of even eighths at 70 BPM",
       "check": "mic",
       "inJourney": true
@@ -1673,7 +1909,10 @@
       "domain": "RT",
       "name": "Rests: silence on purpose, for the right length",
       "tier": "T1",
-      "needs": ["RT-004", "FH-003"],
+      "needs": [
+        "RT-004",
+        "FH-003"
+      ],
       "doneWhen": "Rests land silent in a riff",
       "check": "mic",
       "inJourney": true,
@@ -1686,7 +1925,9 @@
       "domain": "RT",
       "name": "Count-in and coming in with the band",
       "tier": "T1",
-      "needs": ["RT-003"],
+      "needs": [
+        "RT-003"
+      ],
       "doneWhen": "Enters on beat 1 after a 4-count, 4 of 5",
       "check": "mic",
       "inJourney": true,
@@ -1699,27 +1940,33 @@
       "domain": "RT",
       "name": "Ties and dotted notes (dotted quarter, dotted eighth)",
       "tier": "T1",
-      "needs": ["RT-004"],
+      "needs": [
+        "RT-004"
+      ],
       "doneWhen": "Plays \"1 (2) & \" dotted rhythm in time",
       "check": "mic",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "RT-008",
       "domain": "RT",
       "name": "Syncopation: hits on the \"&\"",
       "tier": "T1",
-      "needs": ["RT-007"],
+      "needs": [
+        "RT-007"
+      ],
       "doneWhen": "Off-beat chord stabs in time at 80 BPM",
       "check": "mic",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "RT-009",
       "domain": "RT",
       "name": "Sixteenth notes and counting \"1 e & a\"",
       "tier": "T2",
-      "needs": ["RT-004"],
+      "needs": [
+        "RT-004"
+      ],
       "doneWhen": "4 bars of 16ths at 70 BPM",
       "check": "mic",
       "inJourney": false
@@ -1729,7 +1976,9 @@
       "domain": "RT",
       "name": "Triplets (eighth-note triplets, \"1-trip-let\")",
       "tier": "T2",
-      "needs": ["RT-004"],
+      "needs": [
+        "RT-004"
+      ],
       "doneWhen": "Even triplets for 4 bars at 70 BPM",
       "check": "mic",
       "inJourney": false
@@ -1739,7 +1988,9 @@
       "domain": "RT",
       "name": "Shuffle / swing feel",
       "tier": "T2",
-      "needs": ["RT-010"],
+      "needs": [
+        "RT-010"
+      ],
       "doneWhen": "Shuffle riff the app reads as swung (≈2:1)",
       "check": "mic",
       "inJourney": false
@@ -1749,7 +2000,9 @@
       "domain": "RT",
       "name": "Straight vs swung on the same riff",
       "tier": "T2",
-      "needs": ["RT-011"],
+      "needs": [
+        "RT-011"
+      ],
       "doneWhen": "Plays both on request",
       "check": "mic",
       "inJourney": false
@@ -1759,7 +2012,9 @@
       "domain": "RT",
       "name": "Metronome on 2 and 4 only (backbeat click)",
       "tier": "T2",
-      "needs": ["RT-004"],
+      "needs": [
+        "RT-004"
+      ],
       "doneWhen": "Holds time with the click on 2 and 4 for 16 bars",
       "check": "mic",
       "inJourney": false,
@@ -1772,7 +2027,9 @@
       "domain": "RT",
       "name": "Metronome on beat 1 only, then every other bar",
       "tier": "T3",
-      "needs": ["RT-013"],
+      "needs": [
+        "RT-013"
+      ],
       "doneWhen": "Holds 16 bars with click on bar 1 of each 2",
       "check": "mic",
       "inJourney": false,
@@ -1785,7 +2042,9 @@
       "domain": "RT",
       "name": "Strumming grids: common patterns (D DU UDU, etc.) built from the 8th grid",
       "tier": "T1",
-      "needs": ["PK-010"],
+      "needs": [
+        "PK-010"
+      ],
       "doneWhen": "3 patterns at 80 BPM",
       "check": "mic",
       "inJourney": true,
@@ -1798,7 +2057,10 @@
       "domain": "RT",
       "name": "16th-note grid patterns (funk, reggae skank, pop)",
       "tier": "T2",
-      "needs": ["RT-009", "PK-013"],
+      "needs": [
+        "RT-009",
+        "PK-013"
+      ],
       "doneWhen": "2 patterns at 85 BPM",
       "check": "mic",
       "inJourney": false
@@ -1808,7 +2070,9 @@
       "domain": "RT",
       "name": "Tempo control: steady through a whole song, no rushing in hard parts",
       "tier": "T1",
-      "needs": ["RT-006"],
+      "needs": [
+        "RT-006"
+      ],
       "doneWhen": "Song tempo drift under 3%",
       "check": "mic",
       "inJourney": true,
@@ -1821,7 +2085,9 @@
       "domain": "RT",
       "name": "Chord changes on time (change early, not late)",
       "tier": "T1",
-      "needs": ["CH-010"],
+      "needs": [
+        "CH-010"
+      ],
       "doneWhen": "Changes land on beat 1 for 8 bars",
       "check": "mic",
       "inJourney": true,
@@ -1835,7 +2101,9 @@
       "domain": "RT",
       "name": "3/4 and 6/8 time",
       "tier": "T2",
-      "needs": ["RT-010"],
+      "needs": [
+        "RT-010"
+      ],
       "doneWhen": "Plays a 6/8 strum pattern for 8 bars",
       "check": "mic",
       "inJourney": false
@@ -1845,7 +2113,9 @@
       "domain": "RT",
       "name": "Odd meters (5/4, 7/8) basics",
       "tier": "T4",
-      "needs": ["RT-019"],
+      "needs": [
+        "RT-019"
+      ],
       "doneWhen": "Plays a 7/8 riff for 8 bars",
       "check": "mic",
       "inJourney": false
@@ -1855,7 +2125,9 @@
       "domain": "RT",
       "name": "Pushes and anticipations (chord arrives an eighth early)",
       "tier": "T2",
-      "needs": ["RT-008"],
+      "needs": [
+        "RT-008"
+      ],
       "doneWhen": "Pushed changes in time",
       "check": "mic",
       "inJourney": false
@@ -1865,7 +2137,9 @@
       "domain": "RT",
       "name": "Ahead, on, or behind the beat (feel / pocket)",
       "tier": "T3",
-      "needs": ["RT-013"],
+      "needs": [
+        "RT-013"
+      ],
       "doneWhen": "Plays a groove laid back and pushed on request; app reads the offset",
       "check": "mic",
       "inJourney": false,
@@ -1878,7 +2152,9 @@
       "domain": "RT",
       "name": "Lock with a drummer: kick and snare as the click",
       "tier": "T2",
-      "needs": ["RT-013"],
+      "needs": [
+        "RT-013"
+      ],
       "doneWhen": "Plays a groove with a drum loop, no click",
       "check": "mic",
       "inJourney": false,
@@ -1891,7 +2167,9 @@
       "domain": "RT",
       "name": "Lock with a bass line (rhythm guitar doubling or complementing)",
       "tier": "T3",
-      "needs": ["RT-023"],
+      "needs": [
+        "RT-023"
+      ],
       "doneWhen": "Rhythm part complements a bass line",
       "check": "self",
       "inJourney": false
@@ -1900,11 +2178,13 @@
       "id": "RT-025",
       "domain": "RT",
       "name": "Stops, breaks and pickups: ending together, coming back in",
-      "tier": "T2",
-      "needs": ["RT-006"],
+      "tier": "T1",
+      "needs": [
+        "RT-006"
+      ],
       "doneWhen": "Hits a band stop and re-entry in time",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "A band stop is a held breath. Count through the silence; don't guess the return."
       ]
@@ -1914,7 +2194,9 @@
       "domain": "RT",
       "name": "Half-time and double-time feel",
       "tier": "T3",
-      "needs": ["RT-013"],
+      "needs": [
+        "RT-013"
+      ],
       "doneWhen": "Plays one riff in normal, half, double feel",
       "check": "mic",
       "inJourney": false
@@ -1924,7 +2206,9 @@
       "domain": "RT",
       "name": "Polyrhythm taste: 3 over 4 accents",
       "tier": "T4",
-      "needs": ["RT-010"],
+      "needs": [
+        "RT-010"
+      ],
       "doneWhen": "Accents every 3rd 16th for 4 bars",
       "check": "mic",
       "inJourney": false
@@ -1934,7 +2218,9 @@
       "domain": "RT",
       "name": "Ghost notes in single-note rhythm parts",
       "tier": "T3",
-      "needs": ["PK-011"],
+      "needs": [
+        "PK-011"
+      ],
       "doneWhen": "Funk line with audible ghosted notes",
       "check": "mic",
       "inJourney": false
@@ -1944,7 +2230,9 @@
       "domain": "RT",
       "name": "Rhythm guitar as a role: the job is the groove, not the notes",
       "tier": "T2",
-      "needs": ["RT-023"],
+      "needs": [
+        "RT-023"
+      ],
       "doneWhen": "Explains and plays a \"less is more\" rhythm part",
       "check": "self",
       "inJourney": false,
@@ -1957,7 +2245,9 @@
       "domain": "CH",
       "name": "Two-note power chord (root + 5th), 6th-string root",
       "tier": "T1",
-      "needs": ["FH-009"],
+      "needs": [
+        "FH-009"
+      ],
       "doneWhen": "Clean 5 chord, no other strings ringing",
       "check": "mic",
       "inJourney": true,
@@ -1970,7 +2260,10 @@
       "domain": "CH",
       "name": "Move a power chord along the string to named frets",
       "tier": "T1",
-      "needs": ["CH-001", "FB-002"],
+      "needs": [
+        "CH-001",
+        "FB-002"
+      ],
       "doneWhen": "Plays E5–G5–A5 in time at 80 BPM",
       "check": "mic",
       "inJourney": true,
@@ -1983,7 +2276,9 @@
       "domain": "CH",
       "name": "5th-string root power chords",
       "tier": "T1",
-      "needs": ["CH-001"],
+      "needs": [
+        "CH-001"
+      ],
       "doneWhen": "Plays A5–C5–D5 in time",
       "check": "mic",
       "inJourney": true
@@ -1993,7 +2288,9 @@
       "domain": "CH",
       "name": "Switch between 6th- and 5th-string roots",
       "tier": "T1",
-      "needs": ["CH-003"],
+      "needs": [
+        "CH-003"
+      ],
       "doneWhen": "4-chord riff across both strings at 80 BPM",
       "check": "mic",
       "inJourney": true
@@ -2003,7 +2300,10 @@
       "domain": "CH",
       "name": "Three-note power chord (adds the octave)",
       "tier": "T1",
-      "needs": ["CH-004", "FH-010"],
+      "needs": [
+        "CH-004",
+        "FH-010"
+      ],
       "doneWhen": "Clean 3-note 5 chords in a riff",
       "check": "mic",
       "inJourney": true,
@@ -2016,7 +2316,9 @@
       "domain": "CH",
       "name": "Inverted / 4th power chords and octave shapes",
       "tier": "T2",
-      "needs": ["CH-005"],
+      "needs": [
+        "CH-005"
+      ],
       "doneWhen": "Plays octave shapes in a riff, muting the middle string",
       "check": "mic",
       "inJourney": false
@@ -2026,7 +2328,9 @@
       "domain": "CH",
       "name": "First open chords: Em, E, A, Am",
       "tier": "T1",
-      "needs": ["FH-004"],
+      "needs": [
+        "FH-004"
+      ],
       "doneWhen": "Each chord: all strings ring clean",
       "check": "mic",
       "inJourney": true,
@@ -2038,22 +2342,24 @@
     {
       "id": "CH-008",
       "domain": "CH",
-      "name": "D, Dm, G, C",
+      "name": "D and Dm",
       "tier": "T1",
-      "needs": ["CH-007"],
-      "doneWhen": "Each chord clean",
+      "needs": [
+        "CH-007"
+      ],
+      "doneWhen": "Each chord clean, strummed from the 4th string",
       "check": "mic",
-      "inJourney": true,
-      "notes": [
-        "C and G are the two that make people want to quit. Usually it takes a few weeks of short daily practice for the change to feel normal. That's not slow, that's normal."
-      ]
+      "inJourney": true
     },
     {
       "id": "CH-009",
       "domain": "CH",
-      "name": "Strum only the right strings for each chord (D from the 4th, A from the 5th)",
+      "name": "Strum only the right strings for each chord (D from the 4th, A from the 5th, C from the 5th)",
       "tier": "T1",
-      "needs": ["CH-008", "PK-009"],
+      "needs": [
+        "CH-007",
+        "PK-009"
+      ],
       "doneWhen": "No wrong bass strings in a strum test",
       "check": "mic",
       "inJourney": true
@@ -2063,7 +2369,9 @@
       "domain": "CH",
       "name": "Chord changes in time: one-minute changes, pairs then progressions",
       "tier": "T1",
-      "needs": ["CH-008"],
+      "needs": [
+        "CH-007"
+      ],
       "doneWhen": "30+ clean changes per minute for a key pair",
       "check": "mic",
       "inJourney": true,
@@ -2077,10 +2385,13 @@
       "domain": "CH",
       "name": "Common G and C variations (G with 3rd+4th fingers, Cadd9) that make changes easier",
       "tier": "T1",
-      "needs": ["CH-010"],
+      "needs": [
+        "CH-010",
+        "CH-031"
+      ],
       "doneWhen": "Changes G–Cadd9–D–Em at 80 BPM",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "The \"rock G\" (with 3rd finger on the B string, 4th on high E) makes G–C–D changes far easier, because two fingers stay put. Most pros use it."
       ]
@@ -2090,7 +2401,9 @@
       "domain": "CH",
       "name": "Sus2, sus4 and add9 colours on open chords (Dsus2, Dsus4, Asus2, Asus4)",
       "tier": "T2",
-      "needs": ["CH-008"],
+      "needs": [
+        "CH-008"
+      ],
       "doneWhen": "Decorates a D chord with sus moves in time",
       "check": "mic",
       "inJourney": false,
@@ -2103,7 +2416,10 @@
       "domain": "CH",
       "name": "Open seventh chords: E7, A7, D7, G7, B7, C7",
       "tier": "T2",
-      "needs": ["CH-008"],
+      "needs": [
+        "CH-008",
+        "CH-031"
+      ],
       "doneWhen": "Each clean; uses B7 in an E-minor progression",
       "check": "mic",
       "inJourney": false,
@@ -2116,7 +2432,9 @@
       "domain": "CH",
       "name": "Minor sevenths and major sevenths open: Am7, Em7, Dm7, Cmaj7, Fmaj7",
       "tier": "T2",
-      "needs": ["CH-013"],
+      "needs": [
+        "CH-013"
+      ],
       "doneWhen": "Each clean",
       "check": "mic",
       "inJourney": false
@@ -2126,17 +2444,21 @@
       "domain": "CH",
       "name": "Mini F and other small barres (F, Bm on 4 strings)",
       "tier": "T1",
-      "needs": ["FH-018"],
+      "needs": [
+        "FH-018"
+      ],
       "doneWhen": "Plays a song section with mini F",
       "check": "mic",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "CH-016",
       "domain": "CH",
       "name": "E-shape barre: major, minor, 7, m7",
       "tier": "T2",
-      "needs": ["FH-017"],
+      "needs": [
+        "FH-017"
+      ],
       "doneWhen": "F, Fm, F7, Fm7 clean",
       "check": "mic",
       "inJourney": false,
@@ -2150,7 +2472,9 @@
       "domain": "CH",
       "name": "A-shape barre: major, minor, 7, m7",
       "tier": "T2",
-      "needs": ["CH-016"],
+      "needs": [
+        "CH-016"
+      ],
       "doneWhen": "Bb, Bbm, Bb7, Bbm7 clean",
       "check": "mic",
       "inJourney": false
@@ -2160,7 +2484,10 @@
       "domain": "CH",
       "name": "Find any major/minor barre chord by its root on string 6 or 5",
       "tier": "T2",
-      "needs": ["CH-017", "FB-003"],
+      "needs": [
+        "CH-017",
+        "FB-003"
+      ],
       "doneWhen": "Names and plays 10 random chords in under 60 s",
       "check": "mic",
       "inJourney": false
@@ -2170,7 +2497,9 @@
       "domain": "CH",
       "name": "Triads on the top three strings: major and minor, all three inversions",
       "tier": "T2",
-      "needs": ["FB-008"],
+      "needs": [
+        "FB-008"
+      ],
       "doneWhen": "Plays C, F, G triads up the neck in 3 inversions",
       "check": "mic",
       "inJourney": false,
@@ -2183,7 +2512,9 @@
       "domain": "CH",
       "name": "Triads on the middle string sets (D-G-B, A-D-G)",
       "tier": "T3",
-      "needs": ["CH-019"],
+      "needs": [
+        "CH-019"
+      ],
       "doneWhen": "Plays a progression with middle-string triads",
       "check": "mic",
       "inJourney": false
@@ -2193,7 +2524,10 @@
       "domain": "CH",
       "name": "Diminished and augmented triads",
       "tier": "T3",
-      "needs": ["CH-019", "TH-006"],
+      "needs": [
+        "CH-019",
+        "TH-006"
+      ],
       "doneWhen": "Plays and names both",
       "check": "mic",
       "inJourney": false
@@ -2203,7 +2537,10 @@
       "domain": "CH",
       "name": "Shell voicings / drop-2 sevenths (maj7, m7, 7, m7b5)",
       "tier": "T3",
-      "needs": ["CH-016", "TH-007"],
+      "needs": [
+        "CH-016",
+        "TH-007"
+      ],
       "doneWhen": "Plays a ii–V–I with drop-2 voicings",
       "check": "mic",
       "inJourney": false,
@@ -2216,7 +2553,9 @@
       "domain": "CH",
       "name": "Dominant 9, 13, 7#9 (\"Hendrix chord\")",
       "tier": "T3",
-      "needs": ["CH-022"],
+      "needs": [
+        "CH-022"
+      ],
       "doneWhen": "Plays each in a funk or blues context",
       "check": "mic",
       "inJourney": false
@@ -2226,7 +2565,9 @@
       "domain": "CH",
       "name": "Slash chords and moving bass lines (G/B, C/E, D/F#)",
       "tier": "T2",
-      "needs": ["CH-010"],
+      "needs": [
+        "CH-010"
+      ],
       "doneWhen": "Plays a walk-down progression with slash chords",
       "check": "mic",
       "inJourney": false,
@@ -2239,7 +2580,10 @@
       "domain": "CH",
       "name": "Chord embellishments: hammer-on decorations within open chords",
       "tier": "T2",
-      "needs": ["FH-013", "CH-008"],
+      "needs": [
+        "FH-013",
+        "CH-008"
+      ],
       "doneWhen": "Decorates a D and A chord in a strum",
       "check": "mic",
       "inJourney": false
@@ -2249,7 +2593,9 @@
       "domain": "CH",
       "name": "Open-string drone voicings up the neck (the \"chime\" chords)",
       "tier": "T2",
-      "needs": ["CH-016"],
+      "needs": [
+        "CH-016"
+      ],
       "doneWhen": "Moves a shape over open B and E strings in a progression",
       "check": "mic",
       "inJourney": false,
@@ -2262,7 +2608,9 @@
       "domain": "CH",
       "name": "Partial chords and double-stops for rhythm fills",
       "tier": "T2",
-      "needs": ["CH-019"],
+      "needs": [
+        "CH-019"
+      ],
       "doneWhen": "Fills between chord hits with double-stops",
       "check": "mic",
       "inJourney": false
@@ -2272,7 +2620,9 @@
       "domain": "CH",
       "name": "Choose a voicing to fit the band: register, avoiding the bass's space",
       "tier": "T3",
-      "needs": ["CH-020"],
+      "needs": [
+        "CH-020"
+      ],
       "doneWhen": "Rewrites an open-chord part as upper-register triads",
       "check": "self",
       "inJourney": false,
@@ -2285,7 +2635,10 @@
       "domain": "CH",
       "name": "Chord-melody taste: melody on top string of a chord",
       "tier": "T4",
-      "needs": ["CH-022", "EA-010"],
+      "needs": [
+        "CH-022",
+        "EA-010"
+      ],
       "doneWhen": "Plays 8 bars of a simple tune with chords under it",
       "check": "self",
       "inJourney": false
@@ -2295,7 +2648,9 @@
       "domain": "CH",
       "name": "Chord families by key: the six chords that go together",
       "tier": "T2",
-      "needs": ["TH-010"],
+      "needs": [
+        "TH-010"
+      ],
       "doneWhen": "Lists and plays I–ii–iii–IV–V–vi in G, C, D, A, E",
       "check": "mic",
       "inJourney": false,
@@ -2304,11 +2659,28 @@
       ]
     },
     {
+      "id": "CH-031",
+      "domain": "CH",
+      "name": "G and C (the two hardest first chords)",
+      "tier": "T1",
+      "needs": [
+        "CH-007"
+      ],
+      "doneWhen": "Each chord clean; G to C change in under 2 s",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "C and G are the two that make people want to quit. Usually it takes a few weeks of short daily practice for the change to feel normal. That's not slow, that's normal."
+      ]
+    },
+    {
       "id": "LX-001",
       "domain": "LX",
       "name": "Half-step bend in tune (fret 7, G string, with support fingers)",
       "tier": "T1",
-      "needs": ["FH-022"],
+      "needs": [
+        "FH-022"
+      ],
       "doneWhen": "Bend reaches target within ±15 cents, 4 of 5",
       "check": "mic",
       "inJourney": true,
@@ -2323,7 +2695,9 @@
       "domain": "LX",
       "name": "Whole-step bend in tune",
       "tier": "T1",
-      "needs": ["LX-001"],
+      "needs": [
+        "LX-001"
+      ],
       "doneWhen": "Within ±15 cents, 4 of 5",
       "check": "mic",
       "inJourney": false,
@@ -2336,20 +2710,24 @@
       "domain": "LX",
       "name": "Reference the target: play the target note, then bend to match",
       "tier": "T1",
-      "needs": ["LX-001"],
+      "needs": [
+        "LX-001"
+      ],
       "doneWhen": "Matches target by ear without the tuner",
       "check": "both",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "LX-004",
       "domain": "LX",
       "name": "Release a bend in time and in tune (bend and release)",
       "tier": "T1",
-      "needs": ["LX-002"],
+      "needs": [
+        "LX-001"
+      ],
       "doneWhen": "Release lands back on the start pitch",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "The release counts as much as the bend. A sloppy release sounds like falling off a chair."
       ]
@@ -2359,7 +2737,9 @@
       "domain": "LX",
       "name": "Pre-bend and release",
       "tier": "T2",
-      "needs": ["LX-004"],
+      "needs": [
+        "LX-004"
+      ],
       "doneWhen": "Silent pre-bend, picked note is on pitch",
       "check": "mic",
       "inJourney": false
@@ -2369,7 +2749,9 @@
       "domain": "LX",
       "name": "Unison bends and oblique bends (bend against a held note)",
       "tier": "T2",
-      "needs": ["LX-002"],
+      "needs": [
+        "LX-002"
+      ],
       "doneWhen": "Unison bend in tune with the held note",
       "check": "mic",
       "inJourney": false
@@ -2379,7 +2761,9 @@
       "domain": "LX",
       "name": "1½ and 2-step bends",
       "tier": "T3",
-      "needs": ["LX-002"],
+      "needs": [
+        "LX-002"
+      ],
       "doneWhen": "Reaches target ±20 cents",
       "check": "mic",
       "inJourney": false
@@ -2389,7 +2773,9 @@
       "domain": "LX",
       "name": "Quarter-tone \"curl\" bends (blues inflection)",
       "tier": "T2",
-      "needs": ["LX-001"],
+      "needs": [
+        "LX-001"
+      ],
       "doneWhen": "Bends minor 3rd slightly sharp on purpose",
       "check": "mic",
       "inJourney": false
@@ -2399,7 +2785,9 @@
       "domain": "LX",
       "name": "Vibrato: narrow and even, from the wrist",
       "tier": "T1",
-      "needs": ["LX-001"],
+      "needs": [
+        "LX-001"
+      ],
       "doneWhen": "Steady vibrato, rate 4–7 Hz, width under a quarter tone",
       "check": "mic",
       "inJourney": true,
@@ -2414,7 +2802,10 @@
       "domain": "LX",
       "name": "Wide rock vibrato, and vibrato on a bent note",
       "tier": "T2",
-      "needs": ["LX-009", "LX-002"],
+      "needs": [
+        "LX-009",
+        "LX-002"
+      ],
       "doneWhen": "Vibrato on a whole-step bend stays above the start pitch",
       "check": "mic",
       "inJourney": false,
@@ -2427,7 +2818,9 @@
       "domain": "LX",
       "name": "Choose vibrato speed to match the song's tempo/feel",
       "tier": "T3",
-      "needs": ["LX-010"],
+      "needs": [
+        "LX-010"
+      ],
       "doneWhen": "Plays slow and fast vibrato on request",
       "check": "mic",
       "inJourney": false
@@ -2437,7 +2830,9 @@
       "domain": "LX",
       "name": "Slides into and out of notes (from nowhere, to nowhere)",
       "tier": "T1",
-      "needs": ["FH-005"],
+      "needs": [
+        "FH-005"
+      ],
       "doneWhen": "Slide-in lands on beat",
       "check": "mic",
       "inJourney": true
@@ -2447,17 +2842,22 @@
       "domain": "LX",
       "name": "Hammer-on and pull-off licks in the pentatonic",
       "tier": "T1",
-      "needs": ["FH-014", "FB-010"],
+      "needs": [
+        "FH-014",
+        "FB-010"
+      ],
       "doneWhen": "Plays a hammer/pull pentatonic lick at 80 BPM",
       "check": "mic",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "LX-014",
       "domain": "LX",
       "name": "Double-stops (two notes together, incl. Chuck-Berry-style)",
       "tier": "T2",
-      "needs": ["FB-010"],
+      "needs": [
+        "FB-010"
+      ],
       "doneWhen": "Double-stop lick in time",
       "check": "mic",
       "inJourney": false
@@ -2466,11 +2866,13 @@
       "id": "LX-015",
       "domain": "LX",
       "name": "Phrasing: call and response, leaving space",
-      "tier": "T2",
-      "needs": ["FB-010"],
+      "tier": "T1",
+      "needs": [
+        "FB-010"
+      ],
       "doneWhen": "Plays a 4-bar call and a 4-bar answer over a track",
       "check": "self",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Play like you're talking. Say a phrase, stop, let it land. Most beginner solos have no full stops.",
         "Leave space for the band. A solo with no gaps tires the ear."
@@ -2481,7 +2883,9 @@
       "domain": "LX",
       "name": "Start and end phrases on chord tones",
       "tier": "T3",
-      "needs": ["TH-012"],
+      "needs": [
+        "TH-012"
+      ],
       "doneWhen": "Lands phrase endings on chord tones over changes",
       "check": "mic",
       "inJourney": false,
@@ -2494,18 +2898,24 @@
       "domain": "LX",
       "name": "Repetition and variation: build a solo from one motif",
       "tier": "T2",
-      "needs": ["LX-015"],
+      "needs": [
+        "LX-015"
+      ],
       "doneWhen": "12-bar solo from one motif, varied three times",
       "check": "self",
       "inJourney": false,
-      "notes": ["One good lick played three ways beats ten licks played once."]
+      "notes": [
+        "One good lick played three ways beats ten licks played once."
+      ]
     },
     {
       "id": "LX-018",
       "domain": "LX",
       "name": "Dynamics in a solo: build, peak, release",
       "tier": "T3",
-      "needs": ["LX-017"],
+      "needs": [
+        "LX-017"
+      ],
       "doneWhen": "Solo has audible build-up across 3 choruses",
       "check": "mic",
       "inJourney": false
@@ -2515,7 +2925,9 @@
       "domain": "LX",
       "name": "Rhythm in solos: mix of long notes, eighths, triplets, rests",
       "tier": "T2",
-      "needs": ["RT-010"],
+      "needs": [
+        "RT-010"
+      ],
       "doneWhen": "Solo uses 3 rhythm values audibly",
       "check": "mic",
       "inJourney": false,
@@ -2528,7 +2940,9 @@
       "domain": "LX",
       "name": "Licks as vocabulary: learn, vary, move to other keys",
       "tier": "T2",
-      "needs": ["FB-010"],
+      "needs": [
+        "FB-010"
+      ],
       "doneWhen": "Plays 10 licks in 2 keys",
       "check": "mic",
       "inJourney": false,
@@ -2541,7 +2955,10 @@
       "domain": "LX",
       "name": "Target the \"money notes\": the bend from 4th to 5th, the b3 curl, root resolution",
       "tier": "T2",
-      "needs": ["LX-002", "FB-010"],
+      "needs": [
+        "LX-002",
+        "FB-010"
+      ],
       "doneWhen": "Uses each in a solo",
       "check": "self",
       "inJourney": false,
@@ -2554,7 +2971,9 @@
       "domain": "LX",
       "name": "Slide guitar taste (bottleneck, open tuning)",
       "tier": "T4",
-      "needs": ["GR-020"],
+      "needs": [
+        "GR-020"
+      ],
       "doneWhen": "Plays a slide lick in open G",
       "check": "mic",
       "inJourney": false
@@ -2564,7 +2983,9 @@
       "domain": "LX",
       "name": "Whammy bar: dips, scoops, vibrato, flutter",
       "tier": "T3",
-      "needs": ["GR-029"],
+      "needs": [
+        "GR-029"
+      ],
       "doneWhen": "Uses the bar in time without detuning",
       "check": "mic",
       "inJourney": false
@@ -2574,7 +2995,9 @@
       "domain": "LX",
       "name": "Artificial and tapped harmonics",
       "tier": "T3",
-      "needs": ["FH-021"],
+      "needs": [
+        "FH-021"
+      ],
       "doneWhen": "Sounds 3 of 5 tapped harmonics 12 frets up",
       "check": "mic",
       "inJourney": false
@@ -2584,7 +3007,9 @@
       "domain": "LX",
       "name": "Melodic soloing: play the vocal melody, then embellish it",
       "tier": "T2",
-      "needs": ["EA-010"],
+      "needs": [
+        "EA-010"
+      ],
       "doneWhen": "Plays a melody, then a decorated version",
       "check": "self",
       "inJourney": false,
@@ -2597,7 +3022,10 @@
       "domain": "LX",
       "name": "Outlining changes: switch scales/arpeggios as chords change",
       "tier": "T3",
-      "needs": ["FB-019", "LX-016"],
+      "needs": [
+        "FB-019",
+        "LX-016"
+      ],
       "doneWhen": "Solo over a I–vi–IV–V that follows the chords",
       "check": "mic",
       "inJourney": false
@@ -2607,7 +3035,10 @@
       "domain": "LX",
       "name": "Speed bursts: short fast runs inside a slower phrase",
       "tier": "T3",
-      "needs": ["PK-017", "FH-016"],
+      "needs": [
+        "PK-017",
+        "FH-016"
+      ],
       "doneWhen": "6-note burst in time, landing on beat",
       "check": "mic",
       "inJourney": false
@@ -2617,7 +3048,9 @@
       "domain": "LX",
       "name": "Sustain and note length: let long notes ring with vibrato",
       "tier": "T2",
-      "needs": ["LX-009"],
+      "needs": [
+        "LX-009"
+      ],
       "doneWhen": "Holds a note 2 bars with vibrato, no dying",
       "check": "mic",
       "inJourney": false,
@@ -2630,7 +3063,9 @@
       "domain": "LX",
       "name": "Raking, slides and grace notes as ornaments",
       "tier": "T3",
-      "needs": ["PK-020"],
+      "needs": [
+        "PK-020"
+      ],
       "doneWhen": "Ornamented lick in time",
       "check": "mic",
       "inJourney": false
@@ -2640,7 +3075,9 @@
       "domain": "LX",
       "name": "Own voice: favourite moves, a recognisable sound",
       "tier": "T4",
-      "needs": ["LX-018"],
+      "needs": [
+        "LX-018"
+      ],
       "doneWhen": "Writes their \"five signature moves\" and uses them",
       "check": "self",
       "inJourney": false
@@ -2650,7 +3087,10 @@
       "domain": "LX",
       "name": "Indian-melody ornaments on guitar: meend-like slides, gamak-like shakes, kan (grace) notes",
       "tier": "T2",
-      "needs": ["LX-012", "LX-009"],
+      "needs": [
+        "LX-012",
+        "LX-009"
+      ],
       "doneWhen": "Plays a film-style melody line with slides and grace notes",
       "check": "self",
       "inJourney": false,
@@ -2664,7 +3104,9 @@
       "domain": "FB",
       "name": "Open string names and the \"Eddie Ate Dynamite, Good Bye Eddie\" style mnemonic",
       "tier": "T0",
-      "needs": ["GR-007"],
+      "needs": [
+        "GR-007"
+      ],
       "doneWhen": "Names all 6 in under 5 s",
       "check": "self",
       "inJourney": true
@@ -2674,7 +3116,9 @@
       "domain": "FB",
       "name": "Natural notes on the low E string (frets 0–12)",
       "tier": "T1",
-      "needs": ["FB-001"],
+      "needs": [
+        "FB-001"
+      ],
       "doneWhen": "Finds 10 random notes in under 60 s",
       "check": "both",
       "inJourney": true,
@@ -2687,7 +3131,9 @@
       "domain": "FB",
       "name": "Natural notes on the A string",
       "tier": "T1",
-      "needs": ["FB-002"],
+      "needs": [
+        "FB-002"
+      ],
       "doneWhen": "Same pass line",
       "check": "both",
       "inJourney": true
@@ -2697,7 +3143,9 @@
       "domain": "FB",
       "name": "Sharps and flats; no sharp between B–C and E–F",
       "tier": "T1",
-      "needs": ["FB-002"],
+      "needs": [
+        "FB-002"
+      ],
       "doneWhen": "Names notes with sharps/flats on E and A",
       "check": "self",
       "inJourney": true,
@@ -2710,7 +3158,9 @@
       "domain": "FB",
       "name": "Octave shapes to find notes on D and G strings",
       "tier": "T2",
-      "needs": ["FB-003"],
+      "needs": [
+        "FB-003"
+      ],
       "doneWhen": "Finds any note on strings 4 and 3 via octaves",
       "check": "both",
       "inJourney": false,
@@ -2723,7 +3173,9 @@
       "domain": "FB",
       "name": "All notes on all strings to fret 12",
       "tier": "T2",
-      "needs": ["FB-005"],
+      "needs": [
+        "FB-005"
+      ],
       "doneWhen": "20 random notes in 60 s",
       "check": "both",
       "inJourney": false,
@@ -2736,17 +3188,21 @@
       "domain": "FB",
       "name": "Fret 12 is the octave; the neck repeats above it",
       "tier": "T1",
-      "needs": ["FB-002"],
+      "needs": [
+        "FB-002"
+      ],
       "doneWhen": "Plays the same riff at frets 0–5 and 12–17",
       "check": "mic",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "FB-008",
       "domain": "FB",
       "name": "Same note in several places (unison positions)",
       "tier": "T2",
-      "needs": ["FB-006"],
+      "needs": [
+        "FB-006"
+      ],
       "doneWhen": "Plays one E in 5 places",
       "check": "mic",
       "inJourney": false
@@ -2756,17 +3212,21 @@
       "domain": "FB",
       "name": "Inlay map: 3, 5, 7, 9, 12 (double), 15…",
       "tier": "T1",
-      "needs": ["FB-002"],
+      "needs": [
+        "FB-002"
+      ],
       "doneWhen": "Names which fret each dot is",
       "check": "self",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "FB-010",
       "domain": "FB",
       "name": "Minor pentatonic box 1 (root on 6th string)",
       "tier": "T1",
-      "needs": ["FH-002"],
+      "needs": [
+        "FH-002"
+      ],
       "doneWhen": "Up and down clean at 70 BPM eighths",
       "check": "mic",
       "inJourney": true,
@@ -2780,7 +3240,9 @@
       "domain": "FB",
       "name": "Major pentatonic (same shape, different root)",
       "tier": "T2",
-      "needs": ["FB-010"],
+      "needs": [
+        "FB-010"
+      ],
       "doneWhen": "Uses box 1 as major pentatonic from the right root",
       "check": "mic",
       "inJourney": false,
@@ -2793,7 +3255,9 @@
       "domain": "FB",
       "name": "Minor pentatonic boxes 2–5, linked across the neck",
       "tier": "T2",
-      "needs": ["FB-010"],
+      "needs": [
+        "FB-010"
+      ],
       "doneWhen": "Plays all 5 boxes in A",
       "check": "mic",
       "inJourney": false,
@@ -2806,7 +3270,9 @@
       "domain": "FB",
       "name": "Blues scale (pentatonic + b5)",
       "tier": "T2",
-      "needs": ["FB-010"],
+      "needs": [
+        "FB-010"
+      ],
       "doneWhen": "Up and down in box 1",
       "check": "mic",
       "inJourney": false,
@@ -2819,7 +3285,9 @@
       "domain": "FB",
       "name": "Three-note-per-string vs position patterns",
       "tier": "T3",
-      "needs": ["FB-012"],
+      "needs": [
+        "FB-012"
+      ],
       "doneWhen": "Plays a major scale both ways",
       "check": "mic",
       "inJourney": false
@@ -2829,7 +3297,10 @@
       "domain": "FB",
       "name": "Major scale: one-octave and two-octave shapes",
       "tier": "T2",
-      "needs": ["FB-010", "TH-004"],
+      "needs": [
+        "FB-010",
+        "TH-004"
+      ],
       "doneWhen": "Plays G major two octaves at 70 BPM",
       "check": "mic",
       "inJourney": false
@@ -2839,7 +3310,9 @@
       "domain": "FB",
       "name": "Natural minor scale (Aeolian)",
       "tier": "T2",
-      "needs": ["FB-015"],
+      "needs": [
+        "FB-015"
+      ],
       "doneWhen": "Plays A natural minor 2 octaves",
       "check": "mic",
       "inJourney": false
@@ -2849,7 +3322,10 @@
       "domain": "FB",
       "name": "CAGED system: 5 chord shapes connected up the neck",
       "tier": "T2",
-      "needs": ["CH-016", "CH-017"],
+      "needs": [
+        "CH-016",
+        "CH-017"
+      ],
       "doneWhen": "Plays C in all 5 CAGED shapes",
       "check": "mic",
       "inJourney": false,
@@ -2862,7 +3338,10 @@
       "domain": "FB",
       "name": "Pentatonic boxes mapped to CAGED shapes",
       "tier": "T3",
-      "needs": ["FB-012", "FB-017"],
+      "needs": [
+        "FB-012",
+        "FB-017"
+      ],
       "doneWhen": "Names which chord shape each box sits around",
       "check": "self",
       "inJourney": false
@@ -2872,7 +3351,9 @@
       "domain": "FB",
       "name": "Arpeggios: major, minor triad arpeggios in CAGED shapes",
       "tier": "T3",
-      "needs": ["FB-017"],
+      "needs": [
+        "FB-017"
+      ],
       "doneWhen": "Plays C and Am arpeggios in 3 shapes",
       "check": "mic",
       "inJourney": false,
@@ -2885,7 +3366,10 @@
       "domain": "FB",
       "name": "Seventh arpeggios (maj7, m7, 7, m7b5)",
       "tier": "T3",
-      "needs": ["FB-019", "TH-007"],
+      "needs": [
+        "FB-019",
+        "TH-007"
+      ],
       "doneWhen": "Plays each in one position",
       "check": "mic",
       "inJourney": false
@@ -2895,7 +3379,10 @@
       "domain": "FB",
       "name": "Modes in practice: Dorian, Mixolydian, Lydian, Phrygian as colours over a chord",
       "tier": "T3",
-      "needs": ["FB-015", "TH-014"],
+      "needs": [
+        "FB-015",
+        "TH-014"
+      ],
       "doneWhen": "Plays the colour note of each mode over a drone",
       "check": "mic",
       "inJourney": false,
@@ -2908,7 +3395,9 @@
       "domain": "FB",
       "name": "Harmonic minor and its \"exotic\" sound; Phrygian dominant",
       "tier": "T3",
-      "needs": ["FB-016"],
+      "needs": [
+        "FB-016"
+      ],
       "doneWhen": "Plays a harmonic minor phrase over a V7–i",
       "check": "mic",
       "inJourney": false
@@ -2918,7 +3407,10 @@
       "domain": "FB",
       "name": "Mixing major and minor pentatonic in blues",
       "tier": "T3",
-      "needs": ["FB-011", "FB-013"],
+      "needs": [
+        "FB-011",
+        "FB-013"
+      ],
       "doneWhen": "Solo switches flavours on the IV chord",
       "check": "self",
       "inJourney": false
@@ -2928,7 +3420,9 @@
       "domain": "FB",
       "name": "Horizontal playing: scales along one or two strings",
       "tier": "T2",
-      "needs": ["FB-010"],
+      "needs": [
+        "FB-010"
+      ],
       "doneWhen": "Plays a melody on one string",
       "check": "mic",
       "inJourney": false,
@@ -2941,7 +3435,10 @@
       "domain": "FB",
       "name": "Chromatic passing notes and approach notes",
       "tier": "T3",
-      "needs": ["FB-012", "LX-016"],
+      "needs": [
+        "FB-012",
+        "LX-016"
+      ],
       "doneWhen": "Approaches chord tones from a half step below",
       "check": "mic",
       "inJourney": false
@@ -2951,7 +3448,9 @@
       "domain": "FB",
       "name": "Intervals as shapes on the neck",
       "tier": "T2",
-      "needs": ["TH-002"],
+      "needs": [
+        "TH-002"
+      ],
       "doneWhen": "Plays any interval from a given root",
       "check": "mic",
       "inJourney": false
@@ -2961,7 +3460,9 @@
       "domain": "FB",
       "name": "Indian scales on the neck: Bhairav-like, Yaman-like (Lydian), Kafi-like (Dorian), Bhairavi-like (Phrygian)",
       "tier": "T3",
-      "needs": ["FB-021"],
+      "needs": [
+        "FB-021"
+      ],
       "doneWhen": "Plays each scale and a short phrase in it",
       "check": "mic",
       "inJourney": false,
@@ -2974,7 +3475,9 @@
       "domain": "FB",
       "name": "Diminished and whole-tone scales (taste)",
       "tier": "T4",
-      "needs": ["FB-020"],
+      "needs": [
+        "FB-020"
+      ],
       "doneWhen": "Plays each over the right chord",
       "check": "mic",
       "inJourney": false
@@ -2984,7 +3487,9 @@
       "domain": "FB",
       "name": "Melodic minor and its modes (taste)",
       "tier": "T4",
-      "needs": ["FB-021"],
+      "needs": [
+        "FB-021"
+      ],
       "doneWhen": "Plays altered scale over a V7",
       "check": "mic",
       "inJourney": false
@@ -2994,7 +3499,9 @@
       "domain": "TH",
       "name": "The musical alphabet A–G, half steps (1 fret) and whole steps (2 frets)",
       "tier": "T1",
-      "needs": ["FB-002"],
+      "needs": [
+        "FB-002"
+      ],
       "doneWhen": "Counts half/whole steps on one string",
       "check": "self",
       "inJourney": true,
@@ -3007,7 +3514,9 @@
       "domain": "TH",
       "name": "Intervals by sound and shape: root, 3rds, 4th, 5th, octave",
       "tier": "T2",
-      "needs": ["TH-001"],
+      "needs": [
+        "TH-001"
+      ],
       "doneWhen": "Names 8 of 10 intervals by shape, 6 of 10 by ear",
       "check": "both",
       "inJourney": false
@@ -3017,7 +3526,9 @@
       "domain": "TH",
       "name": "Power chord = root + 5th; why it fits major and minor",
       "tier": "T1",
-      "needs": ["TH-001"],
+      "needs": [
+        "TH-001"
+      ],
       "doneWhen": "Explains in a sentence",
       "check": "self",
       "inJourney": true,
@@ -3030,7 +3541,9 @@
       "domain": "TH",
       "name": "Major scale formula W-W-H-W-W-W-H",
       "tier": "T2",
-      "needs": ["TH-001"],
+      "needs": [
+        "TH-001"
+      ],
       "doneWhen": "Builds G and D major on one string",
       "check": "self",
       "inJourney": false,
@@ -3043,7 +3556,9 @@
       "domain": "TH",
       "name": "Keys and key signatures (sharps/flats in common guitar keys E, A, D, G, C)",
       "tier": "T2",
-      "needs": ["TH-004"],
+      "needs": [
+        "TH-004"
+      ],
       "doneWhen": "Names the sharps in G, D, A, E",
       "check": "self",
       "inJourney": false
@@ -3053,7 +3568,9 @@
       "domain": "TH",
       "name": "Triads: major, minor, diminished, augmented (1-3-5 and alterations)",
       "tier": "T2",
-      "needs": ["TH-004"],
+      "needs": [
+        "TH-004"
+      ],
       "doneWhen": "Spells C, Cm, Cdim, Caug",
       "check": "self",
       "inJourney": false
@@ -3063,7 +3580,9 @@
       "domain": "TH",
       "name": "Seventh chords: maj7, 7, m7, m7b5, dim7",
       "tier": "T3",
-      "needs": ["TH-006"],
+      "needs": [
+        "TH-006"
+      ],
       "doneWhen": "Spells each in C",
       "check": "self",
       "inJourney": false
@@ -3073,7 +3592,9 @@
       "domain": "TH",
       "name": "Extensions and sus: 9, 11, 13, sus2, sus4, add9",
       "tier": "T3",
-      "needs": ["TH-007"],
+      "needs": [
+        "TH-007"
+      ],
       "doneWhen": "Spells Cadd9, Csus4, C9",
       "check": "self",
       "inJourney": false
@@ -3083,7 +3604,9 @@
       "domain": "TH",
       "name": "Relative major/minor (G major = E minor notes)",
       "tier": "T2",
-      "needs": ["TH-005"],
+      "needs": [
+        "TH-005"
+      ],
       "doneWhen": "Names the relative minor of 5 keys",
       "check": "self",
       "inJourney": false,
@@ -3096,7 +3619,10 @@
       "domain": "TH",
       "name": "Harmonised major scale: I ii iii IV V vi vii°",
       "tier": "T2",
-      "needs": ["TH-006", "TH-004"],
+      "needs": [
+        "TH-006",
+        "TH-004"
+      ],
       "doneWhen": "Lists the chords in G, C, D",
       "check": "self",
       "inJourney": false,
@@ -3109,7 +3635,9 @@
       "domain": "TH",
       "name": "Common progressions: I–IV–V, I–V–vi–IV, ii–V–I, vi–IV–I–V, 12-bar blues",
       "tier": "T2",
-      "needs": ["TH-010"],
+      "needs": [
+        "TH-010"
+      ],
       "doneWhen": "Plays each in 2 keys",
       "check": "mic",
       "inJourney": false,
@@ -3122,7 +3650,10 @@
       "domain": "TH",
       "name": "Chord tones vs passing tones; which notes \"land\"",
       "tier": "T3",
-      "needs": ["TH-006", "FB-019"],
+      "needs": [
+        "TH-006",
+        "FB-019"
+      ],
       "doneWhen": "Names chord tones of the current chord in a backing track",
       "check": "self",
       "inJourney": false,
@@ -3135,7 +3666,9 @@
       "domain": "TH",
       "name": "Numbers system: talk progressions as numbers, transpose instantly",
       "tier": "T2",
-      "needs": ["TH-010"],
+      "needs": [
+        "TH-010"
+      ],
       "doneWhen": "Transposes a 4-chord song to a new key in under 1 minute",
       "check": "self",
       "inJourney": false,
@@ -3148,7 +3681,9 @@
       "domain": "TH",
       "name": "Modes as parent-scale rotations, and as chord-scale colours",
       "tier": "T3",
-      "needs": ["TH-010"],
+      "needs": [
+        "TH-010"
+      ],
       "doneWhen": "Names the mode for a given chord in a key",
       "check": "self",
       "inJourney": false
@@ -3158,7 +3693,9 @@
       "domain": "TH",
       "name": "Borrowed chords (bVII, bVI, iv in major)",
       "tier": "T3",
-      "needs": ["TH-011"],
+      "needs": [
+        "TH-011"
+      ],
       "doneWhen": "Spots a bVII in a rock progression",
       "check": "self",
       "inJourney": false
@@ -3168,7 +3705,9 @@
       "domain": "TH",
       "name": "Secondary dominants (V/V, V/vi)",
       "tier": "T4",
-      "needs": ["TH-015"],
+      "needs": [
+        "TH-015"
+      ],
       "doneWhen": "Explains why D7 works in C major",
       "check": "self",
       "inJourney": false
@@ -3178,7 +3717,9 @@
       "domain": "TH",
       "name": "Cadences: perfect, plagal, deceptive, half",
       "tier": "T3",
-      "needs": ["TH-011"],
+      "needs": [
+        "TH-011"
+      ],
       "doneWhen": "Labels cadences in 3 progressions",
       "check": "self",
       "inJourney": false
@@ -3188,7 +3729,10 @@
       "domain": "TH",
       "name": "Blues harmony: dominant 7 on I, IV, V; why the minor pentatonic works over major blues",
       "tier": "T2",
-      "needs": ["TH-011", "FB-010"],
+      "needs": [
+        "TH-011",
+        "FB-010"
+      ],
       "doneWhen": "Explains the \"clash\" in a sentence",
       "check": "self",
       "inJourney": false,
@@ -3201,7 +3745,9 @@
       "domain": "TH",
       "name": "Key finding: from a chord chart, from the last chord, from the melody",
       "tier": "T2",
-      "needs": ["TH-010"],
+      "needs": [
+        "TH-010"
+      ],
       "doneWhen": "Finds the key of 5 songs",
       "check": "self",
       "inJourney": false,
@@ -3214,7 +3760,10 @@
       "domain": "TH",
       "name": "Capo maths: shapes vs sounding key",
       "tier": "T2",
-      "needs": ["GR-021", "TH-013"],
+      "needs": [
+        "GR-021",
+        "TH-013"
+      ],
       "doneWhen": "Converts capo 2 G-shapes to the key of A",
       "check": "self",
       "inJourney": false
@@ -3224,7 +3773,9 @@
       "domain": "TH",
       "name": "Rhythm theory: time signatures, note values, bars",
       "tier": "T1",
-      "needs": ["RT-004"],
+      "needs": [
+        "RT-004"
+      ],
       "doneWhen": "Reads 4/4 bar values",
       "check": "self",
       "inJourney": true
@@ -3237,14 +3788,16 @@
       "needs": [],
       "doneWhen": "Maps a song's form by listening",
       "check": "self",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "TH-023",
       "domain": "TH",
       "name": "Modulation and key changes (up a step for the last chorus)",
       "tier": "T3",
-      "needs": ["TH-019"],
+      "needs": [
+        "TH-019"
+      ],
       "doneWhen": "Spots and plays a key change",
       "check": "self",
       "inJourney": false
@@ -3254,7 +3807,10 @@
       "domain": "TH",
       "name": "Basic Indian music concepts for guitarists: sa-re-ga-ma as movable do, thaat, tanpura drone, taal cycles (teental 16, keherwa 8, dadra 6)",
       "tier": "T3",
-      "needs": ["TH-004", "RT-019"],
+      "needs": [
+        "TH-004",
+        "RT-019"
+      ],
       "doneWhen": "Maps sa-re-ga to a major scale from any root; claps keherwa",
       "check": "self",
       "inJourney": false,
@@ -3277,7 +3833,9 @@
       "domain": "EA",
       "name": "Hear \"same or different\" between a played note and a reference",
       "tier": "T1",
-      "needs": ["EA-001"],
+      "needs": [
+        "EA-001"
+      ],
       "doneWhen": "9 of 10",
       "check": "mic",
       "inJourney": false,
@@ -3290,7 +3848,9 @@
       "domain": "EA",
       "name": "Hear in-tune vs out-of-tune (sharp vs flat)",
       "tier": "T1",
-      "needs": ["EA-002"],
+      "needs": [
+        "EA-002"
+      ],
       "doneWhen": "Spots a string 15+ cents off, says which way",
       "check": "mic",
       "inJourney": false
@@ -3300,7 +3860,9 @@
       "domain": "EA",
       "name": "Tune by ear: 5th-fret method and harmonics",
       "tier": "T2",
-      "needs": ["EA-003"],
+      "needs": [
+        "EA-003"
+      ],
       "doneWhen": "Tunes to within ±10 cents without a tuner",
       "check": "mic",
       "inJourney": false,
@@ -3313,17 +3875,22 @@
       "domain": "EA",
       "name": "Major vs minor chord by ear",
       "tier": "T1",
-      "needs": ["EA-001"],
+      "needs": [
+        "EA-001"
+      ],
       "doneWhen": "9 of 10",
       "check": "self",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "EA-006",
       "domain": "EA",
       "name": "Find the root / key note of a song by humming it and finding it on the low E",
       "tier": "T2",
-      "needs": ["EA-002", "FB-002"],
+      "needs": [
+        "EA-002",
+        "FB-002"
+      ],
       "doneWhen": "Finds the key note of 5 songs",
       "check": "self",
       "inJourney": false,
@@ -3336,17 +3903,22 @@
       "domain": "EA",
       "name": "Count bars and hear song sections change",
       "tier": "T1",
-      "needs": ["RT-003", "TH-022"],
+      "needs": [
+        "RT-003",
+        "TH-022"
+      ],
       "doneWhen": "Counts the bars of a verse",
       "check": "self",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "EA-008",
       "domain": "EA",
       "name": "Hear chord changes happen (even if not which chord)",
       "tier": "T1",
-      "needs": ["EA-007"],
+      "needs": [
+        "EA-007"
+      ],
       "doneWhen": "Taps on each change in a song",
       "check": "mic",
       "inJourney": false
@@ -3356,7 +3928,10 @@
       "domain": "EA",
       "name": "Identify I, IV, V in a simple song",
       "tier": "T2",
-      "needs": ["TH-010", "EA-008"],
+      "needs": [
+        "TH-010",
+        "EA-008"
+      ],
       "doneWhen": "Names the chords of 3 three-chord songs",
       "check": "self",
       "inJourney": false
@@ -3366,7 +3941,9 @@
       "domain": "EA",
       "name": "Learn a simple melody by ear on one string",
       "tier": "T2",
-      "needs": ["EA-002"],
+      "needs": [
+        "EA-002"
+      ],
       "doneWhen": "Plays a nursery/folk melody by ear",
       "check": "mic",
       "inJourney": false,
@@ -3379,7 +3956,9 @@
       "domain": "EA",
       "name": "Learn a riff by ear (with slow-down tool)",
       "tier": "T2",
-      "needs": ["EA-010"],
+      "needs": [
+        "EA-010"
+      ],
       "doneWhen": "Learns a 2-bar riff by ear",
       "check": "mic",
       "inJourney": false,
@@ -3392,7 +3971,10 @@
       "domain": "EA",
       "name": "Learn chord progressions by ear (bass note first)",
       "tier": "T3",
-      "needs": ["EA-009", "EA-006"],
+      "needs": [
+        "EA-009",
+        "EA-006"
+      ],
       "doneWhen": "Works out 3 pop songs' chords",
       "check": "self",
       "inJourney": false,
@@ -3405,7 +3987,9 @@
       "domain": "EA",
       "name": "Intervals by ear (song references)",
       "tier": "T2",
-      "needs": ["TH-002"],
+      "needs": [
+        "TH-002"
+      ],
       "doneWhen": "8 of 10",
       "check": "self",
       "inJourney": false,
@@ -3418,7 +4002,9 @@
       "domain": "EA",
       "name": "Hear ii, iii, vi chords and the \"money\" changes (vi, bVII, iv)",
       "tier": "T3",
-      "needs": ["EA-012"],
+      "needs": [
+        "EA-012"
+      ],
       "doneWhen": "Names chords of 3 songs with minor chords",
       "check": "self",
       "inJourney": false
@@ -3428,7 +4014,9 @@
       "domain": "EA",
       "name": "Hear gain amount, pickup and effects on a recording",
       "tier": "T2",
-      "needs": ["TN-001"],
+      "needs": [
+        "TN-001"
+      ],
       "doneWhen": "See TN-012",
       "check": "self",
       "inJourney": false
@@ -3438,7 +4026,10 @@
       "domain": "EA",
       "name": "Transcribe a full solo (slow-down, loop, write in tab)",
       "tier": "T3",
-      "needs": ["EA-011", "RD-001"],
+      "needs": [
+        "EA-011",
+        "RD-001"
+      ],
       "doneWhen": "Writes out a 16-bar solo",
       "check": "self",
       "inJourney": false,
@@ -3452,7 +4043,9 @@
       "domain": "EA",
       "name": "Hear 7th chord types (maj7 vs 7 vs m7)",
       "tier": "T3",
-      "needs": ["EA-014"],
+      "needs": [
+        "EA-014"
+      ],
       "doneWhen": "8 of 10",
       "check": "self",
       "inJourney": false
@@ -3462,7 +4055,9 @@
       "domain": "EA",
       "name": "Sing what you play / play what you sing",
       "tier": "T2",
-      "needs": ["EA-010"],
+      "needs": [
+        "EA-010"
+      ],
       "doneWhen": "Sings and plays a 4-note phrase in unison",
       "check": "mic",
       "inJourney": false,
@@ -3475,7 +4070,9 @@
       "domain": "EA",
       "name": "Call-and-response by ear: hear a 2-bar phrase, play it back",
       "tier": "T2",
-      "needs": ["EA-011"],
+      "needs": [
+        "EA-011"
+      ],
       "doneWhen": "Plays back 3 of 5 phrases",
       "check": "mic",
       "inJourney": false
@@ -3485,7 +4082,9 @@
       "domain": "EA",
       "name": "Hear time feel: straight vs swing vs shuffle, half-time",
       "tier": "T2",
-      "needs": ["RT-011"],
+      "needs": [
+        "RT-011"
+      ],
       "doneWhen": "Labels feel of 5 clips",
       "check": "self",
       "inJourney": false
@@ -3495,7 +4094,9 @@
       "domain": "EA",
       "name": "Hear the difference between neck/bridge pickup, single coil/humbucker",
       "tier": "T2",
-      "needs": ["TN-023"],
+      "needs": [
+        "TN-023"
+      ],
       "doneWhen": "8 of 10",
       "check": "self",
       "inJourney": false
@@ -3505,7 +4106,9 @@
       "domain": "RD",
       "name": "Read tab: lines = strings (thin string on top), numbers = frets",
       "tier": "T1",
-      "needs": ["FB-001"],
+      "needs": [
+        "FB-001"
+      ],
       "doneWhen": "Plays a 2-bar tab correctly on first read",
       "check": "mic",
       "inJourney": true,
@@ -3518,17 +4121,22 @@
       "domain": "RD",
       "name": "Tab symbols: h, p, /, \\, b, r, ~, x, PM, harm., () ghost",
       "tier": "T1",
-      "needs": ["RD-001"],
+      "needs": [
+        "RD-001"
+      ],
       "doneWhen": "Names 10 of 11 symbols",
       "check": "self",
-      "inJourney": false
+      "inJourney": true
     },
     {
       "id": "RD-003",
       "domain": "RD",
       "name": "Tab with rhythm (stems/beams under tab)",
       "tier": "T1",
-      "needs": ["RD-001", "RT-004"],
+      "needs": [
+        "RD-001",
+        "RT-004"
+      ],
       "doneWhen": "Plays a rhythmic tab in time",
       "check": "mic",
       "inJourney": true,
@@ -3551,10 +4159,13 @@
       "domain": "RD",
       "name": "Chord charts with slashes and bar lines; repeats, first/second endings",
       "tier": "T1",
-      "needs": ["RD-004", "RT-003"],
+      "needs": [
+        "RD-004",
+        "RT-003"
+      ],
       "doneWhen": "Plays a 16-bar chart with repeats",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "A chord chart is a map. You don't need to read every bar if you know the form; watch the repeat signs."
       ]
@@ -3564,7 +4175,9 @@
       "domain": "RD",
       "name": "Rhythm notation: whole, half, quarter, eighth, rests",
       "tier": "T1",
-      "needs": ["TH-021"],
+      "needs": [
+        "TH-021"
+      ],
       "doneWhen": "Claps 4 bars correctly",
       "check": "mic",
       "inJourney": true,
@@ -3577,7 +4190,10 @@
       "domain": "RD",
       "name": "Sixteenths, dotted notes, ties, triplets in notation",
       "tier": "T2",
-      "needs": ["RD-006", "RT-009"],
+      "needs": [
+        "RD-006",
+        "RT-009"
+      ],
       "doneWhen": "Claps 4 bars with 16ths and ties",
       "check": "mic",
       "inJourney": false
@@ -3587,7 +4203,10 @@
       "domain": "RD",
       "name": "Lead sheets: melody + chord symbols",
       "tier": "T3",
-      "needs": ["RD-005", "RD-011"],
+      "needs": [
+        "RD-005",
+        "RD-011"
+      ],
       "doneWhen": "Strums chords from a lead sheet",
       "check": "self",
       "inJourney": false
@@ -3597,7 +4216,10 @@
       "domain": "RD",
       "name": "Nashville number charts",
       "tier": "T2",
-      "needs": ["TH-013", "RD-005"],
+      "needs": [
+        "TH-013",
+        "RD-005"
+      ],
       "doneWhen": "Plays a number chart in two keys",
       "check": "self",
       "inJourney": false
@@ -3607,7 +4229,9 @@
       "domain": "RD",
       "name": "Road map symbols: D.S., D.C., coda, fine",
       "tier": "T2",
-      "needs": ["RD-005"],
+      "needs": [
+        "RD-005"
+      ],
       "doneWhen": "Follows a chart with D.S. al coda",
       "check": "self",
       "inJourney": false
@@ -3617,7 +4241,9 @@
       "domain": "RD",
       "name": "Standard notation on the staff: notes in first position",
       "tier": "T3",
-      "needs": ["FB-006"],
+      "needs": [
+        "FB-006"
+      ],
       "doneWhen": "Reads a simple melody at 60 BPM",
       "check": "mic",
       "inJourney": false
@@ -3627,7 +4253,9 @@
       "domain": "RD",
       "name": "Chord symbol literacy: Cmaj7, C7, Cm7b5, C/E, C5, Csus4, Cadd9",
       "tier": "T3",
-      "needs": ["TH-008"],
+      "needs": [
+        "TH-008"
+      ],
       "doneWhen": "Explains each",
       "check": "self",
       "inJourney": false
@@ -3637,7 +4265,9 @@
       "domain": "RD",
       "name": "Write your own tab and charts (to remember and to share)",
       "tier": "T2",
-      "needs": ["RD-003"],
+      "needs": [
+        "RD-003"
+      ],
       "doneWhen": "Tabs out their own riff with rhythm",
       "check": "self",
       "inJourney": false,
@@ -3650,7 +4280,10 @@
       "domain": "RD",
       "name": "Spot bad tabs: wrong rhythm, wrong position, missing notes",
       "tier": "T2",
-      "needs": ["EA-011", "RD-003"],
+      "needs": [
+        "EA-011",
+        "RD-003"
+      ],
       "doneWhen": "Fixes 2 errors in a provided tab",
       "check": "self",
       "inJourney": false,
@@ -3663,7 +4296,10 @@
       "domain": "RD",
       "name": "Sight-read simple rhythm charts at a rehearsal",
       "tier": "T3",
-      "needs": ["RD-007", "RD-010"],
+      "needs": [
+        "RD-007",
+        "RD-010"
+      ],
       "doneWhen": "Plays a new chart first time, no stops",
       "check": "self",
       "inJourney": false
@@ -3673,7 +4309,10 @@
       "domain": "ST",
       "name": "**Rock rhythm**: power-chord riffs, palm-muted eighths, accents, crunch on the bridge pickup",
       "tier": "T1",
-      "needs": ["CH-005", "PK-007"],
+      "needs": [
+        "CH-005",
+        "PK-007"
+      ],
       "doneWhen": "Plays a full rock rhythm part at 100 BPM",
       "check": "mic",
       "inJourney": true,
@@ -3686,7 +4325,10 @@
       "domain": "ST",
       "name": "**Classic rock riffing**: riffs mixing single notes, double-stops and open strings (AC/DC, Zeppelin, Deep Purple school)",
       "tier": "T2",
-      "needs": ["ST-001", "LX-014"],
+      "needs": [
+        "ST-001",
+        "LX-014"
+      ],
       "doneWhen": "Plays 3 original riffs in the style",
       "check": "mic",
       "inJourney": false,
@@ -3699,7 +4341,10 @@
       "domain": "ST",
       "name": "**12-bar blues rhythm**: shuffle boogie pattern (5–6 shuffle) on I, IV, V",
       "tier": "T2",
-      "needs": ["RT-011", "CH-004"],
+      "needs": [
+        "RT-011",
+        "CH-004"
+      ],
       "doneWhen": "2 choruses at 90 BPM in A and E",
       "check": "mic",
       "inJourney": false,
@@ -3712,7 +4357,11 @@
       "domain": "ST",
       "name": "**Blues lead**: minor pentatonic, bends, vibrato, turnaround licks",
       "tier": "T2",
-      "needs": ["FB-010", "LX-002", "LX-009"],
+      "needs": [
+        "FB-010",
+        "LX-002",
+        "LX-009"
+      ],
       "doneWhen": "2-chorus solo over a slow blues",
       "check": "self",
       "inJourney": false,
@@ -3726,7 +4375,9 @@
       "domain": "ST",
       "name": "**Blues turnarounds and intros**",
       "tier": "T2",
-      "needs": ["ST-003"],
+      "needs": [
+        "ST-003"
+      ],
       "doneWhen": "Plays 3 turnarounds in A",
       "check": "mic",
       "inJourney": false
@@ -3736,7 +4387,10 @@
       "domain": "ST",
       "name": "**Punk / pop-punk**: fast downstroked power chords, palm-muted verses, open choruses",
       "tier": "T2",
-      "needs": ["PK-012", "CH-005"],
+      "needs": [
+        "PK-012",
+        "CH-005"
+      ],
       "doneWhen": "Plays a pop-punk part at 170 BPM",
       "check": "mic",
       "inJourney": false,
@@ -3749,7 +4403,10 @@
       "domain": "ST",
       "name": "**Grunge / alt-rock**: drop D riffs, loud-quiet dynamics, fuzz",
       "tier": "T2",
-      "needs": ["GR-019", "TN-001"],
+      "needs": [
+        "GR-019",
+        "TN-001"
+      ],
       "doneWhen": "Plays a quiet verse/loud chorus switch in Drop D",
       "check": "mic",
       "inJourney": false,
@@ -3762,7 +4419,10 @@
       "domain": "ST",
       "name": "**Metal rhythm**: tight palm mutes, gallops, downpicking, high gain with a gate, drop tunings",
       "tier": "T2",
-      "needs": ["PK-023", "TN-019"],
+      "needs": [
+        "PK-023",
+        "TN-019"
+      ],
       "doneWhen": "Gallop riff at 140 BPM, no ringing between hits",
       "check": "mic",
       "inJourney": false,
@@ -3776,7 +4436,11 @@
       "domain": "ST",
       "name": "**Metal lead**: harmonic minor, legato, tremolo, sweep taste",
       "tier": "T3",
-      "needs": ["ST-008", "FB-022", "FH-016"],
+      "needs": [
+        "ST-008",
+        "FB-022",
+        "FH-016"
+      ],
       "doneWhen": "8-bar metal solo",
       "check": "self",
       "inJourney": false
@@ -3786,7 +4450,10 @@
       "domain": "ST",
       "name": "**Indie / jangle**: clean or edge-of-breakup arpeggios, open strings up the neck, chorus/reverb",
       "tier": "T2",
-      "needs": ["PK-022", "CH-026"],
+      "needs": [
+        "PK-022",
+        "CH-026"
+      ],
       "doneWhen": "Plays a ringing arpeggio part",
       "check": "mic",
       "inJourney": false,
@@ -3799,7 +4466,10 @@
       "domain": "ST",
       "name": "**Funk**: 16th scratch strumming, 9th chords, muted single-note lines, tight clean tone",
       "tier": "T3",
-      "needs": ["PK-013", "CH-023"],
+      "needs": [
+        "PK-013",
+        "CH-023"
+      ],
       "doneWhen": "8 bars of 16th funk rhythm at 95 BPM",
       "check": "mic",
       "inJourney": false,
@@ -3813,7 +4483,10 @@
       "domain": "ST",
       "name": "**R&B / neo-soul taste**: double-stops, hammer-on embellished triads, Hendrix-style chord fills",
       "tier": "T3",
-      "needs": ["CH-019", "CH-025"],
+      "needs": [
+        "CH-019",
+        "CH-025"
+      ],
       "doneWhen": "Plays a neo-soul fill pattern",
       "check": "self",
       "inJourney": false
@@ -3823,10 +4496,13 @@
       "domain": "ST",
       "name": "**Pop rhythm guitar**: clean strums, sus chords, capo parts, staying out of the vocal's way",
       "tier": "T1",
-      "needs": ["CH-010", "RT-015"],
+      "needs": [
+        "CH-010",
+        "RT-015"
+      ],
       "doneWhen": "Plays a 4-chord pop song in time",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "In pop, the guitar is usually a supporting part. Strum lighter, leave the vocal space, and the song sounds more \"produced\"."
       ]
@@ -3836,7 +4512,10 @@
       "domain": "ST",
       "name": "**Country electric**: chicken picking, hybrid picking, double-stop bends, Telecaster twang",
       "tier": "T3",
-      "needs": ["PK-015", "LX-006"],
+      "needs": [
+        "PK-015",
+        "LX-006"
+      ],
       "doneWhen": "Plays a chicken-picking lick at 90 BPM",
       "check": "mic",
       "inJourney": false,
@@ -3849,7 +4528,10 @@
       "domain": "ST",
       "name": "**Reggae / ska**: off-beat \"skank\" chops, muted upstrokes",
       "tier": "T2",
-      "needs": ["RT-008", "PK-011"],
+      "needs": [
+        "RT-008",
+        "PK-011"
+      ],
       "doneWhen": "Skank for 16 bars, locked to the off-beat",
       "check": "mic",
       "inJourney": false,
@@ -3862,7 +4544,10 @@
       "domain": "ST",
       "name": "**Surf / rockabilly**: tremolo picking, spring reverb, slapback, travis-ish patterns",
       "tier": "T3",
-      "needs": ["PK-017", "TN-014"],
+      "needs": [
+        "PK-017",
+        "TN-014"
+      ],
       "doneWhen": "Plays a surf melody with tremolo picking",
       "check": "mic",
       "inJourney": false
@@ -3872,7 +4557,10 @@
       "domain": "ST",
       "name": "**Hard rock / 80s lead**: pentatonic + major, tapping, whammy, harmonics",
       "tier": "T3",
-      "needs": ["LX-023", "PK-025"],
+      "needs": [
+        "LX-023",
+        "PK-025"
+      ],
       "doneWhen": "8-bar solo using 2 of the techniques",
       "check": "self",
       "inJourney": false
@@ -3882,7 +4570,10 @@
       "domain": "ST",
       "name": "**Shoegaze / ambient**: volume swells, big reverb/delay, open voicings, whammy",
       "tier": "T3",
-      "needs": ["PK-026", "TN-014"],
+      "needs": [
+        "PK-026",
+        "TN-014"
+      ],
       "doneWhen": "Builds an ambient pad",
       "check": "self",
       "inJourney": false
@@ -3892,7 +4583,10 @@
       "domain": "ST",
       "name": "**Jazz taste**: shell voicings, ii–V–I comping, chord tones over changes",
       "tier": "T4",
-      "needs": ["CH-022", "LX-026"],
+      "needs": [
+        "CH-022",
+        "LX-026"
+      ],
       "doneWhen": "Comps and solos one chorus of a jazz blues",
       "check": "self",
       "inJourney": false
@@ -3902,7 +4596,10 @@
       "domain": "ST",
       "name": "**Bollywood / Indian film guitar**: clean arpeggio intros, melody lines with slides and grace notes, strummed rhythm in keherwa/dadra feel",
       "tier": "T2",
-      "needs": ["LX-031", "RT-019"],
+      "needs": [
+        "LX-031",
+        "RT-019"
+      ],
       "doneWhen": "Plays an original film-style intro and strummed verse",
       "check": "mic",
       "inJourney": false,
@@ -3916,7 +4613,10 @@
       "domain": "ST",
       "name": "**Indian rock** (Indian Ocean / Parikrama / Euphoria / Rockstar-era film rock school): crunchy riffs mixed with Indian melodic phrasing, drones",
       "tier": "T2",
-      "needs": ["ST-001", "ST-020"],
+      "needs": [
+        "ST-001",
+        "ST-020"
+      ],
       "doneWhen": "Plays an original riff mixing a power-chord groove and a raga-flavoured line",
       "check": "mic",
       "inJourney": false,
@@ -3929,7 +4629,10 @@
       "domain": "ST",
       "name": "**Sufi rock / qawwali-inspired** guitar: drone-based riffs, repetitive builds, call-and-response with the voice",
       "tier": "T3",
-      "needs": ["ST-021", "TH-024"],
+      "needs": [
+        "ST-021",
+        "TH-024"
+      ],
       "doneWhen": "Plays a building 16-bar part over a drone",
       "check": "self",
       "inJourney": false
@@ -3939,7 +4642,10 @@
       "domain": "ST",
       "name": "**Hip-hop / lo-fi guitar loops**: short clean loops, jazzy chords, behind-the-beat feel",
       "tier": "T3",
-      "needs": ["RT-022", "CH-014"],
+      "needs": [
+        "RT-022",
+        "CH-014"
+      ],
       "doneWhen": "Records a 4-bar loop",
       "check": "self",
       "inJourney": false
@@ -3949,7 +4655,10 @@
       "domain": "ST",
       "name": "**Prog / math taste**: odd meters, tapping, clean arpeggios",
       "tier": "T4",
-      "needs": ["RT-020", "PK-025"],
+      "needs": [
+        "RT-020",
+        "PK-025"
+      ],
       "doneWhen": "Plays a 7/8 tapped figure",
       "check": "mic",
       "inJourney": false
@@ -3959,7 +4668,9 @@
       "domain": "ST",
       "name": "**Acoustic-to-electric transfer**: playing campfire songs on electric so they sound good (cleaner, fewer strums, arpeggios)",
       "tier": "T1",
-      "needs": ["ST-013"],
+      "needs": [
+        "ST-013"
+      ],
       "doneWhen": "Plays an acoustic-style song arranged for electric",
       "check": "self",
       "inJourney": false,
@@ -3985,7 +4696,9 @@
       "domain": "PC",
       "name": "Keep the guitar out of its case and within reach",
       "tier": "T0",
-      "needs": ["GR-003"],
+      "needs": [
+        "GR-003"
+      ],
       "doneWhen": "Guitar on a stand where they relax",
       "check": "self",
       "inJourney": true,
@@ -3998,7 +4711,9 @@
       "domain": "PC",
       "name": "Session shape: warm-up, review, new thing, song, cool-down",
       "tier": "T1",
-      "needs": ["PC-001"],
+      "needs": [
+        "PC-001"
+      ],
       "doneWhen": "Follows the shape without the app for one session",
       "check": "self",
       "inJourney": true
@@ -4008,7 +4723,9 @@
       "domain": "PC",
       "name": "Slow practice: the slowest tempo you can play it perfectly",
       "tier": "T1",
-      "needs": ["RT-002"],
+      "needs": [
+        "RT-002"
+      ],
       "doneWhen": "Finds and logs their \"clean tempo\" for a riff",
       "check": "mic",
       "inJourney": true,
@@ -4022,10 +4739,12 @@
       "domain": "PC",
       "name": "Tempo ladder: up 4–5 BPM after 3 clean passes, back down on mistakes",
       "tier": "T1",
-      "needs": ["PC-004"],
+      "needs": [
+        "PC-004"
+      ],
       "doneWhen": "Climbs 20 BPM in a week on one riff",
       "check": "mic",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Three clean passes, then 4–5 BPM up. One mistake, come back down. The tempo number is your honest progress meter."
       ]
@@ -4035,10 +4754,12 @@
       "domain": "PC",
       "name": "Loop the hard bit (2 beats either side), not the whole song",
       "tier": "T1",
-      "needs": ["PC-004"],
+      "needs": [
+        "PC-004"
+      ],
       "doneWhen": "Isolates and fixes one trouble spot",
       "check": "self",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "Most songs are 90% easy and 10% hard. Loop the hard 10%. Playing the whole song from the top every time mostly practises the easy bits."
       ]
@@ -4048,7 +4769,9 @@
       "domain": "PC",
       "name": "Burst practice: play the hard bit fast for a short burst, then rest",
       "tier": "T2",
-      "needs": ["PC-005"],
+      "needs": [
+        "PC-005"
+      ],
       "doneWhen": "Uses bursts on a fast lick",
       "check": "self",
       "inJourney": false
@@ -4082,7 +4805,9 @@
       "domain": "PC",
       "name": "Set specific goals (\"play the chorus at 90 BPM by Sunday\")",
       "tier": "T1",
-      "needs": ["PC-009"],
+      "needs": [
+        "PC-009"
+      ],
       "doneWhen": "Writes one specific goal per week",
       "check": "self",
       "inJourney": false
@@ -4092,7 +4817,9 @@
       "domain": "PC",
       "name": "Learn a song: listen 5 times, map the form, learn section by section, stitch, play along",
       "tier": "T1",
-      "needs": ["TH-022"],
+      "needs": [
+        "TH-022"
+      ],
       "doneWhen": "Learns a new song in a week with the method",
       "check": "self",
       "inJourney": true,
@@ -4105,7 +4832,9 @@
       "domain": "PC",
       "name": "Play along with the record, not just alone",
       "tier": "T1",
-      "needs": ["PC-011"],
+      "needs": [
+        "PC-011"
+      ],
       "doneWhen": "Plays a full song with the recording",
       "check": "mic",
       "inJourney": true,
@@ -4118,7 +4847,9 @@
       "domain": "PC",
       "name": "Never stop in a take: keep going past mistakes",
       "tier": "T1",
-      "needs": ["RT-017"],
+      "needs": [
+        "RT-002"
+      ],
       "doneWhen": "Finishes 3 takes without stopping",
       "check": "mic",
       "inJourney": true,
@@ -4141,7 +4872,9 @@
       "domain": "PC",
       "name": "Interleave: mix 2–3 skills in a session rather than one block",
       "tier": "T2",
-      "needs": ["PC-003"],
+      "needs": [
+        "PC-003"
+      ],
       "doneWhen": "Plans a mixed session",
       "check": "self",
       "inJourney": false
@@ -4151,7 +4884,9 @@
       "domain": "PC",
       "name": "Spaced review of old songs and skills",
       "tier": "T1",
-      "needs": ["PC-011"],
+      "needs": [
+        "PC-011"
+      ],
       "doneWhen": "Plays an old song once a week",
       "check": "self",
       "inJourney": true
@@ -4161,7 +4896,9 @@
       "domain": "PC",
       "name": "Recognise a plateau and change something (tempo, key, position, style, song)",
       "tier": "T2",
-      "needs": ["PC-009"],
+      "needs": [
+        "PC-009"
+      ],
       "doneWhen": "Names their plateau and one change to try",
       "check": "self",
       "inJourney": false,
@@ -4188,7 +4925,9 @@
       "domain": "PC",
       "name": "Practise what you can't play yet, not just what feels good",
       "tier": "T2",
-      "needs": ["PC-018"],
+      "needs": [
+        "PC-018"
+      ],
       "doneWhen": "Spends 50%+ of focused time on unfinished material",
       "check": "self",
       "inJourney": false
@@ -4211,7 +4950,9 @@
       "domain": "PC",
       "name": "Choose songs at the right level (one new skill per song, not five)",
       "tier": "T2",
-      "needs": ["PC-011"],
+      "needs": [
+        "PC-011"
+      ],
       "doneWhen": "Rates a song's difficulty against their skills",
       "check": "self",
       "inJourney": false,
@@ -4224,7 +4965,9 @@
       "domain": "PC",
       "name": "Memorise songs (form, chunking, play without the chart)",
       "tier": "T2",
-      "needs": ["PC-011"],
+      "needs": [
+        "PC-011"
+      ],
       "doneWhen": "Plays 3 songs from memory",
       "check": "self",
       "inJourney": false
@@ -4234,7 +4977,9 @@
       "domain": "PC",
       "name": "Build a repertoire list: songs you can play any time",
       "tier": "T2",
-      "needs": ["PC-022"],
+      "needs": [
+        "PC-022"
+      ],
       "doneWhen": "Keeps a list of 5+ songs",
       "check": "self",
       "inJourney": false
@@ -4244,7 +4989,9 @@
       "domain": "PC",
       "name": "Practise with backing tracks and drum loops",
       "tier": "T1",
-      "needs": ["RT-006"],
+      "needs": [
+        "RT-006"
+      ],
       "doneWhen": "Uses a backing track for a session",
       "check": "self",
       "inJourney": false
@@ -4254,7 +5001,9 @@
       "domain": "PC",
       "name": "Use a slow-down / loop tool on recordings",
       "tier": "T2",
-      "needs": ["EA-011"],
+      "needs": [
+        "EA-011"
+      ],
       "doneWhen": "Slows a solo to 60% and loops it",
       "check": "self",
       "inJourney": false
@@ -4277,7 +5026,9 @@
       "domain": "PC",
       "name": "Busy-day 5-minute session that still counts",
       "tier": "T0",
-      "needs": ["PC-001"],
+      "needs": [
+        "PC-001"
+      ],
       "doneWhen": "Uses a 5-minute session to keep a streak",
       "check": "self",
       "inJourney": true,
@@ -4290,7 +5041,9 @@
       "domain": "PC",
       "name": "Keep a \"wins\" record to see real progress over months",
       "tier": "T1",
-      "needs": ["PC-008"],
+      "needs": [
+        "PC-008"
+      ],
       "doneWhen": "Compares a take from week 1 to week 6",
       "check": "self",
       "inJourney": true
@@ -4300,7 +5053,9 @@
       "domain": "MU",
       "name": "Play along with a band track (song mode)",
       "tier": "T0",
-      "needs": ["RT-002"],
+      "needs": [
+        "RT-002"
+      ],
       "doneWhen": "Plays a riff with the band to the end",
       "check": "mic",
       "inJourney": true,
@@ -4313,10 +5068,12 @@
       "domain": "MU",
       "name": "Jam over a one-chord drone with the pentatonic",
       "tier": "T1",
-      "needs": ["FB-010"],
+      "needs": [
+        "FB-010"
+      ],
       "doneWhen": "Improvises 2 minutes over a drone without stopping",
       "check": "self",
-      "inJourney": false,
+      "inJourney": true,
       "notes": [
         "You can't play a wrong note in the pentatonic over its drone. That freedom is the best way to start improvising."
       ]
@@ -4326,7 +5083,10 @@
       "domain": "MU",
       "name": "Play with another person: count in, agree form, watch for cues",
       "tier": "T2",
-      "needs": ["RT-006", "TH-022"],
+      "needs": [
+        "RT-006",
+        "TH-022"
+      ],
       "doneWhen": "Plays a song through with another musician",
       "check": "self",
       "inJourney": false,
@@ -4339,7 +5099,9 @@
       "domain": "MU",
       "name": "Rhythm and lead roles: comp under a soloist, then trade",
       "tier": "T2",
-      "needs": ["MU-003"],
+      "needs": [
+        "MU-003"
+      ],
       "doneWhen": "Comps 2 choruses, then solos 2",
       "check": "self",
       "inJourney": false,
@@ -4352,7 +5114,10 @@
       "domain": "MU",
       "name": "Trading fours / call-and-response with another player",
       "tier": "T3",
-      "needs": ["MU-004", "EA-019"],
+      "needs": [
+        "MU-004",
+        "EA-019"
+      ],
       "doneWhen": "Trades 4-bar phrases for 2 choruses",
       "check": "self",
       "inJourney": false
@@ -4362,7 +5127,9 @@
       "domain": "MU",
       "name": "Rehearsal etiquette: tune quietly, don't noodle between songs, know your parts, volume matches the drummer",
       "tier": "T2",
-      "needs": ["MU-003"],
+      "needs": [
+        "MU-003"
+      ],
       "doneWhen": "Self-check after a rehearsal",
       "check": "self",
       "inJourney": false,
@@ -4376,7 +5143,9 @@
       "domain": "MU",
       "name": "Two-guitar arrangement: different voicings, registers and rhythms",
       "tier": "T3",
-      "needs": ["CH-028"],
+      "needs": [
+        "CH-028"
+      ],
       "doneWhen": "Writes a 2-guitar part for a song",
       "check": "self",
       "inJourney": false
@@ -4386,7 +5155,9 @@
       "domain": "MU",
       "name": "Improvise over a progression (I–IV–V, 12-bar)",
       "tier": "T2",
-      "needs": ["ST-004"],
+      "needs": [
+        "ST-004"
+      ],
       "doneWhen": "2-chorus improvisation that follows the form",
       "check": "self",
       "inJourney": false,
@@ -4399,7 +5170,10 @@
       "domain": "MU",
       "name": "Improvise melodically: motifs, space, rhythm",
       "tier": "T3",
-      "needs": ["LX-017", "MU-008"],
+      "needs": [
+        "LX-017",
+        "MU-008"
+      ],
       "doneWhen": "Solo with a clear motif that develops",
       "check": "self",
       "inJourney": false
@@ -4409,7 +5183,9 @@
       "domain": "MU",
       "name": "Write a riff (start from a rhythm, then add notes)",
       "tier": "T1",
-      "needs": ["CH-005"],
+      "needs": [
+        "CH-005"
+      ],
       "doneWhen": "Writes and records an original 2-bar riff",
       "check": "self",
       "inJourney": false,
@@ -4422,7 +5198,9 @@
       "domain": "MU",
       "name": "Write a chord progression for a verse and chorus",
       "tier": "T2",
-      "needs": ["TH-011"],
+      "needs": [
+        "TH-011"
+      ],
       "doneWhen": "Writes an 8-bar verse and chorus",
       "check": "self",
       "inJourney": false
@@ -4432,7 +5210,10 @@
       "domain": "MU",
       "name": "Song structure for writers: contrast between sections",
       "tier": "T3",
-      "needs": ["MU-011", "TH-022"],
+      "needs": [
+        "MU-011",
+        "TH-022"
+      ],
       "doneWhen": "Writes a full song form",
       "check": "self",
       "inJourney": false
@@ -4442,7 +5223,9 @@
       "domain": "MU",
       "name": "Arrange a song for your skill level (simplify without losing the feel)",
       "tier": "T2",
-      "needs": ["PC-021"],
+      "needs": [
+        "PC-021"
+      ],
       "doneWhen": "Simplifies a part and keeps its identity",
       "check": "self",
       "inJourney": false,
@@ -4455,7 +5238,9 @@
       "domain": "MU",
       "name": "Create your own backing track (drum loop + chords recorded)",
       "tier": "T2",
-      "needs": ["MU-020"],
+      "needs": [
+        "MU-020"
+      ],
       "doneWhen": "Records a 16-bar loop to jam over",
       "check": "self",
       "inJourney": false
@@ -4465,7 +5250,9 @@
       "domain": "MU",
       "name": "Busking/campfire set: 5 songs in a row",
       "tier": "T2",
-      "needs": ["PC-023"],
+      "needs": [
+        "PC-023"
+      ],
       "doneWhen": "Plays 5 songs back to back",
       "check": "self",
       "inJourney": false
@@ -4475,7 +5262,10 @@
       "domain": "MU",
       "name": "Performance prep: run-throughs standing, with mistakes allowed",
       "tier": "T2",
-      "needs": ["PC-013", "BD-005"],
+      "needs": [
+        "PC-013",
+        "BD-005"
+      ],
       "doneWhen": "Full run standing, no stops",
       "check": "self",
       "inJourney": false,
@@ -4488,7 +5278,9 @@
       "domain": "MU",
       "name": "Stage nerves: shaky hands plan, breathe, slow down, start with your best song",
       "tier": "T2",
-      "needs": ["MU-016"],
+      "needs": [
+        "MU-016"
+      ],
       "doneWhen": "Plays for one person or posts one clip",
       "check": "self",
       "inJourney": false,
@@ -4501,7 +5293,9 @@
       "domain": "MU",
       "name": "Perform for someone (family, friend, online)",
       "tier": "T1",
-      "needs": ["PC-012"],
+      "needs": [
+        "PC-012"
+      ],
       "doneWhen": "Plays a song for someone (log)",
       "check": "self",
       "inJourney": true
@@ -4511,7 +5305,9 @@
       "domain": "MU",
       "name": "Open mic / first gig checklist: gear, set list, timing, tuning between songs",
       "tier": "T3",
-      "needs": ["MU-016"],
+      "needs": [
+        "MU-016"
+      ],
       "doneWhen": "Plays a 15-min set",
       "check": "self",
       "inJourney": false,
@@ -4524,7 +5320,9 @@
       "domain": "MU",
       "name": "Home recording basics: interface, DAW, levels (peaks around −12 to −6 dBFS), latency",
       "tier": "T2",
-      "needs": ["GR-012"],
+      "needs": [
+        "GR-012"
+      ],
       "doneWhen": "Records a clean take with no clipping",
       "check": "mic",
       "inJourney": false,
@@ -4537,7 +5335,9 @@
       "domain": "MU",
       "name": "Double-tracking rhythm guitars (two takes, pan left/right)",
       "tier": "T3",
-      "needs": ["MU-020"],
+      "needs": [
+        "MU-020"
+      ],
       "doneWhen": "Records a tight double-tracked part",
       "check": "self",
       "inJourney": false,
@@ -4550,7 +5350,9 @@
       "domain": "MU",
       "name": "Layering: rhythm, lead, ear candy parts",
       "tier": "T3",
-      "needs": ["MU-021"],
+      "needs": [
+        "MU-021"
+      ],
       "doneWhen": "Records a 3-layer arrangement",
       "check": "self",
       "inJourney": false
@@ -4560,7 +5362,9 @@
       "domain": "MU",
       "name": "Make a phone video that sounds good (direct audio, framing)",
       "tier": "T2",
-      "needs": ["MU-020"],
+      "needs": [
+        "MU-020"
+      ],
       "doneWhen": "Posts a clip with clean audio",
       "check": "self",
       "inJourney": false
@@ -4583,7 +5387,9 @@
       "domain": "MU",
       "name": "Find a band or playing partners (online, local, college)",
       "tier": "T3",
-      "needs": ["MU-003"],
+      "needs": [
+        "MU-003"
+      ],
       "doneWhen": "Has played with someone 3 times",
       "check": "self",
       "inJourney": false
@@ -4593,7 +5399,10 @@
       "domain": "MU",
       "name": "Session musician mindset: serve the song, take direction, chart fast",
       "tier": "T4",
-      "needs": ["RD-015", "MU-007"],
+      "needs": [
+        "RD-015",
+        "MU-007"
+      ],
       "doneWhen": "Plays a requested part from a chart and verbal direction",
       "check": "self",
       "inJourney": false
@@ -4603,7 +5412,9 @@
       "domain": "MU",
       "name": "Jam with a backing track in a style the learner hasn't played",
       "tier": "T2",
-      "needs": ["MU-008"],
+      "needs": [
+        "MU-008"
+      ],
       "doneWhen": "Jams in a new style for 3 minutes",
       "check": "self",
       "inJourney": false
@@ -4613,7 +5424,9 @@
       "domain": "MU",
       "name": "Play with Indian instruments/vocalists: following a tanpura drone, a tabla taal, a vocalist's sur",
       "tier": "T3",
-      "needs": ["TH-024"],
+      "needs": [
+        "TH-024"
+      ],
       "doneWhen": "Plays along with a drone + tabla loop",
       "check": "self",
       "inJourney": false,
@@ -4626,7 +5439,10 @@
       "domain": "MU",
       "name": "Re-create a song's guitar parts as heard on the record (tone + parts)",
       "tier": "T3",
-      "needs": ["TN-012", "EA-016"],
+      "needs": [
+        "TN-012",
+        "EA-016"
+      ],
       "doneWhen": "Records a parts-accurate cover",
       "check": "self",
       "inJourney": false
@@ -4636,7 +5452,9 @@
       "domain": "MU",
       "name": "Stage moves basics: stand, move with the beat, look up from the neck",
       "tier": "T3",
-      "needs": ["BD-005"],
+      "needs": [
+        "BD-005"
+      ],
       "doneWhen": "Plays a song looking up 50% of the time",
       "check": "self",
       "inJourney": false

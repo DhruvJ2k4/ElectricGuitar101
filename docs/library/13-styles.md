@@ -18,7 +18,7 @@ artists only to describe the sound; no tab or recordings are used without a lice
 | ST-010 | **Indie / jangle**: clean or edge-of-breakup arpeggios, open strings up the neck, chorus/reverb | T2 | PK-022, CH-026 | Plays a ringing arpeggio part | mic |
 | ST-011 | **Funk**: 16th scratch strumming, 9th chords, muted single-note lines, tight clean tone | T3 | PK-013, CH-023 | 8 bars of 16th funk rhythm at 95 BPM | mic |
 | ST-012 | **R&B / neo-soul taste**: double-stops, hammer-on embellished triads, Hendrix-style chord fills | T3 | CH-019, CH-025 | Plays a neo-soul fill pattern | self |
-| ST-013 | **Pop rhythm guitar**: clean strums, sus chords, capo parts, staying out of the vocal's way | T1 | CH-010, RT-015 | Plays a 4-chord pop song in time | mic |
+| ST-013 | **Pop rhythm guitar**: clean strums, sus chords, capo parts, staying out of the vocal's way | T1 | CH-010, RT-015 | Plays a 4-chord pop song in time | mic ★ |
 | ST-014 | **Country electric**: chicken picking, hybrid picking, double-stop bends, Telecaster twang | T3 | PK-015, LX-006 | Plays a chicken-picking lick at 90 BPM | mic |
 | ST-015 | **Reggae / ska**: off-beat "skank" chops, muted upstrokes | T2 | RT-008, PK-011 | Skank for 16 bars, locked to the off-beat | mic |
 | ST-016 | **Surf / rockabilly**: tremolo picking, spring reverb, slapback, travis-ish patterns | T3 | PK-017, TN-014 | Plays a surf melody with tremolo picking | mic |
@@ -34,35 +34,22 @@ artists only to describe the sound; no tab or recordings are used without a lice
 
 ## Teacher's notes
 
-- **ST-001** Rock rhythm lives in the right hand. Same chords, different accents and mutes, and
-  you've got a different song.
-- **ST-002** Classic rock riffs often use open strings ringing against fretted notes. Let them
-  ring; that's the sound.
+- **ST-001** Rock rhythm lives in the right hand. Same chords, different accents and mutes, and you've got a different song.
+- **ST-002** Classic rock riffs often use open strings ringing against fretted notes. Let them ring; that's the sound.
 - **ST-003** The shuffle is a lazy, rolling feel: long-short, long-short. Say "hump-ty dump-ty".
 - **ST-004** Blues is about a few notes played with total conviction. Bend, hold, vibrato, leave space.
 - **ST-004** End your blues phrases where the singer would breathe.
-- **ST-006** Pop-punk speed comes from downpicking endurance. Build it over weeks; your forearm
-  will tell you when you're overdoing it.
+- **ST-006** Pop-punk speed comes from downpicking endurance. Build it over weeks; your forearm will tell you when you're overdoing it.
 - **ST-007** Loud-quiet is a dynamic choice, not a pedal. Practise playing quiet with the gain on.
-- **ST-008** Metal's tightness is muting. Every gap between chugs must be dead silent. High gain
-  makes every mistake louder, so slow down.
+- **ST-008** Metal's tightness is muting. Every gap between chugs must be dead silent. High gain makes every mistake louder, so slow down.
 - **ST-008** Downtuned strings flop; go up a gauge when you drop tune.
-- **ST-010** Indie parts are often simple shapes higher up the neck with open strings ringing.
-  The magic is in letting notes overlap.
-- **ST-011** Funk is about the notes you don't play. Hand moving in 16ths all the time; only
-  some strokes hit. Keep the fretting hand ready to mute instantly.
+- **ST-010** Indie parts are often simple shapes higher up the neck with open strings ringing. The magic is in letting notes overlap.
+- **ST-011** Funk is about the notes you don't play. Hand moving in 16ths all the time; only some strokes hit. Keep the fretting hand ready to mute instantly.
 - **ST-011** Funk tone: clean, bright, neck or middle pickup, compressor if you have one.
-- **ST-013** In pop, the guitar is usually a supporting part. Strum lighter, leave the vocal space,
-  and the song sounds more "produced".
-- **ST-014** Chicken picking: mute the string with the fretting hand, then pluck it with a finger
-  for that cluck. Hybrid picking makes it possible.
-- **ST-015** Reggae: the guitar plays only on the off-beats, short and dry. Let go of the chord
-  right after the hit.
-- **ST-020** Many film songs open with a clean guitar arpeggio or a melodic hook. Clean tone, a
-  little reverb and chorus, neck pickup.
-- **ST-020** Indian film rhythms often sit in 6 (dadra) or 8 (keherwa) with a lilting feel.
-  Count with the tabla pattern, not just a click.
-- **ST-021** Indian rock blends a heavy rhythm groove with melodic lines that slide and ornament.
-  A drone (open D or A string ringing) instantly gives that flavour.
-- **ST-025** Most people who played acoustic first strum too hard and too often on an electric.
-  Fewer, lighter strums, and let the amp do the work.
+- **ST-013** In pop, the guitar is usually a supporting part. Strum lighter, leave the vocal space, and the song sounds more "produced".
+- **ST-014** Chicken picking: mute the string with the fretting hand, then pluck it with a finger for that cluck. Hybrid picking makes it possible.
+- **ST-015** Reggae: the guitar plays only on the off-beats, short and dry. Let go of the chord right after the hit.
+- **ST-020** Many film songs open with a clean guitar arpeggio or a melodic hook. Clean tone, a little reverb and chorus, neck pickup.
+- **ST-020** Indian film rhythms often sit in 6 (dadra) or 8 (keherwa) with a lilting feel. Count with the tabla pattern, not just a click.
+- **ST-021** Indian rock blends a heavy rhythm groove with melodic lines that slide and ornament. A drone (open D or A string ringing) instantly gives that flavour.
+- **ST-025** Most people who played acoustic first strum too hard and too often on an electric. Fewer, lighter strums, and let the amp do the work.

@@ -1,6 +1,6 @@
 # Plan: master skill library (W16)
 
-Status: **draft v1 pushed** · 2026-12-20 · asked for by Dhruv in the project thread
+Status: **v1.1: journey links + gap pass** · 2026-12-20 · asked for by Dhruv in the project thread
 
 ## Ask
 Build the "cream library": the most complete map of what an electric guitarist needs, written
@@ -26,7 +26,21 @@ get pulled from it. Benchmark against other providers' curricula, YouTube playli
   a raga is more than a scale.
 - Songs are named only as style references; no tab content.
 
-## Next steps
+## v1.1 (Dhruv, 2026-12-20: "go ahead with the recommended items")
+- **Data:** W2 (content schemas, on `main`) already turned the library into
+  `content/library/skills.json`, generated from these docs, with lesson slugs mapped in
+  `lesson-skills.json`. v1.1 builds on that rather than adding a second format.
+- **Lesson links:** `lesson-skills.json` widened so each Bedroom lesson's library ids cover every
+  prerequisite by its day; `content/library/library.test.ts` checks that, the ★ sync, and that each
+  lesson's new skill has a teacher's note (whisper card).
+- **Gap pass:** `docs/library/journey-coverage.md` + `content/library/journey-chapters.json`
+  (schema `journey-chapters.schema.json`) + `scripts/library-coverage.mjs`. Late prerequisites 8 → 0,
+  homeless Foundation skills 65 → 32 with proposed homes. Library fixes: CH-008 split (new CH-031
+  G/C), four re-tiers to T1, small needs fixes.
+- **Recorded:** Indian music as its own style track; teacher's whisper card one per lesson; reading
+  music optional beyond tab/rhythm/charts; Ch 8's 3/4 fallback is a count-in-three tip.
+
+## Next steps (original list)
 1. Dhruv's read-through and the MCQ batch in the thread.
 2. Convert to data + schema + test that lessons' `skills[]` reference library IDs.
 3. Re-tag existing lessons (L0-01 … L1-07) with library IDs.
