@@ -1,0 +1,943 @@
+{
+  "$schema": "../schema/badge.schema.json",
+  "version": 1,
+  "badges": [
+    {
+      "id": "first-sound",
+      "number": 1,
+      "name": "First Sound",
+      "family": "skill",
+      "tier": 1,
+      "earn": {
+        "type": "lessonComplete",
+        "params": {
+          "lesson": "L0-01"
+        }
+      },
+      "howToEarn": "Play your first note through your own amp.",
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "A jack plug with one sound wave leaving it, scratched lightly into the shell",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "in-tune",
+      "number": 2,
+      "name": "In Tune",
+      "family": "rig",
+      "tier": 1,
+      "earn": {
+        "type": "accuracy",
+        "params": {
+          "check": "tuning",
+          "strings": 6,
+          "centsWithin": 5
+        }
+      },
+      "howToEarn": "Tune all six strings for the first time.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A tuner needle dead centre, a tiny green glint at its tip",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "day-one-done",
+      "number": 3,
+      "name": "Day One Done",
+      "family": "habit",
+      "tier": 1,
+      "earn": {
+        "type": "lessonComplete",
+        "params": {
+          "lesson": "first-full"
+        }
+      },
+      "howToEarn": "Finish your first full lesson.",
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "A single lit amp pilot light, a warm red dot under the gloss",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "name-your-axe",
+      "number": 4,
+      "name": "Name Your Axe",
+      "family": "rig",
+      "tier": 1,
+      "earn": {
+        "type": "rigAction",
+        "params": {
+          "action": "nameGuitar"
+        }
+      },
+      "howToEarn": "Set up your guitar in the Rig and give it a name.",
+      "guitarTypeVariant": true,
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "Your guitar type's body outline, drawn from your Rig",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "six-ring-clean",
+      "number": 5,
+      "name": "Six Ring Clean",
+      "family": "skill",
+      "tier": 1,
+      "earn": {
+        "type": "accuracy",
+        "params": {
+          "check": "openStringsNoBuzz",
+          "strings": 6
+        }
+      },
+      "howToEarn": "Ring all six open strings with no buzz.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "Six fine parallel lines, the top one slightly worn",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "on-the-click",
+      "number": 6,
+      "name": "On the Click",
+      "family": "skill",
+      "tier": 1,
+      "earn": {
+        "type": "accuracy",
+        "params": {
+          "check": "metronomeLock",
+          "bars": 8
+        }
+      },
+      "howToEarn": "Stay locked to the click for 8 bars, any tempo.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A metronome arm caught mid-swing",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "sore-fingers-club",
+      "number": 7,
+      "name": "Sore Fingers Club",
+      "family": "habit",
+      "tier": 1,
+      "earn": {
+        "type": "practiceDays",
+        "params": {
+          "days": 5,
+          "withinDays": 14,
+          "fromStart": true
+        }
+      },
+      "howToEarn": "Practise on 5 of your first 14 days.",
+      "ladder": {
+        "series": "practice-days",
+        "rung": 1
+      },
+      "copy": "They hurt because they're changing. It passes.",
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "A fingertip print with one deep string groove across it",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "riff-one",
+      "number": 8,
+      "name": "Riff One",
+      "family": "song",
+      "tier": 1,
+      "earn": {
+        "type": "songTier",
+        "params": {
+          "chapter": 1,
+          "tier": "slow"
+        }
+      },
+      "howToEarn": "Clear the Chapter 1 song at Slow.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "One string stretched across the pick, a single fret dot",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "side-hustle",
+      "number": 9,
+      "name": "Side Hustle",
+      "family": "habit",
+      "tier": 1,
+      "earn": {
+        "type": "questComplete",
+        "params": {
+          "quest": "any",
+          "count": 1
+        }
+      },
+      "howToEarn": "Finish your first side quest.",
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "A small compass rose pointing off the path",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "quiet-please",
+      "number": 10,
+      "name": "Quiet Please",
+      "family": "rig",
+      "tier": 1,
+      "earn": {
+        "type": "questComplete",
+        "params": {
+          "quest": "clean-up-hum",
+          "count": 1
+        }
+      },
+      "howToEarn": "Finish the hum clean-up quest.",
+      "selfCheckAllowed": false,
+      "hidden": true,
+      "hint": "Your amp has something to tell you.",
+      "visual": {
+        "emblem": "A hum waveform flattening into a straight line",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "dialled-in",
+      "number": 11,
+      "name": "Dialled In",
+      "family": "rig",
+      "tier": 1,
+      "earn": {
+        "type": "rigAction",
+        "params": {
+          "action": "saveTone"
+        }
+      },
+      "howToEarn": "Save your first tone in the Rig.",
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "A chicken-head knob turned to two o'clock",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "two-finger-thunder",
+      "number": 12,
+      "name": "Two-Finger Thunder",
+      "family": "skill",
+      "tier": 1,
+      "earn": {
+        "type": "accuracy",
+        "params": {
+          "check": "powerChordClean",
+          "string": 6
+        }
+      },
+      "howToEarn": "Play your first clean power chord.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "Two dots joined by a short lightning bolt",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "garage-open",
+      "number": 13,
+      "name": "Garage Open",
+      "family": "venue",
+      "tier": 2,
+      "earn": {
+        "type": "phaseComplete",
+        "params": {
+          "phase": 1
+        }
+      },
+      "howToEarn": "Finish the Bedroom phase.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A garage door half up, light spilling under it, burned into the grain",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "chug",
+      "number": 14,
+      "name": "Chug",
+      "family": "skill",
+      "tier": 2,
+      "earn": {
+        "type": "bpm",
+        "params": {
+          "skill": "palm-mute-eighths",
+          "bpm": 90,
+          "bars": 16
+        }
+      },
+      "howToEarn": "Palm-mute steady eighths at 90 BPM for 16 bars.",
+      "ladder": {
+        "series": "chug-speed",
+        "rung": 1
+      },
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A flat palm resting on six strings, inlaid in pale maple",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "stop-on-a-dime",
+      "number": 15,
+      "name": "Stop on a Dime",
+      "family": "skill",
+      "tier": 2,
+      "earn": {
+        "type": "accuracy",
+        "params": {
+          "check": "cleanStops",
+          "chapter": 5
+        }
+      },
+      "howToEarn": "Land every stop clean in the Chapter 5 song.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A hard vertical bar cutting a wave in two",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "twelve-of-thirty",
+      "number": 16,
+      "name": "Twelve of Thirty",
+      "family": "habit",
+      "tier": 2,
+      "earn": {
+        "type": "practiceDays",
+        "params": {
+          "days": 12,
+          "withinDays": 30
+        }
+      },
+      "howToEarn": "Practise on 12 days within any 30.",
+      "ladder": {
+        "series": "practice-days",
+        "rung": 2
+      },
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "A 30-dot grid, 12 dots filled with brass",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "weekend-set",
+      "number": 17,
+      "name": "Weekend Set",
+      "family": "habit",
+      "tier": 2,
+      "earn": {
+        "type": "weekendLessons",
+        "params": {
+          "weekends": 4,
+          "fullLessonsEachDay": true
+        }
+      },
+      "howToEarn": "Full lessons on both weekend days, four weekends.",
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "Sun and moon side by side in brass inlay",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "steady-hands",
+      "number": 18,
+      "name": "Steady Hands",
+      "family": "song",
+      "tier": 2,
+      "earn": {
+        "type": "songTier",
+        "params": {
+          "scope": "anyChapter",
+          "tier": "steady"
+        }
+      },
+      "howToEarn": "Clear any chapter song at Steady.",
+      "ladder": {
+        "series": "song-tier",
+        "rung": 1
+      },
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A gauge needle resting at 80",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "two-chord-switch",
+      "number": 19,
+      "name": "Two-Chord Switch",
+      "family": "skill",
+      "tier": 2,
+      "earn": {
+        "type": "bpm",
+        "params": {
+          "skill": "change-em-am",
+          "changesPerMinute": 30
+        }
+      },
+      "howToEarn": "30 clean Em to Am changes in one minute.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "Two interlocked rings",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "pickup-detective",
+      "number": 20,
+      "name": "Pickup Detective",
+      "family": "rig",
+      "tier": 2,
+      "earn": {
+        "type": "questComplete",
+        "params": {
+          "quest": "ear-which-pickup",
+          "score": 5,
+          "of": 5
+        }
+      },
+      "howToEarn": "Get 5 of 5 on a which-pickup ear quest.",
+      "selfCheckAllowed": false,
+      "hidden": true,
+      "hint": "Listen closely to your own guitar.",
+      "visual": {
+        "emblem": "A magnifying glass over six pickup pole pieces",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "plateau-breaker",
+      "number": 21,
+      "name": "Plateau Breaker",
+      "family": "skill",
+      "tier": 2,
+      "earn": {
+        "type": "bpm",
+        "params": {
+          "skill": "any",
+          "beatOwnBest": true,
+          "stuckDays": 7
+        }
+      },
+      "howToEarn": "Beat your best speed after a week stuck.",
+      "copy": "Plateaus are normal. You just walked off one.",
+      "selfCheckAllowed": false,
+      "hidden": true,
+      "hint": "Keep going when it feels stuck.",
+      "visual": {
+        "emblem": "A flat line that steps up once, inlaid in copper",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "monsoon-riff",
+      "number": 22,
+      "name": "Monsoon Riff",
+      "family": "world",
+      "tier": 2,
+      "earn": {
+        "type": "songsCleared",
+        "params": {
+          "world": "bombay-fuzz",
+          "count": 3,
+          "tier": "slow"
+        }
+      },
+      "howToEarn": "Clear 3 songs in Bombay Fuzz.",
+      "world": "bombay-fuzz",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A raindrop-shaped pick inside the pick, marigold lacquer",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "club-open",
+      "number": 23,
+      "name": "Club Open",
+      "family": "venue",
+      "tier": 3,
+      "earn": {
+        "type": "phaseComplete",
+        "params": {
+          "phase": 2
+        }
+      },
+      "howToEarn": "Finish the Garage phase.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A club door under a single bare bulb, cut into the obsidian",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "no-stops",
+      "number": 24,
+      "name": "No Stops",
+      "family": "song",
+      "tier": 3,
+      "earn": {
+        "type": "accuracy",
+        "params": {
+          "check": "fullSongNoStop",
+          "chapter": 10
+        }
+      },
+      "howToEarn": "Play a whole song with no stops.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "An unbroken loop carved around the edge",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "box-one",
+      "number": 25,
+      "name": "Box One",
+      "family": "skill",
+      "tier": 3,
+      "earn": {
+        "type": "bpm",
+        "params": {
+          "skill": "pentatonic-box-1",
+          "bpm": 80,
+          "alternatePicking": true
+        }
+      },
+      "howToEarn": "Box 1 up and down, alternate picked, 80 BPM.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "The box 1 dot pattern, each dot polished to a mirror",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "true-bend",
+      "number": 26,
+      "name": "True Bend",
+      "family": "skill",
+      "tier": 3,
+      "earn": {
+        "type": "accuracy",
+        "params": {
+          "check": "halfStepBend",
+          "hits": 8,
+          "of": 10,
+          "centsWithin": 15
+        }
+      },
+      "howToEarn": "Land 8 of 10 half-step bends in tune.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "One string carved in a smooth upward curve",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "forty-days",
+      "number": 27,
+      "name": "Forty Days",
+      "family": "habit",
+      "tier": 3,
+      "earn": {
+        "type": "practiceDays",
+        "params": {
+          "days": 40
+        }
+      },
+      "howToEarn": "Practise on 40 days in total.",
+      "ladder": {
+        "series": "practice-days",
+        "rung": 3
+      },
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "Forty fine notches around the rim",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "juke-joint-regular",
+      "number": 28,
+      "name": "Juke Joint Regular",
+      "family": "world",
+      "tier": 3,
+      "earn": {
+        "type": "songsCleared",
+        "params": {
+          "world": "juke-joint",
+          "count": 3,
+          "tier": "slow"
+        }
+      },
+      "howToEarn": "Clear 3 songs in Juke Joint.",
+      "world": "juke-joint",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "An amber bulb set into the stone, softly glowing",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "iron-arm",
+      "number": 29,
+      "name": "Iron Arm",
+      "family": "world",
+      "tier": 3,
+      "earn": {
+        "type": "songTier",
+        "params": {
+          "world": "iron",
+          "minLengthSeconds": 180,
+          "tier": "steady"
+        }
+      },
+      "howToEarn": "Hold a 3-minute Iron riff at Steady.",
+      "world": "iron",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "An anvil with a red-hot edge",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "tone-thief",
+      "number": 30,
+      "name": "Tone Thief",
+      "family": "rig",
+      "tier": 3,
+      "earn": {
+        "type": "questComplete",
+        "params": {
+          "quest": "tone-match",
+          "count": 5
+        }
+      },
+      "howToEarn": "Match 5 tone presets on your own amp.",
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "Three knobs in a row, each at a different angle",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "stage-open",
+      "number": 31,
+      "name": "Stage Open",
+      "family": "venue",
+      "tier": 4,
+      "earn": {
+        "type": "phaseComplete",
+        "params": {
+          "phase": 3
+        }
+      },
+      "howToEarn": "Finish the Club phase.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A stage edge under a light rig, deep-engraved, blue heat tint on the rim",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "stage-tier",
+      "number": 32,
+      "name": "Stage Tier",
+      "family": "song",
+      "tier": 4,
+      "earn": {
+        "type": "songTier",
+        "params": {
+          "scope": "anyChapter",
+          "tier": "stage"
+        }
+      },
+      "howToEarn": "Clear any chapter song at Stage.",
+      "ladder": {
+        "series": "song-tier",
+        "rung": 2
+      },
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A gauge pinned at 100, the needle in polished gold",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "ten-songs-deep",
+      "number": 33,
+      "name": "Ten Songs Deep",
+      "family": "song",
+      "tier": 4,
+      "earn": {
+        "type": "songsCleared",
+        "params": {
+          "count": 10,
+          "tier": "slow"
+        }
+      },
+      "howToEarn": "Clear 10 songs from the path or Library.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "Ten stacked lines like a set list, the last one gold",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "every-position",
+      "number": 34,
+      "name": "Every Position",
+      "family": "rig",
+      "tier": 4,
+      "earn": {
+        "type": "accuracy",
+        "params": {
+          "check": "pickupSwitchOnCue",
+          "chapter": 13
+        }
+      },
+      "howToEarn": "Switch pickup and tone mid-song, on cue.",
+      "guitarTypeVariant": true,
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "Your guitar's pickup selector engraved at each position",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "hundred-days",
+      "number": 35,
+      "name": "Hundred Days",
+      "family": "habit",
+      "tier": 4,
+      "earn": {
+        "type": "practiceDays",
+        "params": {
+          "days": 100
+        }
+      },
+      "howToEarn": "Practise on 100 days in total.",
+      "ladder": {
+        "series": "practice-days",
+        "rung": 4
+      },
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "C in roman numerals around the rim, titanium polished bright",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "bombay-fuzz-headliner",
+      "number": 36,
+      "name": "Bombay Fuzz Headliner",
+      "family": "world",
+      "tier": 4,
+      "earn": {
+        "type": "songsCleared",
+        "params": {
+          "world": "bombay-fuzz",
+          "scope": "pathHindiChapterSongs",
+          "all": true,
+          "tier": "steady"
+        }
+      },
+      "howToEarn": "Clear every Hindi chapter song at Steady.",
+      "world": "bombay-fuzz",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A neon pick-and-lightning sign, marigold enamel in the engraving",
+        "art": "material"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "full-stage",
+      "number": 37,
+      "name": "Full Stage",
+      "family": "venue",
+      "tier": 5,
+      "earn": {
+        "type": "songTier",
+        "params": {
+          "chapter": 13,
+          "tier": "slow"
+        }
+      },
+      "howToEarn": "Clear the journey boss song.",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "A tiny guitarist silhouette inside the glass, guitar raised overhead",
+        "art": "bespoke",
+        "artPrompt": "docs/brand/art-prompts.md#tube-full-stage"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "encore",
+      "number": 38,
+      "name": "Encore",
+      "family": "song",
+      "tier": 5,
+      "earn": {
+        "type": "songTier",
+        "params": {
+          "chapter": 13,
+          "tier": "stage"
+        }
+      },
+      "howToEarn": "Clear the boss song at Stage.",
+      "ladder": {
+        "series": "song-tier",
+        "rung": 3
+      },
+      "selfCheckAllowed": false,
+      "hidden": true,
+      "hint": "The boss song has one more level.",
+      "visual": {
+        "emblem": "The filament burns white-hot, sparks drifting inside the glass",
+        "art": "bespoke",
+        "artPrompt": "docs/brand/art-prompts.md#tube-encore"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "year-of-strings",
+      "number": 39,
+      "name": "Year of Strings",
+      "family": "habit",
+      "tier": 5,
+      "earn": {
+        "type": "practiceDays",
+        "params": {
+          "days": 200,
+          "withinDays": 365
+        }
+      },
+      "howToEarn": "Practise on 200 days within one year.",
+      "ladder": {
+        "series": "practice-days",
+        "rung": 5
+      },
+      "selfCheckAllowed": true,
+      "hidden": false,
+      "visual": {
+        "emblem": "Twelve small filaments in a ring, one per month, all lit",
+        "art": "bespoke",
+        "artPrompt": "docs/brand/art-prompts.md#tube-year-of-strings"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "world-tour",
+      "number": 40,
+      "name": "World Tour",
+      "family": "world",
+      "tier": 5,
+      "earn": {
+        "type": "songsCleared",
+        "params": {
+          "oneInEveryWorld": true,
+          "tier": "steady"
+        }
+      },
+      "howToEarn": "Clear a song at Steady in every genre world.",
+      "world": "all",
+      "selfCheckAllowed": false,
+      "hidden": false,
+      "visual": {
+        "emblem": "Five tiny world sigils orbiting the filament",
+        "art": "bespoke",
+        "artPrompt": "docs/brand/art-prompts.md#tube-world-tour"
+      },
+      "status": "draft"
+    }
+  ]
+}

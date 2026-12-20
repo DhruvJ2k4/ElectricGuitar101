@@ -3,68 +3,144 @@
   "id": "L0-01-setup",
   "level": 0,
   "day": 1,
-  "title": "Plug in, get a clean sound, tune up",
-  "summary": "Connect your guitar and amp safely, set a clean sound, learn how to hold the guitar and pick, and tune all six strings with the app.",
+  "title": "First sound, tune up, first riff",
+  "summary": "Chapter 1, lesson 1. Hands only: a sound in the first two minutes, tune all six strings, and play two bars of your first riff on the low E.",
   "status": "draft",
   "durationMinutes": 21,
-  "playingMinutes": 16,
+  "playingMinutes": 20,
   "newSkill": "tune-standard",
-  "skills": ["tune-standard", "rig-setup-clean", "hold-guitar", "hold-pick"],
-  "reviewOf": [],
-  "theory": [
-    "The six strings, thickest to thinnest, are E A D G B E. Thickest is string 6, thinnest is string 1.",
-    "Tuning means matching each string to its note. Tune up to the note from below so the string holds."
+  "skills": [
+    "tune-standard",
+    "rig-setup-clean",
+    "hold-guitar",
+    "hold-pick"
   ],
+  "reviewOf": [],
   "sections": [
     {
       "type": "warmup",
-      "title": "Set up your rig",
-      "minutes": 4,
-      "playing": false,
+      "title": "Plug in and make a sound",
+      "minutes": 3,
+      "playing": true,
       "steps": [
-        "Find the parts on your guitar: headstock, tuning pegs, neck, frets, pickups, pickup selector, Volume and Tone knobs, output jack.",
-        "Turn your amp's Volume knob all the way down and leave the amp switched off.",
-        "Plug the cable into the guitar first, then into the amp's input.",
-        "Switch the amp on. Set Gain low, Bass, Mid and Treble at 12 o'clock, reverb off.",
-        "Turn your guitar's Volume and Tone knobs to full. Raise the amp's Volume slowly while you pluck the thickest string."
+        "Amp off, its Volume all the way down. Cable into the guitar first, then into the amp.",
+        "Amp on. Gain low, Bass, Mid and Treble at 12 o'clock. Guitar Volume and Tone on full.",
+        "Sit forward, guitar on your right leg. Hold the pick between thumb pad and the side of your first finger.",
+        "Pick the thickest string with a downstroke and raise the amp Volume until it rings clearly. That's your first sound.",
+        "Lay your fretting hand flat across the strings to stop the sound. Pick, ring, stop. Three times."
       ],
       "rigCallouts": [
-        { "control": "cable", "setting": "Guitar end first, amp end second, amp off", "why": "Plugging into a live amp makes a loud pop that can hurt your ears and the speaker." },
-        { "control": "amp-gain", "setting": "Low, about 9 o'clock (or pick a Clean preset on a modelling amp)", "why": "A clean sound lets you hear every mistake today, which is what we want." }
+        {
+          "control": "cable",
+          "setting": "Guitar end first, amp end second, amp off",
+          "why": "Plugging into a live amp makes a loud pop that can hurt your ears and the speaker."
+        },
+        {
+          "control": "amp-gain",
+          "setting": "Low, about 9 o'clock (or a Clean preset on a modelling amp)",
+          "why": "A clean sound lets you hear every note clearly today."
+        },
+        {
+          "control": "pickup-selector",
+          "setting": "Neck pickup for today",
+          "why": "Warmer and less harsh while you get used to the sound."
+        }
       ]
     },
     {
       "type": "new-skill",
       "title": "Tune all six strings",
-      "minutes": 9,
+      "minutes": 8,
       "playing": true,
       "steps": [
-        "Open the tuner. Pluck the thickest string (6, low E) once and let it ring.",
-        "If the needle is left of centre the string is flat: turn its peg to tighten. Right of centre is sharp: loosen past it.",
-        "Always finish by tuning up to the note: go a little below, then bring it up until the needle sits in the middle.",
-        "Turn the peg a little at a time. Small turns, pluck again, watch.",
-        "Repeat for strings 5 (A), 4 (D), 3 (G), 2 (B) and 1 (high E).",
-        "Go round all six once more. Tuning one string pulls the others slightly."
+        "Open the tuner. Pick the thickest string once and let it ring.",
+        "Needle left of centre: tighten the peg. Right of centre: loosen a little past it.",
+        "Finish every string by coming up to the note from just below, so it stays in tune.",
+        "Small turns, pick again, watch. Follow the string from the peg so you turn the right one.",
+        "Do the next five strings in order, thickest to thinnest. The tuner shows which one it hears.",
+        "Go round all six once more. Tuning one string pulls the others a little."
       ],
       "rigCallouts": [
-        { "control": "tuner", "setting": "App tuner, phone or laptop about 50 cm from the amp", "why": "Close enough to hear clearly, far enough not to distort." }
+        {
+          "control": "tuner",
+          "setting": "App tuner, phone or laptop about 50 cm from the amp",
+          "why": "Close enough to hear clearly, far enough not to distort."
+        }
       ]
     },
     {
       "type": "apply",
-      "title": "Hold it, pick it, let it ring",
-      "minutes": 5,
+      "title": "Your first riff",
+      "minutes": 7,
       "playing": true,
+      "tempoBpm": 60,
       "steps": [
-        "Sit forward. Guitar body on your right leg, neck pointing slightly up, back straight.",
-        "Hold the pick between the pad of your thumb and the side of your first finger. A small tip shows.",
-        "Rest the side of your picking hand lightly near the bridge. Pick string 6 with a downstroke. Let it ring.",
-        "Pick each open string, 6 down to 1, one at a time. Each one should ring clearly.",
-        "Stop the sound by laying your fretting hand flat across the strings. This is how you silence the guitar."
+        "Watch the tab: the bottom line is the thickest string, the number is the fret. 0 means open.",
+        "Press fret 3 with your first finger, fingertip just behind the metal fret. Pick it. Then fret 5 with your third finger.",
+        "Play the riff slowly with no click. Downstrokes only. Let each note ring until the next.",
+        "Now with the click at 60 BPM: one note per click. Keep going even if a note buzzes.",
+        "Play it four times in a row. These two bars open your Chapter 1 song."
       ],
-      "rigCallouts": [
-        { "control": "pickup-selector", "setting": "Neck pickup for today", "why": "Warmer and less harsh while you get used to the sound." }
-      ]
+      "exercise": {
+        "id": "first-riff-low-e",
+        "name": "First riff",
+        "licence": "original",
+        "description": "Two bars on the low E with frets 0, 3 and 5, shaped like the opening of the Chapter 1 song.",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0,
+            "duration": 1,
+            "pick": "down",
+            "finger": 0
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 1,
+            "duration": 1,
+            "pick": "down",
+            "finger": 0
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 2,
+            "duration": 1,
+            "pick": "down",
+            "finger": 1
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 3,
+            "duration": 1,
+            "pick": "down",
+            "finger": 3
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 4,
+            "duration": 1,
+            "pick": "down",
+            "finger": 1
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 5,
+            "duration": 3,
+            "pick": "down",
+            "finger": 0
+          }
+        ]
+      }
     },
     {
       "type": "check",
@@ -72,7 +148,7 @@
       "minutes": 2,
       "playing": true,
       "steps": [
-        "Knock one string out of tune on purpose by turning its peg a quarter turn.",
+        "Knock one string out of tune on purpose with a quarter turn of its peg.",
         "Tune all six strings again without looking at these steps."
       ]
     },
@@ -81,22 +157,44 @@
       "title": "Practice log",
       "minutes": 1,
       "playing": false,
-      "steps": ["Write one line about today."],
-      "logPrompt": "Today I tuned ___ of 6 strings on my own. Trickiest string: ___."
+      "steps": [
+        "Write one line about today."
+      ],
+      "logPrompt": "Today I tuned ___ of 6 strings on my own and played my first riff. Hardest bit: ___."
     }
   ],
   "rigNotes": [
-    { "control": "guitar-volume", "setting": "Full (10)", "why": "We control loudness at the amp for now." },
-    { "control": "guitar-tone", "setting": "Full (10)", "why": "Full tone is the reference sound we start from." },
-    { "control": "amp-volume", "setting": "Start at zero, raise until it's clear but not loud", "why": "Protects ears and neighbours. Headphones on the amp work too." },
-    { "control": "amp-power", "setting": "Switching off: amp Volume down, power off, then unplug", "why": "Same pop, other direction." },
-    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+    {
+      "control": "guitar-volume",
+      "setting": "Full (10)",
+      "why": "We control loudness at the amp for now."
+    },
+    {
+      "control": "guitar-tone",
+      "setting": "Full (10)",
+      "why": "Full tone is the reference sound we start from."
+    },
+    {
+      "control": "amp-volume",
+      "setting": "Start at zero, raise until it's clear but not loud",
+      "why": "Protects ears and neighbours. Headphones on the amp work too."
+    },
+    {
+      "control": "amp-power",
+      "setting": "Switching off: amp Volume down, power off, then unplug",
+      "why": "Same pop, other direction."
+    },
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
   ],
   "whatsNormal": {
-    "today": "Tuning will feel slow and fiddly. Turning the wrong peg, or turning it too far, happens to everyone.",
-    "struggle": "Over-turning pegs and losing track of which peg moves which string.",
-    "typicalDuration": "Usually takes a minute or two after a week or so of tuning daily.",
-    "whatToDo": "Follow the string from the peg to the neck before turning. Make tiny turns and pluck after each one.",
+    "today": "Tuning feels slow and fiddly, and fretted notes may buzz. Turning the wrong peg happens to everyone.",
+    "struggle": "Over-turning pegs, and fretted notes buzzing because the fingertip sits too far from the fret.",
+    "typicalDuration": "Tuning usually takes a minute or two after a week or so of daily practice.",
+    "whatToDo": "Tiny peg turns, pick after each one. For buzz, move the fingertip right up behind the fret and press a little harder.",
     "basis": "teaching-experience"
   },
   "check": {
@@ -126,10 +224,36 @@
     "steps": [
       "Plug in safely: amp Volume down, guitar end then amp end, amp on.",
       "Tune all six strings with the app.",
-      "Pick each open string from 6 to 1 and let it ring."
+      "Play the first riff four times at 60 BPM."
     ],
     "keepsStreak": true,
     "advancesMap": false
   },
-  "songs": []
+  "songs": [
+    {
+      "title": "First riff",
+      "licence": "original",
+      "role": "apply"
+    },
+    {
+      "title": "Seven Nation Army",
+      "artist": "The White Stripes",
+      "licence": "unlicensed-dev-only",
+      "role": "listen",
+      "verifyNote": "Ch 1 Western pick, simplified onto the low E (see docs/curriculum/song-picks.md). Dev builds only."
+    },
+    {
+      "title": "Dhoom Machale (chorus hook, arranged)",
+      "artist": "Pritam",
+      "licence": "unlicensed-dev-only",
+      "role": "listen",
+      "verifyNote": "Ch 1 Hindi pick. Range check needed to keep it within frets 0-5. Dev builds only."
+    },
+    {
+      "title": "Ode to Joy",
+      "artist": "Beethoven",
+      "licence": "public-domain",
+      "role": "listen"
+    }
+  ]
 }
