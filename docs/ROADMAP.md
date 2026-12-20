@@ -1,137 +1,110 @@
 # Roadmap
 
-Status: living document · last updated 2026-12-19 · owner: Dhruv (decisions), Claude (upkeep)
+Last updated 2026-12-20 · Dhruv decides, the roadmap thread keeps this file up to date.
 
-One page that answers: where is each area, what is waiting on Dhruv, which gates are left, and what
-can run in parallel next. Every thread that pushes a branch or finishes a plan updates the
-**Area status** row it touched and adds a line to the **Push log** at the bottom.
+Read top to bottom: **what's running**, **what needs you**, **what's decided**, then the backlog.
 
-## Where we are in one paragraph
+## 1. What's running right now
 
-Phase 0 (planning). The brainstorm, product brief, curriculum map, journey plan, song picks, badge
-catalogue and design v3 prototype are all drafted and pushed as `feat/*` branches. Gates 1 and 2
-have Dhruv's answers in; gate 3 (UX + brand) is mid-way; gate 4 (the audio/listening spike) has not
-started. No production app code yet, by rule, until Dhruv approves the plan (the W1 throwaway lab page is approved as an exception). The best next move is
-to run the audio spike, Chapter 1–5 content and the business studies in parallel while gate 3 closes.
-
-## Gates
-
-| # | Gate | State | What closes it |
+| Work | Where it is | What you need to do | Branch |
 |---|---|---|---|
-| 1 | Brainstorm | **Passed** (batches 1–2) | – |
-| 2 | Brief + curriculum + game design | **Answers in** (J1, S1, B1, D1, D2) | Dhruv reads `docs/product-brief.md` (still marked draft) and says "approved" |
-| 3 | UX + brand | **In progress** | Design v3 review signed off; brand name picked (`docs/brand/name-check.md`); art pack far enough for the MVP screens |
-| 4 | Audio spike | **Not started** | Workstream W1 below: tuner + single-note + onset detection measured on Dhruv's own rig, latency under 50 ms, go/no-go written up |
-| – | Plan approval | Waiting on gates 2–4 | Dhruv approves; production code (W5 onwards) can start |
+| **Audio spike** (gate 4) | Lab page is live and passed every test on synthetic guitar sounds. Tuner within about 2 cents; it takes about 26 ms from pick to screen | **Play into `/lab` for about 15 min and paste the report.** This is the only thing blocking gate 4 | `feat/audio-spike` |
+| **Chapter 1–2 lessons** | Done. The Bedroom is about a week long: 5 lessons and 2 song days. Lesson 1 ends on your song played with the band | Read through when you have time | `feat/chapter-1-lessons` |
+| **Pricing study** | Closed: Free / Basic ₹1,499/yr / Premium ₹2,499/yr, first offer after Lesson 1, hard paywall after Ch 2 | Nothing. The survey runs once the showable MVP exists | `feat/pricing-study` |
+| **Skill library** | Draft v1: 388 skills in 15 domains, with 260 teacher's notes | Answer its 6 questions and skim it | `feat/skill-library` |
+| **Design prototype** | Round 3: photo guitars with hotspots, 60 BPM onboarding, lesson ready screen | Review on the preview | `feat/design-v2` |
+| **Art** | Daily run, about 10 images a day; 24 of about 75 done | Current AI art is a **placeholder**. You'll share real photos at the audits (see D-8) | `feat/art-pack` |
+| **Competitor check** (W10) | Started 2026-12-20 | Nothing yet | – |
+| **Beta recruit + Instagram plan** (W9) | Started 2026-12-20 | Nothing yet | – |
 
-## Area status
+## 2. What needs you (short list)
 
-| Area | State | Lives in | Next step | Waiting on |
-|---|---|---|---|---|
-| Product brief | Draft, MVP = Chapters 1–5 (days 1–33) | `docs/product-brief.md` | Formal approval | Dhruv |
-| Brainstorm | Done | `docs/plans/2026-12-19-brainstorm.md` | – | – |
-| Curriculum map | Aligned to journey: Bedroom/Garage/Club/Stage, 13 chapters | `docs/curriculum/map.md` | Lesson authoring (W3) | – |
-| Journey + rewards | Decided (J1); curated 4 rewards at launch | `docs/plans/2026-12-19-journey-and-rewards.md`, `docs/game-design.md` | Feed into lesson player design | – |
-| Song picks | S1 decided; 2–3 options per chapter; Hindi gaps Ch 6–7 | `docs/curriculum/song-picks.md` | Ear check every pick; arrangements (W4) | Dhruv's ear check |
-| Lessons (content) | 5 drafts: L0-01, L0-02, L1-01..03 | `content/lessons/` | ~25 more for Ch 1–5 (W3) | – |
-| Badges | 40 draft badges, schema + test | `content/badges/`, `docs/plans/2026-12-19-badge-catalogue.md` | Dhruv's read-through | Dhruv |
-| Design prototype | v3 (Today, onboarding, tour journey, pick reveal, playlists, rig tour) | `app/design/`, `docs/plans/2026-12-19-design-review.md` | Lesson player + tuner hi-fi; unslop pass | Dhruv's review |
-| Wireframes / UX flows | Done (low-fi) | `app/wireframes/`, `docs/ux/sitemap-and-flows.md` | Superseded by design v3 where they differ | – |
-| Art | 14 of ~75 images (worlds 5/5, onboarding 7/7, 1 guitar, textures) | `public/art/`, `docs/brand/art-status.md` | **Daily run at 05:35 IST, ~10 images/day on free Figma credits** (already scheduled) | Credits; Dhruv flags any image he dislikes |
-| Brand name | Parked; placeholder "XYZ" in copy until Dhruv decides | `docs/brand/name-check.md` | Dhruv gathers inspiration | Dhruv |
-| Rig reference | Template only, blank | `docs/gear.md`, `docs/gear-photos/` | Dhruv fills in his guitar + amp | Dhruv |
-| Research | W10 competitor check drafted (desk research, sourced) | `docs/research/competitors.md` | Optional hands-on screenshots from India stores | Dhruv (optional) |
-| Audio | W1 spike started 2026-12-19 | `app/lab/` (planned) | Results doc + test page | – |
-| Preview hosting | Private Vercel project, login required | electricguitar101-preview.vercel.app | Redeploy after consolidation | – |
+1. Play into the audio lab and paste the report (unblocks gate 4).
+2. Answer the skill library's 6 questions.
+3. Fill in your guitar and amp in `docs/gear.md`. Photos are fine.
+4. Approve the product brief (gate 2). It is still marked draft.
 
-## Open decisions (founder-only, or need Dhruv)
+Nothing else is waiting on you.
 
-| # | Decision | Options | Claude's pick | Blocks |
-|---|---|---|---|---|
-| D-1 | Branch consolidation and `main` | **Decided 2026-12-19:** `main` from `feat/roadmap`, then small PRs, no stacking | Dhruv creates `main` (step in "Branches") | Every new branch |
-| D-2 | Brand name | **Parked 2026-12-19:** placeholder "XYZ" while Dhruv looks for inspiration; shortlist stays in `name-check.md` | – | Gate 3, launch assets |
-| D-3 | Apple sign-in | **Decided 2026-12-19:** Google only for beta, Apple before public launch | – | W7 |
-| D-4 | Email reminder backup | Free-tier email service vs none at beta | Free tier (e.g. Resend) once a domain exists | W6 |
-| D-5 | Analytics tool | PostHog free tier / Vercel Web Analytics / own Supabase events | Own events table in Supabase + Vercel Web Analytics; no third-party tracker at beta | W8 |
-| D-6 | Tab renderer | alphaTab vs our own SVG | Decide inside W5 spike; lean own SVG for the 1.5 m readable look | Lesson player |
-| D-7 | Who ear-checks song arrangements | Dhruv / a hired guitarist / beta testers | Dhruv for Ch 1–2, a paid check later | W4 |
-| D-8 | AI art commercial terms | Check Canva and Figma terms before public use | Check at launch, not now | Public launch |
-| D-9 | Song licensing | Deferred until release (Dhruv, batch 2) | Keep deferred; originals as fallback | Public launch |
+## 3. Decisions
 
-## Parallel workstreams Dhruv can assign next
+### Decided
+| # | Decision | Answer (date) |
+|---|---|---|
+| D-1 | Branches | `main` created by Dhruv from `feat/roadmap` and set as the default (2026-12-20). New work branches from `main` and comes back as small PRs |
+| D-2 | Brand name | **Parked.** Use the placeholder "XYZ" until Dhruv decides |
+| D-3 | Sign-in | **Google only for beta.** Apple later, before public launch |
+| D-4 | Email reminder backup | Free-tier email service, set up once a domain exists |
+| D-5 | Analytics (Claude's call, delegated) | **Vercel Web Analytics** for page views (free on our Vercel project, and I can read it through the connected Vercel tools) + **our own `events` table in Supabase** for learning metrics: activation, practice days, minutes played, song clears. No third-party tracker. Recordings never leave the device |
+| D-6 | Tab renderer (Claude's call, delegated) | **Our own SVG renderer.** Lessons show short tab snippets that must be huge (readable from 1.5 m), synced to our metronome and styled in our look. alphaTab is a heavy full-notation engine built for scores. We'll revisit it only if full-song notation is needed |
+| D-7 | Song ear-check | Dhruv checks Chapters 1–2 himself; later he tests with other people |
+| D-8 | Art | Today's AI art is placeholder. Final art will be **more realistic**: "a little constant, a little boring, with a bit of energy", based on photos and backgrounds Dhruv shares at the audits |
+| D-9 | Song licensing | **Not a concern until launch.** Build lessons around the picked real songs and use them in the app for the beta with people close to Dhruv. Licensing is Dhruv's job at launch |
+| D-10 | Pricing | Free / Basic ₹199/mo or ₹1,499/yr ($9.99 / $59.99) / Premium ₹299/mo or ₹2,499/yr ($12.99 / $79.99). Founding price on every paywall while seats last. 7-day full refund on yearly. First offer after Lesson 1, hard paywall after Ch 2 (`docs/business/pricing-study.md`) |
+| – | Audio spike | May run before plan approval, as a throwaway lab page |
+| – | First wave | W1, W3, W11 started 2026-12-19; W9, W10 started 2026-12-20 |
 
-Size: **S** = one thread, under a day · **M** = 1–3 days · **L** = a week or more.
-"Can start now" means no gate blocks it. Production-code workstreams wait on plan approval.
+### Still open
+| # | Decision | Waiting on |
+|---|---|---|
+| D-2 | Brand name | Dhruv, when ready |
+| – | Skill library format and depth | Dhruv, in the skill library thread |
 
-### Can start now
+## 4. Gates
 
-| # | Workstream | Goal | Depends on | Size | What Dhruv sees |
+| # | Gate | State |
+|---|---|---|
+| 1 | Brainstorm | Passed |
+| 2 | Brief + curriculum + game design | All answers in; needs Dhruv's "approved" on the brief |
+| 3 | UX + brand | Design round 3 is live. The name is parked, and final art waits on Dhruv's photos |
+| 4 | Audio spike | Lab done; waiting on Dhruv's rig test |
+| – | Plan approval | After gates 2–4. Production code starts then |
+
+## 5. Backlog (not started)
+
+S = under a day · M = 1–3 days · L = a week or more.
+
+| # | Workstream | Goal | Depends on | Size | What you'll see |
 |---|---|---|---|---|---|
-| W1 | **Audio / pitch-detection spike** (gate 4) · *in progress* | Prove on-device listening works: tuner, single-note check, onset/timing check, latency under 50 ms, on a phone mic and an audio interface | Nothing (throwaway `app/lab/` page, not production) | L | A private preview page he plays into; a results doc with accuracy per string, latency numbers, YIN vs McLeod verdict, and go/no-go |
-| W2 | **Content schemas** | JSON schemas for chapter, lesson, song, side quest and test-out, with tests, so content and app share one source | Journey plan (done) | S | `content/schema/*.json` + a short doc; tests passing |
-| W3 | **Lesson authoring, Chapters 1–5** · *in progress (Ch 1 first)* | ~25 new draft lessons + 5 song days + side quests, all on the lesson template, `status: draft` | W2 helps; song picks (done) | L (one chapter per thread is M) | One review page per chapter (artifact) + `content/lessons/*.json`; he marks each `reviewed` |
-| W4 | **Song arrangements Ch 1–5** | Beginner arrangements for each picked song + original fallbacks, with tempo tiers and Gain score | Song picks (done) | M | Tab sheets per song on a review page; ear-check list for him |
-| W9 | **Beta recruit + Instagram launch plan** | 30–50 beta learners in India from his Instagram/Twitter; waitlist, posting calendar, interview script | Brand name helps but not required | M | Plan doc, 2 weeks of post drafts and a Reddit/Instagram ask he runs himself; nothing is posted by Claude |
-| W10 | **Competitor verification** · *drafted 2026-12-20* | Turn the brief's competitor table from hypotheses into sourced facts | Nothing | S | `docs/research/competitors.md` with sources |
-| W11 | **Pricing study** · *in progress* | India-first pricing options: competitor prices (INR/USD), purchasing-power view, free vs paid line, Van Westendorp survey draft for beta | W10 helps | M | `docs/business/pricing-study.md` with 2–3 priced options and the survey he can send |
-| W12 | **Design: lesson player + tuner hi-fi** | Finish the two core screens in design v3, with unslop review | Design review (done) | M | Private preview links for both screens at 375 px and 1440 px |
-| W13 | **Art** | Rest of the art pack | Free Figma credits | ongoing | Daily batch with a preview sheet (already running) |
+| W2 | Content schemas | One schema each for chapter, lesson, song, side quest and test-out | – (chapter schema exists) | S | Schema files, tests passing |
+| W3b | Lessons Ch 3–5 | Garage phase lessons and song days | Ch 1–2 review | L | One review page per chapter |
+| W4 | Song arrangements Ch 1–5 | Beginner tabs with tempo tiers | Song picks | M | Tab sheets + ear-check list for you |
+| W12 | Lesson player + tuner hi-fi design | Finish the two core screens | Design round 3 | M | Preview links at 375 px and 1440 px |
+| W5 | Lesson player (production) | Playable lesson from data: own SVG tab, fretboard, metronome, self-check | Plan approval, W1 go | L | Ch 1 lesson 1 playable |
+| W14 | Tuner (production) | One-tap tuner from the lab code | W1 go | M | Tuner on preview |
+| W6 | PWA + reminders | Install, offline, Web Push, iPhone Add to Home Screen, email backup | Plan approval, domain | M | Test reminder on your phone |
+| W7 | Google sign-in + progress sync | Supabase auth and progress with RLS | Plan approval | M | Sign in on preview; progress follows you |
+| W8 | Analytics | Events table + Vercel Web Analytics (D-5) | W7 | S–M | Event list, then a metrics view |
+| W15 | Journey map + rewards | Tour map, XP, streak, reveal card, pick badges | W5, W7 | L | Map and rewards on preview |
+| – | Showable MVP for the pricing survey | No-guitar taster, onboarding, Ch 1–2, 3 free songs, paywall that doesn't charge | W5, W7, W14 | L | A link you can show people |
 
-### After plan approval (production code)
+## 6. Branches waiting to merge into `main`
 
-| # | Workstream | Goal | Depends on | Size | What Dhruv sees |
-|---|---|---|---|---|---|
-| W5 | **Lesson player + live components** | Playable lesson from JSON: tab, fretboard, metronome, self-check path | W2, W3 (Ch 1), W1 verdict, D-6 | L | Chapter 1 lesson 1 playable on preview |
-| W14 | **Tuner (production)** | Always-one-tap tuner, mic or interface, from W1 | W1 go | M | Tuner on preview; latency logged |
-| W6 | **PWA + reminders** | Installable app, offline lessons, Web Push, iPhone Add to Home Screen teaching, email backup | D-4 | M | Install on his phone, receive a test reminder |
-| W7 | **Auth + progress sync** | Google sign-in after lesson 1, Supabase progress with RLS | D-3; Supabase project (free tier) | M | Sign in on preview; progress survives a device switch |
-| W8 | **Analytics** | Event plan for the brief's metrics (activation, week-1 habit, week-4 retention, minutes played, song clears) | W7, D-5 | S plan / M build | Event list doc first, then a simple metrics view |
-| W15 | **Journey map + rewards** | Tour map, XP, streak with freeze, reveal card, pick badges | W5, W7 | L | Map and rewards working on preview |
+`main` = all Phase 0 planning up to 2026-12-19 + this roadmap. These branches are pushed but **not merged yet**.
+Each one should come in as its own PR:
 
-### First wave (approved 2026-12-19, threads started)
+| Branch | What it adds |
+|---|---|
+| `feat/roadmap-decisions` | This update |
+| `feat/audio-spike` | Listening lab + results doc |
+| `feat/chapter-1-lessons` | Ch 1–2 lessons, chapter files, content test |
+| `feat/pricing-study` | Pricing study v3 |
+| `feat/skill-library` | Skill library draft v1 |
+| `feat/design-v2` (includes `feat/art-pack`) | Design round 3 + art drops |
 
-**Started:** W1, W3, W11. Original reasoning: start **W1 (audio spike)**, **W3 (Chapter 1 lessons)** and **W11 (pricing study, with W10 inside it)**
-now. They do not touch the same files, they close gate 4 and feed gate 2, and the pricing study needs
-the most calendar time because it ends in a survey. Add **W2** at the start of W3 and **W9** once the
-brand name is picked.
+To keep merges clean, **only the roadmap thread edits this file** from now on. Other threads send it
+their status. If a branch above conflicts on `docs/ROADMAP.md`, keep `main`'s version; this file
+already includes their status.
 
-## Branches
-
-All work so far is on stacked `feat/*` branches off `feat/project-kit`. There is no `main` yet.
-
-```
-feat/project-kit
-└─ feat/phase-0-planning
-   └─ feat/scaffold-wireframes
-      └─ design concept v2 + art prompts (commit b210f09, no branch name)
-         ├─ feat/design-v2 ─ feat/art-pack
-         └─ feat/journey-plan
-            ├─ feat/curriculum-journey-align
-            ├─ feat/song-picks ─ feat/lesson1-and-brief
-            └─ feat/badge-catalogue
-```
-
-Every branch above is contained in, or merges cleanly into, `feat/art-pack` (checked 2026-12-19:
-no conflicts). **`feat/roadmap` is that merge plus this file**, so it holds all Phase 0 work in one tree.
-
-Consolidation (approved 2026-12-19; creating main is Dhruv's step):
-1. Dhruv creates `main` from `feat/roadmap`: on GitHub open the branch dropdown → type `main` → "Create branch main from feat/roadmap", then Settings → General → Default branch → `main`.
-2. From then on, every new thread branches from `main` and opens a small PR back into it. No more stacking.
-3. The old `feat/*` branches stay as history; delete them once `main` exists and he's happy.
-4. `feat/art-pack` keeps getting daily art pushes; until `main` exists, re-merge it into `feat/roadmap` when needed.
-
-## Visibility rules (from Dhruv, approved 2026-12-19)
-
-- Every PRD, plan or design change gets a file in `docs/plans/` **and** a private page Dhruv can read,
-  linked in the thread reply.
-- Every push is reported: branch and commits.
-- This roadmap's status table and push log are updated by whichever thread changes the state.
-- Questions come as MCQ batches of at most 6, with Claude's pick marked.
-
-## Push log
+## 7. Push log
 
 | Date | Branch | What |
 |---|---|---|
-| 2026-12-19 | `feat/roadmap` | Merged curriculum-journey-align, song-picks, lesson1-and-brief, badge-catalogue into art-pack; added this roadmap |
-| 2026-12-19 | `feat/roadmap` | Recorded Dhruv's decisions: main from feat/roadmap, first wave W1/W3/W11 started, audio spike as throwaway lab page, Google-only beta sign-in, brand name parked as "XYZ" |
-| 2026-12-20 | `feat/competitor-scan` | W10 competitor check: `docs/research/competitors.md` (8 apps + India, feature grid, what it changes) |
+| 2026-12-19 | `feat/roadmap` | Merged every Phase 0 branch into one tree; first roadmap |
+| 2026-12-19 | `feat/roadmap` | Recorded first-wave, main, sign-in and brand-name decisions |
+| 2026-12-19 | `feat/audio-spike` | W1 listening lab and results doc |
+| 2026-12-19–20 | `feat/chapter-1-lessons` | Ch 1–2 lessons, Bedroom shortened to about a week, Lesson 1 ends on the song hook |
+| 2026-12-19–20 | `feat/pricing-study` | Pricing v1–v3 and closing decisions |
+| 2026-12-20 | `feat/skill-library` | Skill library draft v1 |
+| 2026-12-20 | `feat/art-pack`, `feat/design-v2` | Art drop 2 (guitars, amps, 3 badge picks); design round 3 |
+| 2026-12-20 | `feat/roadmap-decisions` | Rewrote roadmap around "running / needs you / decided"; recorded D-4 to D-9 |
