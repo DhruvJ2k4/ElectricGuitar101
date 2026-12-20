@@ -2,21 +2,22 @@
   "$schema": "../schema/lesson.schema.json",
   "id": "L1-01-first-frets-low-e",
   "level": 1,
-  "day": 3,
+  "chapter": 1,
+  "kind": "lesson",
+  "day": 2,
   "title": "First fretted notes, on the click",
-  "summary": "Fret notes on the low E string with one finger per fret, and play them in time with a metronome at 60 BPM.",
+  "summary": "Chapter 1, lesson 2. Fret notes on the low E with one finger per fret, in time with the click, and stop them cleanly in the gaps.",
   "status": "draft",
-  "durationMinutes": 24,
-  "playingMinutes": 23,
+  "durationMinutes": 21.5,
+  "playingMinutes": 21,
   "newSkill": "fret-low-e-one-finger-per-fret",
-  "skills": ["fret-low-e-one-finger-per-fret", "play-with-click", "open-strings-on-demand", "tune-standard"],
+  "skills": ["fret-low-e-one-finger-per-fret", "play-with-click", "tune-standard"],
   "reviewOf": [
-    { "skill": "open-strings-on-demand", "fromLesson": "L0-02-open-strings", "daysSince": 1 },
-    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 2 }
+    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 1 }
   ],
   "theory": [
     "Tab shows strings as lines and frets as numbers. 0 means play the string open.",
-    "Each fret raises the note by one semitone, the smallest step in Western music.",
+    "The strings, thickest to thinnest: E A D G B E, numbered 6 to 1. Today you only need 6.",
     "A quarter note lasts one click. Count 1, 2, 3, 4 with the metronome."
   ],
   "sections": [
@@ -33,45 +34,27 @@
     },
     {
       "type": "review",
-      "title": "String hop, faster finds",
-      "minutes": 5,
+      "title": "Tune alone, then yesterday's riff",
+      "minutes": 4,
       "playing": true,
       "steps": [
-        "Play the String hop from yesterday, 4 times, saying each string name.",
-        "Then one round of String call. Aim for 8 out of 8."
+        "Tune all six strings. Try it without reading the steps.",
+        "Your first riff with the click at 60, four times. Notice it already feels easier."
       ],
-      "exercise": {
-        "id": "string-hop",
-        "name": "String hop",
-        "licence": "original",
-        "timeSignature": "4/4",
-        "bars": 2,
-        "loop": true,
-        "notes": [
-          { "string": 6, "fret": 0, "beat": 0, "duration": 1, "pick": "down", "finger": 0 },
-          { "string": 4, "fret": 0, "beat": 1, "duration": 1, "pick": "down", "finger": 0 },
-          { "string": 5, "fret": 0, "beat": 2, "duration": 1, "pick": "down", "finger": 0 },
-          { "string": 3, "fret": 0, "beat": 3, "duration": 1, "pick": "down", "finger": 0 },
-          { "string": 2, "fret": 0, "beat": 4, "duration": 1, "pick": "down", "finger": 0 },
-          { "string": 4, "fret": 0, "beat": 5, "duration": 1, "pick": "down", "finger": 0 },
-          { "string": 1, "fret": 0, "beat": 6, "duration": 1, "pick": "down", "finger": 0 },
-          { "string": 6, "fret": 0, "beat": 7, "duration": 1, "pick": "down", "finger": 0 }
-        ]
-      }
+      "tempoBpm": 60
     },
     {
       "type": "new-skill",
       "title": "One finger per fret on low E",
-      "minutes": 8,
+      "minutes": 7,
       "playing": true,
       "tempoBpm": 60,
       "steps": [
         "Press finger 1 on string 6 just behind fret 1, on the fingertip, not on top of the fret wire. Pick it.",
         "Buzz? Move the fingertip closer to the fret and press a little harder. It doesn't take much pressure.",
-        "Do the same with finger 2 at fret 2 and finger 3 at fret 3.",
-        "Turn on the click at 60 BPM. Play the Spider climb: one note per click, downstrokes only.",
-        "Leave fingers down as you climb if you can. Lift them only as you come back down.",
-        "Play it 6 times. If the notes stop lining up with the click, drop to 50 BPM."
+        "Same with finger 2 at fret 2 and finger 3 at fret 3. Then click on at 60: the Spider climb, one note per click.",
+        "To stop a note, ease the finger off the pressure but keep it touching the string. Ease off, don't lift off.",
+        "Play the climb 4 times, stopping each note just before the next. If you lose the click, drop to 50."
       ],
       "exercise": {
         "id": "spider-climb-low-e",
@@ -93,7 +76,11 @@
         ]
       },
       "rigCallouts": [
-        { "control": "amp-gain", "setting": "Keep it low and clean", "why": "Clean makes buzz easy to hear, so you can fix it." }
+        {
+          "control": "amp-gain",
+          "setting": "Keep it low and clean",
+          "why": "Clean makes buzz easy to hear, so you can fix it."
+        }
       ]
     },
     {
@@ -103,10 +90,9 @@
       "playing": true,
       "tempoBpm": 60,
       "steps": [
-        "Play the Low E Stomp with the click at 60 BPM, downstrokes only.",
-        "Fret 3 uses finger 3, fret 2 uses finger 2. Same fingers as the Spider climb.",
-        "Count out loud: 1, 2, 3, 4. Each note lands on a number.",
-        "Play it 4 times through without stopping. Mistakes are fine, just keep going."
+        "Low E Stomp with the click at 60, downstrokes. Fret 3 uses finger 3, fret 2 uses finger 2.",
+        "Twice through clean. Then song mode: the band comes in for your song's next piece.",
+        "Four times with the band without stopping. Mistakes are fine, keep going."
       ],
       "exercise": {
         "id": "low-e-stomp",
@@ -128,8 +114,13 @@
         ]
       },
       "rigCallouts": [
-        { "control": "pickup-selector", "setting": "Bridge pickup for this one", "why": "Low notes sound tighter and punchier on the bridge pickup." }
-      ]
+        {
+          "control": "amp-gain",
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
+        }
+      ],
+      "songPiece": { "order": 2, "label": "The second phrase, fretted, with its stops, with the band at Slow." }
     },
     {
       "type": "check",
@@ -137,23 +128,26 @@
       "minutes": 2,
       "playing": true,
       "tempoBpm": 60,
-      "steps": [
-        "After the count-in, play the Low E Stomp 4 times through with the click."
-      ]
+      "steps": ["After the count-in, play the Low E Stomp 4 times through with the click."]
     },
     {
       "type": "log",
-      "title": "Practice log",
-      "minutes": 1,
+      "title": "Quick note",
+      "minutes": 0.5,
       "playing": false,
-      "steps": ["Write one line about today."],
-      "logPrompt": "Fingertips feel: ___. Note that buzzed most: ___."
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "How do your fingertips feel?",
+      "noteChips": ["Fine", "A bit sore", "Very sore"]
     }
   ],
   "rigNotes": [
     { "control": "amp-gain", "setting": "Low, clean", "why": "Clean shows buzz and timing honestly." },
     { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
-    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
   ],
   "whatsNormal": {
     "today": "Your fingertips will feel sore and some notes will buzz. Both are normal on day 3.",
@@ -165,15 +159,8 @@
   "check": {
     "mode": "listen-notes",
     "exerciseRef": "low-e-stomp",
-    "instructions": [
-      "The app listens for each note's pitch and whether it lands on the click."
-    ],
-    "passCriteria": {
-      "tempoBpm": 60,
-      "passes": 4,
-      "minNoteAccuracy": 0.8,
-      "timingToleranceMs": 100
-    },
+    "instructions": ["The app listens for each note's pitch and whether it lands on the click."],
+    "passCriteria": { "tempoBpm": 60, "passes": 4, "minNoteAccuracy": 0.8, "timingToleranceMs": 100 },
     "onPass": "Right notes, on the click. You just played your first fretted riff in time.",
     "onMiss": "The app marks the notes that buzzed or came early or late. Fix the first one marked, then try again at 50 BPM.",
     "selfCheckAlternative": {
@@ -191,7 +178,7 @@
     "tempoBpm": 50,
     "steps": [
       "Tune up.",
-      "Spider climb on low E at 50 BPM, 4 times.",
+      "Spider climb on low E at 50 BPM, 4 times, stopping each note.",
       "Low E Stomp twice, then answer the self-check questions."
     ],
     "keepsStreak": true,

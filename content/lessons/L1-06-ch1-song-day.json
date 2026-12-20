@@ -1,0 +1,224 @@
+{
+  "$schema": "../schema/lesson.schema.json",
+  "id": "L1-06-ch1-song-day",
+  "level": 1,
+  "chapter": 1,
+  "kind": "song-day",
+  "day": 4,
+  "title": "Song day: your first song",
+  "summary": "Chapter 1 song day. Glue the three pieces into your song and play it through with the band, in song mode. Clearing Slow opens Chapter 2.",
+  "status": "draft",
+  "durationMinutes": 20,
+  "playingMinutes": 19.5,
+  "newSkill": "play-through-no-stops",
+  "skills": [
+    "play-through-no-stops",
+    "slide-one-finger-low-e",
+    "fret-low-e-one-finger-per-fret",
+    "play-with-click",
+    "tune-standard"
+  ],
+  "reviewOf": [
+    { "skill": "slide-one-finger-low-e", "fromLesson": "L1-05-slide-up-the-string", "daysSince": 1 },
+    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 2 },
+    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 3 }
+  ],
+  "sections": [
+    {
+      "type": "warmup",
+      "title": "Tune on your own",
+      "minutes": 2.5,
+      "playing": true,
+      "steps": [
+        "Tune all six strings. The tuner shows only a tick when each string is in. No steps today.",
+        "Then the Reach Riff once at 60 to wake the hand up."
+      ]
+    },
+    {
+      "type": "review",
+      "title": "This week's pieces",
+      "minutes": 4,
+      "playing": true,
+      "steps": [
+        "Each piece of your song once with the band: opening, second phrase, reach.",
+        "Don't fix anything yet. Just notice which piece feels shakiest."
+      ]
+    },
+    {
+      "type": "new-skill",
+      "title": "Glue it, and keep going",
+      "minutes": 7,
+      "playing": true,
+      "steps": [
+        "Play the two pieces that join most awkwardly, back to back, 4 times.",
+        "Now the rule for today: whatever happens, keep going. Miss a note? Come back in on the next beat.",
+        "The band won't stop for you, and that's the point. Find beat 1 and jump back in.",
+        "Run the whole song once at Slow with the backing track. Count the bars out loud if you get lost."
+      ]
+    },
+    {
+      "type": "apply",
+      "title": "Run it, then hear yourself",
+      "minutes": 4,
+      "playing": true,
+      "steps": [
+        "Three full runs with the band, song mode on. Short shake-out between runs.",
+        "The app plays your best run back, mixed with the band. Listen. That's you.",
+        "The take stays on your phone unless you choose to share it."
+      ],
+      "songPiece": { "order": 4, "label": "The whole song at Slow, start to finish, with the backing track." },
+      "exercise": {
+        "id": "ode-to-joy-low-e",
+        "name": "Ode to Joy, low E",
+        "licence": "public-domain",
+        "description": "Beethoven's melody on the low E in G, frets 0-7, with one slide up and one down per line.",
+        "timeSignature": "4/4",
+        "bars": 8,
+        "loop": false,
+        "countInBars": 2,
+        "notes": [
+          { "string": 6, "fret": 3, "beat": 0, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 3, "beat": 1, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 5, "beat": 2, "duration": 1, "finger": 3, "pick": "down" },
+          { "string": 6, "fret": 7, "beat": 3, "duration": 1, "finger": 3, "technique": "slide-up" },
+          { "string": 6, "fret": 7, "beat": 4, "duration": 1, "finger": 3, "pick": "down" },
+          { "string": 6, "fret": 5, "beat": 5, "duration": 1, "finger": 3, "technique": "slide-down" },
+          { "string": 6, "fret": 3, "beat": 6, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 2, "beat": 7, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 0, "beat": 8, "duration": 1, "finger": 0, "pick": "down" },
+          { "string": 6, "fret": 0, "beat": 9, "duration": 1, "finger": 0, "pick": "down" },
+          { "string": 6, "fret": 2, "beat": 10, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 3, "beat": 11, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 3, "beat": 12, "duration": 1.5, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 2, "beat": 13.5, "duration": 0.5, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 2, "beat": 14, "duration": 2, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 3, "beat": 16, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 3, "beat": 17, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 5, "beat": 18, "duration": 1, "finger": 3, "pick": "down" },
+          { "string": 6, "fret": 7, "beat": 19, "duration": 1, "finger": 3, "technique": "slide-up" },
+          { "string": 6, "fret": 7, "beat": 20, "duration": 1, "finger": 3, "pick": "down" },
+          { "string": 6, "fret": 5, "beat": 21, "duration": 1, "finger": 3, "technique": "slide-down" },
+          { "string": 6, "fret": 3, "beat": 22, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 2, "beat": 23, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 0, "beat": 24, "duration": 1, "finger": 0, "pick": "down" },
+          { "string": 6, "fret": 0, "beat": 25, "duration": 1, "finger": 0, "pick": "down" },
+          { "string": 6, "fret": 2, "beat": 26, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 3, "beat": 27, "duration": 1, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 2, "beat": 28, "duration": 1.5, "finger": 1, "pick": "down" },
+          { "string": 6, "fret": 0, "beat": 29.5, "duration": 0.5, "finger": 0, "pick": "down" },
+          { "string": 6, "fret": 0, "beat": 30, "duration": 2, "finger": 0, "pick": "down" }
+        ]
+      },
+      "rigCallouts": [
+        {
+          "control": "amp-gain",
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
+        }
+      ]
+    },
+    {
+      "type": "check",
+      "title": "Slow tier: play it through",
+      "minutes": 2,
+      "playing": true,
+      "steps": ["After the two-bar count-in, play your song once through at Slow with the band."]
+    },
+    {
+      "type": "log",
+      "title": "Quick note",
+      "minutes": 0.5,
+      "playing": false,
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "How did your first song feel?",
+      "noteChips": ["Nailed it", "Got through it", "Want another go"]
+    }
+  ],
+  "rigNotes": [
+    {
+      "control": "pickup-selector",
+      "setting": "Bridge pickup for the song",
+      "why": "Punchier low notes that cut through the backing track."
+    },
+    {
+      "control": "amp-volume",
+      "setting": "Loud enough to hear yourself over the backing track, no louder",
+      "why": "If you can't hear yourself you can't tell whether you're on the beat."
+    },
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
+  ],
+  "whatsNormal": {
+    "today": "You'll miss notes in the full run, and the backing track will feel fast even at Slow. Getting through is the win.",
+    "struggle": "Stopping to fix a mistake, then losing your place in the song.",
+    "typicalDuration": "Playing through mistakes usually takes a few songs to become a habit. It gets easier every chapter.",
+    "whatToDo": "Count the bars, look for beat 1, and come back in there. Steady and Stage tiers wait for later.",
+    "basis": "teaching-experience"
+  },
+  "check": {
+    "mode": "listen-notes",
+    "instructions": [
+      "The app plays your song's backing track at Slow and listens for the notes and the beat.",
+      "It counts the run as a pass if you get to the end, even with misses, as long as most notes land."
+    ],
+    "passCriteria": { "passes": 1, "minNoteAccuracy": 0.7, "timingToleranceMs": 150 },
+    "onPass": "Chapter 1 song cleared at Slow. You played a whole song with a band. Chapter 2 is open.",
+    "onMiss": "You're close. The app shows the piece where most notes slipped. Play that piece 3 times at Slow, then run it again.",
+    "selfCheckAlternative": {
+      "instructions": "Play your song once through at Slow with the backing track.",
+      "questions": [
+        "Did you get from the start to the end without stopping?",
+        "Were most of the notes right?",
+        "When you missed one, did you come back in on the beat?"
+      ],
+      "passRule": "Yes to the first question and at least one other."
+    }
+  },
+  "noTimeVariant": {
+    "minutes": 5,
+    "steps": [
+      "Tune up.",
+      "Your song's two shakiest pieces at Slow, twice each.",
+      "One full run, then answer the self-check questions."
+    ],
+    "keepsStreak": true,
+    "advancesMap": false
+  },
+  "songs": [
+    {
+      "title": "Seven Nation Army (low E, simplified)",
+      "artist": "The White Stripes",
+      "licence": "unlicensed-dev-only",
+      "role": "milestone",
+      "milestone": "riff-song",
+      "verifyNote": "Ch 1 choice 1. Arrangement and Slow tempo come from W4 after an ear check. Dev builds only."
+    },
+    {
+      "title": "Dhoom Machale (chorus hook, arranged)",
+      "artist": "Pritam",
+      "licence": "unlicensed-dev-only",
+      "role": "milestone",
+      "milestone": "riff-song",
+      "verifyNote": "Ch 1 choice 2. Range check needed (frets 0-8). Fallback hook: Chak De India. Dev builds only."
+    },
+    {
+      "title": "Another One Bites the Dust (bass line on low E)",
+      "artist": "Queen",
+      "licence": "unlicensed-dev-only",
+      "role": "milestone",
+      "milestone": "riff-song",
+      "verifyNote": "Ch 1 choice 3. Bass line moved to guitar low E; ear check needed. Dev builds only."
+    },
+    {
+      "title": "Ode to Joy",
+      "artist": "Beethoven",
+      "licence": "public-domain",
+      "role": "milestone",
+      "milestone": "riff-song"
+    }
+  ]
+}
