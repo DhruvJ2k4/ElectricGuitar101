@@ -200,7 +200,7 @@ key as the song's "home" root. This chapter likely runs longer than a week; that
 go to the Library** to learn any time (Dhruv, 2026-12-19, replacing the J1 "Western or Hindi" pick).
 
 Rules for a chapter's options:
-- **2–3 options**, all within ±1 Gain of each other and all needing only skills taught up to that
+- **2–3 options** (1 is acceptable where nothing else fits yet, like Ch 6), all within ±1 Gain of each other and all needing only skills taught up to that
   chapter. At least one Hindi option wherever a verified one exists.
 - **Pick at Lesson 1.** The chosen song becomes the chapter poster, and each lesson's `apply`
   section is a piece of *that* song. The learner can switch before song day; the new song's
@@ -211,8 +211,8 @@ Rules for a chapter's options:
   prerequisites are already owned once the chapter is cleared, so they show as **ready now**
   ("3 sessions"). Playing them never moves the map, but it earns their song badges and tone preset.
 - Content cost: every option needs its own section breakdown mapped to the chapter's lessons, so
-  a chapter with 3 options is roughly 3× the `apply` content. Beta can launch with fewer options
-  per chapter and add more without changing lessons.
+  a chapter with 3 options is roughly 3× the `apply` content. **Decided (Dhruv, 2026-12-20):** beta
+  launches with fewer options per chapter where needed, and more are added later without changing lessons.
 
 All famous songs carry `licence: unlicensed-dev-only` in `content/` and are **unverified
 candidates**: someone checks the part, key and tempo against the recording before we build. No tab
@@ -222,7 +222,7 @@ details are stated here.
 "Chapter choices" (branch `feat/song-picks`, commit 11a52ce). That file is the source of truth for
 songs; this map only sets the rules. As of that commit: 11 chapters have three choices, Ch 7 has
 two, and **Ch 6 has one** ("A Horse with No Name") because only Em and Am are taught by then.
-Ch 6 gets the fallback as a second choice until a fix is decided. Each Library song has a
+**Decided (Dhruv, 2026-12-20): one choice is enough for Ch 6 for now**; revisit later. Each Library song has a
 "ready after" chapter, so it shows as ready once that chapter's skills are owned.
 
 Ch 12's "solo over chords you already own" moment depends on the Ch 8 pick, so each Ch 8 option

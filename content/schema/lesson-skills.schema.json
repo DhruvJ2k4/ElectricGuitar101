@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://electricguitar101.dev/schema/lesson-skills.schema.json",
+  "title": "Lesson skill slugs to skill library ids",
+  "description": "Lessons name skills with short slugs (skills[], newSkill, reviewOf[].skill) that the prototype imports. This map ties each slug to one or more skill library ids, so song prerequisites and test-outs can ask 'does the learner own FH-005?'. content/content.test.ts checks every lesson slug is mapped and every id exists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["map"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "map": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/slug" },
+      "additionalProperties": {
+        "allOf": [
+          { "$ref": "common.schema.json#/$defs/librarySkills" },
+          { "minItems": 1 }
+        ]
+      }
+    }
+  }
+}

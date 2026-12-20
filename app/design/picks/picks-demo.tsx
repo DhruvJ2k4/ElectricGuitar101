@@ -13,7 +13,7 @@ export function PicksDemo() {
   return (
     <div className="mx-auto w-full max-w-[1240px] px-4 pt-5 pb-14 sm:px-6 lg:px-10 lg:pt-10">
       <h1 className="t-display text-[48px] sm:text-[72px]">Pick badges</h1>
-      <p className="mt-1 max-w-[56ch] text-[16px] text-(--c-muted)">Every badge is a guitar pick. The material is the tier. Drawn placeholders until the photo art arrives.</p>
+      <p className="mt-1 max-w-[56ch] text-[16px] text-(--c-muted)">Every badge is a guitar pick. The material is the tier. Titanium and glowing tube stay drawn until their photos arrive.</p>
       <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
         {TIERS.map((t) => (
           <li key={t} className="flex flex-col items-center text-center">

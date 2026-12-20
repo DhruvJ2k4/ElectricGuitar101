@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/test-out.schema.json",
+  "id": "to-ch02",
+  "kind": "chapter",
+  "status": "draft",
+  "opens": {
+    "chapter": 2
+  },
+  "minutes": 4,
+  "items": [
+    {
+      "type": "song",
+      "chapter": 1,
+      "tier": "slow"
+    },
+    {
+      "type": "skill",
+      "lesson": "L1-01-first-frets-low-e",
+      "exerciseRef": "low-e-stomp",
+      "librarySkills": ["FH-001", "FH-003"]
+    },
+    {
+      "type": "skill",
+      "lesson": "L1-05-slide-up-the-string",
+      "exerciseRef": "reach-riff-low-e",
+      "librarySkills": ["FH-005"]
+    }
+  ],
+  "passRule": "all-items",
+  "selfCheckAllowed": true,
+  "awardsXp": false,
+  "awardsBadges": false,
+  "onMiss": {
+    "namesSkill": true,
+    "offersChapter": 1
+  }
+}

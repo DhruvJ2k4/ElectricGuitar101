@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/side-quest.schema.json",
+  "id": "jam-backing-track",
+  "type": "jam",
+  "title": "Five minutes over {song}'s band",
+  "status": "draft",
+  "minutes": 6,
+  "playingMinutes": 5,
+  "pickedWhen": {
+    "trigger": "rest-day",
+    "afterChapter": 1
+  },
+  "librarySkills": ["MU-001", "PC-013"],
+  "steps": [
+    "Start the backing track.",
+    "Play any riff you know over it, no stopping.",
+    "Try one note you have never used in it."
+  ],
+  "check": {
+    "mode": "self-check",
+    "selfCheckAlternative": {
+      "instructions": "Play over the track for five minutes.",
+      "questions": [
+        "Did you keep playing to the end?",
+        "Did you try something new once?"
+      ],
+      "passRule": "Yes to the first."
+    }
+  },
+  "plan": "free",
+  "xp": 10,
+  "keepsStreak": true,
+  "advancesMap": false
+}

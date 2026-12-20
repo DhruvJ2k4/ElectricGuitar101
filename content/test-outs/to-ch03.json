@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/test-out.schema.json",
+  "id": "to-ch03",
+  "kind": "chapter",
+  "status": "draft",
+  "opens": {
+    "chapter": 3
+  },
+  "minutes": 5,
+  "items": [
+    {
+      "type": "song",
+      "chapter": 2,
+      "tier": "slow"
+    },
+    {
+      "type": "skill",
+      "lesson": "L1-02-alternate-picking",
+      "exerciseRef": "down-up-engine",
+      "librarySkills": ["PK-004", "RT-004"]
+    },
+    {
+      "type": "skill",
+      "lesson": "L1-03-string-crossing-first-riff",
+      "exerciseRef": "monsoon-riff",
+      "librarySkills": ["PK-005"]
+    }
+  ],
+  "passRule": "all-items",
+  "selfCheckAllowed": true,
+  "awardsXp": false,
+  "awardsBadges": false,
+  "onMiss": {
+    "namesSkill": true,
+    "offersChapter": 2
+  }
+}

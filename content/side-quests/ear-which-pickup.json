@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/side-quest.schema.json",
+  "id": "ear-which-pickup",
+  "type": "ear",
+  "title": "Which pickup is this?",
+  "status": "draft",
+  "minutes": 5,
+  "playingMinutes": 3,
+  "pickedWhen": {
+    "trigger": "weekly",
+    "afterChapter": 1
+  },
+  "librarySkills": ["TN-005"],
+  "steps": [
+    "Play the same riff on the neck pickup, then the bridge.",
+    "Listen to five clips and tap neck or bridge.",
+    "Play the riff once more on the one you like."
+  ],
+  "check": {
+    "mode": "self-check",
+    "selfCheckAlternative": {
+      "instructions": "Tap neck or bridge for each clip.",
+      "questions": [
+        "How many of the five did you get?",
+        "Could you hear the bridge sound brighter?"
+      ],
+      "passRule": "4 of 5 or better."
+    }
+  },
+  "plan": "free",
+  "xp": 15,
+  "keepsStreak": true,
+  "advancesMap": false
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/test-out.schema.json",
+  "id": "to-phase-garage",
+  "kind": "phase",
+  "status": "draft",
+  "opens": {
+    "phase": "garage"
+  },
+  "minutes": 3,
+  "items": [
+    {
+      "type": "song",
+      "chapter": 2,
+      "tier": "slow"
+    }
+  ],
+  "passRule": "all-items",
+  "selfCheckAllowed": true,
+  "awardsXp": false,
+  "awardsBadges": false,
+  "onMiss": {
+    "namesSkill": true,
+    "offersChapter": 2
+  }
+}

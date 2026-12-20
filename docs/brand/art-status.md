@@ -10,12 +10,12 @@ Conversion: Lanczos resize to 1920 px wide, WebP quality 82. Textures are tiling
 |---|---|---|---|
 | worlds | 5/5 | Canva AI (bombay-fuzz, arena, iron), Figma AI / Gemini (juke-joint, fuzz-zine) | bombay-fuzz cropped to remove a "MUSIC" sign; arena amps carry fake script badges, check |
 | onboarding | 7/7 | Figma AI / Gemini | `tune` shows an acoustic-style headstock |
-| guitars | 1/4 + 0/4 controls | Figma AI / Gemini | s-style headstock reads close to a real brand's, review before public use |
-| amps | 0/4 | | waiting on credits |
-| avatar | 0/16 | | waiting on credits |
-| badges | 0/5 + 0/4 tube | | waiting on credits |
-| cities | 0/13 | | waiting on credits |
-| covers | 0/6 | | waiting on credits |
+| guitars | 4/4 + 0/4 controls | Figma AI / Gemini | headstocks on s-style, t-style and lp-style read close to real brands' shapes, review before public use |
+| amps | 4/4 | Figma AI / Gemini | tube-combo has a small made-up script mark on the panel, retouch or regenerate |
+| avatar | 0/16 | | daily Figma run (about 10 a day) |
+| badges | 3/5 + 0/4 tube | Figma AI / Gemini | celluloid, wood, stone done (blank, tilted); metal, tube next |
+| cities | 0/13 | | daily Figma run (about 10 a day) |
+| covers | 0/6 | | daily Figma run (about 10 a day) |
 | metronome | 0 (onboarding `rhythm` doubles for now) | | no slot in art.ts yet |
 | textures | grain, grain-soft | drawn in code | use with `mix-blend-mode: overlay`, `background-repeat: repeat` |
 

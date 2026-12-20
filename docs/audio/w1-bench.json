@@ -1,0 +1,533 @@
+{
+  "accuracy": {
+    "clean": {
+      "E2": {
+        "yin": {
+          "medianCents": 0,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 0,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        }
+      },
+      "A2": {
+        "yin": {
+          "medianCents": 0,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 0,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "D3": {
+        "yin": {
+          "medianCents": 0,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 30.9
+        },
+        "mpm": {
+          "medianCents": 0,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "G3": {
+        "yin": {
+          "medianCents": 0.1,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": 0,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "B3": {
+        "yin": {
+          "medianCents": 0.1,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": -0.1,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "E4": {
+        "yin": {
+          "medianCents": 0.1,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": -0.1,
+          "within5": 100,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 4.3
+        }
+      }
+    },
+    "clean, real string stiffness": {
+      "E2": {
+        "yin": {
+          "medianCents": 2.4,
+          "within5": 83.3,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 2.4,
+          "within5": 83.9,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        }
+      },
+      "A2": {
+        "yin": {
+          "medianCents": 2.4,
+          "within5": 83.1,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 2.3,
+          "within5": 83.7,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "D3": {
+        "yin": {
+          "medianCents": 2.4,
+          "within5": 83.5,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 30.9
+        },
+        "mpm": {
+          "medianCents": 2.3,
+          "within5": 84.9,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "G3": {
+        "yin": {
+          "medianCents": 2.4,
+          "within5": 83.9,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": 2.2,
+          "within5": 86,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "B3": {
+        "yin": {
+          "medianCents": 2.3,
+          "within5": 85.4,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": 2.1,
+          "within5": 87.4,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "E4": {
+        "yin": {
+          "medianCents": 2.4,
+          "within5": 88.9,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": 2.1,
+          "within5": 90.9,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 4.3
+        }
+      }
+    },
+    "crunch": {
+      "E2": {
+        "yin": {
+          "medianCents": 2.6,
+          "within5": 81.2,
+          "within10": 99.4,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 2.5,
+          "within5": 82.1,
+          "within10": 99.4,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        }
+      },
+      "A2": {
+        "yin": {
+          "medianCents": 2.4,
+          "within5": 84.3,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 2.3,
+          "within5": 84.1,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 14.9
+        }
+      },
+      "D3": {
+        "yin": {
+          "medianCents": 2.4,
+          "within5": 83.3,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 2.2,
+          "within5": 84.9,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "G3": {
+        "yin": {
+          "medianCents": 2.2,
+          "within5": 85.2,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": 2.1,
+          "within5": 86.4,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "B3": {
+        "yin": {
+          "medianCents": 2.2,
+          "within5": 89.5,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": 2.1,
+          "within5": 91.8,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "E4": {
+        "yin": {
+          "medianCents": 2.3,
+          "within5": 89.5,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": 2.1,
+          "within5": 90.9,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 4.3
+        }
+      }
+    },
+    "high gain + hum": {
+      "E2": {
+        "yin": {
+          "medianCents": 2.4,
+          "within5": 82.3,
+          "within10": 97.5,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 2.3,
+          "within5": 83.1,
+          "within10": 97.5,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        }
+      },
+      "A2": {
+        "yin": {
+          "medianCents": 1.9,
+          "within5": 87.2,
+          "within10": 99.4,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 1.9,
+          "within5": 88.2,
+          "within10": 99.8,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 14.9
+        }
+      },
+      "D3": {
+        "yin": {
+          "medianCents": 2.2,
+          "within5": 84.1,
+          "within10": 97.7,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 2.3,
+          "within5": 85.2,
+          "within10": 99.2,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "G3": {
+        "yin": {
+          "medianCents": 2.2,
+          "within5": 82.3,
+          "within10": 99.4,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 25.6
+        },
+        "mpm": {
+          "medianCents": 2.1,
+          "within5": 85.2,
+          "within10": 99.2,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "B3": {
+        "yin": {
+          "medianCents": 2,
+          "within5": 92.6,
+          "within10": 99.8,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": 1.9,
+          "within5": 95.9,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 9.6
+        }
+      },
+      "E4": {
+        "yin": {
+          "medianCents": 2.5,
+          "within5": 86,
+          "within10": 99.2,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 20.3
+        },
+        "mpm": {
+          "medianCents": 2.2,
+          "within5": 88.9,
+          "within10": 100,
+          "wrongNote": 0,
+          "noReading": 0,
+          "timeToPitchMs": 4.3
+        }
+      }
+    }
+  },
+  "highFrets": {
+    "B3 fret 20 (G5, high gain)": {
+      "yin": {
+        "medianCents": 0.8,
+        "within10": 100
+      },
+      "mpm": {
+        "medianCents": 0.2,
+        "within10": 100
+      }
+    },
+    "E4 fret 17 (A5, high gain)": {
+      "yin": {
+        "medianCents": 3.9,
+        "within10": 100
+      },
+      "mpm": {
+        "medianCents": 2.8,
+        "within10": 100
+      }
+    },
+    "E4 fret 22 (D6, high gain)": {
+      "yin": {
+        "medianCents": 3.8,
+        "within10": 100
+      },
+      "mpm": {
+        "medianCents": 2.5,
+        "within10": 100
+      }
+    }
+  },
+  "onsets": {
+    "quarter notes 90 bpm, clean": {
+      "notes": 16,
+      "missed": 0,
+      "extra": 0,
+      "meanErrMs": 0,
+      "maxAbsErrMs": 0.1
+    },
+    "quarter notes 90 bpm, high gain + hum": {
+      "notes": 16,
+      "missed": 0,
+      "extra": 1,
+      "meanErrMs": 0,
+      "maxAbsErrMs": 0.1
+    },
+    "8th notes 160 bpm, clean": {
+      "notes": 16,
+      "missed": 0,
+      "extra": 0,
+      "meanErrMs": 0,
+      "maxAbsErrMs": 0.1
+    },
+    "8th notes 160 bpm, high gain + hum": {
+      "notes": 16,
+      "missed": 1,
+      "extra": 0,
+      "meanErrMs": 0.2,
+      "maxAbsErrMs": 2.3
+    }
+  },
+  "powerChords": {
+    "clean": {
+      "rootCorrect": 100,
+      "fifthHeard": 100,
+      "mutedFifthCaught": 100,
+      "chords": 13
+    },
+    "crunch": {
+      "rootCorrect": 100,
+      "fifthHeard": 100,
+      "mutedFifthCaught": 100,
+      "chords": 13
+    },
+    "high gain + hum": {
+      "rootCorrect": 100,
+      "fifthHeard": 100,
+      "mutedFifthCaught": 100,
+      "chords": 13
+    }
+  },
+  "cpuPerHopMs": {
+    "mean": 0.278,
+    "p95": 0.321,
+    "hopMs": 5.333333333333333
+  },
+  "pitchWindowMs": 28.6,
+  "generated": "2026-12-19T19:15:07.271Z"
+}

@@ -1,407 +1,60 @@
 {
-  "$schema": "../schema/arrangement.schema.json",
+  "$schema": "../schema/song.schema.json",
   "id": "pehla-nasha-melody",
   "title": "Pehla Nasha (melody, arranged)",
   "artist": "Jatin-Lalit",
-  "route": "hindi",
   "licence": "unlicensed-dev-only",
-  "fit": "arranged",
+  "verifyNote": "Melody arranged on E and A strings, frets 0-5. Range check needed. Dev builds only.",
+  "route": "hindi",
   "gain": 2,
-  "use": {
-    "kind": "chapter",
-    "chapter": 2
+  "fit": "arranged",
+  "status": "draft",
+  "genres": ["bollywood"],
+  "city": "Mumbai",
+  "vibe": "First-love monsoon evening, sea-face lights",
+  "journey": {
+    "chapter": 2,
+    "readyAfterChapter": 1
   },
-  "original": {
-    "key": "F major",
-    "bpm": 80,
-    "tuning": "standard"
+  "prereqs": {
+    "librarySkills": [
+      "FH-001",
+      "FH-003",
+      "PK-004",
+      "PK-005",
+      "RT-004",
+      "RT-006",
+      "MU-001"
+    ]
   },
-  "arranged": {
-    "key": "F major",
-    "transposeSemitones": 0,
-    "stageBpm": 80,
-    "timeSignature": "4/4",
-    "tuning": "standard",
-    "tiers": {
-      "slow": 0.6,
-      "steady": 0.8,
-      "stage": 1
-    }
-  },
-  "confidence": "placeholder",
-  "sourceNote": "Key F major (acousterr). Melody not transcribed: phrase lengths and range (low E and A, frets 0-5) only. Pitches must be set by ear before Dhruv's Ch 2 test.",
-  "tone": {
-    "pickup": "neck",
-    "ampGain": 1,
+  "tonePreset": {
+    "pickup": "bridge",
+    "gain": 3,
     "bass": 5,
     "mid": 6,
-    "treble": 4,
-    "reverb": 6,
-    "why": "Soft and sweet, almost clean. Neck pickup, lots of reverb."
+    "treble": 6,
+    "reverb": 2,
+    "note": "A little crunch, same as song mode in the lessons. W4 tunes it per song."
   },
-  "parts": [
+  "sections": [
     {
-      "id": "phrase1",
-      "label": "First phrase, down-up, low E only",
-      "bars": 2,
-      "notes": [
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 0.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 0.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 1.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 2.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 2.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 3.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 4.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 4.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 5,
-          "beat": 5.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 5.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 6.0,
-          "duration": 0.5
-        }
-      ]
-    },
-    {
-      "id": "phrase2",
-      "label": "The phrase that climbs onto the A string",
-      "bars": 2,
-      "notes": [
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 0.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 0.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 1.0,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 0,
-          "beat": 1.5,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 1,
-          "beat": 2.0,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 0,
-          "beat": 3.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 3.5,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 0,
-          "beat": 4.0,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 1,
-          "beat": 4.5,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 3,
-          "beat": 5.0,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 1,
-          "beat": 5.5,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 0,
-          "beat": 6.0,
-          "duration": 0.5
-        }
-      ]
-    },
-    {
-      "id": "full",
-      "label": "Whole melody line",
-      "bars": 4,
-      "notes": [
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 0.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 0.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 1.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 2.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 2.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 3.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 4.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 4.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 5,
-          "beat": 5.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 5.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 6.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 8.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 8.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 9.0,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 0,
-          "beat": 9.5,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 1,
-          "beat": 10.0,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 0,
-          "beat": 11.0,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 11.5,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 0,
-          "beat": 12.0,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 1,
-          "beat": 12.5,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 3,
-          "beat": 13.0,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 1,
-          "beat": 13.5,
-          "duration": 0.5
-        },
-        {
-          "string": 5,
-          "fret": 0,
-          "beat": 14.0,
-          "duration": 0.5
-        }
-      ]
-    }
-  ],
-  "pieces": [
-    {
+      "id": "piece-1",
       "order": 1,
-      "lesson": "L1-02-alternate-picking",
-      "part": "phrase1"
+      "label": "First phrase of the melody, down-up, with the band",
+      "lesson": "L1-02-alternate-picking"
     },
     {
+      "id": "piece-2",
       "order": 2,
-      "lesson": "L1-03-string-crossing-first-riff",
-      "part": "phrase2"
+      "label": "The phrase that moves to the A string",
+      "lesson": "L1-03-string-crossing-first-riff"
     },
     {
+      "id": "piece-3",
       "order": 3,
-      "lesson": "L1-07-ch2-song-day",
-      "part": "full"
+      "label": "Full melody line with the band at Slow",
+      "lesson": "L1-07-ch2-song-day"
     }
   ],
-  "band": {
-    "drums": "Soft 90s ballad beat, shaker",
-    "bass": "Warm roots",
-    "guitar2": "Clean arpeggios on the chords",
-    "extra": "String pad",
-    "chords": ["F", "C", "Bb", "C"]
-  },
-  "form": [
-    {
-      "section": "count-in",
-      "part": null,
-      "repeats": 1,
-      "bars": 1,
-      "layers": ["click", "drums"]
-    },
-    {
-      "section": "intro",
-      "part": null,
-      "repeats": 1,
-      "bars": 2,
-      "layers": ["guitar2", "extra"],
-      "cue": "Listen to the strings"
-    },
-    {
-      "section": "verse",
-      "part": "full",
-      "repeats": 2,
-      "layers": ["drums", "bass", "guitar2"]
-    },
-    {
-      "section": "chorus",
-      "part": "full",
-      "repeats": 1,
-      "layers": ["drums", "bass", "guitar2", "extra"],
-      "cue": "Strings swell"
-    },
-    {
-      "section": "outro",
-      "part": "phrase1",
-      "repeats": 1,
-      "layers": ["guitar2", "extra"]
-    }
-  ],
-  "bigMoments": [
-    "String pad swells under the last pass",
-    "Clean arpeggios make one string sound like a full guitar part"
-  ],
-  "status": "draft",
-  "earCheck": "pending"
+  "arrangementStatus": "needed"
 }

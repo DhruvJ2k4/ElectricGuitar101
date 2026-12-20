@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/side-quest.schema.json",
+  "id": "tier-push",
+  "type": "tier-push",
+  "title": "{song} at {tier}",
+  "status": "draft",
+  "minutes": 6,
+  "playingMinutes": 5,
+  "pickedWhen": {
+    "trigger": "open-song-tier",
+    "afterChapter": 1
+  },
+  "steps": [
+    "One slow run at the tier you already cleared.",
+    "Two tries at {tier} tempo with the band.",
+    "Keep your best take."
+  ],
+  "check": {
+    "mode": "listen-notes",
+    "selfCheckAlternative": {
+      "instructions": "Play it twice at {tier} with the band and answer honestly.",
+      "questions": [
+        "Did you keep going to the end both times?",
+        "Did most notes ring clean?"
+      ],
+      "passRule": "Yes to both."
+    }
+  },
+  "plan": "free",
+  "xp": 20,
+  "keepsStreak": true,
+  "advancesMap": false
+}
