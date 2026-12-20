@@ -41,7 +41,7 @@ to run the audio spike, Chapter 1–5 content and the business studies in parall
 | Brand name | Parked; placeholder "XYZ" in copy until Dhruv decides | `docs/brand/name-check.md` | Dhruv gathers inspiration | Dhruv |
 | Rig reference | Template only, blank | `docs/gear.md`, `docs/gear-photos/` | Dhruv fills in his guitar + amp | Dhruv |
 | Research | Competitor claims are unverified hypotheses | (no `docs/research/` yet) | W10 | – |
-| Pricing (W11) | v2 decided in outline (2026-12-20): Free / Basic ₹1,499/yr ($59.99) / Premium ₹2,499/yr ($79.99), founding discounts, yearly-first toggle, one-time passes (UPI yearly pass in India), paywall after Ch 2 song, 3 free Library songs | `docs/business/pricing-study.md`, `docs/plans/2026-12-20-pre-paywall-journey.md`, [private page](https://claude.ai/artifact/Ldg1TxMwkrKSSgrg3dkVzw) | Dhruv answers the 6 open questions; build the showable MVP, then he runs the survey | Dhruv |
+| Pricing (W11) | v3 (2026-12-20): Free / Basic ₹1,499/yr ($59.99) / Premium ₹2,499/yr ($79.99); yearly one-time, monthly auto-pay; first offer after a no-guitar taster or Lesson 1, hard paywall after Ch 2 (~day 8); 3 free Library songs | `docs/business/pricing-study.md`, `docs/plans/2026-12-20-pre-paywall-journey.md`, [private page](https://claude.ai/artifact/Ldg1TxMwkrKSSgrg3dkVzw) | 3 small questions (closable first offer, refunds, founding line); build the showable MVP incl. taster, then survey | Dhruv |
 | Audio | W1 spike started 2026-12-19 | `app/lab/` (planned) | Results doc + test page | – |
 | Preview hosting | Private Vercel project, login required | electricguitar101-preview.vercel.app | Redeploy after consolidation | – |
 
@@ -138,3 +138,4 @@ Consolidation (approved 2026-12-19; creating main is Dhruv's step):
 | 2026-12-19 | `feat/roadmap` | Recorded Dhruv's decisions: main from feat/roadmap, first wave W1/W3/W11 started, audio spike as throwaway lab page, Google-only beta sign-in, brand name parked as "XYZ" |
 | 2026-12-19 | `feat/pricing-study` | W11 pricing study draft (`docs/business/pricing-study.md`), D-10 added, W11 status updated |
 | 2026-12-20 | `feat/pricing-study` | Pricing v2 (Free/Basic/Premium, founding prices, yearly-first paywall, one-time passes) and pre-paywall journey plan; D-10 decided |
+| 2026-12-20 | `feat/pricing-study` | Pricing v3: monthly auto-pay, early first offer (no-guitar taster / after Lesson 1), placed-learner song walkthrough, Dhruv's answers recorded |

@@ -1,5 +1,5 @@
 ---
-status: v2 · Dhruv's direction applied 2026-12-20 · prices still a proposal until launch
+status: v3 · Dhruv's two batches applied 2026-12-20 · prices still a proposal until launch
 owner: Dhruv (decides) · Claude (research)
 workstream: W11
 updated: 2026-12-20
@@ -21,14 +21,17 @@ re-checked before launch. Companion plan for everything before the paywall:
   - India: Basic **₹1,499 a year** or ₹199 a month · Premium **₹2,499 a year** or ₹299 a month
   - Global: Basic **$59.99 a year** or $9.99 a month · Premium **$79.99 a year** or $12.99 a month
 - **Founding members** (first users only): discounts on Basic and Premium only. Basic drops to the old
-  "Value" prices; Premium gets a slightly bigger cut. One offer, shown once. No chain of new offers
+  "Value" prices; Premium gets a slightly bigger cut. One offer, never stacked. No chain of new offers
   as the user moves between screens.
-- **Paywall:** only after the first song, at the end of Chapter 2. Three Library songs stay free to
-  try at any time.
+- **Paywall, two moments (updated 2026-12-20):** a **first offer** right after the first win, which is
+  the end of Lesson 1 or the end of the no-guitar taster for people arriving from Instagram or Twitter.
+  It can be closed. The **hard paywall** stays at the end of Chapter 2 (about day 8). Three Library
+  songs stay free to try at any time.
 - **Annual first:** a Yearly / Monthly toggle that opens on Yearly and shows the monthly cost of each
   so the saving is obvious. Monthly is one tap away and its yearly cost is shown honestly.
-- **One-time payments, no auto-debit.** Every plan is a pass (1 month or 1 year) that ends unless the
-  learner buys again. In India the main product is a **one-time yearly UPI pass**.
+- **Yearly = one-time pass, monthly = auto-pay.** Yearly is a one-time payment that ends unless the
+  learner buys again (in India, the **one-time yearly UPI pass**). Monthly renews by itself (UPI
+  AutoPay in India, card subscription elsewhere) and can be cancelled any time.
 - **Survey:** runs once there's a showable MVP. Claude will say when it's ready.
 
 ## 1. What competitors charge
@@ -126,43 +129,61 @@ best version has a reason to take it.
 | Global | **$44.99** (−25%) | $7.99 (−20%) | **$49.99** (−38%) | $8.99 (−31%) |
 
 Rules for the founding offer:
-- Shown once, on the paywall, as a single line ("Founding member price for our first learners").
+- One line on the paywall screen ("Founding member price for our first learners"), the same line
+  on every paywall moment while seats last. It's a status, not a timed deal.
   How many seats and the exact wording are marketing, Dhruv's call.
 - No timers, no "only today", no new discount if the user closes the paywall or goes back.
 - A founder who buys again (renews the pass) keeps the founding price, as long as the gap
   between passes is under 30 days.
 
-## 4. The paywall screen
+## 4. The paywall: a first offer early, the hard wall at Chapter 2
 
-### When it shows
-- After the Chapter 2 song is cleared (around day 8) **and** its celebration has finished. The win always plays
-  out in full first. The next screen is the Garage poster with the paywall under it.
-- Never in the middle of a lesson, never on app open, never as a pop-up on top of other screens.
-- If the learner closes it, they land on Today with their free features. The paywall shows again
-  only when they tap a locked chapter or song. No repeat nagging.
+Dhruv (2026-12-20): most users will arrive from a link on Instagram or Twitter in a spare minute.
+Paying should be possible at the peak of that first impression, even before they pick up a guitar,
+because busy people drop off over 8 days. So there are two paywall moments, and both come straight
+after a win.
+
+| Moment | Who sees it | When | Can they skip it? |
+|---|---|---|---|
+| **First offer** | Everyone | End of the **no-guitar taster** (link visitors), or end of **Lesson 1** (guitar in hand), after the celebration | Yes, "Keep going free" |
+| **Placed learners' offer** | Intermediate or advanced, after placement | After they pick a song from the Library and play their walkthrough of it | Yes |
+| **Hard paywall** | Free learners who kept going | End of the Chapter 2 song, about day 8 | No: paid chapters and songs need a plan |
+
+The first offer uses the same screen as the hard paywall, same prices, same founding line. It never
+comes back as a pop-up: after it's closed, the next time anyone sees prices is when they tap
+something locked or reach the hard paywall.
+
+### The no-guitar taster (link visitors)
+About 2 minutes, phone in hand, no guitar, no mic, no sign-in:
+1. "Hear what you'll play this week": the Chapter 1 riff with the band, in the learner's pick of
+   Western or Hindi.
+2. **Play it on the screen**: tap the riff on a live, accurate fretboard in time with the band, with a
+   bit of crunch. Our timing feedback reacts to the taps ("2 early, the rest on the beat").
+3. One screen of the journey: Bedroom to Stage, the 3 free songs, the boss song.
+4. The first offer, with "Start free with your guitar" as the other choice.
+Taster progress carries into onboarding if they sign up.
 
 ### Layout (mobile first; same order on laptop)
-1. One line: "You've played your first song. The Garage is next."
+1. One line about the win just earned ("You just played the Seven Nation Army riff. 12 more songs
+   to go.").
 2. **Yearly | Monthly** toggle, opens on **Yearly**.
-3. Two plan cards side by side (stacked on narrow phones, Basic first):
-   - **Basic**, marked "Recommended". Big number: **₹1,499 / year**. Under it, small: "₹125 a
-     month". A pill: "Save 37%".
-   - **Premium**. Big number: ₹2,499 / year. Small: "₹208 a month". Three lines on what it adds
-     (coach feedback, take history, tone match).
-   - Founding price, if it applies: the regular price struck through beside the founding price.
-4. One button: "Get Basic for a year" (follows the selected card).
-5. Small text: "One-time payment. No auto-debit. You keep everything you've earned if you stop."
-6. A quiet "Keep playing free" link.
+3. Two plan cards (stacked on narrow phones, Basic first):
+   - **Basic**, marked "Recommended". Big number: **₹1,499 / year**. Small: "₹125 a month". Pill: "Save 37%".
+   - **Premium**. ₹2,499 / year, "₹208 a month", three lines on what it adds.
+   - Founding price, if it applies: regular price struck through beside it.
+4. One button following the selected card: "Get Basic for a year".
+5. Small text under Yearly: "One-time payment. No auto-debit." Under Monthly: "Renews monthly by
+   UPI AutoPay or card. Cancel any time."
+6. A quiet "Keep playing free" link (not on the hard paywall, where it reads "Back to free songs").
 
 ### What the Monthly toggle shows
-- "₹199 / month" big, and under it: "₹2,388 a year if you keep going". The yearly saving stays
-  visible as a line: "Yearly is ₹889 cheaper".
-- Nothing is hidden or greyed out. The gentle push to yearly comes from the default and the
-  honest numbers, not from tricks.
+- "₹199 / month" big, and under it "₹2,388 a year if you keep going · Yearly is ₹889 cheaper".
+- The push to yearly comes from the default and the honest numbers, not from tricks.
 
 ### Things we don't do
 Pre-ticked add-ons, fake "most popular" counts, countdown timers, a second discount on exit,
-cancel flows that hide the button, or charging for streak repair (also banned in `docs/game-design.md`).
+repeat pop-ups, cancel flows that hide the button, or charging for streak repair (also banned in
+`docs/game-design.md`).
 
 ## 5. Free vs paid line
 
@@ -176,36 +197,40 @@ cancel flows that hide the button, or charging for streak repair (also banned in
 
 - A pass that runs out never deletes progress, badges or takes. The learner drops back to Free and
   can pick up where they left off when they buy again.
-- Reminder before a pass ends: in-app and by email/push at 7 days and 1 day. A 7-day grace period
-  where paid chapters stay open.
-- **No free trial needed.** With full Premium feedback in Chapters 1–2 and no auto-debit, the free
-  chapters already do the job of a trial. (This replaces v1's 7-day trial.)
+- Yearly pass: reminder in-app and by email/push at 7 days and 1 day before it ends, then a 7-day
+  grace period where paid chapters stay open. Monthly: the bank's pre-debit notice, plus our own
+  reminder before each renewal and a one-tap cancel in Settings.
+- **No free trial** (Dhruv, 2026-12-20). The free chapters, with full Premium feedback, are the trial.
 
-## 6. Payments: one-time passes, no auto-debit
+## 6. Payments: yearly one-time, monthly auto-pay
 
-Dhruv's call (2026-12-20): people don't want auto-debit, so **every plan is a one-time payment**.
-"Monthly" means a 30-day pass and "Yearly" a 365-day pass. Nothing renews by itself.
+Dhruv's call (2026-12-20): **yearly is a one-time payment** (many people don't want auto-debit),
+**monthly renews automatically**. Yearly is shown first everywhere.
 
 **Sell on the web, not through app stores.** We're a PWA, so checkout happens on our own site.
 App stores take 15 to 30% (Google is moving to a 10% subscription fee, but India gets it only by
 September 2027).
 
 **India**
-- The main product is the **one-time yearly UPI pass**: pay once by UPI (any UPI app or QR), no
-  mandate. Cards and net banking on the same checkout as a fallback.
-- One-time UPI payments avoid the AutoPay mandate step and RBI's pre-debit notice rules entirely,
-  which makes checkout shorter.
-- Gateways to compare near launch: Razorpay, Cashfree, PhonePe PG.
+- **Yearly: one-time UPI pass.** Pay once from any UPI app or QR, no mandate. Cards and net banking
+  as a fallback.
+- **Monthly: UPI AutoPay.** Mandates up to ₹15,000 renew with no extra approval, and the bank sends
+  a notice 24 hours before each debit (Razorpay docs). Cards on e-mandate as a backup; many card
+  auto-debits have failed since RBI's 2021 rules, so UPI comes first.
+- Gateways to compare near launch: Razorpay, Cashfree, PhonePe PG (all do both one-time UPI and
+  AutoPay).
 
 **Rest of the world**
-- A **merchant of record** (Paddle, Lemon Squeezy or Dodo Payments) for one-time purchases. They
-  are the legal seller and handle VAT and sales tax in every country. About 5% + 50¢ a sale
-  (Paddle, Lemon Squeezy), so about $3.50 on a $59.99 pass.
+- A **merchant of record** (Paddle, Lemon Squeezy or Dodo Payments) for both the one-time yearly
+  pass and the monthly subscription. They are the legal seller and handle VAT and sales tax. About
+  5% + 50¢ a sale, so about $3.50 on a $59.99 pass and about $1 a month on $9.99.
 
-**What one-time passes cost us, and how we make up for it**
-- No auto-renew means fewer renewals than a subscription, since people have to choose to buy again.
-- Make up for it honestly: clear reminders before expiry, a one-tap "renew" that remembers the
-  plan, founders keep their price, and the 7-day grace period. No extra discounts to win them back.
+**Making up for one-time yearly passes:** clear reminders before expiry, one-tap renew that
+remembers the plan, founders keep their price if they renew within 30 days, and the grace period.
+No extra discounts to win people back.
+
+**Refunds:** an early paywall means some people pay before they've played much. A clear refund
+rule protects trust. Dhruv's call; see question 2 below.
 
 **Before charging anything** Dhruv needs a business setup (sole proprietor or company, bank
 account, GST registration if required) and a chartered accountant's view on GST for digital
@@ -213,8 +238,8 @@ services and exports. This doc doesn't give tax advice.
 
 ## 7. Price survey (after the MVP)
 
-Dhruv will run this once there's a showable MVP (onboarding, Chapters 1–2, the 3 free songs and
-a paywall screen that doesn't charge). Claude tells him when that build is ready. Questions are in
+Dhruv will run this once there's a showable MVP (the no-guitar taster, onboarding, Chapters 1–2,
+the 3 free songs and a paywall screen that doesn't charge). Claude tells him when that build is ready. Questions are in
 the user's currency, sent after a person has used the app for at least 7 days.
 
 1. At what price for a year would this app be **so cheap** that you'd doubt its quality?
@@ -232,16 +257,25 @@ too thin. About 50 answers per market before reading much into it.
 
 ## 8. Decisions log
 
-**2026-12-20 (Dhruv):** three tiers Free/Basic/Premium · Basic = Balanced prices, Premium = Premium
-prices · founding discounts on Basic and Premium only (Basic ≈ Value prices, Premium cut a bit
-more) · no escalating offers · Yearly/Monthly toggle defaulting to Yearly · paywall at end of
-Chapter 2 · 3 free Library songs · one-time payments, one-time yearly UPI pass in India · survey
-after MVP · focus next on the pre-paywall journey.
+**2026-12-20 (Dhruv), first batch:** three tiers Free/Basic/Premium · Basic = Balanced prices, Premium
+= Premium prices · founding discounts on Basic and Premium only (Basic ≈ Value prices, Premium cut
+a bit more) · no escalating offers · Yearly/Monthly toggle defaulting to Yearly · paywall at end of
+Chapter 2 · 3 free Library songs · one-time yearly UPI pass in India · survey after MVP · focus next on
+the pre-paywall journey.
+
+**2026-12-20 (Dhruv), second batch:** free songs = one-string Smoke on the Water, Saadda Haq intro,
+Iron Man · free learners get full Premium feedback in Chapters 1–2 · no 7-day trial · India gets
+monthly and yearly, yearly first · **monthly is auto-pay, yearly one-time** · placed learners pick a
+Library song, get walked through it, then see the offer · "sore fingers" button yes · **an earlier
+first offer** (after Lesson 1, or after a no-guitar taster for link visitors) to catch intent while
+it's high.
 
 **Open (★ = Claude's pick):**
-1. Free learners get full Premium feedback in Chapters 1–2? **★ yes** · no, Basic level
-2. Drop the 7-day trial, since the free chapters do that job? **★ yes** · keep it
-3. Monthly passes too, or yearly only in India? **★ both, yearly shown first** · yearly only in India
+1. Can the first offer be closed, with the hard paywall still at Chapter 2? **★ yes** · no, it's the
+   only paywall and the free part ends at Lesson 1
+2. Refund rule for the yearly pass? **★ full refund within 7 days, no questions** · no refunds · case by case
+3. Founding price shows on the first offer too? **★ yes, the same line on every paywall while seats
+   last** · only at the hard paywall
 
 ## Sources
 
