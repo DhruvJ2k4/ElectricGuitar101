@@ -344,7 +344,6 @@ export function LessonReady({
                   </span>
                 )}
               </span>
-              <span className="t-mono text-(--c-muted)">{o.minutes} min</span>
             </li>
           ))}
         </ol>
