@@ -7,6 +7,7 @@ import { CheckIcon } from "lucide-react";
 import { audioUnlocked, pluck, stringFreq } from "../_lib/audio";
 import { usePrefersReducedMotion } from "../_lib/hooks";
 import { PickBadge, type PickTier } from "./pick-badge";
+import { QuickNote } from "./quick-note";
 import { SaveProgress } from "./pick-reveal";
 
 /**
@@ -16,6 +17,7 @@ import { SaveProgress } from "./pick-reveal";
  */
 export function LessonComplete({
   open,
+  lessonId,
   lessonLabel,
   minutes,
   xp,
@@ -26,6 +28,8 @@ export function LessonComplete({
   nextHref = "/design/journey",
 }: {
   open: boolean;
+  /** For the optional Quick note (saved on this device). */
+  lessonId?: string;
   /** e.g. "Lesson 3" */
   lessonLabel: string;
   minutes: number;
@@ -64,7 +68,7 @@ export function LessonComplete({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[rgba(9,8,11,0.96)] px-5 py-8"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[rgba(9,8,11,0.985)] px-5 py-8 backdrop-blur-md"
         >
           <AnimatePresence mode="wait" initial={false}>
             {stage === "done" ? (
@@ -110,6 +114,8 @@ export function LessonComplete({
                     </p>
                   </div>
                 )}
+
+                {lessonId && <QuickNote lessonId={lessonId} className="mt-4 w-full [&>button]:self-center [&>div]:w-full" />}
 
                 {firstLesson ? (
                   <button type="button" onClick={() => setStage("save")} className="btn btn-primary mt-7 min-h-13 px-10 text-[17px]">

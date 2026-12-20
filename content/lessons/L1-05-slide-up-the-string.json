@@ -1,0 +1,187 @@
+{
+  "$schema": "../schema/lesson.schema.json",
+  "id": "L1-05-slide-up-the-string",
+  "level": 1,
+  "chapter": 1,
+  "kind": "lesson",
+  "day": 3,
+  "title": "Slide up the string",
+  "summary": "Chapter 1, lesson 3. Move up and down the low E with a one-finger slide, so your song's top note is in reach without a stretch.",
+  "status": "draft",
+  "durationMinutes": 22.5,
+  "playingMinutes": 22,
+  "newSkill": "slide-one-finger-low-e",
+  "skills": ["slide-one-finger-low-e", "fret-low-e-one-finger-per-fret", "play-with-click", "tune-standard"],
+  "reviewOf": [
+    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 1 },
+    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 2 }
+  ],
+  "theory": ["The dots on the neck mark frets 3, 5, 7 and 9, and the double dot marks 12. Use them to land without staring."],
+  "sections": [
+    {
+      "type": "warmup",
+      "title": "Tune, then climb with stops",
+      "minutes": 3,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": ["Tune up without the steps.", "Spider climb on low E at 60, stopping each note before the next. Twice."]
+    },
+    {
+      "type": "review",
+      "title": "Low E Stomp, then your song so far",
+      "minutes": 4,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Low E Stomp at 60, twice. Clean gaps between notes.",
+        "Your song's first two pieces with the band, twice. Song mode on."
+      ]
+    },
+    {
+      "type": "new-skill",
+      "title": "One finger, up the neck",
+      "minutes": 8,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Finger 1 on fret 3, low E. Pick it, then keep pressing and glide the finger up to fret 5. Don't pick again.",
+        "Lighter pressure than for a fretted note, but never lift. Your thumb travels with the hand.",
+        "Look at the dot on fret 5 before you move. Your eyes lead, the finger follows.",
+        "Click on at 60. Play Elevator: pick, slide, pick, slide, then glide back down home.",
+        "5 times through. If the note dies in the slide, press a touch harder.",
+        "Now finger 3: pick fret 5, slide to 8 and back. Same motion, one more fret."
+      ],
+      "exercise": {
+        "id": "elevator-riff-low-e",
+        "name": "Elevator",
+        "licence": "original",
+        "description": "Pick fret 3, slide the same finger up to 5 without picking again, then up to 7 and back down.",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 3, "beat": 0, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 5, "beat": 1, "duration": 1, "finger": 1, "technique": "slide-up" },
+          { "string": 6, "fret": 5, "beat": 2, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 7, "beat": 3, "duration": 1, "finger": 1, "technique": "slide-up" },
+          { "string": 6, "fret": 7, "beat": 4, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 5, "beat": 5, "duration": 1, "finger": 1, "technique": "slide-down" },
+          { "string": 6, "fret": 3, "beat": 6, "duration": 1, "finger": 1, "technique": "slide-down" },
+          { "string": 6, "fret": 0, "beat": 7, "duration": 1, "pick": "down", "finger": 0 }
+        ]
+      },
+      "rigCallouts": [
+        {
+          "control": "pickup-selector",
+          "setting": "Neck pickup for the slides",
+          "why": "A warmer tone lets the slide sing instead of sounding scratchy."
+        }
+      ]
+    },
+    {
+      "type": "apply",
+      "title": "The reach",
+      "minutes": 5,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": [
+        "Reach Riff with the click at 60. The slide to 8 is the only new move.",
+        "Then song mode: the band plays and you add the reach, your song's top note.",
+        "Four times through without stopping. Land the slide on the beat."
+      ],
+      "songPiece": { "order": 3, "label": "The reach: the song's top note as a one-finger slide, with the band at Slow." },
+      "exercise": {
+        "id": "reach-riff-low-e",
+        "name": "Reach Riff",
+        "licence": "original",
+        "description": "Low riff with one slide up to fret 8 and back home to the open E.",
+        "timeSignature": "4/4",
+        "bars": 2,
+        "loop": true,
+        "countInBars": 1,
+        "notes": [
+          { "string": 6, "fret": 0, "beat": 0, "duration": 1, "pick": "down", "finger": 0 },
+          { "string": 6, "fret": 3, "beat": 1, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 5, "beat": 2, "duration": 1, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 8, "beat": 3, "duration": 1, "finger": 3, "technique": "slide-up" },
+          { "string": 6, "fret": 5, "beat": 4, "duration": 1, "pick": "down", "finger": 3 },
+          { "string": 6, "fret": 3, "beat": 5, "duration": 1, "pick": "down", "finger": 1 },
+          { "string": 6, "fret": 0, "beat": 6, "duration": 2, "pick": "down", "finger": 0 }
+        ]
+      },
+      "rigCallouts": [
+        {
+          "control": "amp-gain",
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
+        }
+      ]
+    },
+    {
+      "type": "check",
+      "title": "Reach Riff, 4 times",
+      "minutes": 2,
+      "playing": true,
+      "tempoBpm": 60,
+      "steps": ["After the count-in, play the Reach Riff 4 times with the click."]
+    },
+    {
+      "type": "log",
+      "title": "Quick note",
+      "minutes": 0.5,
+      "playing": false,
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "How did the slides feel?",
+      "noteChips": ["Smooth", "Getting there", "Notes kept dying"]
+    }
+  ],
+  "rigNotes": [
+    {
+      "control": "amp-gain",
+      "setting": "Low, clean",
+      "why": "Clean shows whether the note keeps sounding through the slide."
+    },
+    { "control": "guitar-tone", "setting": "Full (10)", "why": "Reference sound." },
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
+  ],
+  "whatsNormal": {
+    "today": "Slides will die halfway or overshoot the fret. Your thumb may stay behind and drag. All normal on day 5.",
+    "struggle": "Pressing too hard (the slide sticks) or too lightly (the note dies), and overshooting the target fret.",
+    "typicalDuration": "Landing slides on the right fret usually settles within one to two weeks of short practice.",
+    "whatToDo": "Look at the target dot first, keep the thumb moving with the hand, and ease the pressure just a little.",
+    "basis": "teaching-experience"
+  },
+  "check": {
+    "mode": "listen-notes",
+    "exerciseRef": "reach-riff-low-e",
+    "instructions": ["The app listens for each note, including where the slide lands, and whether it's on the click."],
+    "passCriteria": { "tempoBpm": 60, "passes": 4, "minNoteAccuracy": 0.8, "timingToleranceMs": 120 },
+    "onPass": "Slides land on the right fret, on time. The whole low E is yours now, not just the first few frets.",
+    "onMiss": "The app marks the slide that missed. Overshot? Look at the dot first. Note died? Press a touch harder as you glide.",
+    "selfCheckAlternative": {
+      "instructions": "Play the Reach Riff 4 times with the click.",
+      "questions": [
+        "Did the slide land on fret 8, not 7 or 9?",
+        "Did the note keep sounding all the way through the slide?",
+        "Did each note land on a click?"
+      ],
+      "passRule": "Yes to at least two, including the first."
+    }
+  },
+  "noTimeVariant": {
+    "minutes": 5,
+    "tempoBpm": 50,
+    "steps": ["Tune up.", "Elevator at 50 BPM, 4 times.", "Reach Riff twice, then answer the self-check questions."],
+    "keepsStreak": true,
+    "advancesMap": false
+  },
+  "songs": [
+    { "title": "Reach Riff", "licence": "original", "role": "apply" }
+  ]
+}

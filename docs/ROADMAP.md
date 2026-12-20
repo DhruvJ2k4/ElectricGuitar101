@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated 2026-12-20 (12:05 IST) · Dhruv decides, the roadmap thread keeps this file up to date.
+Last updated 2026-12-20 (12:20 IST) · Dhruv decides, the roadmap thread keeps this file up to date.
 
 Read top to bottom: **what's running**, **what needs you**, **what's decided**, then the backlog.
 
@@ -8,23 +8,28 @@ Read top to bottom: **what's running**, **what needs you**, **what's decided**, 
 
 | Work | Where it is | What you need to do | Branch |
 |---|---|---|---|
-| **Audio spike** (gate 4) | Lab page is live and passed every test on synthetic guitar sounds. Tuner within about 2 cents; it takes about 26 ms from pick to screen | **Play into `/lab` for about 15 min and paste the report.** This is the only thing blocking gate 4 | `feat/audio-spike` |
-| **Chapter 1–2 lessons** | Done. The Bedroom is about a week long: 5 lessons and 2 song days. Lesson 1 ends on your song played with the band | Read through when you have time | `feat/chapter-1-lessons` |
-| **Pricing study** | Closed: Free / Basic ₹1,499/yr / Premium ₹2,499/yr, first offer after Lesson 1, hard paywall after Ch 2 | Nothing. The survey runs once the showable MVP exists | `feat/pricing-study` |
-| **Skill library** | Draft v1: 388 skills in 15 domains, with 260 teacher's notes | Answer its 6 questions and skim it | `feat/skill-library` |
-| **Design prototype** | Round 3: photo guitars with hotspots, 60 BPM onboarding, lesson ready screen | Review on the preview | `feat/design-v2` |
-| **Art** | Daily run, about 10 images a day; 24 of about 75 done | Current AI art is a **placeholder**. You'll share real photos at the audits (see D-8) | `feat/art-pack` |
-| **Competitor check** (W10) | **Done.** `docs/research/competitors.md` merged to main (PR #2) | Optional: send screenshots of the first screen, the paywall and the Indian store price for Yousician and Fender Play | `feat/competitor-scan` |
-| **Beta recruit + Instagram plan** (W9) | Started 2026-12-20 | Nothing yet | – |
+| **Audio spike** (gate 4) | Lab is live and passed every test on synthetic guitar sounds | **Play into `/lab` for about 15 min and paste the report** | in `feat/merge-wave-1` |
+| **Content schemas** (W2) | Drafted: 7 new schemas, 388 skills as data, 6 Bedroom song files, side quests, test-outs, free/paywall access; 240 tests pass | Merge PR #5 after PR #4 | `feat/content-schemas` |
+| **Song arrangements** (W4) | Bedroom drafted: 6 Ch 1–2 songs + 3 free one-string Library riffs, band backing, tone presets, tests | Ear check before your Ch 1–2 test; hum a voice memo for Dhoom Machale and Pehla Nasha (pitch placeholders); confirm the Saadda Haq rhythm. Merge PR #6 after #5 | `feat/song-arrangements` |
+| **Lesson player and tuner design** (W12) | Drafted: scrolling stage tab, per-note listening marks, headstock tuner, song mode with a synth band | Review on the preview (`/design/lesson?ready=0`) and answer batch W12-1 (6 questions, ★ picks already built). Merge PR #7 after #4 | `feat/lesson-player-tuner` |
+| **Lesson player** (W5) | Starting in its own thread | Nothing yet | – |
+| **Design prototype** | Round 3: photo guitars with hotspots, 60 BPM onboarding, lesson ready screen | Review on the preview | in `feat/merge-wave-1` |
+| **Art** | Daily run, about 10 images a day. **Placeholder** until your photos arrive | Share photos at the audits | `feat/art-pack` |
+| **Skill library** | Draft v1: 388 skills, 15 domains | Answer its 6 questions | in `feat/merge-wave-1` |
+| **Chapter 1–2 lessons** | Done | Read through | in `feat/merge-wave-1` |
+| **Pricing study** | Done | – | in `feat/merge-wave-1` |
+| **Competitor check** (W10) | Done, on `main` | Optional: screenshots of the Yousician and Fender Play first screen, paywall and Indian store price | merged |
+| **Beta recruit + Instagram plan** (W9) | Drafted | Read it | in `feat/merge-wave-1` |
 
 ## 2. What needs you (short list)
 
-1. Play into the audio lab and paste the report (unblocks gate 4).
-2. Answer the skill library's 6 questions.
-3. Fill in your guitar and amp in `docs/gear.md`. Photos are fine.
-4. Approve the product brief (gate 2). It is still marked draft.
-
-Nothing else is waiting on you.
+1. **Merge PR #4, then #5, then #6, then #7** in that order (see section 6).
+2. Approve gate 2: read `docs/plans/2026-12-20-gate-2-summary.md` and say "approved".
+3. Play into the audio lab and paste the report (unblocks gate 4).
+4. Answer the skill library's 6 questions.
+5. Ear-check the Bedroom songs and send a hummed voice memo for Dhoom Machale and Pehla Nasha.
+6. Review the lesson player and tuner design and answer batch W12-1.
+7. Fill in your guitar and amp in `docs/gear.md`.
 
 ## 3. Decisions
 
@@ -55,7 +60,7 @@ Nothing else is waiting on you.
 | # | Gate | State |
 |---|---|---|
 | 1 | Brainstorm | Passed |
-| 2 | Brief + curriculum + game design | All answers in; needs Dhruv's "approved" on the brief |
+| 2 | Brief + curriculum + game design | All answers in; one-page summary in `docs/plans/2026-12-20-gate-2-summary.md`, needs Dhruv's "approved" |
 | 3 | UX + brand | Design round 3 is live. The name is parked, and final art waits on Dhruv's photos |
 | 4 | Audio spike | Lab done; waiting on Dhruv's rig test |
 | – | Plan approval | After gates 2–4. Production code starts then |
@@ -80,20 +85,21 @@ S = under a day · M = 1–3 days · L = a week or more.
 
 ## 6. Branches waiting to merge into `main`
 
-`main` = all Phase 0 planning up to 2026-12-19 + this roadmap (PRs #1 and #2 merged 2026-12-20). These branches are pushed but **not merged yet**.
-Each one should come in as its own PR:
+**One PR does it: `feat/merge-wave-1`.** It merges every pushed branch into `main` in a safe order.
+Types, 151 tests and lint all pass on the merged tree.
 
-| Branch | What it adds |
-|---|---|
-| `feat/audio-spike` | Listening lab + results doc |
-| `feat/chapter-1-lessons` | Ch 1–2 lessons, chapter files, content test |
-| `feat/pricing-study` | Pricing study v3 |
-| `feat/skill-library` | Skill library draft v1 |
-| `feat/design-v2` (includes `feat/art-pack`) | Design round 3 + art drops |
+| Order | Branch | Adds | Conflict |
+|---|---|---|---|
+| 1 | `feat/design-v2` (includes `feat/art-pack` up to b675003) | Design round 3, art drops 1–2 | – |
+| 2 | `feat/curriculum-journey-align` | Ch 6 single choice, fewer beta options | – |
+| 3 | `feat/chapter-1-lessons` | Ch 1–2 lessons, chapter files, content test | `app/design/_data/journey.ts` header comment (both kept); roadmap (kept main's) |
+| 4 | `feat/audio-spike` | Listening lab + results | roadmap only (kept main's) |
+| 5 | `feat/pricing-study` | Pricing study v3 | roadmap only (kept main's) |
+| 6 | `feat/skill-library` | Skill library v1 | roadmap only (kept main's) |
+| 7 | `feat/beta-recruiting` | W9 beta + Instagram plan | roadmap only (kept main's) |
+| + | this branch | Gate 2 summary, brief aligned to decisions, graphify setup in CLAUDE.md, Fable row in model routing | – |
 
-To keep merges clean, **only the roadmap thread edits this file** from now on. Other threads send it
-their status. If a branch above conflicts on `docs/ROADMAP.md`, keep `main`'s version; this file
-already includes their status.
+Then **PR #5** (`feat/content-schemas`, built on this branch) merges cleanly on top, then **PR #6** (`feat/song-arrangements`) and **PR #7** (`feat/lesson-player-tuner`, design). After that, threads branch fresh from `main`. `feat/art-pack` keeps getting daily art, so it comes in as its own small PR later.
 
 ## 7. Push log
 
@@ -109,3 +115,7 @@ already includes their status.
 | 2026-12-20 | `feat/roadmap-decisions` | Rewrote roadmap around "running / needs you / decided"; recorded D-4 to D-9 |
 | 2026-12-20 | `feat/competitor-scan` | a87117f competitor doc; 7d94cf3 merged main (kept main's roadmap) |
 | 2026-12-20 | `feat/roadmap-w10` | W10 status, branch list |
+| 2026-12-20 | `feat/merge-wave-1` | Merged 7 branches into one PR; gate 2 summary; brief aligned; graphify + Fable routing in CLAUDE.md |
+| 2026-12-20 | `feat/content-schemas` | W2: d402ff5 schemas + data + tests, 4b24d3e merged wave-1, 32593a1 plan (PR #5) |
+| 2026-12-20 | `feat/song-arrangements` | W4: 46abdfd, b797ac6 (merged content-schemas), 7c4f4a0 (PR #6) |
+| 2026-12-20 | `feat/lesson-player-tuner` | W12: a5ad5e8 (merged main), ce57446 (PR #7) |

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://electricguitar101.dev/schema/chapter.schema.json",
+  "title": "ElectricGuitar101 chapter",
+  "description": "One journey chapter: its lessons in order, its song day, and the 2-3 song options the learner picks from at lesson 1. Each option maps its pieces to the lessons whose apply sections build them. Cross-file rules (lesson ids exist, pieces match songPiece orders) are enforced by content/lessons/lessons.test.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "number",
+    "phase",
+    "title",
+    "gain",
+    "status",
+    "lessons",
+    "songDay",
+    "songPickAt",
+    "songOptions",
+    "fallback"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "^ch[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "number": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "phase": { "enum": ["bedroom", "garage", "club", "stage", "arena"] },
+    "title": { "type": "string", "minLength": 3, "maxLength": 40 },
+    "gain": {
+      "description": "Gain dial 1-10 (journey plan, section 5)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "status": { "enum": ["draft", "reviewed"] },
+    "lessons": {
+      "description": "Lesson ids in play order, song day last.",
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "songDay": { "type": "string" },
+    "songPickAt": {
+      "description": "Lesson where the learner picks a song option.",
+      "type": "string"
+    },
+    "tiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "slow": { "type": "number", "minimum": 0.3, "maximum": 1 },
+        "steady": { "type": "number", "minimum": 0.3, "maximum": 1 },
+        "stage": { "const": 1 }
+      }
+    },
+    "songOptions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/songOption" }
+    },
+    "fallback": {
+      "description": "Licence-clean safety net. Shown only in licence-clean builds or when fewer than two options are verified.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "licence", "exerciseRef", "lesson"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "licence": { "enum": ["original", "public-domain"] },
+        "exerciseRef": { "type": "string" },
+        "lesson": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "songOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "artist",
+        "licence",
+        "route",
+        "gain",
+        "fit",
+        "city",
+        "vibe",
+        "verifyNote",
+        "pieces"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "artist": { "type": "string", "maxLength": 80 },
+        "licence": {
+          "enum": ["original", "public-domain", "unlicensed-dev-only"]
+        },
+        "route": { "enum": ["western", "hindi"] },
+        "gain": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "fit": { "enum": ["fits", "simplified", "arranged"] },
+        "city": { "type": "string", "maxLength": 40 },
+        "vibe": { "type": "string", "maxLength": 80 },
+        "verifyNote": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "arrangementRef": {
+          "description": "Set by W4 once the arrangement is ear-checked.",
+          "type": "string"
+        },
+        "pieces": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["order", "lesson", "label"],
+            "properties": {
+              "order": { "type": "integer", "minimum": 1, "maximum": 10 },
+              "lesson": { "type": "string" },
+              "label": { "type": "string", "minLength": 1, "maxLength": 160 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -33,8 +33,17 @@ export class BeatClock {
     this.stop();
     this.beats.length = 0;
     this.nextIndex = 0;
-    this.nextTime = ac.currentTime + 0.08;
+    // First beat a little ahead, so the picture (one React commit away) is ready for it.
+    this.nextTime = ac.currentTime + 0.15;
     const pump = () => {
+      // A throttled timer (background tab) must not fire a burst of late beats:
+      // re-anchor the grid a little ahead of now instead.
+      if (this.nextTime < ac.currentTime - 0.05) {
+        const spb = 60 / Math.max(20, this.getBpm());
+        const missed = Math.ceil((ac.currentTime + 0.03 - this.nextTime) / spb);
+        this.nextTime += missed * spb;
+        this.nextIndex += missed;
+      }
       while (this.nextTime < ac.currentTime + this.lookAhead) {
         const spb = 60 / Math.max(20, this.getBpm());
         const beat = { index: this.nextIndex, time: this.nextTime, secondsPerBeat: spb };
@@ -55,7 +64,7 @@ export class BeatClock {
     this.timer = null;
   }
 
-  /** Beat sounding at audio time `now`, or null before the first one. */
+  /** Beat sounding at audio time `now` (pass `audibleNow()`), or null before the first one. */
   current(now: number): ScheduledBeat | null {
     for (let i = this.beats.length - 1; i >= 0; i--) {
       if (this.beats[i].time <= now) return this.beats[i];

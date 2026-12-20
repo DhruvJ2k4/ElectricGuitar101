@@ -2,21 +2,27 @@
   "$schema": "../schema/lesson.schema.json",
   "id": "L1-02-alternate-picking",
   "level": 1,
-  "day": 4,
+  "chapter": 2,
+  "kind": "lesson",
+  "day": 5,
   "title": "Down-up: alternate picking",
-  "summary": "Pick down on the click and up between clicks, so you can play eighth notes evenly at 60 BPM.",
+  "summary": "Chapter 2, lesson 1. Pick down on the click and up between clicks, so eighth notes come out even. Pick your Chapter 2 song.",
   "status": "draft",
-  "durationMinutes": 23,
-  "playingMinutes": 22,
+  "durationMinutes": 21.5,
+  "playingMinutes": 21,
   "newSkill": "alternate-picking-eighths",
-  "skills": ["alternate-picking-eighths", "fret-low-e-one-finger-per-fret", "play-with-click", "tune-standard"],
+  "skills": [
+    "alternate-picking-eighths",
+    "slide-one-finger-low-e",
+    "fret-low-e-one-finger-per-fret",
+    "play-with-click",
+    "tune-standard"
+  ],
   "reviewOf": [
-    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 1 },
-    { "skill": "tune-standard", "fromLesson": "L0-01-setup", "daysSince": 3 }
+    { "skill": "slide-one-finger-low-e", "fromLesson": "L1-05-slide-up-the-string", "daysSince": 2 },
+    { "skill": "fret-low-e-one-finger-per-fret", "fromLesson": "L1-01-first-frets-low-e", "daysSince": 3 }
   ],
-  "theory": [
-    "An eighth note is half a click. Count '1 and 2 and 3 and 4 and': down on the number, up on the 'and'."
-  ],
+  "theory": ["An eighth note is half a click. Count '1 and 2 and 3 and 4 and': down on the number, up on the 'and'."],
   "sections": [
     {
       "type": "warmup",
@@ -28,38 +34,23 @@
         "Mute all strings with your fretting hand. Brush the pick down and up across string 6 for 30 seconds, small and loose."
       ],
       "rigCallouts": [
-        { "control": "tuner", "setting": "App tuner", "why": "Tuning without help is the first 30-day success marker." }
+        {
+          "control": "tuner",
+          "setting": "App tuner",
+          "why": "Tuning without help is the first 30-day success marker."
+        }
       ]
     },
     {
       "type": "review",
-      "title": "Spider climb, cleaner",
-      "minutes": 4,
+      "title": "Your Chapter 1 song, once",
+      "minutes": 3,
       "playing": true,
       "tempoBpm": 60,
       "steps": [
-        "Spider climb on low E at 60 BPM, downstrokes, 4 times.",
-        "Listen for buzz on frets 1 to 3. Fix one note at a time."
-      ],
-      "exercise": {
-        "id": "spider-climb-low-e",
-        "name": "Spider climb, low E",
-        "licence": "original",
-        "timeSignature": "4/4",
-        "bars": 2,
-        "loop": true,
-        "countInBars": 1,
-        "notes": [
-          { "string": 6, "fret": 0, "beat": 0, "duration": 1, "pick": "down", "finger": 0 },
-          { "string": 6, "fret": 1, "beat": 1, "duration": 1, "pick": "down", "finger": 1 },
-          { "string": 6, "fret": 2, "beat": 2, "duration": 1, "pick": "down", "finger": 2 },
-          { "string": 6, "fret": 3, "beat": 3, "duration": 1, "pick": "down", "finger": 3 },
-          { "string": 6, "fret": 3, "beat": 4, "duration": 1, "pick": "down", "finger": 3 },
-          { "string": 6, "fret": 2, "beat": 5, "duration": 1, "pick": "down", "finger": 2 },
-          { "string": 6, "fret": 1, "beat": 6, "duration": 1, "pick": "down", "finger": 1 },
-          { "string": 6, "fret": 0, "beat": 7, "duration": 1, "pick": "down", "finger": 0 }
-        ]
-      }
+        "Your Chapter 1 song once with the band, song mode on. A victory lap.",
+        "Then the Reach Riff once at 60, to check the slide still lands."
+      ]
     },
     {
       "type": "new-skill",
@@ -110,9 +101,9 @@
       "playing": true,
       "tempoBpm": 60,
       "steps": [
-        "Same Low E Stomp as yesterday, but every note is played twice: down-up.",
-        "Rest your picking palm very lightly near the bridge to keep the other strings quiet.",
-        "Play it 4 times through. Keep the hand moving down-up even when the note changes."
+        "Same Low E Stomp, but every note twice: down-up. Rest your picking palm lightly near the bridge.",
+        "Twice clean. Then song mode: the band starts your new Chapter 2 song. Play its opening, down-up.",
+        "Four times with the band. Keep the hand moving down-up even when the note changes."
       ],
       "exercise": {
         "id": "low-e-stomp-doubled",
@@ -142,8 +133,13 @@
         ]
       },
       "rigCallouts": [
-        { "control": "pickup-selector", "setting": "Bridge pickup", "why": "A tighter low end makes each eighth note easier to hear." }
-      ]
+        {
+          "control": "amp-gain",
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
+        }
+      ],
+      "songPiece": { "order": 1, "label": "The opening riff in down-up eighths, with the band at Slow." }
     },
     {
       "type": "check",
@@ -151,9 +147,7 @@
       "minutes": 2,
       "playing": true,
       "tempoBpm": 60,
-      "steps": [
-        "After the count-in, play open string 6 in eighths, down-up, for 4 bars."
-      ],
+      "steps": ["After the count-in, play open string 6 in eighths, down-up, for 4 bars."],
       "exercise": {
         "id": "down-up-engine",
         "name": "Down-up engine",
@@ -176,17 +170,22 @@
     },
     {
       "type": "log",
-      "title": "Practice log",
-      "minutes": 1,
+      "title": "Quick note",
+      "minutes": 0.5,
       "playing": false,
-      "steps": ["Write one line about today."],
-      "logPrompt": "Upstrokes felt: ___. I kept down-up going for ___ bars."
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "Did your upstrokes keep up?",
+      "noteChips": ["Easy", "Getting there", "Kept tripping"]
     }
   ],
   "rigNotes": [
     { "control": "amp-gain", "setting": "Low, clean", "why": "Uneven picking is easy to hear on a clean sound." },
     { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
-    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
   ],
   "whatsNormal": {
     "today": "Upstrokes will feel clumsy and quieter than downstrokes. The pick may catch or slip in your fingers.",
@@ -198,15 +197,8 @@
   "check": {
     "mode": "listen-onsets",
     "exerciseRef": "down-up-engine",
-    "instructions": [
-      "The app listens to when each pick stroke lands against the eighth-note grid."
-    ],
-    "passCriteria": {
-      "tempoBpm": 60,
-      "passes": 4,
-      "minOnsetAccuracy": 0.8,
-      "timingToleranceMs": 70
-    },
+    "instructions": ["The app listens to when each pick stroke lands against the eighth-note grid."],
+    "passCriteria": { "tempoBpm": 60, "passes": 4, "minOnsetAccuracy": 0.8, "timingToleranceMs": 70 },
     "onPass": "Even eighths, in time. Your picking hand now has its engine.",
     "onMiss": "The app shows where strokes came early or late, usually the upstrokes. Smaller movement, then try again at 50 BPM.",
     "selfCheckAlternative": {

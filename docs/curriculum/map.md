@@ -73,7 +73,7 @@ A chapter is the old week, with a song at the end of it.
   in rotation, so older skills keep coming back at wider gaps. If an older skill's check slips
   below its pass line, it moves back into the rotation sooner.
 
-13 chapters give 65 lesson slots and 13 song days in about 90 days: **13 songs, not 4.**
+13 chapters give 60 lesson slots (the two Bedroom chapters are short) and 13 song days in about 85 days: **13 songs, not 4.**
 
 ## 3. Phases and chapters
 
@@ -82,42 +82,50 @@ Day ranges are targets on the default pace. Chapter titles and songs come from t
 
 | Phase | Venue | Levels | Chapters | Days | Phase stage |
 |---|---|---|---|---|---|
-| 1 | Bedroom | L0 + L1 | 1–2 | 1–12 | Ch 2 song |
-| 2 | Garage | L2 | 3–5 | 13–33 | Ch 5 song |
-| 3 | Club | L3 | 6–10 | 34–68 | Ch 10 song |
-| 4 | Stage | L4 + L5 | 11–13 | 69–90 | Ch 13 song (journey boss) |
+| 1 | Bedroom | L0 + L1 | 1–2 | 1–7 (short on purpose, ends at the paywall) | Ch 2 song |
+| 2 | Garage | L2 | 3–5 | 8–28 | Ch 5 song |
+| 3 | Club | L3 | 6–10 | 29–63 | Ch 10 song |
+| 4 | Stage | L4 + L5 | 11–13 | 64–85 | Ch 13 song (journey boss) |
 | 5 | Arena (later) | barre, more boxes, faster rhythm | 14+ | 91+ | sketched only |
 
 The Club is the longest phase on purpose: open chords are where most early quitting happens
 (`pain-points.md`), so that's where the learner gets the most, smallest song wins.
 
-### Phase 1: Bedroom (L0 Setup + L1 First sounds and riffs), days 1–12
+### Phase 1: Bedroom (L0 Setup + L1 First sounds and riffs), days 1–7
 - **Goal:** plug in safely, get a clean sound, tune alone, then play single-note riffs on the low
   E and A strings in time with a click.
 - **Electric/amp:** cable order (amp volume down, guitar then amp, power on last). Clean
   settings: Gain low, EQ at 12 o'clock, guitar Volume and Tone on full. Headphones on the amp for
   quiet practice. Neck vs. bridge pickup (hear the difference), guitar Volume as a master control.
   First noise control: rest a hand on the strings when not playing; sit away from screens and
-  chargers if single coils hum. A touch of crunch only on song day.
+  chargers if single coils hum. **Song mode** (Dhruv, 2026-12-20: "a 100x-looking result" from a couple of
+  quick skills): drills stay clean, but every song piece is played with the band and a little crunch,
+  bridge pickup, so a one-string riff sounds like a record from day 1.
+- **Short on purpose (Dhruv, 2026-12-20):** the paywall comes right after the Ch 2 song, so the Bedroom is
+  the fun part, kept to about a week: Ch 1 = 3 lessons + song day, Ch 2 = 2 lessons + song day. Later
+  chapters keep the 5 lessons + song day shape.
 - **Review:** tuning opens every lesson from here on. The review block alternates tuning, string
   names and the previous riff.
 
-**Ch 1 First Sound** (Gain 1). Skills: plugging in → clean amp settings → posture and pick grip →
-tuning each string with the app → picking any open string on demand → silencing strings →
-fretting just behind the fret, one finger per fret (frets 0–3) on the low E → downstrokes on the click.
-Theory: none in lesson 1. Lesson 2 brings in string names (E A D G B E, numbered 6 to 1) and
-reading one line of tab, 2–3 minutes in total.
-- **Lesson 1 rule:** first sound inside two minutes, ends playing the first two bars of the
-  chapter song. The old "tune all six strings alone" check moves to song day as a skill check.
-- Existing lesson files L0-01, L0-02 and L1-01 map here. L0-01 needs a light rewrite for the
-  two-minute rule (follow-up, not in this pass).
+**Ch 1 First Sound** (Gain 1, days 1–4). Skills: plugging in → clean amp settings → posture and pick grip →
+tuning with the app → fretting just behind the fret, one finger per fret on the low E → downstrokes on the
+click → stopping notes in the gaps (ease off, don't lift off) → a one-finger slide up the low E (frets 0–8,
+the slide reaches the songs' top note). Theory: none in lesson 1; lesson 2 brings in tab and the string
+names, under 3 minutes.
+- **Lesson 1 rule:** first sound inside two minutes, ends playing the opening of the chapter song with the band.
+- **Lessons (draft):** L0-01 first sound and first riff · L1-01 first frets on the click, with stops ·
+  L1-05 slide up the string · L1-06 song day (play-back of your take with the band).
+  Plan: `docs/plans/2026-12-19-chapter-1-lessons.md`; order and songs: `content/chapters/ch01-first-sound.json`.
 
-**Ch 2 Riffs in Time** (Gain 2). Skills: alternate picking in eighth notes → crossing between E and
-A → stopping unwanted strings with the picking hand → frets 0–5 → playing a riff through without
-stopping. Theory: one fret is one semitone, quarter and eighth notes, counting "1 & 2 &", rests.
-Existing lessons L1-02 and L1-03 map here. **Phase stage:** the Ch 2 song.
+**Ch 2 Riffs in Time** (Gain 2, days 5–7). Skills: alternate picking in eighth notes → crossing between E and
+A (with the A string's name, no separate open-strings lesson) → stopping the string you left → coming in with
+the band after a count-in. Theory: eighth notes, counting "1 & 2 &".
+- **Lessons (draft):** L1-02 alternate picking (the Ch 2 song is picked here) · L1-03 string crossing ·
+  L1-07 song day = **Bedroom stage**, then the paywall. Order and songs: `content/chapters/ch02-riffs-in-time.json`.
+- Moved out of the Bedroom to keep it short: open strings on demand (now a step in L1-03), frets 0–5 drills
+  and picking-hand muting drills (side quests and Ch 3 warm-ups).
 
-### Phase 2: Garage (L2 Power chords and muting), days 13–33
+### Phase 2: Garage (L2 Power chords and muting), days 8–28
 - **Goal:** move 2–3 power chords in time at around 70–80 BPM, with palm-muted chugs.
 - **Electric/amp:** gain staging. Crunch means just enough Gain to sustain, then turn it down and
   play again to check you aren't hiding mistakes. Bridge pickup for chugs. Noise control: roll
@@ -137,7 +145,7 @@ fretting hand. Theory: natural note names on the A string, then sharps and flats
 power chord (adds the octave) → accents and stops. Theory: using the root to find any power chord.
 **Phase stage:** the Ch 5 song.
 
-### Phase 3: Club (L3 Open chords and strumming), days 34–68
+### Phase 3: Club (L3 Open chords and strumming), days 29–63
 - **Goal:** 3–4 open chords and one strumming pattern through a whole song.
 - **Electric/amp:** back to clean or just past clean. Neck or middle pickup for strumming. Tone
   knob to soften harsh highs. Bass down a little if chords get muddy. A little reverb.
@@ -161,7 +169,7 @@ beat 1 without stopping. Theory: strum patterns on an eighth-note grid.
 **Ch 10 Changes** (Gain 4). Skills: one-minute change drills → mini-F → a whole song with no stops.
 Theory: verse/chorus song form. **Phase stage:** the Ch 10 song.
 
-### Phase 4: Stage (L4 Lead basics + L5 Full songs), days 69–90
+### Phase 4: Stage (L4 Lead basics + L5 Full songs), days 64–85
 - **Goal:** a short, in-time lead fill in A minor pentatonic box 1, then one full arrangement
   (riff + chords + fill) from start to finish.
 - **Electric/amp:** lead tone (bridge pickup, a bit more Gain, Mids up). Roll the guitar Volume
@@ -192,7 +200,7 @@ key as the song's "home" root. This chapter likely runs longer than a week; that
 go to the Library** to learn any time (Dhruv, 2026-12-19, replacing the J1 "Western or Hindi" pick).
 
 Rules for a chapter's options:
-- **2–3 options**, all within ±1 Gain of each other and all needing only skills taught up to that
+- **2–3 options** (1 is acceptable where nothing else fits yet, like Ch 6), all within ±1 Gain of each other and all needing only skills taught up to that
   chapter. At least one Hindi option wherever a verified one exists.
 - **Pick at Lesson 1.** The chosen song becomes the chapter poster, and each lesson's `apply`
   section is a piece of *that* song. The learner can switch before song day; the new song's
@@ -203,8 +211,8 @@ Rules for a chapter's options:
   prerequisites are already owned once the chapter is cleared, so they show as **ready now**
   ("3 sessions"). Playing them never moves the map, but it earns their song badges and tone preset.
 - Content cost: every option needs its own section breakdown mapped to the chapter's lessons, so
-  a chapter with 3 options is roughly 3× the `apply` content. Beta can launch with fewer options
-  per chapter and add more without changing lessons.
+  a chapter with 3 options is roughly 3× the `apply` content. **Decided (Dhruv, 2026-12-20):** beta
+  launches with fewer options per chapter where needed, and more are added later without changing lessons.
 
 All famous songs carry `licence: unlicensed-dev-only` in `content/` and are **unverified
 candidates**: someone checks the part, key and tempo against the recording before we build. No tab
@@ -214,7 +222,7 @@ details are stated here.
 "Chapter choices" (branch `feat/song-picks`, commit 11a52ce). That file is the source of truth for
 songs; this map only sets the rules. As of that commit: 11 chapters have three choices, Ch 7 has
 two, and **Ch 6 has one** ("A Horse with No Name") because only Em and Am are taught by then.
-Ch 6 gets the fallback as a second choice until a fix is decided. Each Library song has a
+**Decided (Dhruv, 2026-12-20): one choice is enough for Ch 6 for now**; revisit later. Each Library song has a
 "ready after" chapter, so it shows as ready once that chapter's skills are owned.
 
 Ch 12's "solo over chords you already own" moment depends on the Ch 8 pick, so each Ch 8 option

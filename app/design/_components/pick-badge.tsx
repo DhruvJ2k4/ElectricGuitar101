@@ -4,6 +4,7 @@ import { useId } from "react";
 import { motion } from "motion/react";
 import { Art } from "./art/art";
 import type { ArtId } from "../_theme/art";
+import { r2 } from "../_lib/music";
 import { cn } from "@/lib/utils";
 
 /**
@@ -13,10 +14,22 @@ import { cn } from "@/lib/utils";
  */
 export type PickTier = 1 | 2 | 3 | 4 | 5;
 
-export const PICK_TIERS: Record<PickTier, { material: string; rarity: string; art: ArtId; glow: string }> = {
-  1: { material: "Celluloid", rarity: "Common", art: "badges/pick-t1-celluloid", glow: "#E08A3C" },
-  2: { material: "Rosewood", rarity: "Uncommon", art: "badges/pick-t2-wood", glow: "#B8703F" },
-  3: { material: "Obsidian", rarity: "Rare", art: "badges/pick-t3-stone", glow: "#9FB4C8" },
+/**
+ * Where the pick sits in its photo (fractions of the 1200 px square): centre and
+ * size. Used to zoom the photo so the pick fills the badge like the drawing does.
+ * Measured from public/art/badges; re-measure if a photo is regenerated.
+ */
+interface PickFrame {
+  cx: number;
+  cy: number;
+  w: number;
+  h: number;
+}
+
+export const PICK_TIERS: Record<PickTier, { material: string; rarity: string; art: ArtId; glow: string; frame?: PickFrame }> = {
+  1: { material: "Celluloid", rarity: "Common", art: "badges/pick-t1-celluloid", glow: "#E08A3C", frame: { cx: 0.475, cy: 0.4725, w: 0.45, h: 0.53 } },
+  2: { material: "Rosewood", rarity: "Uncommon", art: "badges/pick-t2-wood", glow: "#B8703F", frame: { cx: 0.4808, cy: 0.4846, w: 0.339, h: 0.4175 } },
+  3: { material: "Obsidian", rarity: "Rare", art: "badges/pick-t3-stone", glow: "#9FB4C8", frame: { cx: 0.4842, cy: 0.4758, w: 0.465, h: 0.53 } },
   4: { material: "Titanium", rarity: "Epic", art: "badges/pick-t4-metal", glow: "#7FB2FF" },
   5: { material: "Glowing tube", rarity: "Legendary", art: "badges/pick-t5-tube", glow: "#FF9B3D" },
 };
@@ -33,8 +46,11 @@ export function PickBadge({
   sheen = false,
   label,
   dim = false,
+  photoPx = 320,
 }: {
   tier: PickTier;
+  /** Largest CSS width the badge shows at, so the photo loads sharp enough. */
+  photoPx?: number;
   className?: string;
   /** Sweep a single band of light across the face (used once, in the reveal). */
   sheen?: boolean;
@@ -209,9 +225,25 @@ export function PickBadge({
     </svg>
   );
 
+  // Photo picks: zoom so the pick fills the badge (85% wide or 88% tall, like the
+  // drawing), drop the black backdrop, and crop the reflection under it.
+  const f = t.frame;
+  const ASPECT = 200 / 230;
+  const zoom = f ? Math.min(0.85 / f.w, 0.88 / (f.h * ASPECT)) : 1;
+  const imgStyle = f
+    ? {
+        position: "absolute" as const,
+        maxWidth: "none",
+        width: `${r2(zoom * 100)}%`,
+        height: `${r2(zoom * ASPECT * 100)}%`,
+        left: `${r2(50 - f.cx * zoom * 100)}%`,
+        top: `${r2(50 - f.cy * zoom * ASPECT * 100)}%`,
+      }
+    : undefined;
+
   return (
     <div role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} className={cn("relative aspect-[200/230]", className)}>
-      {dim ? svg : <Art id={t.art} fallback={svg} sizes="320px" />}
+      {dim ? svg : <Art id={t.art} fallback={svg} knockout className="overflow-hidden" imgStyle={imgStyle} sizes={`${Math.round(photoPx * zoom)}px`} />}
     </div>
   );
 }

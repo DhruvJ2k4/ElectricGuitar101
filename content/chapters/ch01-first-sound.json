@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "ch01-first-sound",
+  "number": 1,
+  "phase": "bedroom",
+  "title": "First Sound",
+  "gain": 1,
+  "status": "draft",
+  "lessons": ["L0-01-setup", "L1-01-first-frets-low-e", "L1-05-slide-up-the-string", "L1-06-ch1-song-day"],
+  "songDay": "L1-06-ch1-song-day",
+  "songPickAt": "L0-01-setup",
+  "tiers": { "slow": 0.6, "steady": 0.8, "stage": 1 },
+  "songOptions": [
+    {
+      "id": "seven-nation-army-low-e",
+      "title": "Seven Nation Army",
+      "artist": "The White Stripes",
+      "licence": "unlicensed-dev-only",
+      "route": "western",
+      "gain": 1,
+      "fit": "simplified",
+      "city": "Detroit",
+      "vibe": "Gritty brick garage, stadium-chant thump",
+      "verifyNote": "Riff moved onto the low E only, one slide for the top note. Key, tempo and Slow tier set in W4 after an ear check. Dev builds only.",
+      "pieces": [
+        { "order": 1, "lesson": "L0-01-setup", "label": "Opening two bars with the band" },
+        { "order": 2, "lesson": "L1-01-first-frets-low-e", "label": "Second half of the riff, with its stops" },
+        { "order": 3, "lesson": "L1-05-slide-up-the-string", "label": "The slide up to the riff's top note" },
+        { "order": 4, "lesson": "L1-06-ch1-song-day", "label": "Whole riff loop with the band at Slow" }
+      ]
+    },
+    {
+      "id": "dhoom-machale-hook",
+      "title": "Dhoom Machale (chorus hook, arranged)",
+      "artist": "Pritam",
+      "licence": "unlicensed-dev-only",
+      "route": "hindi",
+      "gain": 1,
+      "fit": "arranged",
+      "city": "Goa",
+      "vibe": "Coastal highway at night, superbike headlights",
+      "verifyNote": "Vocal hook as a one-string melody. Range check needed (aim frets 0-8 with one slide). Fallback hook: Chak De India. Dev builds only.",
+      "pieces": [
+        { "order": 1, "lesson": "L0-01-setup", "label": "First line of the hook with the band" },
+        { "order": 2, "lesson": "L1-01-first-frets-low-e", "label": "Second line, with the gaps between phrases" },
+        { "order": 3, "lesson": "L1-05-slide-up-the-string", "label": "The hook's high note as a slide" },
+        { "order": 4, "lesson": "L1-06-ch1-song-day", "label": "Full hook twice through with the band at Slow" }
+      ]
+    },
+    {
+      "id": "another-one-bites-the-dust-low-e",
+      "title": "Another One Bites the Dust (bass line on low E)",
+      "artist": "Queen",
+      "licence": "unlicensed-dev-only",
+      "route": "western",
+      "gain": 1,
+      "fit": "arranged",
+      "city": "London",
+      "vibe": "Arena stomp",
+      "verifyNote": "Bass line played on the guitar's low E. Ear check for key and fret range in W4. Dev builds only.",
+      "pieces": [
+        { "order": 1, "lesson": "L0-01-setup", "label": "The opening phrase with the band" },
+        { "order": 2, "lesson": "L1-01-first-frets-low-e", "label": "The second phrase, with its stops" },
+        { "order": 3, "lesson": "L1-05-slide-up-the-string", "label": "The line's highest note as a slide" },
+        { "order": 4, "lesson": "L1-06-ch1-song-day", "label": "Whole bass line loop with the band at Slow" }
+      ]
+    }
+  ],
+  "fallback": {
+    "title": "Ode to Joy",
+    "licence": "public-domain",
+    "exerciseRef": "ode-to-joy-low-e",
+    "lesson": "L1-06-ch1-song-day"
+  }
+}

@@ -2,17 +2,25 @@
   "$schema": "../schema/lesson.schema.json",
   "id": "L1-03-string-crossing-first-riff",
   "level": 1,
-  "day": 5,
+  "chapter": 2,
+  "kind": "lesson",
+  "day": 6,
   "title": "Cross strings: your first riff",
   "summary": "Move cleanly between the low E and A strings and play the Monsoon Riff, an original two-bar riff, in time at 60 BPM.",
   "status": "draft",
-  "durationMinutes": 24,
+  "durationMinutes": 23.5,
   "playingMinutes": 23,
   "newSkill": "string-crossing-e-a",
-  "skills": ["string-crossing-e-a", "alternate-picking-eighths", "open-strings-on-demand", "fret-low-e-one-finger-per-fret", "play-with-click"],
+  "skills": [
+    "string-crossing-e-a",
+    "alternate-picking-eighths",
+    "fret-low-e-one-finger-per-fret",
+    "play-with-click",
+    "slide-one-finger-low-e"
+  ],
   "reviewOf": [
     { "skill": "alternate-picking-eighths", "fromLesson": "L1-02-alternate-picking", "daysSince": 1 },
-    { "skill": "open-strings-on-demand", "fromLesson": "L0-02-open-strings", "daysSince": 3 }
+    { "skill": "slide-one-finger-low-e", "fromLesson": "L1-05-slide-up-the-string", "daysSince": 3 }
   ],
   "theory": [
     "The A string uses the same fret numbers and fingers as low E: fret 2 with finger 2, fret 3 with finger 3.",
@@ -31,13 +39,13 @@
     },
     {
       "type": "review",
-      "title": "Down-up engine plus a string hop",
+      "title": "Down-up engine and a slide",
       "minutes": 4,
       "playing": true,
       "tempoBpm": 60,
       "steps": [
         "Down-up eighths on open string 6 for 4 bars at 60 BPM.",
-        "Then String hop once, saying the names. Keep your picking-hand anchor near the bridge."
+        "Reach Riff once. Then pick open string 5, the A, and say its name. That's today's second string."
       ],
       "exercise": {
         "id": "down-up-engine",
@@ -101,10 +109,9 @@
       "targetTempoBpm": 70,
       "steps": [
         "Learn bar 1 slowly without the click: E, E-G, A, G-F sharp. Pairs are down-up.",
-        "Then bar 2: E, E-G, B, A. The last two notes are on the A string.",
-        "Join both bars with the click at 60 BPM. Loop it 6 times.",
-        "Clean pass, then switch to the bridge pickup and add a little Gain for one pass. Notice how it sounds more like rock.",
-        "Back to clean for the check. If 60 feels solid, try one pass at 70."
+        "Then bar 2: E, E-G, B, A. The last two notes are on the A string. Join both bars at 60, 4 times.",
+        "Song mode: the band comes in for your song's next piece, the part that crosses to the A string.",
+        "Four times with the band. Back to clean for the check."
       ],
       "exercise": {
         "id": "monsoon-riff",
@@ -130,9 +137,13 @@
         ]
       },
       "rigCallouts": [
-        { "control": "pickup-selector", "setting": "Neck for the clean passes, bridge for the crunch pass", "why": "Hear how pickup choice changes the same riff." },
-        { "control": "amp-gain", "setting": "One pass with Gain raised to about 12 o'clock, then back down", "why": "First taste of crunch. Gain also hides mistakes, so the check stays clean." }
-      ]
+        {
+          "control": "amp-gain",
+          "setting": "Song mode: Gain up to about 11 o'clock, bridge pickup, only for the song piece",
+          "why": "A little crunch plus the band makes a one-string riff sound like a record. Drills stay clean so you can hear mistakes."
+        }
+      ],
+      "songPiece": { "order": 2, "label": "The part that crosses to the A string, with the band at Slow." }
     },
     {
       "type": "check",
@@ -140,23 +151,34 @@
       "minutes": 2,
       "playing": true,
       "tempoBpm": 60,
-      "steps": [
-        "Clean sound. After the count-in, play the Monsoon Riff 4 times through with the click."
-      ]
+      "steps": ["Clean sound. After the count-in, play the Monsoon Riff 4 times through with the click."]
     },
     {
       "type": "log",
-      "title": "Practice log",
-      "minutes": 1,
+      "title": "Quick note",
+      "minutes": 0.5,
       "playing": false,
-      "steps": ["Write one line about today."],
-      "logPrompt": "Monsoon Riff: got through ___ times. The tricky spot was ___."
+      "steps": ["Tap one, or say it out loud. Skip it if you like."],
+      "logPrompt": "How did the Monsoon Riff go?",
+      "noteChips": ["Clean", "Getting there", "Kept missing strings"]
     }
   ],
   "rigNotes": [
-    { "control": "amp-gain", "setting": "Clean by default, one short crunch pass in the riff section", "why": "Clean for honest checks, crunch for fun." },
-    { "control": "guitar-volume", "setting": "Full (10). Roll it down when you stop, to cut hum", "why": "First noise-control habit: quiet guitar when you're not playing." },
-    { "control": "other", "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels", "why": "Lessons should name the knobs the learner actually has." }
+    {
+      "control": "amp-gain",
+      "setting": "Clean by default, one short crunch pass in the riff section",
+      "why": "Clean for honest checks, crunch for fun."
+    },
+    {
+      "control": "guitar-volume",
+      "setting": "Full (10). Roll it down when you stop, to cut hum",
+      "why": "First noise-control habit: quiet guitar when you're not playing."
+    },
+    {
+      "control": "other",
+      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
+      "why": "Lessons should name the knobs the learner actually has."
+    }
   ],
   "whatsNormal": {
     "today": "You'll clip the wrong string sometimes, and the riff will fall apart where it changes string. That's normal.",
@@ -168,15 +190,8 @@
   "check": {
     "mode": "listen-notes",
     "exerciseRef": "monsoon-riff",
-    "instructions": [
-      "The app listens for each note's pitch and timing on the clean sound."
-    ],
-    "passCriteria": {
-      "tempoBpm": 60,
-      "passes": 4,
-      "minNoteAccuracy": 0.8,
-      "timingToleranceMs": 90
-    },
+    "instructions": ["The app listens for each note's pitch and timing on the clean sound."],
+    "passCriteria": { "tempoBpm": 60, "passes": 4, "minNoteAccuracy": 0.8, "timingToleranceMs": 90 },
     "onPass": "That's a real riff, in time. The riff song milestone is next week.",
     "onMiss": "The app marks the notes that missed, usually at the string change in beat 3. Loop just that beat at 50 BPM, then try again.",
     "selfCheckAlternative": {

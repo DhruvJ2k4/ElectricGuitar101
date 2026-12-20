@@ -155,7 +155,7 @@ function scene(city: City, r: () => number): ReactNode {
       return (
         <>
           {stars(r, 6, 24)}
-          {rowhouses(r, light, city.slug === "london-mod" || city.slug === "london-psych")}
+          {rowhouses(r, light, city.slug === "north-london" || city.slug === "london-soho")}
         </>
       );
     case "chimneys": {
@@ -213,7 +213,8 @@ function scene(city: City, r: () => number): ReactNode {
           {pts.map((p, i) => (
             <circle key={i} cx={f(p.x)} cy={f(p.y)} r="0.9" fill={light} />
           ))}
-          {rain(r, light)}
+          {/* Monsoon and storm stops get rain; the others are clear nights. */}
+          {(city.slug.startsWith("mumbai") || city.slug === "bay-area") && rain(r, light)}
         </>
       );
     }
