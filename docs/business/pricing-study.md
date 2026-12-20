@@ -153,6 +153,18 @@ The first offer uses the same screen as the hard paywall, same prices, same foun
 comes back as a pop-up: after it's closed, the next time anyone sees prices is when they tap
 something locked or reach the hard paywall.
 
+### 4b. Between the first offer and the hard paywall: build intent, don't nag
+Dhruv (2026-12-20): after Lesson 1, keep prompting for the full plan by showing how much is left
+free and how much more there is. Done in the screens people already use, never as pop-ups:
+- **Free meter** on the journey map and Today: "Free: 4 lessons and 1 song left", counting down.
+- **Locked chapters show what's inside**: song poster, Gain dial, the tone preset you'd unlock, with
+  a small "Basic" label. Tapping one opens the paywall (that's the user's own tap).
+- **Premium moments named once**: when free learners use note-by-note replay or tone match in
+  Chapters 1–2, the reveal card says once "This is Premium feedback. Basic keeps the core
+  feedback."
+- **Song day before the wall** (Ch 2) shows the Garage poster and the 12 songs ahead.
+- Limits: one of these per session at most, no countdown timers, no extra discounts.
+
 ### The no-guitar taster (link visitors)
 About 2 minutes, phone in hand, no guitar, no mic, no sign-in:
 1. "Hear what you'll play this week": the Chapter 1 riff with the band, in the learner's pick of
@@ -270,12 +282,10 @@ Library song, get walked through it, then see the offer · "sore fingers" button
 first offer** (after Lesson 1, or after a no-guitar taster for link visitors) to catch intent while
 it's high.
 
-**Open (★ = Claude's pick):**
-1. Can the first offer be closed, with the hard paywall still at Chapter 2? **★ yes** · no, it's the
-   only paywall and the free part ends at Lesson 1
-2. Refund rule for the yearly pass? **★ full refund within 7 days, no questions** · no refunds · case by case
-3. Founding price shows on the first offer too? **★ yes, the same line on every paywall while seats
-   last** · only at the hard paywall
+**2026-12-20 (Dhruv), third batch:** the first offer can be closed; the hard paywall stays at the end
+of Chapter 2 · yearly pass: **full refund within 7 days, no questions** · founding price on **every
+paywall while seats last**. Dhruv also wants the free stretch after Lesson 1 to keep building the
+wish to buy: show how much is left free and how much more the full plan has (section 4b).
 
 ## Sources
 
