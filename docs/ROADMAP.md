@@ -41,7 +41,7 @@ to run the audio spike, Chapter 1–5 content and the business studies in parall
 | Brand name | Parked; placeholder "XYZ" in copy until Dhruv decides | `docs/brand/name-check.md` | Dhruv gathers inspiration | Dhruv |
 | Rig reference | Template only, blank | `docs/gear.md`, `docs/gear-photos/` | Dhruv fills in his guitar + amp | Dhruv |
 | Research | Competitor claims are unverified hypotheses | (no `docs/research/` yet) | W10 | – |
-| Pricing (W11) | Draft study done: 3 options, rec. ₹199/mo or ₹1,499/yr, $9.99/mo or $59.99/yr; paywall after first song | `docs/business/pricing-study.md`, [private page](https://claude.ai/artifact/Ldg1TxMwkrKSSgrg3dkVzw) | Dhruv answers D-10; survey in beta week 2 | Dhruv |
+| Pricing (W11) | v2 decided in outline (2026-12-20): Free / Basic ₹1,499/yr ($59.99) / Premium ₹2,499/yr ($79.99), founding discounts, yearly-first toggle, one-time passes (UPI yearly pass in India), paywall after Ch 2 song, 3 free Library songs | `docs/business/pricing-study.md`, `docs/plans/2026-12-20-pre-paywall-journey.md`, [private page](https://claude.ai/artifact/Ldg1TxMwkrKSSgrg3dkVzw) | Dhruv answers the 6 open questions; build the showable MVP, then he runs the survey | Dhruv |
 | Audio | W1 spike started 2026-12-19 | `app/lab/` (planned) | Results doc + test page | – |
 | Preview hosting | Private Vercel project, login required | electricguitar101-preview.vercel.app | Redeploy after consolidation | – |
 
@@ -58,7 +58,7 @@ to run the audio spike, Chapter 1–5 content and the business studies in parall
 | D-7 | Who ear-checks song arrangements | Dhruv / a hired guitarist / beta testers | Dhruv for Ch 1–2, a paid check later | W4 |
 | D-8 | AI art commercial terms | Check Canva and Figma terms before public use | Check at launch, not now | Public launch |
 | D-9 | Song licensing | Deferred until release (Dhruv, batch 2) | Keep deferred; originals as fallback | Public launch |
-| D-10 | Pricing (6 MCQs in `docs/business/pricing-study.md` §7) | A value ₹149/₹999 · B balanced ₹199/₹1,499 · C premium ₹299/₹2,499; paywall timing; founding price | B, paywall after first song (end Ch 2), monthly + yearly, founding ₹999/$39.99 | Paywall build, payment setup |
+| D-10 | Pricing | **Decided 2026-12-20:** 3 tiers (Free/Basic/Premium), Basic = ₹199/₹1,499, $9.99/$59.99; Premium = ₹299/₹2,499, $12.99/$79.99; founding discounts on Basic and Premium only; one-time passes, no auto-debit; paywall at end of Ch 2; survey after MVP. Open: 6 small questions in the pre-paywall plan §8 and pricing §8 | ★ picks in those docs | Paywall build, payment setup |
 
 ## Parallel workstreams Dhruv can assign next
 
@@ -75,7 +75,7 @@ Size: **S** = one thread, under a day · **M** = 1–3 days · **L** = a week or
 | W4 | **Song arrangements Ch 1–5** | Beginner arrangements for each picked song + original fallbacks, with tempo tiers and Gain score | Song picks (done) | M | Tab sheets per song on a review page; ear-check list for him |
 | W9 | **Beta recruit + Instagram launch plan** | 30–50 beta learners in India from his Instagram/Twitter; waitlist, posting calendar, interview script | Brand name helps but not required | M | Plan doc, 2 weeks of post drafts and a Reddit/Instagram ask he runs himself; nothing is posted by Claude |
 | W10 | **Competitor verification** | Turn the brief's competitor table from hypotheses into sourced facts | Nothing | S | `docs/research/competitors.md` with sources |
-| W11 | **Pricing study** · *draft done, waiting on Dhruv (D-10)* | India-first pricing options: competitor prices (INR/USD), purchasing-power view, free vs paid line, Van Westendorp survey draft for beta | W10 helps | M | `docs/business/pricing-study.md` with 2–3 priced options and the survey he can send |
+| W11 | **Pricing study** · *v2 done 2026-12-20; survey after showable MVP* | India-first pricing options: competitor prices (INR/USD), purchasing-power view, free vs paid line, Van Westendorp survey draft for beta | W10 helps | M | `docs/business/pricing-study.md` with 2–3 priced options and the survey he can send |
 | W12 | **Design: lesson player + tuner hi-fi** | Finish the two core screens in design v3, with unslop review | Design review (done) | M | Private preview links for both screens at 375 px and 1440 px |
 | W13 | **Art** | Rest of the art pack | Free Figma credits | ongoing | Daily batch with a preview sheet (already running) |
 
@@ -137,3 +137,4 @@ Consolidation (approved 2026-12-19; creating main is Dhruv's step):
 | 2026-12-19 | `feat/roadmap` | Merged curriculum-journey-align, song-picks, lesson1-and-brief, badge-catalogue into art-pack; added this roadmap |
 | 2026-12-19 | `feat/roadmap` | Recorded Dhruv's decisions: main from feat/roadmap, first wave W1/W3/W11 started, audio spike as throwaway lab page, Google-only beta sign-in, brand name parked as "XYZ" |
 | 2026-12-19 | `feat/pricing-study` | W11 pricing study draft (`docs/business/pricing-study.md`), D-10 added, W11 status updated |
+| 2026-12-20 | `feat/pricing-study` | Pricing v2 (Free/Basic/Premium, founding prices, yearly-first paywall, one-time passes) and pre-paywall journey plan; D-10 decided |

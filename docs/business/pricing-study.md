@@ -1,30 +1,35 @@
 ---
-status: draft
+status: v2 · Dhruv's direction applied 2026-12-20 · prices still a proposal until launch
 owner: Dhruv (decides) · Claude (research)
 workstream: W11
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # Pricing study: India first, then global
 
-**Pricing is Dhruv's call.** This doc proposes options only. Nothing is charged, no payment account
-is opened and no paid service is signed up for until he decides. Prices below are research
-inputs, checked on 2026-12-19, and must be re-checked before launch.
+**Pricing is Dhruv's call.** Nothing is charged, no payment account is opened and no paid service
+is signed up for until he says so. Competitor prices were checked on 2026-12-19 and must be
+re-checked before launch. Companion plan for everything before the paywall:
+`docs/plans/2026-12-20-pre-paywall-journey.md`.
 
-## The short answer
+## The short answer (v2, Dhruv's direction 2026-12-20)
 
-- **Model:** freemium subscription. Free forever: tuner, metronome, the whole of Phase 1 Chapter 1
-  and the daily 5-minute session. The paywall appears **after the learner plays their first song**
-  (end of Chapter 2, around day 10 to 14), never in the middle of a lesson.
-- **Plans:** monthly and yearly, with yearly shown first. No weekly plan. One optional
-  "founding member" price for the first beta cohort.
-- **Recommended price (Option B):** India **₹199 a month or ₹1,499 a year**. Global **$9.99 a
-  month or $59.99 a year**. Other lower-income countries get the India-style tier.
-- **Trial:** a 7-day full-access trial offered at the paywall, not at sign-up.
-- **Payments:** sell on the web (it's a PWA), so no app-store cut. India through a local gateway
-  with **UPI AutoPay** plus cards. Rest of the world through a merchant of record that handles
-  VAT and sales tax.
-- **Before launch:** run the price survey (below) on beta users and adjust within the band.
+- **Three tiers: Free, Basic, Premium.** Basic is the plan we expect most people to buy: it has
+  everything you need to play the whole journey. Premium adds the deep, coach-level feedback.
+  Premium is priced so a person looks at it and decides Basic is enough.
+- **Prices:** Basic = the old "Balanced" option, Premium = the old "Premium" option.
+  - India: Basic **₹1,499 a year** or ₹199 a month · Premium **₹2,499 a year** or ₹299 a month
+  - Global: Basic **$59.99 a year** or $9.99 a month · Premium **$79.99 a year** or $12.99 a month
+- **Founding members** (first users only): discounts on Basic and Premium only. Basic drops to the old
+  "Value" prices; Premium gets a slightly bigger cut. One offer, shown once. No chain of new offers
+  as the user moves between screens.
+- **Paywall:** only after the first song, at the end of Chapter 2. Three Library songs stay free to
+  try at any time.
+- **Annual first:** a Yearly / Monthly toggle that opens on Yearly and shows the monthly cost of each
+  so the saving is obvious. Monthly is one tap away and its yearly cost is shown honestly.
+- **One-time payments, no auto-debit.** Every plan is a pass (1 month or 1 year) that ends unless the
+  learner buys again. In India the main product is a **one-time yearly UPI pass**.
+- **Survey:** runs once there's a showable MVP. Claude will say when it's ready.
 
 ## 1. What competitors charge
 
@@ -69,116 +74,174 @@ What this tells us:
   - **Tier 3** (India, Pakistan, Bangladesh, Nepal, Sri Lanka, much of Africa): India prices in local
     currency or USD equivalent
 
-## 3. Three price options
+## 3. Tiers and prices
 
-All three use the same model (free start, paywall after first song, yearly shown first).
+### What each tier gets
 
-| | A. Value | **B. Balanced (recommended)** | C. Premium |
+The rule Dhruv set: Free has clear limits; Basic has most of what you need to play the game but not
+100%; Premium holds the feedback-heavy, compute-heavy features. Basic must look like the
+sensible choice next to Premium.
+
+| | Free | **Basic** | Premium |
 |---|---|---|---|
-| India monthly | ₹149 | **₹199** | ₹299 |
-| India yearly | ₹999 (₹83 / month) | **₹1,499 (₹125 / month)** | ₹2,499 (₹208 / month) |
-| Global monthly | $7.99 | **$9.99** | $12.99 |
-| Global yearly | $44.99 | **$59.99** | $79.99 |
-| vs Yousician India yearly (₹2,049) | 51% cheaper | **27% cheaper** | 22% dearer |
-| vs Fender Play yearly ($89.99) | 50% cheaper | **33% cheaper** | 11% cheaper |
-| Best when | Growth matters more than revenue; Instagram-driven India launch | Fair, clearly below big brands, still room for promos | Listening feedback proves clearly better than rivals |
-| Risk | Hard to raise later; feels "cheap" next to a premium design | Needs the survey to confirm | Slower conversion in India |
+| Journey | Onboarding + Chapters 1–2 (Bedroom), ending in the first song | **All chapters** (13 now, more later) | All chapters |
+| Library songs | **3 free songs**, any time | **All songs** as mini-courses | All songs |
+| Song tiers | Slow and Steady | **Slow, Steady, Stage** | Slow, Steady, Stage |
+| Listening feedback | Full Premium feedback during Chapters 1–2 (see note) | **Core feedback:** right note, in time, pass or retry, one clear tip | **Coach feedback:** note-by-note replay of pitch and timing, "what slipped" with a drill made for it |
+| Your takes | – | Best take of each song kept on device | **Take history**: compare this week's take with last month's |
+| Rig coaching | Setup guide, first clean tone | **Tone presets** for every cleared song | **Tone match:** listens to your amp and says which knob to turn |
+| Side quests | One a day, from free content | **One a day + shuffle** | One a day + shuffle + extra tier-push quests |
+| Badges, streaks, reveal cards | Yes | **Yes** | Yes |
+| Practice stats | This week | **This week + streak history** | Full history and progress charts |
+| Genre and guitar themes | Default theme | **Theme of each genre you play** | All themes, any time |
+| Tuner, metronome, no-mic self-check | Yes, forever | Yes | Yes |
 
-**Why B:** it undercuts every guitar app we found in both markets without looking cut-price, it
-matches the Education median for yearly price globally, and it leaves room for a 30 to 40%
-festival discount (Diwali, New Year) that still stays above Option A.
+**Note on Free feedback:** the first two chapters decide what people think of the brand (Dhruv's
+words), so free learners get the full Premium feedback there. After the paywall they pick the level
+they want to keep. This also lets them feel the difference instead of reading about it.
 
-**Founding member (optional):** first beta cohort gets ₹999 a year / $39.99 a year, locked for as
-long as they stay subscribed. Rewards early users and gives us real conversion data. Not a
-lifetime deal: lifetime plans cap revenue from our most loyal users and are hard to undo.
+**Why Premium holds these features:** note-by-note replay, take history and tone match are the
+most expensive to build and run, and they're "nice to have" for most beginners. Everything needed
+to learn and finish songs is in Basic, so a person who isn't sure picks Basic and doesn't feel
+short-changed.
 
-## 4. Free vs paid line
+### Prices
 
-The app exists to stop people quitting in the first months (see product brief). So the free part
-must cover the hardest early stretch, and the paywall must come after a real win.
+| | Basic yearly | Basic monthly | Premium yearly | Premium monthly |
+|---|---|---|---|---|
+| India | **₹1,499** (₹125 a month) | ₹199 | **₹2,499** (₹208 a month) | ₹299 |
+| Global (Tier 1) | **$59.99** ($5 a month) | $9.99 | **$79.99** ($6.67 a month) | $12.99 |
+| Yearly saves vs 12 × monthly | India 37% · global 50% | | India 30% · global 49% | |
 
-| Free forever | Paid |
+Tier 2 countries pay about half of Tier 1; Tier 3 pays India prices (section 2).
+
+### Founding-member prices (first users only)
+
+Basic gets the old "Value" prices. Premium is cut a little deeper, so a founder who wants the
+best version has a reason to take it.
+
+| | Basic yearly | Basic monthly | Premium yearly | Premium monthly |
+|---|---|---|---|---|
+| India | **₹999** (−33%) | ₹149 (−25%) | **₹1,599** (−36%) | ₹189 (−37%) |
+| Global | **$44.99** (−25%) | $7.99 (−20%) | **$49.99** (−38%) | $8.99 (−31%) |
+
+Rules for the founding offer:
+- Shown once, on the paywall, as a single line ("Founding member price for our first learners").
+  How many seats and the exact wording are marketing, Dhruv's call.
+- No timers, no "only today", no new discount if the user closes the paywall or goes back.
+- A founder who buys again (renews the pass) keeps the founding price, as long as the gap
+  between passes is under 30 days.
+
+## 4. The paywall screen
+
+### When it shows
+- After the Chapter 2 song is cleared **and** its celebration has finished. The win always plays
+  out in full first. The next screen is the Garage poster with the paywall under it.
+- Never in the middle of a lesson, never on app open, never as a pop-up on top of other screens.
+- If the learner closes it, they land on Today with their free features. The paywall shows again
+  only when they tap a locked chapter or song. No repeat nagging.
+
+### Layout (mobile first; same order on laptop)
+1. One line: "You've played your first song. The Garage is next."
+2. **Yearly | Monthly** toggle, opens on **Yearly**.
+3. Two plan cards side by side (stacked on narrow phones, Basic first):
+   - **Basic**, marked "Recommended". Big number: **₹1,499 / year**. Under it, small: "₹125 a
+     month". A pill: "Save 37%".
+   - **Premium**. Big number: ₹2,499 / year. Small: "₹208 a month". Three lines on what it adds
+     (coach feedback, take history, tone match).
+   - Founding price, if it applies: the regular price struck through beside the founding price.
+4. One button: "Get Basic for a year" (follows the selected card).
+5. Small text: "One-time payment. No auto-debit. You keep everything you've earned if you stop."
+6. A quiet "Keep playing free" link.
+
+### What the Monthly toggle shows
+- "₹199 / month" big, and under it: "₹2,388 a year if you keep going". The yearly saving stays
+  visible as a line: "Yearly is ₹889 cheaper".
+- Nothing is hidden or greyed out. The gentle push to yearly comes from the default and the
+  honest numbers, not from tricks.
+
+### Things we don't do
+Pre-ticked add-ons, fake "most popular" counts, countdown timers, a second discount on exit,
+cancel flows that hide the button, or charging for streak repair (also banned in `docs/game-design.md`).
+
+## 5. Free vs paid line
+
+| Free forever | Basic and Premium |
 |---|---|
-| Tuner, metronome, rig setup guide | All chapters after Chapter 2 |
-| Phase 1 Chapter 1 and 2 (first song) | All songs as mini-courses |
-| Daily 5-minute session and streaks | Full listening feedback beyond the free chapters |
-| Badges earned in free chapters | Genre and guitar-type themes, extra side quests |
-| Self-check path (no mic) for free lessons | Practice stats and history |
+| Onboarding, Chapters 1–2 and the first song | All chapters after Chapter 2 |
+| 3 Library songs to try any time (see the journey plan) | All Library songs as mini-courses |
+| Tuner, metronome, rig setup guide, no-mic self-check | Feedback level by tier (section 3) |
+| Daily side quest from free content, streaks | Themes, stats, tone presets by tier |
+| Every badge and all progress already earned | |
 
-Rules (match `docs/game-design.md`, which bans paywalled streak repair, gems and loot boxes):
+- A pass that runs out never deletes progress, badges or takes. The learner drops back to Free and
+  can pick up where they left off when they buy again.
+- Reminder before a pass ends: in-app and by email/push at 7 days and 1 day. A 7-day grace period
+  where paid chapters stay open.
+- **No free trial needed.** With full Premium feedback in Chapters 1–2 and no auto-debit, the free
+  chapters already do the job of a trial. (This replaces v1's 7-day trial.)
 
-- Never cut a lesson in half with a paywall. The paywall shows at a chapter boundary only.
-- Never charge to repair a streak, buy hearts or skip waiting.
-- A lapsed subscriber keeps their progress, badges and the free features, forever.
-- Show the price before the trial starts and send a reminder 2 days before the first charge.
-  (UPI AutoPay already sends a pre-debit notice 24 hours before each charge.)
+## 6. Payments: one-time passes, no auto-debit
 
-**Trial:** 7 days full access, offered at the paywall. RevenueCat 2026 says half of Education
-trials are 5 to 9 days, and Education users take longer to decide, so a short trial after a
-proven win beats a long one at sign-up.
-
-## 5. Payments
+Dhruv's call (2026-12-20): people don't want auto-debit, so **every plan is a one-time payment**.
+"Monthly" means a 30-day pass and "Yearly" a 365-day pass. Nothing renews by itself.
 
 **Sell on the web, not through app stores.** We're a PWA, so checkout happens on our own site.
-App stores take 15 to 30% (Google is moving subscriptions to a 10% fee, but its rollout reaches
-India only by September 2027). If we ever ship a Play Store wrapper, its billing rules apply
-there.
+App stores take 15 to 30% (Google is moving to a 10% subscription fee, but India gets it only by
+September 2027).
 
 **India**
-
-- **UPI AutoPay** is the default for subscriptions in India. Mandates up to ₹15,000 renew with no
-  extra approval, and the customer gets a notice 24 hours before each debit (Razorpay docs). Our
-  prices are far below the cap.
-- Cards on e-mandate as a second option. Many card auto-debits failed after RBI's 2021 rules, which
-  is why Indian apps moved to UPI and to quarterly or yearly plans.
-- Gateways to compare: Razorpay, Cashfree, PhonePe PG (all support UPI AutoPay; Stripe also
-  documents UPI AutoPay). Pick on fees and setup effort when we're near launch.
-- Indian buyers prefer a single upfront payment to a small monthly one, so show the yearly plan
-  first and consider a **non-renewing yearly pass** (pay once by UPI, no mandate) for people who
-  don't want auto-debit.
+- The main product is the **one-time yearly UPI pass**: pay once by UPI (any UPI app or QR), no
+  mandate. Cards and net banking on the same checkout as a fallback.
+- One-time UPI payments avoid the AutoPay mandate step and RBI's pre-debit notice rules entirely,
+  which makes checkout shorter.
+- Gateways to compare near launch: Razorpay, Cashfree, PhonePe PG.
 
 **Rest of the world**
+- A **merchant of record** (Paddle, Lemon Squeezy or Dodo Payments) for one-time purchases. They
+  are the legal seller and handle VAT and sales tax in every country. About 5% + 50¢ a sale
+  (Paddle, Lemon Squeezy), so about $3.50 on a $59.99 pass.
 
-- Use a **merchant of record** (Paddle, Lemon Squeezy or Dodo Payments). They become the legal
-  seller and handle VAT, GST and US sales tax in every country, which a one-person company
-  can't. Cost is about 5% + 50¢ per sale (Paddle, Lemon Squeezy); Dodo quotes 4% + 40¢ plus
-  extras. On a $59.99 yearly that is about $3.50.
-- Alternative: Razorpay International or Stripe India for cards abroad, but then we file foreign
-  taxes ourselves. Not recommended at our size.
+**What one-time passes cost us, and how we make up for it**
+- No auto-renew means fewer renewals than a subscription, since people have to choose to buy again.
+- Make up for it honestly: clear reminders before expiry, a one-tap "renew" that remembers the
+  plan, founders keep their price, and the 7-day grace period. No extra discounts to win them back.
 
-**Before charging anything** Dhruv will need a business setup (sole proprietor or company, bank
+**Before charging anything** Dhruv needs a business setup (sole proprietor or company, bank
 account, GST registration if required) and a chartered accountant's view on GST for digital
-services and export of services. This doc doesn't give tax advice.
+services and exports. This doc doesn't give tax advice.
 
-## 6. Price survey for beta users
+## 7. Price survey (after the MVP)
 
-Van Westendorp price questions plus the "how disappointed" question. Send after a beta user has
-used the app for at least 7 days. Ask in the user's currency.
+Dhruv will run this once there's a showable MVP (onboarding, Chapters 1–2, the 3 free songs and
+a paywall screen that doesn't charge). Claude tells him when that build is ready. Questions are in
+the user's currency, sent after a person has used the app for at least 7 days.
 
-1. At what monthly price would this app be **so cheap** that you'd doubt its quality?
-2. At what monthly price would it be **a bargain**, a great buy for the money?
-3. At what monthly price would it start to feel **expensive**, but you'd still consider it?
-4. At what monthly price would it be **too expensive** to consider?
-5. Would you rather pay monthly, pay once for a year, or pay once for a year without auto-renew?
-6. How would you feel if you could no longer use this app? (Very disappointed / Somewhat
-   disappointed / Not disappointed)
-7. What do you use now to learn guitar, and do you pay for it? (Free YouTube / paid app, which one
-   / classes / nothing)
+1. At what price for a year would this app be **so cheap** that you'd doubt its quality?
+2. At what yearly price would it be **a bargain**?
+3. At what yearly price would it start to feel **expensive**, but you'd still consider it?
+4. At what yearly price would it be **too expensive** to consider?
+5. Looking at Basic and Premium, which would you pick, and why? (Basic / Premium / neither)
+6. How would you feel if you could no longer use this app? (Very / somewhat / not disappointed)
+7. What do you use now to learn guitar, and do you pay for it?
 
-How we read it: the range between where the "too cheap" and "expensive" lines cross and where
-"bargain" and "too expensive" cross is the acceptable band. We pick inside it, leaning to the
-upper half if 40% or more say "very disappointed". We need about 50 answers per market before
-the result means much.
+Reading it: the band between where "too cheap" crosses "expensive" and where "bargain" crosses
+"too expensive" is acceptable. Pick inside it, leaning to the upper half if 40% or more say "very
+disappointed". Question 5 checks that Basic is the natural pick; if most pick Premium, Basic is
+too thin. About 50 answers per market before reading much into it.
 
-## 7. Questions for Dhruv (★ = Claude's pick)
+## 8. Decisions log
 
-1. Which price option? **A** value · **★ B** balanced · **C** premium
-2. Where does the paywall go? Day 1 with trial · **★ after first song (end of Chapter 2)** · after
-   Phase 1 (about week 6)
-3. Plans offered? Monthly only · **★ monthly + yearly (yearly first)** · add a lifetime plan
-4. Founding-member price for the first beta cohort? **★ yes, ₹999 / $39.99 a year, locked** · no
-5. Non-renewing yearly pass by UPI for India? **★ yes** · no, auto-renew only
-6. When to run the price survey? **★ beta week 2** · before beta, with a landing page · after launch
+**2026-12-20 (Dhruv):** three tiers Free/Basic/Premium · Basic = Balanced prices, Premium = Premium
+prices · founding discounts on Basic and Premium only (Basic ≈ Value prices, Premium cut a bit
+more) · no escalating offers · Yearly/Monthly toggle defaulting to Yearly · paywall at end of
+Chapter 2 · 3 free Library songs · one-time payments, one-time yearly UPI pass in India · survey
+after MVP · focus next on the pre-paywall journey.
+
+**Open (★ = Claude's pick):**
+1. Free learners get full Premium feedback in Chapters 1–2? **★ yes** · no, Basic level
+2. Drop the 7-day trial, since the free chapters do that job? **★ yes** · keep it
+3. Monthly passes too, or yearly only in India? **★ both, yearly shown first** · yearly only in India
 
 ## Sources
 
