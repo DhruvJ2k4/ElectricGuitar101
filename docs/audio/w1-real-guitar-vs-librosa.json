@@ -1,0 +1,129 @@
+{
+  "note": "Same 24 GuitarSet solo takes for every row. librosa run at 22.05 kHz, 2048-sample (93 ms) window.",
+  "pickup": {
+    "ours: McLeod": {
+      "frames": 32837,
+      "gaveReading": 99.6,
+      "rightNote": 96.2,
+      "within10": 90.7,
+      "octaveErrors": 1.8,
+      "medianAbsCentsWhenRight": 0.6
+    },
+    "ours: YIN": {
+      "frames": 32837,
+      "gaveReading": 99.6,
+      "rightNote": 95.5,
+      "within10": 88.4,
+      "octaveErrors": 2.1,
+      "medianAbsCentsWhenRight": 0.8
+    },
+    "pitchy (same 29 ms window)": {
+      "frames": 32837,
+      "gaveReading": 98.8,
+      "rightNote": 95.8,
+      "within10": 90.6,
+      "octaveErrors": 1.8,
+      "medianAbsCentsWhenRight": 0.6
+    },
+    "pitchy (46 ms window)": {
+      "frames": 32837,
+      "gaveReading": 99,
+      "rightNote": 95.7,
+      "within10": 90.1,
+      "octaveErrors": 1.8,
+      "medianAbsCentsWhenRight": 0.5
+    },
+    "librosa pyin (93 ms window)": {
+      "frames": 32837,
+      "gaveReading": 99.4,
+      "rightNote": 95.5,
+      "within10": 86.4,
+      "octaveErrors": 1.3,
+      "medianAbsCentsWhenRight": 3.0
+    },
+    "librosa yin (93 ms window)": {
+      "frames": 32837,
+      "gaveReading": 100.0,
+      "rightNote": 94.6,
+      "within10": 86.3,
+      "octaveErrors": 2.3,
+      "medianAbsCentsWhenRight": 1.1
+    }
+  },
+  "mic": {
+    "ours: McLeod": {
+      "frames": 32837,
+      "gaveReading": 98.3,
+      "rightNote": 93.3,
+      "within10": 84.7,
+      "octaveErrors": 1.2,
+      "medianAbsCentsWhenRight": 2.2
+    },
+    "ours: YIN": {
+      "frames": 32837,
+      "gaveReading": 99.1,
+      "rightNote": 92.3,
+      "within10": 81.8,
+      "octaveErrors": 1.8,
+      "medianAbsCentsWhenRight": 2.7
+    },
+    "pitchy (same 29 ms window)": {
+      "frames": 32837,
+      "gaveReading": 95.9,
+      "rightNote": 92.1,
+      "within10": 84.1,
+      "octaveErrors": 0.9,
+      "medianAbsCentsWhenRight": 2.4
+    },
+    "pitchy (46 ms window)": {
+      "frames": 32837,
+      "gaveReading": 96,
+      "rightNote": 92,
+      "within10": 84.4,
+      "octaveErrors": 1,
+      "medianAbsCentsWhenRight": 2.3
+    },
+    "librosa pyin (93 ms window)": {
+      "frames": 32837,
+      "gaveReading": 98.2,
+      "rightNote": 93.4,
+      "within10": 81.8,
+      "octaveErrors": 0.7,
+      "medianAbsCentsWhenRight": 3.6
+    },
+    "librosa yin (93 ms window)": {
+      "frames": 32837,
+      "gaveReading": 100.0,
+      "rightNote": 90.0,
+      "within10": 80.4,
+      "octaveErrors": 2.5,
+      "medianAbsCentsWhenRight": 2.8
+    }
+  },
+  "tracks": [
+    "00_BN1-129-Eb_solo",
+    "00_Funk1-97-C_solo",
+    "00_Jazz2-110-Bb_solo",
+    "00_Rock2-85-F_solo",
+    "00_SS3-84-Bb_solo",
+    "01_BN3-154-E_solo",
+    "01_Jazz1-130-D_solo",
+    "01_Rock1-90-C#_solo",
+    "01_SS2-107-Ab_solo",
+    "02_BN2-166-Ab_solo",
+    "02_Funk3-112-C#_solo",
+    "02_Jazz3-150-C_solo",
+    "02_SS1-100-C#_solo",
+    "03_BN1-147-Gb_solo",
+    "03_Funk2-108-Eb_solo",
+    "03_Jazz2-187-F#_solo",
+    "03_Rock3-117-Bb_solo",
+    "03_SS3-98-C_solo",
+    "04_Funk1-114-Ab_solo",
+    "04_Jazz1-200-B_solo",
+    "04_Rock2-142-D_solo",
+    "04_SS2-88-F_solo",
+    "05_BN3-119-G_solo",
+    "05_Funk3-98-A_solo"
+  ]
+}

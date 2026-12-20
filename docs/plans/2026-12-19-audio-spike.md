@@ -6,7 +6,7 @@ branch: feat/audio-spike
 
 # W1 audio spike: can the browser hear an electric guitar?
 
-**Short answer so far: yes on paper, not yet proven on a real rig.** Detection hits the targets
+**Short answer so far: yes, and now checked on real guitar recordings (see the 2026-12-20 update). Still to do: Dhruv's own rig.** Detection hits the targets
 on synthetic guitar, including high gain with 50 Hz hum, and the whole chain works in a real
 browser with a fake mic. The go/no-go needs Dhruv to play into the lab page on his own guitar,
 amp, phone and (if he has one) audio interface. That takes about 15 minutes.
@@ -14,6 +14,58 @@ amp, phone and (if he has one) audio interface. That takes about 15 minutes.
 - Test page: `/lab` on the private preview (login required).
 - Code: `app/lab/` (throwaway, not production), worklet in `public/lab/capture-worklet.js`.
 - Offline numbers: `docs/audio/w1-bench.json`. Re-run: `BENCH=1 npx vitest run app/lab/_dsp/bench.test.ts`.
+
+## Update 2026-12-20: checked on real guitars, plus a beginner test
+
+Dhruv's point: the first lab assumed the tester can already play, and synthetic sounds may hide
+problems. Two changes answer that.
+
+**1. Real recordings instead of synthetic ones.** We ran the code on GuitarSet (CC BY 4.0):
+180 solo takes by real players, with the true pitch of every string labelled from a six-channel
+pickup. That gives 253,000 moments where one string is sounding, each recorded two ways: the
+guitar's pickup and a microphone in the room. We scored the same moments with two open-source
+references: pitchy (the McLeod library behind many free web tuners) and librosa's pYIN (the
+standard research method, with a window three times longer than ours).
+
+| Detector | Pickup: right note | Pickup: within ±10 ¢ | Mic: right note | Mic: within ±10 ¢ |
+|---|---|---|---|---|
+| **Ours, McLeod (default)** | **96.2%** | **90.4%** | **93.0%** | **83.0%** |
+| Ours, YIN | 95.5% | 87.5% | 92.0% | 79.7% |
+| pitchy, same 29 ms window | 95.7% | 90.2% | 91.7% | 82.2% |
+| pitchy, 46 ms window | 95.6% | 89.4% | 91.6% | 82.3% |
+| librosa pYIN, 93 ms window* | 95.5% | 86.4% | 93.4% | 81.8% |
+
+\*librosa was run on a 24-take subset (it is slow); on those same 24 takes ours scored 96.2% / 90.7%
+(pickup) and 93.3% / 84.7% (mic). Raw numbers: `docs/audio/w1-real-guitar.json`,
+`docs/audio/w1-real-guitar-vs-librosa.json`. How to re-run: `scripts/audio-eval/README.md`.
+
+What it means:
+- **Our tuner is as good as the open-source ones people already trust, and a little better on the mic.**
+  No wrong turn hiding in the code.
+- The ~4–7% misses are mostly experienced players' fast solo playing: bends, slides, hammer-ons and
+  note changes inside our 29 ms window. One open string ringing for a beginner is far easier.
+- The mic is the weak link, as expected: low E on the mic was within ±10 ¢ only 75% of the time
+  (91% on the pickup). Room sound and a quiet low string are the cause. An audio interface or
+  amp-to-phone cable helps most; this matches the plan to offer one.
+- The +2 ¢ we saw on synthetic "stiff strings" did not show up on real guitars: median error when
+  right was 0.6 ¢ on the pickup and 2.4 ¢ on the mic.
+
+**Caveat:** GuitarSet is an acoustic guitar (with a pickup), not an electric through an amp. Clean
+electric is close to the pickup signal. Distorted electric on real recordings is still untested:
+the Fraunhofer IDMT-SMT-Guitar set has electric guitars, but its licence is non-commercial
+(CC BY-NC-ND), so using it is Dhruv's call. The beginner test below covers his own rig either way.
+
+**2. Beginner check (new first tab in the lab).** No playing skill needed, about 3 minutes:
+tune with the tuner you already use (clip-on or an app like GuitarTuna), close it, then pluck each
+open string. The lab should read every string as in tune; any string it doesn't is a real
+disagreement with a trusted tuner. Only a fresh pluck counts (not the previous string still
+ringing), the first ~80 ms of the attack is ignored, and it needs half a second of steady ringing.
+Checked in a headless browser with a fake mic: 6 of 6 strings agreed.
+
+**On reverse-engineering other tuners:** we did not decompile any app. Commercial tuners' licences
+forbid it, it is a legal risk for a paid product, and the methods they use (YIN, McLeod and
+relatives) are published. Comparing against open-source tuners on labelled real recordings, plus
+the learner's own tuner as the referee, answers the real question: does ours agree with them?
 
 ## What was built
 
@@ -108,7 +160,7 @@ lesson that is fine (the learner looks up after the note), but it's the number t
 
 ## What Dhruv needs to do (about 15 minutes)
 
-Open `/lab` on the preview, once on his phone near the amp and once with an interface if he has one:
+Start with the **Beginner check** tab (3 minutes, open strings only). The steps below are optional extras for later, once he can fret notes. Open `/lab` on the preview, once on his phone near the amp and once with an interface if he has one:
 1. Setup: pick the input, strum to set the level, mute the strings and tap "Measure silence".
 2. Tuner: tune with a clip-on tuner first, then save a reading for each string.
 3. Notes: play ~10 targets, a few wrong on purpose.
