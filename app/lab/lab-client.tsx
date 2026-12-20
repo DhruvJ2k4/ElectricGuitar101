@@ -10,8 +10,9 @@ import { LabAudio, type Calibration, type ChunkEvent, type LatencyInfo } from ".
 import { NoteTracker, type Alg, type TrackedNote } from "./_lib/note-tracker";
 import type { PowerChordResult } from "./_dsp/chord";
 
-type Tab = "setup" | "tuner" | "notes" | "chords" | "timing" | "latency" | "report";
+type Tab = "beginner" | "setup" | "tuner" | "notes" | "chords" | "timing" | "latency" | "report";
 const TABS: { id: Tab; label: string }[] = [
+  { id: "beginner", label: "Beginner check" },
   { id: "setup", label: "1 · Setup" },
   { id: "tuner", label: "2 · Tuner" },
   { id: "notes", label: "3 · Notes" },
@@ -32,6 +33,7 @@ export type LabLog = {
   timing: TimingRun[];
   loopback: Loopback[];
   tuner: { alg: Alg; string: string; cents: number; spreadCents: number }[];
+  beginner: BeginnerReading[];
 };
 
 const fmt = (v: number | null | undefined, d = 0, unit = "") =>
@@ -120,14 +122,14 @@ function useLive<T>(lab: LabAudio, running: boolean, reduce: (e: ChunkEvent, pre
 
 export function LabClient() {
   const lab = useMemo(() => new LabAudio(), []);
-  const [tab, setTab] = useState<Tab>("setup");
+  const [tab, setTab] = useState<Tab>("beginner");
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [deviceId, setDeviceId] = useState<string>("");
   const [calib, setCalib] = useState<Calibration | null>(null);
   const [alg, setAlg] = useState<Alg>("mpm");
-  const [log, setLog] = useState<LabLog>({ notes: [], chords: [], timing: [], loopback: [], tuner: [] });
+  const [log, setLog] = useState<LabLog>({ notes: [], chords: [], timing: [], loopback: [], tuner: [], beginner: [] });
   const inputLatency = log.loopback.at(-1)?.inputEstimateMs ?? null;
 
   useEffect(() => () => void lab.stop(), [lab]);
@@ -199,6 +201,9 @@ export function LabClient() {
         )}
 
         <div role="tabpanel">
+          {tab === "beginner" && <BeginnerPanel lab={lab} running={running}
+            readings={log.beginner} onReading={(r) => setLog((l) => ({ ...l, beginner: [...l.beginner.filter((x) => x.string !== r.string), r] }))}
+            onReset={() => setLog((l) => ({ ...l, beginner: [] }))} />}
           {tab === "setup" && (
             <SetupPanel lab={lab} running={running} devices={devices} deviceId={deviceId}
               onDevice={(id) => { setDeviceId(id); start(id); }} calib={calib} onCalib={setCalib} />
@@ -217,6 +222,120 @@ export function LabClient() {
         </div>
       </div>
     </main>
+  );
+}
+
+/* ───────────────────────── Beginner check ───────────────────────── */
+
+type BeginnerReading = { string: number; target: string; heard: string; cents: number; wobbleCents: number; agrees: boolean };
+
+/** Thickest string first, the way a beginner tunes. */
+const BEGINNER_ORDER = [...STANDARD];
+
+function BeginnerPanel({ lab, running, readings, onReading, onReset }: {
+  lab: LabAudio; running: boolean; readings: BeginnerReading[];
+  onReading: (r: BeginnerReading) => void; onReset: () => void;
+}) {
+  const [idx, setIdx] = useState(0);
+  const [hold, setHold] = useState(0); // 0..1 progress of the current pluck
+  const target = BEGINNER_ORDER[Math.min(idx, BEGINNER_ORDER.length - 1)];
+  const done = idx >= BEGINNER_ORDER.length;
+  const tRef = useLatest(target);
+  const cbRef = useLatest(onReading);
+  const doneRef = useLatest(done);
+
+  useEffect(() => {
+    if (!running) return;
+    let vals: number[] = [];
+    let quiet = 0;
+    let last = 0;
+    let armed = false; // only a fresh pluck counts, never the last string still ringing
+    return lab.subscribe((e) => {
+      if (doneRef.current) return;
+      if (e.onsets.length) { armed = true; vals = []; quiet = 0; }
+      if (!armed) return;
+      for (const f of e.pitches) {
+        const r = f.mpm;
+        if (!r || r.confidence < 0.8) {
+          if (++quiet > 40) vals = []; // ~0.2 s of nothing: start over
+          continue;
+        }
+        quiet = 0;
+        vals.push(r.freq);
+      }
+      // Skip the first ~80 ms of each pluck: the attack is sharp on every guitar.
+      const usable = vals.slice(15);
+      const now = performance.now();
+      if (now - last > 50) { setHold(Math.min(1, usable.length / 90)); last = now; }
+      if (usable.length >= 90) { // ~0.5 s of steady ringing
+        const t = tRef.current;
+        const sorted = [...usable].sort((a, b) => a - b);
+        const med = sorted[Math.floor(sorted.length / 2)];
+        const cents = centsBetween(med, t.freq);
+        const lo = centsBetween(sorted[Math.floor(sorted.length * 0.1)], med);
+        const hi = centsBetween(sorted[Math.floor(sorted.length * 0.9)], med);
+        const heard = nearestNote(med).name;
+        cbRef.current({ string: t.string, target: t.name, heard, cents, wobbleCents: hi - lo, agrees: heard === t.name && Math.abs(cents) <= 5 });
+        vals = [];
+        armed = false;
+        setHold(0);
+        setIdx((i) => i + 1);
+      }
+    });
+  }, [lab, running, tRef, cbRef, doneRef]);
+
+  const agreeing = readings.filter((r) => r.agrees).length;
+  return (
+    <section className="grid gap-6">
+      <div className="rounded-xl border border-zinc-800 p-5 text-sm text-zinc-300">
+        <p className="font-medium text-zinc-100">No playing skills needed. About 3 minutes.</p>
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-zinc-400">
+          <li>Tune all six strings with the tuner you already use (a clip-on, or an app like GuitarTuna). Then close that app.</li>
+          <li>Tap “Start listening” here. Put the phone near the amp, or plug into your interface.</li>
+          <li>Pluck each open string below, without pressing any fret, and let it ring until the bar fills.</li>
+        </ol>
+        <p className="mt-2 text-zinc-500">Your guitar is in tune by your own tuner, so this lab should read every string as in tune. If it doesn’t, that tells us something is off in our listening.</p>
+      </div>
+
+      {!done ? (
+        <div className="grid gap-4 rounded-xl border border-zinc-800 p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center">
+          <div>
+            <div className="text-xs uppercase tracking-wider text-zinc-500">Pluck string {target.string} of 6 · open</div>
+            <div className="text-6xl font-semibold text-zinc-50">{target.name.replace(/\d/, "")}<span className="align-top text-2xl text-zinc-500">{target.name.match(/\d/)?.[0]}</span></div>
+            <div className="mt-1 text-zinc-400">{target.string === 6 ? "the thickest string, nearest your face" : target.string === 1 ? "the thinnest string, nearest the floor" : `${7 - target.string} strings down from the thickest`}</div>
+          </div>
+          <div>
+            <div className="h-3 w-full overflow-hidden rounded-full bg-zinc-800" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(hold * 100)} aria-label="Listening to this string">
+              <div className="h-full bg-amber-400 transition-[width] duration-100" style={{ width: `${hold * 100}%` }} />
+            </div>
+            <p className="mt-2 text-sm text-zinc-500">{!running ? "Start listening first." : hold > 0 ? "Keep it ringing…" : "Listening. Pluck it once, firmly."}</p>
+            <div className="mt-3 flex gap-2">
+              <Button kind="ghost" onClick={() => setIdx((i) => i + 1)}>Skip this string</Button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="rounded-xl border border-zinc-800 p-6">
+          <div className="text-3xl font-semibold"><Verdict ok={agreeing === readings.length && readings.length === 6}>{agreeing} of {readings.length} strings agree with your tuner</Verdict></div>
+          <p className="mt-2 text-sm text-zinc-400">Copy the report from the Report tab and paste it in the project thread. Say which tuner you used.</p>
+          <div className="mt-3"><Button kind="ghost" onClick={() => { onReset(); setIdx(0); }}>Do it again</Button></div>
+        </div>
+      )}
+
+      {!!readings.length && (
+        <table className="w-full text-left text-sm">
+          <thead className="text-xs uppercase tracking-wider text-zinc-500"><tr><th className="py-2">String</th><th>Heard</th><th>Off by</th><th>Steadiness</th><th>Agrees?</th></tr></thead>
+          <tbody className="font-mono">
+            {[...readings].sort((a, b) => b.string - a.string).map((r) => (
+              <tr key={r.string} className="border-t border-zinc-900">
+                <td className="py-1.5">{r.string} · {r.target}</td><td>{r.heard}</td><td>{signed(r.cents, 1)} ¢</td>
+                <td>{r.wobbleCents.toFixed(1)} ¢</td><td><Verdict ok={r.agrees}>{r.agrees ? "yes" : "no"}</Verdict></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
   );
 }
 

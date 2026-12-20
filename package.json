@@ -29,6 +29,7 @@
     "ajv": "^8.20.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "pitchy": "^4.1.0",
     "prettier": "^3.10.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
