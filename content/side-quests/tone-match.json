@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/side-quest.schema.json",
+  "id": "tone-match",
+  "type": "tone-match",
+  "title": "Dial the {chapter} tone",
+  "status": "draft",
+  "minutes": 6,
+  "playingMinutes": 4,
+  "pickedWhen": {
+    "trigger": "tone-preset-unlocked",
+    "afterChapter": 2
+  },
+  "librarySkills": ["TN-003", "TN-004"],
+  "steps": [
+    "Listen to the tone clip twice.",
+    "Set gain first, then bass, mid and treble.",
+    "Play the riff and compare with the clip.",
+    "Turn the gain down one notch and play again."
+  ],
+  "check": {
+    "mode": "listen-tone",
+    "selfCheckAlternative": {
+      "instructions": "Compare your sound with the clip.",
+      "questions": [
+        "Is the amount of crunch close?",
+        "Is it about as bright as the clip?"
+      ],
+      "passRule": "Yes to both."
+    }
+  },
+  "plan": "free",
+  "xp": 20,
+  "keepsStreak": true,
+  "advancesMap": false
+}

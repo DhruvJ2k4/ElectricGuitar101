@@ -1,0 +1,4645 @@
+{
+  "$schema": "../schema/skill-library.schema.json",
+  "version": 1,
+  "status": "draft",
+  "source": "docs/library/*.md (regenerate with scripts/library-to-json.mjs)",
+  "domains": [
+    {
+      "id": "GR",
+      "name": "Rig and gear",
+      "file": "docs/library/01-rig-and-gear.md"
+    },
+    {
+      "id": "TN",
+      "name": "Tone",
+      "file": "docs/library/02-tone.md"
+    },
+    {
+      "id": "BD",
+      "name": "Body and health",
+      "file": "docs/library/03-body-and-health.md"
+    },
+    {
+      "id": "FH",
+      "name": "Fretting hand",
+      "file": "docs/library/04-fretting-hand.md"
+    },
+    {
+      "id": "PK",
+      "name": "Picking hand",
+      "file": "docs/library/05-picking-hand.md"
+    },
+    {
+      "id": "RT",
+      "name": "Rhythm and time",
+      "file": "docs/library/06-rhythm-and-time.md"
+    },
+    {
+      "id": "CH",
+      "name": "Chords",
+      "file": "docs/library/07-chords.md"
+    },
+    {
+      "id": "LX",
+      "name": "Lead and expression",
+      "file": "docs/library/08-lead-and-expression.md"
+    },
+    {
+      "id": "FB",
+      "name": "Fretboard and scales",
+      "file": "docs/library/09-fretboard-and-scales.md"
+    },
+    {
+      "id": "TH",
+      "name": "Theory (applied)",
+      "file": "docs/library/10-theory.md"
+    },
+    {
+      "id": "EA",
+      "name": "Ear",
+      "file": "docs/library/11-ear.md"
+    },
+    {
+      "id": "RD",
+      "name": "Reading",
+      "file": "docs/library/12-reading.md"
+    },
+    {
+      "id": "ST",
+      "name": "Styles",
+      "file": "docs/library/13-styles.md"
+    },
+    {
+      "id": "PC",
+      "name": "Practice craft",
+      "file": "docs/library/14-practice-craft.md"
+    },
+    {
+      "id": "MU",
+      "name": "Musicianship",
+      "file": "docs/library/15-musicianship.md"
+    }
+  ],
+  "skills": [
+    {
+      "id": "GR-001",
+      "domain": "GR",
+      "name": "Name the parts: headstock, tuners, nut, neck, frets, inlays, body, pickups, selector, Volume/Tone, bridge, saddles, output jack, strap buttons",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Points to each part when the app names it",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-002",
+      "domain": "GR",
+      "name": "Safe plug-in order: amp volume at 0 and amp off, cable into guitar, then amp, power on, volume up slowly. Reverse to unplug",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Does it in order three sessions running without a pop",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Amp volume is the last thing up and the first thing down. That single habit saves speakers, ears and family patience.",
+        "If the amp pops when you plug in, it was on and turned up. Don't blame the cable yet."
+      ]
+    },
+    {
+      "id": "GR-003",
+      "domain": "GR",
+      "name": "Hold, carry and rest the guitar safely (stand, case, never leaning on an amp or wall unattended)",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Has a safe resting place set up",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-004",
+      "domain": "GR",
+      "name": "Amp front panel: Gain/Drive, Volume/Master, Bass/Mid/Treble, channel switch, headphone out, aux in",
+      "tier": "T0",
+      "needs": ["GR-002"],
+      "doneWhen": "Sets a given \"clean\" and \"crunch\" recipe from words alone",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Start every amp at \"noon on everything, gain low, volume low\". Change one knob at a time and listen. Twisting three knobs at once teaches you nothing.",
+        "The \"Volume\" next to the Gain on a two-knob amp is not the same as the Master. Gain sets how hard the preamp is pushed; Master sets how loud the whole thing is."
+      ]
+    },
+    {
+      "id": "GR-005",
+      "domain": "GR",
+      "name": "Guitar controls: Volume, Tone, pickup selector positions on their own guitar (2-way, 3-way, 5-way)",
+      "tier": "T0",
+      "needs": ["GR-001"],
+      "doneWhen": "Names which pickup(s) each selector position uses",
+      "check": "both",
+      "inJourney": true,
+      "notes": [
+        "Most beginners never touch the guitar's Volume knob. Leave it on 10 to start, but know it's there; later it becomes your best effect (see TN-010)."
+      ]
+    },
+    {
+      "id": "GR-006",
+      "domain": "GR",
+      "name": "Tune with a clip-on or app tuner, always tuning **up** to the note",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "All six strings within ±5 cents in under 2 minutes",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Always tune up to the note. If you go sharp, drop below and come back up. The gear in the tuner settles against the string's pull that way and stays put.",
+        "Tune with the pickup selector and the Volume where you'll actually play; some tuners read a weak signal badly.",
+        "Tune every single time you pick the guitar up. A guitar that's slightly out makes correct playing sound wrong, and you'll start doubting your hands instead of your tuning.",
+        "Pluck the string once, gently, and let the tuner read the sustain. Hammering it makes the note go sharp for the first half-second."
+      ]
+    },
+    {
+      "id": "GR-007",
+      "domain": "GR",
+      "name": "Know standard tuning E A D G B E (low to high) and string numbers 6→1",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Names any string by number and letter",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "GR-008",
+      "domain": "GR",
+      "name": "Stretch new strings and re-tune until they hold",
+      "tier": "T1",
+      "needs": ["GR-006"],
+      "doneWhen": "Tuning holds for a full 15-minute lesson on new strings",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "New strings stretch for a day or two. Pull each one gently away from the fretboard along its length, retune, repeat three times. It saves you retuning every five minutes."
+      ]
+    },
+    {
+      "id": "GR-009",
+      "domain": "GR",
+      "name": "Change a full set of strings (locking wrap, 2–3 winds on wound strings, more on plain), cut ends safely",
+      "tier": "T1",
+      "needs": ["GR-008"],
+      "doneWhen": "Restrings in under 30 minutes, guitar holds tune",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Change one string at a time on a guitar with a floating bridge, so the neck and the bridge don't shift.",
+        "Bend the string end sharply at the tuner post before winding; it locks and stops slipping. Two or three wraps on the wound strings, a few more on the plain ones.",
+        "Snip the leftover ends; those spikes find fingertips and gig bags."
+      ]
+    },
+    {
+      "id": "GR-010",
+      "domain": "GR",
+      "name": "Tell when strings are dead: dull, won't intonate, rust, grey feel",
+      "tier": "T1",
+      "needs": ["GR-009"],
+      "doneWhen": "Spots dead strings by ear in an A/B",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Strings don't die by date, they die by sweat. Some people kill a set in two weeks, some in three months. Wipe them after playing and they last much longer."
+      ]
+    },
+    {
+      "id": "GR-011",
+      "domain": "GR",
+      "name": "Pick a string gauge for their style (9s vs 10s vs 11s) and know the trade-off",
+      "tier": "T1",
+      "needs": ["GR-009"],
+      "doneWhen": "Can explain why they use their gauge",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Lighter strings (9s) make bends and fretting easier, which matters in the first months. Heavier strings sound fuller but hurt more. There's no prize for suffering."
+      ]
+    },
+    {
+      "id": "GR-012",
+      "domain": "GR",
+      "name": "Use headphones / amp modeller / audio interface for silent practice",
+      "tier": "T0",
+      "needs": ["GR-004"],
+      "doneWhen": "Practises a full lesson on headphones without help",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Headphones lie about loudness. Keep the volume low enough that you can hear someone speak to you."
+      ]
+    },
+    {
+      "id": "GR-013",
+      "domain": "GR",
+      "name": "Diagnose noise: hum (single coils, screens, chargers), crackle (cable/jack), hiss (gain), feedback (too close to amp)",
+      "tier": "T1",
+      "needs": ["GR-005"],
+      "doneWhen": "Fixes each kind of noise in a guided check",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Single-coil hum changes when you turn your body. That's how you know it's the pickup hearing your laptop or phone charger, not a fault. Turn until it's quietest.",
+        "If the hum stops when you touch the strings or bridge, the guitar's grounding is working as designed. If it gets louder when you touch them, get it checked.",
+        "A crackle when you wiggle the cable is the cable or the jack, not the amp. Swap the cable first: it's the cheapest fix."
+      ]
+    },
+    {
+      "id": "GR-014",
+      "domain": "GR",
+      "name": "Cable care: over-under coiling, never yank from the jack, carry a spare",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Coils a cable over-under",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Over-under coiling keeps a cable from twisting and dying early. Wrapping it round your elbow is how cables end up in the bin."
+      ]
+    },
+    {
+      "id": "GR-015",
+      "domain": "GR",
+      "name": "Basic wipe-down after playing (strings, neck), keep away from heat, humidity awareness",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Has the habit for 2 weeks (log)",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-016",
+      "domain": "GR",
+      "name": "Read their own action and relief by eye/feel; know when a setup is needed",
+      "tier": "T2",
+      "needs": ["GR-009"],
+      "doneWhen": "Measures action at the 12th fret with a ruler",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "A cheap guitar with a proper setup plays better than an expensive one with a bad one. If fretting feels like a fight, high action is the usual culprit, not your fingers."
+      ]
+    },
+    {
+      "id": "GR-017",
+      "domain": "GR",
+      "name": "Get (or do) a basic setup: truss rod quarter-turns, action, intonation, pickup height",
+      "tier": "T2",
+      "needs": ["GR-016"],
+      "doneWhen": "Intonation within ±5 cents at the 12th fret on every string",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Truss rods move in small turns (an eighth to a quarter) and need a day to settle. If it won't turn, stop and take it to a tech."
+      ]
+    },
+    {
+      "id": "GR-018",
+      "domain": "GR",
+      "name": "Check intonation: 12th-fret harmonic vs 12th-fret note",
+      "tier": "T2",
+      "needs": ["GR-006"],
+      "doneWhen": "Reports which strings are sharp/flat",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "If the 12th-fret note is sharp of the harmonic, the saddle moves back (away from the neck). Flat: forward. \"Sharp: back, flat: forward.\""
+      ]
+    },
+    {
+      "id": "GR-019",
+      "domain": "GR",
+      "name": "Drop D and half-step down (Eb) tuning, and back",
+      "tier": "T1",
+      "needs": ["GR-006"],
+      "doneWhen": "Retunes to Drop D in under 60 s",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Drop D: only the 6th string goes down a whole step. Check it against the 4th string an octave up; they should sound like the same note, lower and higher."
+      ]
+    },
+    {
+      "id": "GR-020",
+      "domain": "GR",
+      "name": "Other common tunings: D standard, Drop C, open G, open D, DADGAD",
+      "tier": "T3",
+      "needs": ["GR-019"],
+      "doneWhen": "Retunes and plays a test riff in each",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "GR-021",
+      "domain": "GR",
+      "name": "Use a capo on electric and know when it helps (bright, open voicings; key change)",
+      "tier": "T2",
+      "needs": ["CH-010"],
+      "doneWhen": "Plays a progression in two keys with one shape",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "A capo on an electric is not cheating. Lots of pop and indie parts are open shapes with a capo; it keeps the open-string jangle in a different key."
+      ]
+    },
+    {
+      "id": "GR-022",
+      "domain": "GR",
+      "name": "Pedal basics: what a drive, fuzz, distortion, delay, reverb, chorus, wah, compressor, tuner pedal does",
+      "tier": "T2",
+      "needs": ["TN-001"],
+      "doneWhen": "Names the effect from a 5-second clip (8 of 10)",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-023",
+      "domain": "GR",
+      "name": "Pedal order and power: tuner → wah/filter → comp → drive → mod → delay → reverb; isolated power, no daisy-chain hum",
+      "tier": "T2",
+      "needs": ["GR-022"],
+      "doneWhen": "Sets up a 4-pedal board without noise",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Put the tuner first in the chain, and use its mute: silent tuning on stage.",
+        "Most pedal hum is power, not pedals. Isolated outputs fix it; daisy chains cause it."
+      ]
+    },
+    {
+      "id": "GR-024",
+      "domain": "GR",
+      "name": "Effects loop: what goes in front of the amp vs in the loop",
+      "tier": "T3",
+      "needs": ["GR-023"],
+      "doneWhen": "Explains where delay sits and why",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "GR-025",
+      "domain": "GR",
+      "name": "Amp types: solid state, modelling, tube; watts vs loudness; why a 15 W tube amp is loud",
+      "tier": "T2",
+      "needs": ["GR-004"],
+      "doneWhen": "Picks the right amp type for three scenarios",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Watts don't scale loudness the way you think. A 50 W tube amp isn't five times as loud as a 5 W one; it's louder, but mostly it has more clean headroom."
+      ]
+    },
+    {
+      "id": "GR-026",
+      "domain": "GR",
+      "name": "Mic an amp or go direct (DI, IR/cab sim) for recording",
+      "tier": "T3",
+      "needs": ["MU-020"],
+      "doneWhen": "Records a clean, unclipped take both ways",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "GR-027",
+      "domain": "GR",
+      "name": "Gig bag essentials: spare strings, picks, cable, tuner, 9 V/adapter, strap locks, small screwdriver",
+      "tier": "T2",
+      "needs": [],
+      "doneWhen": "Packs the list from memory",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Spare strings, spare cable, spare picks, and a 9 V battery. The night you skip them is the night you need them."
+      ]
+    },
+    {
+      "id": "GR-028",
+      "domain": "GR",
+      "name": "Buying gear sensibly: try before buying, used market, what matters (neck feel, setup) vs what doesn't (brand)",
+      "tier": "T2",
+      "needs": ["GR-016"],
+      "doneWhen": "Can name 3 checks for a used guitar",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Play a used guitar unplugged first: a good guitar rings and sustains acoustically. Then check the neck by sighting down it, and that every fret plays clean."
+      ]
+    },
+    {
+      "id": "GR-029",
+      "domain": "GR",
+      "name": "Floyd Rose / tremolo basics: blocking, retuning order, why bends detune other strings",
+      "tier": "T3",
+      "needs": ["GR-017"],
+      "doneWhen": "Restrings a trem guitar and gets it to stay in tune",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "On a floating trem, tune in passes: each string pulls the others out, so you go round three or four times. A block of wood behind the bridge (blocking) stops it if you don't use the bar."
+      ]
+    },
+    {
+      "id": "GR-030",
+      "domain": "GR",
+      "name": "Strap locks and strap height so the guitar sits the same sitting and standing",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Strap set so the body is at the same height standing as seated",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Set the strap so the guitar sits where it does when you're seated. Low-slung looks cool and makes everything harder."
+      ]
+    },
+    {
+      "id": "TN-001",
+      "domain": "TN",
+      "name": "Hear the difference between clean, crunch, overdrive, high gain and fuzz",
+      "tier": "T1",
+      "needs": ["GR-004"],
+      "doneWhen": "Labels 8 of 10 clips",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "TN-002",
+      "domain": "TN",
+      "name": "Dial a clean tone: gain low, EQ noon, Volume and Tone on 10",
+      "tier": "T0",
+      "needs": ["GR-004"],
+      "doneWhen": "Clean tone with no breakup on hard strums",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Clean tone shows you everything. If a part sounds bad clean, it isn't really learnt yet."
+      ]
+    },
+    {
+      "id": "TN-003",
+      "domain": "TN",
+      "name": "Dial a crunch: just enough gain to sustain a power chord",
+      "tier": "T1",
+      "needs": ["TN-002"],
+      "doneWhen": "Power chord sustains 2+ s with clear note separation",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Crunch is \"just enough to sing\". The moment chords turn to mush, you've passed it."
+      ]
+    },
+    {
+      "id": "TN-004",
+      "domain": "TN",
+      "name": "Gain staging habit: set gain, then turn it down a notch and play again",
+      "tier": "T1",
+      "needs": ["TN-003"],
+      "doneWhen": "Plays the riff cleanly at the lower setting",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Most beginners use about twice the gain they need. High gain hides sloppy timing and muddy fretting, and you'll find out the day you play clean. Practise a notch cleaner than you perform.",
+        "Gain also adds noise and makes muting harder. Less gain, less to tame."
+      ]
+    },
+    {
+      "id": "TN-005",
+      "domain": "TN",
+      "name": "Neck vs bridge pickup: warm/round vs bright/cutting; when to use each",
+      "tier": "T0",
+      "needs": ["GR-005"],
+      "doneWhen": "Picks the right pickup for rhythm, lead, chugs in a quiz",
+      "check": "both",
+      "inJourney": true,
+      "notes": [
+        "Rhythm on the bridge pickup cuts through. Smooth leads often live on the neck. But plenty of great solos are on the bridge; it's a choice, not a rule."
+      ]
+    },
+    {
+      "id": "TN-006",
+      "domain": "TN",
+      "name": "Middle and in-between positions (2 and 4 on a 5-way: \"quack\")",
+      "tier": "T1",
+      "needs": ["TN-005"],
+      "doneWhen": "Identifies position 2/4 from a clip",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-007",
+      "domain": "TN",
+      "name": "EQ: Bass = weight, Mid = presence in a band, Treble = bite; scoop vs mid-forward",
+      "tier": "T1",
+      "needs": ["TN-002"],
+      "doneWhen": "Makes a tone \"warmer\", \"brighter\", \"fatter\" on request",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "\"Scooped\" (low mids) sounds huge on your own and disappears in a band. The mids are where the guitar lives.",
+        "Turning a knob up isn't the only move. If it's too boomy, take bass out before adding treble."
+      ]
+    },
+    {
+      "id": "TN-008",
+      "domain": "TN",
+      "name": "Presence and resonance knobs (if fitted)",
+      "tier": "T2",
+      "needs": ["TN-007"],
+      "doneWhen": "Explains the difference from Treble/Bass",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-009",
+      "domain": "TN",
+      "name": "Guitar Tone knob as a sound: rolled back for warm leads and \"woman tone\"",
+      "tier": "T1",
+      "needs": ["TN-005"],
+      "doneWhen": "Plays a lead line with Tone at 10 and at 4 and hears the change",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Most players set the Tone knob to 10 and forget it. Roll it to 6–7 on the bridge pickup and the harshness goes but the bite stays."
+      ]
+    },
+    {
+      "id": "TN-010",
+      "domain": "TN",
+      "name": "Guitar Volume as a gain control: roll back to clean up, roll up for drive",
+      "tier": "T2",
+      "needs": ["TN-003"],
+      "doneWhen": "Moves between clean and crunch with the Volume only, in time",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Set the amp so it's crunchy with the guitar Volume on 10, then roll it back to 6–7: it cleans up. That's a whole second channel on your guitar. Many classic players play this way."
+      ]
+    },
+    {
+      "id": "TN-011",
+      "domain": "TN",
+      "name": "Pick attack as tone: soft = clean, hard = drive; pick position near neck vs near bridge",
+      "tier": "T1",
+      "needs": ["PK-002"],
+      "doneWhen": "Plays one riff with two attacks the app can tell apart",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Pick nearer the neck for a round, soft sound; nearer the bridge for a snappy, bright one. Your hand is a tone control.",
+        "Dig in and the amp breaks up; play light and it cleans up. A good amp follows your hands. Practise dynamics on purpose."
+      ]
+    },
+    {
+      "id": "TN-012",
+      "domain": "TN",
+      "name": "Match a tone from a recording: genre, gain amount, pickup, EQ, effects",
+      "tier": "T2",
+      "needs": ["TN-007", "TN-001"],
+      "doneWhen": "Gets within \"close enough\" on 3 reference clips",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "When matching a record, there's usually less gain on it than you think. Layered guitars and mixing make it sound heavier."
+      ]
+    },
+    {
+      "id": "TN-013",
+      "domain": "TN",
+      "name": "Reverb: room vs hall vs spring vs plate; how much is too much",
+      "tier": "T1",
+      "needs": ["TN-002"],
+      "doneWhen": "Sets reverb that sounds \"in a room\", not \"in a cave\"",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Reverb is easy to overdo when playing alone; it's flattering. Turn it down until you barely notice it, then a touch more."
+      ]
+    },
+    {
+      "id": "TN-014",
+      "domain": "TN",
+      "name": "Delay: slapback (80–140 ms), dotted-eighth, ambient; mix and feedback",
+      "tier": "T2",
+      "needs": ["TN-013"],
+      "doneWhen": "Sets a dotted-eighth delay in time with a track",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "The classic \"dotted-eighth\" delay: at 120 BPM, 375 ms. Repeats fill the gaps between your notes and make simple eighth notes sound busy."
+      ]
+    },
+    {
+      "id": "TN-015",
+      "domain": "TN",
+      "name": "Modulation: chorus, flanger, phaser, tremolo, vibrato; subtle vs obvious",
+      "tier": "T2",
+      "needs": ["GR-022"],
+      "doneWhen": "Names each in a clip",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-016",
+      "domain": "TN",
+      "name": "Wah: rocking in time, fixed-wah as a filter",
+      "tier": "T3",
+      "needs": ["RT-004"],
+      "doneWhen": "Rocks the wah on beats in a funk groove",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-017",
+      "domain": "TN",
+      "name": "Compressor: sustain for clean, evening out funk/country picking",
+      "tier": "T3",
+      "needs": ["TN-007"],
+      "doneWhen": "Hears the effect on/off on a clean part",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-018",
+      "domain": "TN",
+      "name": "Boost into a driven amp vs adding more gain",
+      "tier": "T3",
+      "needs": ["TN-004"],
+      "doneWhen": "Explains why a boost tightens a dirty amp",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-019",
+      "domain": "TN",
+      "name": "Noise gate: threshold set just above hiss so chugs stop dead",
+      "tier": "T2",
+      "needs": ["TN-003"],
+      "doneWhen": "Gate cuts hiss without cutting sustain",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Set the gate threshold with your hands off the strings: raise it until the hiss stops, then a hair more. Too high and the ends of notes get chopped."
+      ]
+    },
+    {
+      "id": "TN-020",
+      "domain": "TN",
+      "name": "Tone for the room: less bass and more mids when playing with a band",
+      "tier": "T3",
+      "needs": ["MU-003"],
+      "doneWhen": "Sets a band tone that cuts without being louder",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "What sounds good alone isn't what sounds good in a mix. Less bass, more mids, less gain: you'll sound bigger in the band, not smaller."
+      ]
+    },
+    {
+      "id": "TN-021",
+      "domain": "TN",
+      "name": "Bedroom-volume tone: why amps sound thin quiet; using headphones/modeller wisely",
+      "tier": "T1",
+      "needs": ["GR-012"],
+      "doneWhen": "Finds a tone that sounds full at low volume",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Amps sound thin at bedroom volume because our ears hear less bass and treble when it's quiet. Add a little of both at low volume and take them back out when it's loud."
+      ]
+    },
+    {
+      "id": "TN-022",
+      "domain": "TN",
+      "name": "Build a 3-preset \"home base\": clean, crunch, lead",
+      "tier": "T2",
+      "needs": ["TN-003", "TN-009"],
+      "doneWhen": "Saves (or writes down) three settings and uses them for a week",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Pick three sounds and live with them for a while. Endless knob-twisting is the electric player's favourite way to avoid practising."
+      ]
+    },
+    {
+      "id": "TN-023",
+      "domain": "TN",
+      "name": "Pickup types: single coil, P-90, humbucker; active vs passive",
+      "tier": "T2",
+      "needs": ["TN-005"],
+      "doneWhen": "Hears the difference in an A/B",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Single coils are clear and can hum; humbuckers are thicker and quiet. P-90s sit in between, with a bark."
+      ]
+    },
+    {
+      "id": "TN-024",
+      "domain": "TN",
+      "name": "Coil split / tap if the guitar has it",
+      "tier": "T3",
+      "needs": ["TN-023"],
+      "doneWhen": "Uses it intentionally in a part",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TN-025",
+      "domain": "TN",
+      "name": "Feedback on purpose: controlled sustain-to-feedback at a sweet spot",
+      "tier": "T4",
+      "needs": ["TN-019"],
+      "doneWhen": "Holds a note into controlled feedback",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Controlled feedback is about where you stand: a step toward the amp, angle the guitar, find the note that blooms. Use high gain at a volume your ears can handle (BD-010)."
+      ]
+    },
+    {
+      "id": "TN-026",
+      "domain": "TN",
+      "name": "Signal chain thinking: hands → guitar → pedals → amp → speaker → mic → room",
+      "tier": "T3",
+      "needs": ["GR-024"],
+      "doneWhen": "Diagnoses where a bad sound comes from",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-001",
+      "domain": "BD",
+      "name": "Seated posture: guitar on the right leg (or left for classical position), back straight, neck angled up a little",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Matches the posture photo check",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Sit forward on the chair, not slumped back. A chair without arms helps more than any exercise.",
+        "Angle the neck up a little. A flat or dropping neck bends your fretting wrist and makes every chord harder."
+      ]
+    },
+    {
+      "id": "BD-002",
+      "domain": "BD",
+      "name": "Fretting-hand thumb behind the neck, roughly opposite the middle finger; wrist not sharply bent",
+      "tier": "T0",
+      "needs": ["BD-001"],
+      "doneWhen": "Thumb position check from the front-camera / mirror",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "When chords feel impossible, check the thumb. It's usually creeping over the top of the neck, which flattens the fingers onto other strings. For chords, thumb lower; for bends and some rock rhythm, thumb over the top is fine. Both are tools.",
+        "Don't look at the fretboard by leaning over it. Tilt the guitar a touch or tilt your head, not your whole back."
+      ]
+    },
+    {
+      "id": "BD-003",
+      "domain": "BD",
+      "name": "Arm placement: picking forearm resting on the body's upper edge, elbow free",
+      "tier": "T0",
+      "needs": ["BD-001"],
+      "doneWhen": "Can pick without the shoulder lifting",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "If your shoulder creeps up while picking, you're tensing to control the pick. Drop it, breathe out, play slower."
+      ]
+    },
+    {
+      "id": "BD-004",
+      "domain": "BD",
+      "name": "Classical position as an option (guitar on the left leg, neck higher) for stretches",
+      "tier": "T2",
+      "needs": ["BD-001"],
+      "doneWhen": "Plays a 4-fret stretch in both positions and compares",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-005",
+      "domain": "BD",
+      "name": "Standing posture with a strap: same guitar height as seated",
+      "tier": "T1",
+      "needs": ["GR-030"],
+      "doneWhen": "Plays a riff standing at the same accuracy as seated",
+      "check": "both",
+      "inJourney": false
+    },
+    {
+      "id": "BD-006",
+      "domain": "BD",
+      "name": "Grip pressure: the least pressure that gives a clean note",
+      "tier": "T1",
+      "needs": ["FH-002"],
+      "doneWhen": "Finds the buzz point and plays just above it",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Press until the buzz stops, then stop pressing harder. Squeezing past that point bends notes sharp, tires the hand and doesn't sound better. Test it: fret a note, slowly ease off until it buzzes, then add just a little back.",
+        "Press with arm weight (a slight pull back from the shoulder/arm) as well as the thumb squeeze. The thumb-clamp grip is what makes hands ache."
+      ]
+    },
+    {
+      "id": "BD-007",
+      "domain": "BD",
+      "name": "Tension check: shoulders, jaw, breath, thumb squeeze",
+      "tier": "T1",
+      "needs": ["BD-006"],
+      "doneWhen": "Runs the 4-point check between sections without prompting",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Tension creeps in as soon as something gets hard. A great habit: at every repeat, breathe out and drop the shoulders. If your jaw is clenched, your hands are too."
+      ]
+    },
+    {
+      "id": "BD-008",
+      "domain": "BD",
+      "name": "Warm up hands before hard practice (gentle playing, not stretching cold)",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Uses a 2-minute warm-up before speed or stretch work",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Warm up by playing, slowly. Don't yank fingers back in stretches when your hands are cold."
+      ]
+    },
+    {
+      "id": "BD-009",
+      "domain": "BD",
+      "name": "Know the difference between good soreness (fingertips) and bad pain (wrist, forearm, sharp, numbness)",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Answers the \"stop or continue\" quiz correctly",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Sore fingertips: normal. Pain in the wrist, forearm or thumb joint, tingling or numbness: stop for the day. If it keeps coming back, see a doctor or physio, and check posture and string gauge."
+      ]
+    },
+    {
+      "id": "BD-010",
+      "domain": "BD",
+      "name": "Protect hearing: practice volume, earplugs at rehearsals, headphone limits",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Owns/uses earplugs for band or loud practice",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Hearing damage is permanent and builds slowly. If your ears ring after practice, it was too loud. Musician's earplugs keep the sound balanced, so they don't ruin tone."
+      ]
+    },
+    {
+      "id": "BD-011",
+      "domain": "BD",
+      "name": "Fingernails short on the fretting hand",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Nails don't touch the fretboard when fretting",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-012",
+      "domain": "BD",
+      "name": "Breaks: 5 minutes per 25–30 of playing; stop on fatigue, not just pain",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Uses a break timer in long sessions",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "You learn in the breaks too. A short pause and a second go often beats grinding."
+      ]
+    },
+    {
+      "id": "BD-013",
+      "domain": "BD",
+      "name": "Endurance: play a whole 4-minute song without hand cramp",
+      "tier": "T1",
+      "needs": ["BD-006"],
+      "doneWhen": "Plays a full song at tempo with no stop",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "If your fretting hand cramps in a song, you're gripping between notes. Release the pressure the instant a chord's time is up, even if the fingers stay on the strings."
+      ]
+    },
+    {
+      "id": "BD-014",
+      "domain": "BD",
+      "name": "Endurance for a set: 30–45 minutes standing",
+      "tier": "T3",
+      "needs": ["BD-013"],
+      "doneWhen": "Plays a 30-min set standing",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "BD-015",
+      "domain": "BD",
+      "name": "Sore fingertips plan: short daily sessions, no soaking hands before playing, don't pick at calluses",
+      "tier": "T0",
+      "needs": ["BD-009"],
+      "doneWhen": "Follows the plan through week 2",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Calluses come from short, frequent sessions. Long sessions with gaps make blisters instead. Don't play straight after a long shower or washing up; soft fingertips hurt more.",
+        "Don't pick or peel calluses. If one gets rough, a light file smooths it."
+      ]
+    },
+    {
+      "id": "BD-016",
+      "domain": "BD",
+      "name": "Relaxed stage presence: breathing, moving with the beat without losing posture",
+      "tier": "T3",
+      "needs": ["BD-005", "MU-030"],
+      "doneWhen": "Plays while moving to the beat, timing holds",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-001",
+      "domain": "FH",
+      "name": "Fret a single note with the fingertip just behind the fret",
+      "tier": "T0",
+      "needs": ["BD-002"],
+      "doneWhen": "5 clean notes in a row on frets 1–5",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Right behind the fret, not on top and not in the middle of the gap. Closer to the fret means less pressure for a clean note.",
+        "Cut those fingernails first (BD-011). You can't play on fingertips with long nails."
+      ]
+    },
+    {
+      "id": "FH-002",
+      "domain": "FH",
+      "name": "One finger per fret in a 4-fret box (index to pinky)",
+      "tier": "T1",
+      "needs": ["FH-001"],
+      "doneWhen": "Plays frets 1-2-3-4 on each string clean at 60 BPM",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Keep the fingers hovering close to the strings when they're not used. Fingers that fly an inch away have to travel an inch back."
+      ]
+    },
+    {
+      "id": "FH-003",
+      "domain": "FH",
+      "name": "Stop notes cleanly: ease pressure off, don't lift off",
+      "tier": "T0",
+      "needs": ["FH-001"],
+      "doneWhen": "Notes stop in the gaps (no ringing past the rest)",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Lift-off noise: if the string squeaks or rings when you let go, you're pulling off instead of easing off. Relax the finger and leave it touching the string a moment."
+      ]
+    },
+    {
+      "id": "FH-004",
+      "domain": "FH",
+      "name": "Fingertip arch so the finger doesn't touch the string below",
+      "tier": "T1",
+      "needs": ["FH-001"],
+      "doneWhen": "Open string below a fretted note rings clear",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "If an open string next to your note dies, a fingertip is lying on it. Play more on the very tip, closer to the nail, and bring your thumb a little lower behind the neck."
+      ]
+    },
+    {
+      "id": "FH-005",
+      "domain": "FH",
+      "name": "Slide with one finger, keeping pressure, landing on the target fret",
+      "tier": "T0",
+      "needs": ["FH-001"],
+      "doneWhen": "Slides fret 3→8 landing in tune 4 of 5",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Keep the pressure on through the whole slide, a touch less than a normal fret. Too hard and it judders, too light and it dies.",
+        "Look at where you're going, not where you are."
+      ]
+    },
+    {
+      "id": "FH-006",
+      "domain": "FH",
+      "name": "Pinky strength: use the 4th finger, not avoid it",
+      "tier": "T1",
+      "needs": ["FH-002"],
+      "doneWhen": "Plays a pinky line at 60 BPM clean",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Players who skip the pinky early hit a wall later. Give it small jobs from week one."
+      ]
+    },
+    {
+      "id": "FH-007",
+      "domain": "FH",
+      "name": "Finger independence: \"spider\" / 1-2-3-4 permutations",
+      "tier": "T2",
+      "needs": ["FH-002"],
+      "doneWhen": "6 permutations across 6 strings at 80 BPM eighths",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-008",
+      "domain": "FH",
+      "name": "Fretting-hand muting: lift-off mute, flat-finger mute of strings below and above",
+      "tier": "T1",
+      "needs": ["FH-003"],
+      "doneWhen": "Only the intended strings sound in a strum test",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Muting is half of rock guitar. The fretting finger's underside and the spare fingers lying lightly across the strings kill everything you aren't playing.",
+        "On power chords, let the 1st finger's tip touch the string above to mute it; the underside of your fingers mutes the strings below."
+      ]
+    },
+    {
+      "id": "FH-009",
+      "domain": "FH",
+      "name": "Two-finger power-chord shape on 6th and 5th string roots",
+      "tier": "T1",
+      "needs": ["FH-002"],
+      "doneWhen": "Shape in place in under 1 s, both notes clean",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "FH-010",
+      "domain": "FH",
+      "name": "Third finger barring two strings (power chord octave, A-shape)",
+      "tier": "T1",
+      "needs": ["FH-009"],
+      "doneWhen": "Barred notes ring clean",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-011",
+      "domain": "FH",
+      "name": "Shift positions along the neck without looking (eyes to target, slide guide finger)",
+      "tier": "T1",
+      "needs": ["FH-005"],
+      "doneWhen": "Moves a shape 5 frets and lands 4 of 5",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Eyes go to the target fret before the hand moves. The hand follows the eyes.",
+        "Mark the move: inlay dots at 3, 5, 7, 9, 12. Use them as landing lights."
+      ]
+    },
+    {
+      "id": "FH-012",
+      "domain": "FH",
+      "name": "Guide finger / anchor finger between chord changes",
+      "tier": "T1",
+      "needs": ["CH-010"],
+      "doneWhen": "Uses a common finger in G–D, C–Am changes",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "If one finger stays on the same string and fret in both chords, keep it down and pivot around it. That's half the change done for free."
+      ]
+    },
+    {
+      "id": "FH-013",
+      "domain": "FH",
+      "name": "Hammer-on from open and from fretted notes",
+      "tier": "T1",
+      "needs": ["FH-002"],
+      "doneWhen": "Hammered note matches picked note volume ±6 dB",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "A hammer-on comes from the fingertip landing hard and fast, like a little hammer, not from pressing slowly."
+      ]
+    },
+    {
+      "id": "FH-014",
+      "domain": "FH",
+      "name": "Pull-off (pluck the string sideways slightly as you leave)",
+      "tier": "T1",
+      "needs": ["FH-013"],
+      "doneWhen": "Pulled note is clearly audible, in time",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "A pull-off is a tiny pluck with the fretting finger, down toward the floor. Just lifting gives you silence."
+      ]
+    },
+    {
+      "id": "FH-015",
+      "domain": "FH",
+      "name": "Trills: fast hammer/pull pairs for 4 beats",
+      "tier": "T2",
+      "needs": ["FH-014"],
+      "doneWhen": "Even trill for 4 beats at 16ths, 70 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-016",
+      "domain": "FH",
+      "name": "Legato runs: 3-notes-per-string with one pick stroke",
+      "tier": "T3",
+      "needs": ["FH-015"],
+      "doneWhen": "3nps scale ascending/descending at 90 BPM 16ths",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Legato players pick less, not harder. Same volume on picked and slurred notes is the goal."
+      ]
+    },
+    {
+      "id": "FH-017",
+      "domain": "FH",
+      "name": "Full barre (index across 6 strings)",
+      "tier": "T2",
+      "needs": ["FH-010", "BD-006"],
+      "doneWhen": "F barre (E-shape, fret 1) with all 6 notes clean",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Barre chords are mostly about the index finger's angle: roll it a little onto its bony side, and keep it close to the fret. Pulling back with the arm beats squeezing with the thumb.",
+        "Usually 2–6 weeks of daily short attempts before the full barre rings clean. Most people want to quit here. Mini versions first (FH-018) keep songs moving while it builds.",
+        "Only the strings that the other fingers aren't covering need the barre to work. Check which notes are actually under the index and focus pressure there."
+      ]
+    },
+    {
+      "id": "FH-018",
+      "domain": "FH",
+      "name": "Partial barres (mini-F, 2–4 strings)",
+      "tier": "T1",
+      "needs": ["FH-004"],
+      "doneWhen": "Mini-F with 4 clean notes",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-019",
+      "domain": "FH",
+      "name": "Stretch: 5-fret span low on the neck, 6-fret span higher",
+      "tier": "T2",
+      "needs": ["FH-002"],
+      "doneWhen": "Plays fret 1 to 5 with fingers 1 and 4, clean",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Stretches open up after warm-up. Try big stretches higher on the neck first (frets 5–9), where frets are closer together, and walk down."
+      ]
+    },
+    {
+      "id": "FH-020",
+      "domain": "FH",
+      "name": "Hammer-ons from nowhere (fretting hand sounds a note on a new string with no pick)",
+      "tier": "T3",
+      "needs": ["FH-016"],
+      "doneWhen": "Notes sound without picking at even volume",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-021",
+      "domain": "FH",
+      "name": "Natural harmonics at frets 12, 7, 5",
+      "tier": "T1",
+      "needs": ["FH-001"],
+      "doneWhen": "All three sound clear on 3 strings",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Harmonics: touch the string directly over the fret wire, don't press. Pick, then lift the finger off."
+      ]
+    },
+    {
+      "id": "FH-022",
+      "domain": "FH",
+      "name": "Bend with the ring finger supported by 2nd and 1st fingers",
+      "tier": "T1",
+      "needs": ["FH-002"],
+      "doneWhen": "See LX-001",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Bend with three fingers behind each other, push with the forearm turning like turning a doorknob, not with finger strength alone."
+      ]
+    },
+    {
+      "id": "FH-023",
+      "domain": "FH",
+      "name": "Thumb-over technique (thumb on 6th string for chords, or to mute)",
+      "tier": "T3",
+      "needs": ["BD-002"],
+      "doneWhen": "Plays a thumb-over chord and mute",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "FH-024",
+      "domain": "FH",
+      "name": "Moving a chord shape while keeping fingers in contact (glide)",
+      "tier": "T2",
+      "needs": ["FH-011"],
+      "doneWhen": "Slides an A-shape barre 2 frets without lift",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-025",
+      "domain": "FH",
+      "name": "Synchronisation: fretting lands exactly with the pick",
+      "tier": "T2",
+      "needs": ["PK-005"],
+      "doneWhen": "No \"flam\" between fret and pick at 100 BPM 8ths",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Most \"sloppy\" fast playing is sync, not speed. The fretting finger arrives just late. Slow it down until each note is crisp."
+      ]
+    },
+    {
+      "id": "FH-026",
+      "domain": "FH",
+      "name": "Fretting dynamics: release fully between staccato chords",
+      "tier": "T2",
+      "needs": ["FH-003"],
+      "doneWhen": "Staccato chord stabs with silent gaps",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FH-027",
+      "domain": "FH",
+      "name": "Chromatic warm-up across all strings, ascending and descending",
+      "tier": "T1",
+      "needs": ["FH-002"],
+      "doneWhen": "Clean at 70 BPM eighths",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Chromatic drills are a warm-up, not music. Five minutes, then go play something real."
+      ]
+    },
+    {
+      "id": "PK-001",
+      "domain": "PK",
+      "name": "Pick grip: pick between thumb pad and side of index, small tip showing",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Matches the grip photo; pick doesn't slip in 30 s of strumming",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Show only a little of the pick tip. The more pick you show, the more it flaps and the harder you'll hit the wrong string.",
+        "Grip just firm enough that it doesn't fly out. If your thumb joint is white, you're squeezing. Loose for strumming, a little firmer for single notes.",
+        "Dropped the pick mid-song? Keep strumming with your fingers. Never stop the song. Keep a spare tucked in the strap or mic-stand holder later."
+      ]
+    },
+    {
+      "id": "PK-002",
+      "domain": "PK",
+      "name": "Downstrokes on one string, in time",
+      "tier": "T0",
+      "needs": ["PK-001"],
+      "doneWhen": "8 downstrokes on the click at 60 BPM",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Small motion. The pick should travel barely past the string. Big swings make you late."
+      ]
+    },
+    {
+      "id": "PK-003",
+      "domain": "PK",
+      "name": "Upstrokes on one string",
+      "tier": "T1",
+      "needs": ["PK-002"],
+      "doneWhen": "8 upstrokes at 60 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-004",
+      "domain": "PK",
+      "name": "Alternate picking on one string (down on the beat, up on the \"&\")",
+      "tier": "T1",
+      "needs": ["PK-003"],
+      "doneWhen": "8 bars of eighths at 70 BPM, even",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Down on the beat, up on the \"and\". That rule makes almost every rhythm easier to read.",
+        "If the upstroke sounds weaker, it usually is. Practise upstrokes alone for a minute until they match."
+      ]
+    },
+    {
+      "id": "PK-005",
+      "domain": "PK",
+      "name": "String crossing with alternate picking (inside and outside picking)",
+      "tier": "T1",
+      "needs": ["PK-004"],
+      "doneWhen": "Two-string pattern at 70 BPM eighths clean",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "String crossing is where alternate picking gets hard. Slow it right down and watch that the pick doesn't swing wide over the string you're leaving.",
+        "Some crossings are easier than others depending on which direction you move after the last note. If one lick feels awful and its mirror feels easy, that's motion, not talent. Work out where the pick escapes the strings (PK-018)."
+      ]
+    },
+    {
+      "id": "PK-006",
+      "domain": "PK",
+      "name": "Palm muting: side of palm on the strings just at the bridge saddles",
+      "tier": "T1",
+      "needs": ["PK-002"],
+      "doneWhen": "Muted chugs sound tight but pitched",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Palm muting: too close to the neck and the notes go dead \"thuds\"; too far over the bridge and nothing's muted. Find the edge right at the saddles and move a millimetre at a time.",
+        "Palm mute is pressure plus position. Lighter = more pitch; heavier = more chug."
+      ]
+    },
+    {
+      "id": "PK-007",
+      "domain": "PK",
+      "name": "Palm mute on/off switching in time (chug then open accent)",
+      "tier": "T1",
+      "needs": ["PK-006"],
+      "doneWhen": "Switches on the beat in a riff at 80 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "PK-008",
+      "domain": "PK",
+      "name": "Picking-hand muting of lower strings (palm resting, or \"floating\" palm)",
+      "tier": "T1",
+      "needs": ["PK-006"],
+      "doneWhen": "Only the intended string sounds on a high-string lick",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Rest the palm lightly on the lower strings when you play on the high ones. Unplayed strings ringing under a riff is the most common \"why does it sound messy?\" problem with gain."
+      ]
+    },
+    {
+      "id": "PK-009",
+      "domain": "PK",
+      "name": "Strumming from the wrist/forearm, loose, through targeted strings",
+      "tier": "T1",
+      "needs": ["PK-001"],
+      "doneWhen": "Strums 4 strings without hitting the 6th at 70 BPM",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Strum from the wrist and forearm like shaking water off your hand. A stiff arm strum sounds like a door slamming.",
+        "You don't have to hit all six strings on every strum. Downstrokes favour the bass strings, upstrokes the top three or four. That's how strumming gets its bounce."
+      ]
+    },
+    {
+      "id": "PK-010",
+      "domain": "PK",
+      "name": "Constant down-up motion; missing strings on purpose for rests",
+      "tier": "T1",
+      "needs": ["PK-009", "RT-005"],
+      "doneWhen": "Plays a pattern with ghosted strokes and steady hand",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "The hand never stops: down-up-down-up in time. The rhythm comes from which strokes touch the strings. If the hand stops on rests, you'll drift."
+      ]
+    },
+    {
+      "id": "PK-011",
+      "domain": "PK",
+      "name": "Muted (scratch) strums: percussive \"chk\" with the fretting hand",
+      "tier": "T2",
+      "needs": ["PK-010", "FH-008"],
+      "doneWhen": "Scratch on 2 and 4 in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-012",
+      "domain": "PK",
+      "name": "Downstroke-only eighths at speed (punk/metal endurance)",
+      "tier": "T2",
+      "needs": ["PK-002"],
+      "doneWhen": "16 bars at 160 BPM eighths downstrokes, even",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "For fast downpicking, use a small motion from the wrist and keep the forearm relaxed. If your forearm burns, back off the tempo; building endurance takes weeks, not a session."
+      ]
+    },
+    {
+      "id": "PK-013",
+      "domain": "PK",
+      "name": "Sixteenth-note strumming (funk motion)",
+      "tier": "T2",
+      "needs": ["PK-010"],
+      "doneWhen": "16ths at 90 BPM with accents on beats",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-014",
+      "domain": "PK",
+      "name": "Economy / sweep motion for crossing in the direction of travel",
+      "tier": "T3",
+      "needs": ["PK-005"],
+      "doneWhen": "Clean 3-string economy run at 100 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-015",
+      "domain": "PK",
+      "name": "Hybrid picking (pick plus middle/ring finger)",
+      "tier": "T3",
+      "needs": ["PK-005"],
+      "doneWhen": "Plays a pick-and-fingers pattern at 80 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-016",
+      "domain": "PK",
+      "name": "Fingerstyle on electric (thumb + fingers, no pick)",
+      "tier": "T2",
+      "needs": ["PK-001"],
+      "doneWhen": "Plays an arpeggio pattern with p-i-m-a",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Fingers on an electric sound warmer and rounder. Some classic soul and blues tone is fingers, not pick."
+      ]
+    },
+    {
+      "id": "PK-017",
+      "domain": "PK",
+      "name": "Tremolo picking: fast single-string alternate picking",
+      "tier": "T3",
+      "needs": ["PK-004"],
+      "doneWhen": "Steady tremolo for 4 bars, ~16ths at 140 BPM",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Tremolo picking comes from a relaxed, tiny motion. The tighter you clamp, the slower it gets."
+      ]
+    },
+    {
+      "id": "PK-018",
+      "domain": "PK",
+      "name": "Picking motion awareness: wrist vs forearm vs elbow; escaping the string (up/down escape)",
+      "tier": "T3",
+      "needs": ["PK-005"],
+      "doneWhen": "Films self, names the motion, picks 2-string lick clean",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PK-019",
+      "domain": "PK",
+      "name": "Pinch harmonics",
+      "tier": "T2",
+      "needs": ["TN-003"],
+      "doneWhen": "Squeals 3 of 5 on the G or D string",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Pinch harmonic: as the pick hits, let the side of your thumb graze the string. Move the picking spot around (between the pickups) to find where it squeals. More gain helps a lot."
+      ]
+    },
+    {
+      "id": "PK-020",
+      "domain": "PK",
+      "name": "Pick slides, rakes and dead-note rakes into a note",
+      "tier": "T3",
+      "needs": ["PK-008"],
+      "doneWhen": "Rake into a bend lands in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-021",
+      "domain": "PK",
+      "name": "Accents: louder strokes on chosen beats within a steady stream",
+      "tier": "T1",
+      "needs": ["PK-010"],
+      "doneWhen": "Accents on 2 and 4 audible in the app",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Accents make a rhythm feel human. A strum pattern with no accents sounds like a machine counting."
+      ]
+    },
+    {
+      "id": "PK-022",
+      "domain": "PK",
+      "name": "Arpeggiated chords (pick each string, let ring)",
+      "tier": "T1",
+      "needs": ["PK-005", "CH-010"],
+      "doneWhen": "4-string arpeggio of each chord in a progression",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Arpeggiated chords need fingers arched perfectly: each string is heard on its own, so every sloppy note shows."
+      ]
+    },
+    {
+      "id": "PK-023",
+      "domain": "PK",
+      "name": "Gallop and other picking rhythms (down-down-up / eighth-two-16ths)",
+      "tier": "T2",
+      "needs": ["PK-012"],
+      "doneWhen": "Gallop at 120 BPM even",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-024",
+      "domain": "PK",
+      "name": "Swept arpeggios (3 and 5 strings)",
+      "tier": "T4",
+      "needs": ["PK-014", "FH-016"],
+      "doneWhen": "5-string sweep with no notes ringing together at 80 BPM 16ths",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-025",
+      "domain": "PK",
+      "name": "Two-hand tapping basics",
+      "tier": "T3",
+      "needs": ["FH-014"],
+      "doneWhen": "Tapped triplet lick at 80 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-026",
+      "domain": "PK",
+      "name": "Volume swells with the pinky on the Volume knob",
+      "tier": "T3",
+      "needs": ["TN-010"],
+      "doneWhen": "Swells chord in, no pick attack heard",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "PK-027",
+      "domain": "PK",
+      "name": "Choose a pick: thickness, shape, material",
+      "tier": "T1",
+      "needs": ["PK-001"],
+      "doneWhen": "Tries 3 picks and picks one with a reason",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Thicker picks (0.8–1.2 mm) give control for single notes and riffs; thin picks forgive strumming. Many players end up on medium-heavy. Grippy textures help sweaty hands."
+      ]
+    },
+    {
+      "id": "RT-001",
+      "domain": "RT",
+      "name": "Feel the pulse: tap a foot / nod to a track",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Taps within ±40 ms of the beat for 8 bars",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "If you can't clap it, you can't play it. Clap or say rhythms before you play them."
+      ]
+    },
+    {
+      "id": "RT-002",
+      "domain": "RT",
+      "name": "Play on the click: quarter notes",
+      "tier": "T0",
+      "needs": ["RT-001", "PK-002"],
+      "doneWhen": "8 bars of quarters within ±30 ms at 60 BPM",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Turn the metronome up loud enough that you hear it when you play. If it vanishes under your playing, you're probably right on it; if it pops out, you're off."
+      ]
+    },
+    {
+      "id": "RT-003",
+      "domain": "RT",
+      "name": "Count out loud \"1 2 3 4\" and \"1 & 2 &\" while playing",
+      "tier": "T1",
+      "needs": ["RT-002"],
+      "doneWhen": "Counts and plays 4 bars together",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Counting out loud feels silly and works better than anything else. Say it, play it."
+      ]
+    },
+    {
+      "id": "RT-004",
+      "domain": "RT",
+      "name": "Eighth notes",
+      "tier": "T1",
+      "needs": ["RT-003", "PK-004"],
+      "doneWhen": "8 bars of even eighths at 70 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RT-005",
+      "domain": "RT",
+      "name": "Rests: silence on purpose, for the right length",
+      "tier": "T1",
+      "needs": ["RT-004", "FH-003"],
+      "doneWhen": "Rests land silent in a riff",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Rests are notes too. The space in a riff is what makes it a riff."
+      ]
+    },
+    {
+      "id": "RT-006",
+      "domain": "RT",
+      "name": "Count-in and coming in with the band",
+      "tier": "T1",
+      "needs": ["RT-003"],
+      "doneWhen": "Enters on beat 1 after a 4-count, 4 of 5",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "\"One, two, three, four\" and you play on the next \"one\". The count is not part of the song; it's the run-up."
+      ]
+    },
+    {
+      "id": "RT-007",
+      "domain": "RT",
+      "name": "Ties and dotted notes (dotted quarter, dotted eighth)",
+      "tier": "T1",
+      "needs": ["RT-004"],
+      "doneWhen": "Plays \"1 (2) & \" dotted rhythm in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-008",
+      "domain": "RT",
+      "name": "Syncopation: hits on the \"&\"",
+      "tier": "T1",
+      "needs": ["RT-007"],
+      "doneWhen": "Off-beat chord stabs in time at 80 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-009",
+      "domain": "RT",
+      "name": "Sixteenth notes and counting \"1 e & a\"",
+      "tier": "T2",
+      "needs": ["RT-004"],
+      "doneWhen": "4 bars of 16ths at 70 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-010",
+      "domain": "RT",
+      "name": "Triplets (eighth-note triplets, \"1-trip-let\")",
+      "tier": "T2",
+      "needs": ["RT-004"],
+      "doneWhen": "Even triplets for 4 bars at 70 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-011",
+      "domain": "RT",
+      "name": "Shuffle / swing feel",
+      "tier": "T2",
+      "needs": ["RT-010"],
+      "doneWhen": "Shuffle riff the app reads as swung (≈2:1)",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-012",
+      "domain": "RT",
+      "name": "Straight vs swung on the same riff",
+      "tier": "T2",
+      "needs": ["RT-011"],
+      "doneWhen": "Plays both on request",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-013",
+      "domain": "RT",
+      "name": "Metronome on 2 and 4 only (backbeat click)",
+      "tier": "T2",
+      "needs": ["RT-004"],
+      "doneWhen": "Holds time with the click on 2 and 4 for 16 bars",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Click on 2 and 4 feels like a snare drum. It's harder than a click on every beat and instantly makes you groove more."
+      ]
+    },
+    {
+      "id": "RT-014",
+      "domain": "RT",
+      "name": "Metronome on beat 1 only, then every other bar",
+      "tier": "T3",
+      "needs": ["RT-013"],
+      "doneWhen": "Holds 16 bars with click on bar 1 of each 2",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "The fewer clicks, the more the time has to come from you. That's the goal."
+      ]
+    },
+    {
+      "id": "RT-015",
+      "domain": "RT",
+      "name": "Strumming grids: common patterns (D DU UDU, etc.) built from the 8th grid",
+      "tier": "T1",
+      "needs": ["PK-010"],
+      "doneWhen": "3 patterns at 80 BPM",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Every common strum pattern is the 8-note down-up grid with some strokes missed. Learn the grid, then miss strokes. Don't learn patterns as a string of random motions."
+      ]
+    },
+    {
+      "id": "RT-016",
+      "domain": "RT",
+      "name": "16th-note grid patterns (funk, reggae skank, pop)",
+      "tier": "T2",
+      "needs": ["RT-009", "PK-013"],
+      "doneWhen": "2 patterns at 85 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-017",
+      "domain": "RT",
+      "name": "Tempo control: steady through a whole song, no rushing in hard parts",
+      "tier": "T1",
+      "needs": ["RT-006"],
+      "doneWhen": "Song tempo drift under 3%",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Most people speed up in the easy parts and slow down in the hard parts. Record yourself with the click and listen where you drifted."
+      ]
+    },
+    {
+      "id": "RT-018",
+      "domain": "RT",
+      "name": "Chord changes on time (change early, not late)",
+      "tier": "T1",
+      "needs": ["CH-010"],
+      "doneWhen": "Changes land on beat 1 for 8 bars",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Lift off the old chord on the last \"and\" of the bar and land the new one on \"one\". The last strum of a bar can be open strings; nobody notices. A late chord is much worse than a slightly messy one.",
+        "\"One-minute changes\": count how many clean switches between two chords you get in 60 seconds. Write it down. It goes up surprisingly fast, which is great proof of progress."
+      ]
+    },
+    {
+      "id": "RT-019",
+      "domain": "RT",
+      "name": "3/4 and 6/8 time",
+      "tier": "T2",
+      "needs": ["RT-010"],
+      "doneWhen": "Plays a 6/8 strum pattern for 8 bars",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-020",
+      "domain": "RT",
+      "name": "Odd meters (5/4, 7/8) basics",
+      "tier": "T4",
+      "needs": ["RT-019"],
+      "doneWhen": "Plays a 7/8 riff for 8 bars",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-021",
+      "domain": "RT",
+      "name": "Pushes and anticipations (chord arrives an eighth early)",
+      "tier": "T2",
+      "needs": ["RT-008"],
+      "doneWhen": "Pushed changes in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-022",
+      "domain": "RT",
+      "name": "Ahead, on, or behind the beat (feel / pocket)",
+      "tier": "T3",
+      "needs": ["RT-013"],
+      "doneWhen": "Plays a groove laid back and pushed on request; app reads the offset",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Laid back is late on purpose, not late by accident. You have to be able to play dead on before \"behind the beat\" is a feel and not a fault."
+      ]
+    },
+    {
+      "id": "RT-023",
+      "domain": "RT",
+      "name": "Lock with a drummer: kick and snare as the click",
+      "tier": "T2",
+      "needs": ["RT-013"],
+      "doneWhen": "Plays a groove with a drum loop, no click",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "A drummer's hi-hat tells you the subdivision, kick and snare tell you the groove. Rock rhythm guitar often follows the kick."
+      ]
+    },
+    {
+      "id": "RT-024",
+      "domain": "RT",
+      "name": "Lock with a bass line (rhythm guitar doubling or complementing)",
+      "tier": "T3",
+      "needs": ["RT-023"],
+      "doneWhen": "Rhythm part complements a bass line",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RT-025",
+      "domain": "RT",
+      "name": "Stops, breaks and pickups: ending together, coming back in",
+      "tier": "T2",
+      "needs": ["RT-006"],
+      "doneWhen": "Hits a band stop and re-entry in time",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "A band stop is a held breath. Count through the silence; don't guess the return."
+      ]
+    },
+    {
+      "id": "RT-026",
+      "domain": "RT",
+      "name": "Half-time and double-time feel",
+      "tier": "T3",
+      "needs": ["RT-013"],
+      "doneWhen": "Plays one riff in normal, half, double feel",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-027",
+      "domain": "RT",
+      "name": "Polyrhythm taste: 3 over 4 accents",
+      "tier": "T4",
+      "needs": ["RT-010"],
+      "doneWhen": "Accents every 3rd 16th for 4 bars",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-028",
+      "domain": "RT",
+      "name": "Ghost notes in single-note rhythm parts",
+      "tier": "T3",
+      "needs": ["PK-011"],
+      "doneWhen": "Funk line with audible ghosted notes",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RT-029",
+      "domain": "RT",
+      "name": "Rhythm guitar as a role: the job is the groove, not the notes",
+      "tier": "T2",
+      "needs": ["RT-023"],
+      "doneWhen": "Explains and plays a \"less is more\" rhythm part",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "The best rhythm guitarists play fewer notes than you think. If the song feels busy, take something out."
+      ]
+    },
+    {
+      "id": "CH-001",
+      "domain": "CH",
+      "name": "Two-note power chord (root + 5th), 6th-string root",
+      "tier": "T1",
+      "needs": ["FH-009"],
+      "doneWhen": "Clean 5 chord, no other strings ringing",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "A power chord is just two notes. If it sounds messy, it's other strings ringing. Mute them (FH-008, PK-008) before you blame the fingers."
+      ]
+    },
+    {
+      "id": "CH-002",
+      "domain": "CH",
+      "name": "Move a power chord along the string to named frets",
+      "tier": "T1",
+      "needs": ["CH-001", "FB-002"],
+      "doneWhen": "Plays E5–G5–A5 in time at 80 BPM",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Power chords work with gain; open major chords with lots of gain turn to mud. That's why rock riffs use 5 chords."
+      ]
+    },
+    {
+      "id": "CH-003",
+      "domain": "CH",
+      "name": "5th-string root power chords",
+      "tier": "T1",
+      "needs": ["CH-001"],
+      "doneWhen": "Plays A5–C5–D5 in time",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-004",
+      "domain": "CH",
+      "name": "Switch between 6th- and 5th-string roots",
+      "tier": "T1",
+      "needs": ["CH-003"],
+      "doneWhen": "4-chord riff across both strings at 80 BPM",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-005",
+      "domain": "CH",
+      "name": "Three-note power chord (adds the octave)",
+      "tier": "T1",
+      "needs": ["CH-004", "FH-010"],
+      "doneWhen": "Clean 3-note 5 chords in a riff",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "The ring finger can barre the octave and the fifth together; many players find it easier than two fingers. Either is fine."
+      ]
+    },
+    {
+      "id": "CH-006",
+      "domain": "CH",
+      "name": "Inverted / 4th power chords and octave shapes",
+      "tier": "T2",
+      "needs": ["CH-005"],
+      "doneWhen": "Plays octave shapes in a riff, muting the middle string",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-007",
+      "domain": "CH",
+      "name": "First open chords: Em, E, A, Am",
+      "tier": "T1",
+      "needs": ["FH-004"],
+      "doneWhen": "Each chord: all strings ring clean",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Place fingers in the order that's fastest for you, then practise placing them all at once like a stamp. Building a chord finger by finger is fine for week one, not for songs.",
+        "Press, strum, and pick each string one by one. Fix the one that's dead before moving on."
+      ]
+    },
+    {
+      "id": "CH-008",
+      "domain": "CH",
+      "name": "D, Dm, G, C",
+      "tier": "T1",
+      "needs": ["CH-007"],
+      "doneWhen": "Each chord clean",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "C and G are the two that make people want to quit. Usually it takes a few weeks of short daily practice for the change to feel normal. That's not slow, that's normal."
+      ]
+    },
+    {
+      "id": "CH-009",
+      "domain": "CH",
+      "name": "Strum only the right strings for each chord (D from the 4th, A from the 5th)",
+      "tier": "T1",
+      "needs": ["CH-008", "PK-009"],
+      "doneWhen": "No wrong bass strings in a strum test",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "CH-010",
+      "domain": "CH",
+      "name": "Chord changes in time: one-minute changes, pairs then progressions",
+      "tier": "T1",
+      "needs": ["CH-008"],
+      "doneWhen": "30+ clean changes per minute for a key pair",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Practise the change, not the chord. Lift and land all fingers together, even if it's wrong at first.",
+        "Look at the next chord before you need it, in your mind's eye. Hands follow pictures."
+      ]
+    },
+    {
+      "id": "CH-011",
+      "domain": "CH",
+      "name": "Common G and C variations (G with 3rd+4th fingers, Cadd9) that make changes easier",
+      "tier": "T1",
+      "needs": ["CH-010"],
+      "doneWhen": "Changes G–Cadd9–D–Em at 80 BPM",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "The \"rock G\" (with 3rd finger on the B string, 4th on high E) makes G–C–D changes far easier, because two fingers stay put. Most pros use it."
+      ]
+    },
+    {
+      "id": "CH-012",
+      "domain": "CH",
+      "name": "Sus2, sus4 and add9 colours on open chords (Dsus2, Dsus4, Asus2, Asus4)",
+      "tier": "T2",
+      "needs": ["CH-008"],
+      "doneWhen": "Decorates a D chord with sus moves in time",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Sus chords make simple progressions sound like a record. Lifting and adding a finger on a D chord is half of the \"pretty\" in pop strumming."
+      ]
+    },
+    {
+      "id": "CH-013",
+      "domain": "CH",
+      "name": "Open seventh chords: E7, A7, D7, G7, B7, C7",
+      "tier": "T2",
+      "needs": ["CH-008"],
+      "doneWhen": "Each clean; uses B7 in an E-minor progression",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "B7 is the one that opens up the E-minor family. It's worth the extra week."
+      ]
+    },
+    {
+      "id": "CH-014",
+      "domain": "CH",
+      "name": "Minor sevenths and major sevenths open: Am7, Em7, Dm7, Cmaj7, Fmaj7",
+      "tier": "T2",
+      "needs": ["CH-013"],
+      "doneWhen": "Each clean",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-015",
+      "domain": "CH",
+      "name": "Mini F and other small barres (F, Bm on 4 strings)",
+      "tier": "T1",
+      "needs": ["FH-018"],
+      "doneWhen": "Plays a song section with mini F",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-016",
+      "domain": "CH",
+      "name": "E-shape barre: major, minor, 7, m7",
+      "tier": "T2",
+      "needs": ["FH-017"],
+      "doneWhen": "F, Fm, F7, Fm7 clean",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Learn barre chords as \"a shape plus a root\". Once the root's name is known, every chord on the neck is free.",
+        "On electric with a little gain, you can drop the top strings of a barre. Rock players often play just the bottom 3–4 notes."
+      ]
+    },
+    {
+      "id": "CH-017",
+      "domain": "CH",
+      "name": "A-shape barre: major, minor, 7, m7",
+      "tier": "T2",
+      "needs": ["CH-016"],
+      "doneWhen": "Bb, Bbm, Bb7, Bbm7 clean",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-018",
+      "domain": "CH",
+      "name": "Find any major/minor barre chord by its root on string 6 or 5",
+      "tier": "T2",
+      "needs": ["CH-017", "FB-003"],
+      "doneWhen": "Names and plays 10 random chords in under 60 s",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-019",
+      "domain": "CH",
+      "name": "Triads on the top three strings: major and minor, all three inversions",
+      "tier": "T2",
+      "needs": ["FB-008"],
+      "doneWhen": "Plays C, F, G triads up the neck in 3 inversions",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Triads are the secret door: three notes, small shapes, everywhere on the neck, and they sit above the bass and keys in a band. Many players say triads changed everything for them."
+      ]
+    },
+    {
+      "id": "CH-020",
+      "domain": "CH",
+      "name": "Triads on the middle string sets (D-G-B, A-D-G)",
+      "tier": "T3",
+      "needs": ["CH-019"],
+      "doneWhen": "Plays a progression with middle-string triads",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-021",
+      "domain": "CH",
+      "name": "Diminished and augmented triads",
+      "tier": "T3",
+      "needs": ["CH-019", "TH-006"],
+      "doneWhen": "Plays and names both",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-022",
+      "domain": "CH",
+      "name": "Shell voicings / drop-2 sevenths (maj7, m7, 7, m7b5)",
+      "tier": "T3",
+      "needs": ["CH-016", "TH-007"],
+      "doneWhen": "Plays a ii–V–I with drop-2 voicings",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Jazz chords on an electric: neck pickup, tone rolled off, no gain. Don't skip the ugly ones; they become your favourite sounds."
+      ]
+    },
+    {
+      "id": "CH-023",
+      "domain": "CH",
+      "name": "Dominant 9, 13, 7#9 (\"Hendrix chord\")",
+      "tier": "T3",
+      "needs": ["CH-022"],
+      "doneWhen": "Plays each in a funk or blues context",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-024",
+      "domain": "CH",
+      "name": "Slash chords and moving bass lines (G/B, C/E, D/F#)",
+      "tier": "T2",
+      "needs": ["CH-010"],
+      "doneWhen": "Plays a walk-down progression with slash chords",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "A moving bass note under steady chords is the oldest \"make it sound pro\" trick."
+      ]
+    },
+    {
+      "id": "CH-025",
+      "domain": "CH",
+      "name": "Chord embellishments: hammer-on decorations within open chords",
+      "tier": "T2",
+      "needs": ["FH-013", "CH-008"],
+      "doneWhen": "Decorates a D and A chord in a strum",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-026",
+      "domain": "CH",
+      "name": "Open-string drone voicings up the neck (the \"chime\" chords)",
+      "tier": "T2",
+      "needs": ["CH-016"],
+      "doneWhen": "Moves a shape over open B and E strings in a progression",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Keeping the top two open strings ringing while moving a shape up the neck makes four chords sound like an orchestra."
+      ]
+    },
+    {
+      "id": "CH-027",
+      "domain": "CH",
+      "name": "Partial chords and double-stops for rhythm fills",
+      "tier": "T2",
+      "needs": ["CH-019"],
+      "doneWhen": "Fills between chord hits with double-stops",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "CH-028",
+      "domain": "CH",
+      "name": "Choose a voicing to fit the band: register, avoiding the bass's space",
+      "tier": "T3",
+      "needs": ["CH-020"],
+      "doneWhen": "Rewrites an open-chord part as upper-register triads",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Two guitars playing the same open chords sounds big alone and messy together. One plays open, the other plays triads higher up. Instant arrangement."
+      ]
+    },
+    {
+      "id": "CH-029",
+      "domain": "CH",
+      "name": "Chord-melody taste: melody on top string of a chord",
+      "tier": "T4",
+      "needs": ["CH-022", "EA-010"],
+      "doneWhen": "Plays 8 bars of a simple tune with chords under it",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "CH-030",
+      "domain": "CH",
+      "name": "Chord families by key: the six chords that go together",
+      "tier": "T2",
+      "needs": ["TH-010"],
+      "doneWhen": "Lists and plays I–ii–iii–IV–V–vi in G, C, D, A, E",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Learn chords in families. If a song's in G, the chords are almost always from G, C, D, Em, Am, Bm. You'll guess songs by ear far faster."
+      ]
+    },
+    {
+      "id": "LX-001",
+      "domain": "LX",
+      "name": "Half-step bend in tune (fret 7, G string, with support fingers)",
+      "tier": "T1",
+      "needs": ["FH-022"],
+      "doneWhen": "Bend reaches target within ±15 cents, 4 of 5",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Most beginner bends are flat. Always know the target note: play it fretted first, then bend up to it.",
+        "Push from the wrist, turning like a doorknob, with two fingers behind the bending finger. The thumb can hook over the neck for leverage.",
+        "Mute the strings you're pushing into with the side of your fretting fingers and picking hand. Bends with gain make every other string ring."
+      ]
+    },
+    {
+      "id": "LX-002",
+      "domain": "LX",
+      "name": "Whole-step bend in tune",
+      "tier": "T1",
+      "needs": ["LX-001"],
+      "doneWhen": "Within ±15 cents, 4 of 5",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Higher on the neck bends are easier; lower they need more push. Strings 1–3 bend up (toward the ceiling); on strings 5–6 you usually pull down."
+      ]
+    },
+    {
+      "id": "LX-003",
+      "domain": "LX",
+      "name": "Reference the target: play the target note, then bend to match",
+      "tier": "T1",
+      "needs": ["LX-001"],
+      "doneWhen": "Matches target by ear without the tuner",
+      "check": "both",
+      "inJourney": false
+    },
+    {
+      "id": "LX-004",
+      "domain": "LX",
+      "name": "Release a bend in time and in tune (bend and release)",
+      "tier": "T1",
+      "needs": ["LX-002"],
+      "doneWhen": "Release lands back on the start pitch",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "The release counts as much as the bend. A sloppy release sounds like falling off a chair."
+      ]
+    },
+    {
+      "id": "LX-005",
+      "domain": "LX",
+      "name": "Pre-bend and release",
+      "tier": "T2",
+      "needs": ["LX-004"],
+      "doneWhen": "Silent pre-bend, picked note is on pitch",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-006",
+      "domain": "LX",
+      "name": "Unison bends and oblique bends (bend against a held note)",
+      "tier": "T2",
+      "needs": ["LX-002"],
+      "doneWhen": "Unison bend in tune with the held note",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-007",
+      "domain": "LX",
+      "name": "1½ and 2-step bends",
+      "tier": "T3",
+      "needs": ["LX-002"],
+      "doneWhen": "Reaches target ±20 cents",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-008",
+      "domain": "LX",
+      "name": "Quarter-tone \"curl\" bends (blues inflection)",
+      "tier": "T2",
+      "needs": ["LX-001"],
+      "doneWhen": "Bends minor 3rd slightly sharp on purpose",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-009",
+      "domain": "LX",
+      "name": "Vibrato: narrow and even, from the wrist",
+      "tier": "T1",
+      "needs": ["LX-001"],
+      "doneWhen": "Steady vibrato, rate 4–7 Hz, width under a quarter tone",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Vibrato is a person's fingerprint. Even and controlled first, then wide. A shaky, random wobble is nerves, not vibrato.",
+        "Vibrato from the wrist rotating, like the bend, not from the finger wiggling.",
+        "Wait a beat before adding vibrato to a long note. Straight note, then vibrato: it sounds more vocal."
+      ]
+    },
+    {
+      "id": "LX-010",
+      "domain": "LX",
+      "name": "Wide rock vibrato, and vibrato on a bent note",
+      "tier": "T2",
+      "needs": ["LX-009", "LX-002"],
+      "doneWhen": "Vibrato on a whole-step bend stays above the start pitch",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Vibrato on a bent note: release a little and push back, always staying above the unbent pitch. Dropping below it sounds sour."
+      ]
+    },
+    {
+      "id": "LX-011",
+      "domain": "LX",
+      "name": "Choose vibrato speed to match the song's tempo/feel",
+      "tier": "T3",
+      "needs": ["LX-010"],
+      "doneWhen": "Plays slow and fast vibrato on request",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-012",
+      "domain": "LX",
+      "name": "Slides into and out of notes (from nowhere, to nowhere)",
+      "tier": "T1",
+      "needs": ["FH-005"],
+      "doneWhen": "Slide-in lands on beat",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "LX-013",
+      "domain": "LX",
+      "name": "Hammer-on and pull-off licks in the pentatonic",
+      "tier": "T1",
+      "needs": ["FH-014", "FB-010"],
+      "doneWhen": "Plays a hammer/pull pentatonic lick at 80 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-014",
+      "domain": "LX",
+      "name": "Double-stops (two notes together, incl. Chuck-Berry-style)",
+      "tier": "T2",
+      "needs": ["FB-010"],
+      "doneWhen": "Double-stop lick in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-015",
+      "domain": "LX",
+      "name": "Phrasing: call and response, leaving space",
+      "tier": "T2",
+      "needs": ["FB-010"],
+      "doneWhen": "Plays a 4-bar call and a 4-bar answer over a track",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Play like you're talking. Say a phrase, stop, let it land. Most beginner solos have no full stops.",
+        "Leave space for the band. A solo with no gaps tires the ear."
+      ]
+    },
+    {
+      "id": "LX-016",
+      "domain": "LX",
+      "name": "Start and end phrases on chord tones",
+      "tier": "T3",
+      "needs": ["TH-012"],
+      "doneWhen": "Lands phrase endings on chord tones over changes",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Ending a phrase on the root or the chord's 3rd is what makes a solo sound \"right\". Ending on random notes is what makes it sound like a scale."
+      ]
+    },
+    {
+      "id": "LX-017",
+      "domain": "LX",
+      "name": "Repetition and variation: build a solo from one motif",
+      "tier": "T2",
+      "needs": ["LX-015"],
+      "doneWhen": "12-bar solo from one motif, varied three times",
+      "check": "self",
+      "inJourney": false,
+      "notes": ["One good lick played three ways beats ten licks played once."]
+    },
+    {
+      "id": "LX-018",
+      "domain": "LX",
+      "name": "Dynamics in a solo: build, peak, release",
+      "tier": "T3",
+      "needs": ["LX-017"],
+      "doneWhen": "Solo has audible build-up across 3 choruses",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-019",
+      "domain": "LX",
+      "name": "Rhythm in solos: mix of long notes, eighths, triplets, rests",
+      "tier": "T2",
+      "needs": ["RT-010"],
+      "doneWhen": "Solo uses 3 rhythm values audibly",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Change the rhythm before you change the notes. The same five notes in a new rhythm sounds like a new idea."
+      ]
+    },
+    {
+      "id": "LX-020",
+      "domain": "LX",
+      "name": "Licks as vocabulary: learn, vary, move to other keys",
+      "tier": "T2",
+      "needs": ["FB-010"],
+      "doneWhen": "Plays 10 licks in 2 keys",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Learn a lick, then make three versions of it. The originals are someone else's; the variations are yours."
+      ]
+    },
+    {
+      "id": "LX-021",
+      "domain": "LX",
+      "name": "Target the \"money notes\": the bend from 4th to 5th, the b3 curl, root resolution",
+      "tier": "T2",
+      "needs": ["LX-002", "FB-010"],
+      "doneWhen": "Uses each in a solo",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "In minor pentatonic, the bend from the 4th up to the 5th is the most-used bend in rock and blues. Learn it first, and get it in tune."
+      ]
+    },
+    {
+      "id": "LX-022",
+      "domain": "LX",
+      "name": "Slide guitar taste (bottleneck, open tuning)",
+      "tier": "T4",
+      "needs": ["GR-020"],
+      "doneWhen": "Plays a slide lick in open G",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-023",
+      "domain": "LX",
+      "name": "Whammy bar: dips, scoops, vibrato, flutter",
+      "tier": "T3",
+      "needs": ["GR-029"],
+      "doneWhen": "Uses the bar in time without detuning",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-024",
+      "domain": "LX",
+      "name": "Artificial and tapped harmonics",
+      "tier": "T3",
+      "needs": ["FH-021"],
+      "doneWhen": "Sounds 3 of 5 tapped harmonics 12 frets up",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-025",
+      "domain": "LX",
+      "name": "Melodic soloing: play the vocal melody, then embellish it",
+      "tier": "T2",
+      "needs": ["EA-010"],
+      "doneWhen": "Plays a melody, then a decorated version",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Can you sing it? Then you can play it. The best soloists hum what they play."
+      ]
+    },
+    {
+      "id": "LX-026",
+      "domain": "LX",
+      "name": "Outlining changes: switch scales/arpeggios as chords change",
+      "tier": "T3",
+      "needs": ["FB-019", "LX-016"],
+      "doneWhen": "Solo over a I–vi–IV–V that follows the chords",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-027",
+      "domain": "LX",
+      "name": "Speed bursts: short fast runs inside a slower phrase",
+      "tier": "T3",
+      "needs": ["PK-017", "FH-016"],
+      "doneWhen": "6-note burst in time, landing on beat",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-028",
+      "domain": "LX",
+      "name": "Sustain and note length: let long notes ring with vibrato",
+      "tier": "T2",
+      "needs": ["LX-009"],
+      "doneWhen": "Holds a note 2 bars with vibrato, no dying",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "A single long note with great vibrato beats a fast run that's a little messy."
+      ]
+    },
+    {
+      "id": "LX-029",
+      "domain": "LX",
+      "name": "Raking, slides and grace notes as ornaments",
+      "tier": "T3",
+      "needs": ["PK-020"],
+      "doneWhen": "Ornamented lick in time",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "LX-030",
+      "domain": "LX",
+      "name": "Own voice: favourite moves, a recognisable sound",
+      "tier": "T4",
+      "needs": ["LX-018"],
+      "doneWhen": "Writes their \"five signature moves\" and uses them",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "LX-031",
+      "domain": "LX",
+      "name": "Indian-melody ornaments on guitar: meend-like slides, gamak-like shakes, kan (grace) notes",
+      "tier": "T2",
+      "needs": ["LX-012", "LX-009"],
+      "doneWhen": "Plays a film-style melody line with slides and grace notes",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "A lot of Indian film melody lives in the slides and the little shakes between notes, not the notes alone. Slide into long notes from a fret below; add a quick grace note before the main note.",
+        "Hindi film songs often sit in a major or minor scale with a raised or flattened note borrowed from a raga. Learn the melody by ear (EA-010) rather than forcing a scale on it."
+      ]
+    },
+    {
+      "id": "FB-001",
+      "domain": "FB",
+      "name": "Open string names and the \"Eddie Ate Dynamite, Good Bye Eddie\" style mnemonic",
+      "tier": "T0",
+      "needs": ["GR-007"],
+      "doneWhen": "Names all 6 in under 5 s",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "FB-002",
+      "domain": "FB",
+      "name": "Natural notes on the low E string (frets 0–12)",
+      "tier": "T1",
+      "needs": ["FB-001"],
+      "doneWhen": "Finds 10 random notes in under 60 s",
+      "check": "both",
+      "inJourney": true,
+      "notes": [
+        "Learn notes on the low E and A first. That's where every power chord and barre chord root lives, so you use them every day."
+      ]
+    },
+    {
+      "id": "FB-003",
+      "domain": "FB",
+      "name": "Natural notes on the A string",
+      "tier": "T1",
+      "needs": ["FB-002"],
+      "doneWhen": "Same pass line",
+      "check": "both",
+      "inJourney": true
+    },
+    {
+      "id": "FB-004",
+      "domain": "FB",
+      "name": "Sharps and flats; no sharp between B–C and E–F",
+      "tier": "T1",
+      "needs": ["FB-002"],
+      "doneWhen": "Names notes with sharps/flats on E and A",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "\"B to C and E to F have no sharp in between.\" Say it until it's boring."
+      ]
+    },
+    {
+      "id": "FB-005",
+      "domain": "FB",
+      "name": "Octave shapes to find notes on D and G strings",
+      "tier": "T2",
+      "needs": ["FB-003"],
+      "doneWhen": "Finds any note on strings 4 and 3 via octaves",
+      "check": "both",
+      "inJourney": false,
+      "notes": [
+        "Octave shapes: from the 6th or 5th string, go two strings over and two frets up. From the 4th or 3rd string, two strings over and **three** frets up, because the jump crosses the B string, which is tuned a major third (not a fourth) above G. That B-string shift catches every shape that crosses it."
+      ]
+    },
+    {
+      "id": "FB-006",
+      "domain": "FB",
+      "name": "All notes on all strings to fret 12",
+      "tier": "T2",
+      "needs": ["FB-005"],
+      "doneWhen": "20 random notes in 60 s",
+      "check": "both",
+      "inJourney": false,
+      "notes": [
+        "Do one natural note at a time across all six strings (\"find every G\"). Thirty seconds a day beats an hour once."
+      ]
+    },
+    {
+      "id": "FB-007",
+      "domain": "FB",
+      "name": "Fret 12 is the octave; the neck repeats above it",
+      "tier": "T1",
+      "needs": ["FB-002"],
+      "doneWhen": "Plays the same riff at frets 0–5 and 12–17",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-008",
+      "domain": "FB",
+      "name": "Same note in several places (unison positions)",
+      "tier": "T2",
+      "needs": ["FB-006"],
+      "doneWhen": "Plays one E in 5 places",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-009",
+      "domain": "FB",
+      "name": "Inlay map: 3, 5, 7, 9, 12 (double), 15…",
+      "tier": "T1",
+      "needs": ["FB-002"],
+      "doneWhen": "Names which fret each dot is",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "FB-010",
+      "domain": "FB",
+      "name": "Minor pentatonic box 1 (root on 6th string)",
+      "tier": "T1",
+      "needs": ["FH-002"],
+      "doneWhen": "Up and down clean at 70 BPM eighths",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "The minor pentatonic box is the most played shape in rock and blues. Learn it, then stop practising it up and down and start making music with it (LX-013, LX-015).",
+        "Run up and down a scale only to learn it. Playing scales up and down in a solo sounds exactly like playing scales."
+      ]
+    },
+    {
+      "id": "FB-011",
+      "domain": "FB",
+      "name": "Major pentatonic (same shape, different root)",
+      "tier": "T2",
+      "needs": ["FB-010"],
+      "doneWhen": "Uses box 1 as major pentatonic from the right root",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Major pentatonic is the minor shape three frets lower. Same fingers, sunnier sound."
+      ]
+    },
+    {
+      "id": "FB-012",
+      "domain": "FB",
+      "name": "Minor pentatonic boxes 2–5, linked across the neck",
+      "tier": "T2",
+      "needs": ["FB-010"],
+      "doneWhen": "Plays all 5 boxes in A",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Learn the boxes in pairs, and the slides that connect them. Players get stuck in box 1 for years because they never practised leaving it."
+      ]
+    },
+    {
+      "id": "FB-013",
+      "domain": "FB",
+      "name": "Blues scale (pentatonic + b5)",
+      "tier": "T2",
+      "needs": ["FB-010"],
+      "doneWhen": "Up and down in box 1",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "The blue note (b5) is a passing note: slide through it, don't sit on it."
+      ]
+    },
+    {
+      "id": "FB-014",
+      "domain": "FB",
+      "name": "Three-note-per-string vs position patterns",
+      "tier": "T3",
+      "needs": ["FB-012"],
+      "doneWhen": "Plays a major scale both ways",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-015",
+      "domain": "FB",
+      "name": "Major scale: one-octave and two-octave shapes",
+      "tier": "T2",
+      "needs": ["FB-010", "TH-004"],
+      "doneWhen": "Plays G major two octaves at 70 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-016",
+      "domain": "FB",
+      "name": "Natural minor scale (Aeolian)",
+      "tier": "T2",
+      "needs": ["FB-015"],
+      "doneWhen": "Plays A natural minor 2 octaves",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-017",
+      "domain": "FB",
+      "name": "CAGED system: 5 chord shapes connected up the neck",
+      "tier": "T2",
+      "needs": ["CH-016", "CH-017"],
+      "doneWhen": "Plays C in all 5 CAGED shapes",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "CAGED isn't a rule, it's a map. Five familiar open shapes, slid up the neck, cover the whole fretboard."
+      ]
+    },
+    {
+      "id": "FB-018",
+      "domain": "FB",
+      "name": "Pentatonic boxes mapped to CAGED shapes",
+      "tier": "T3",
+      "needs": ["FB-012", "FB-017"],
+      "doneWhen": "Names which chord shape each box sits around",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "FB-019",
+      "domain": "FB",
+      "name": "Arpeggios: major, minor triad arpeggios in CAGED shapes",
+      "tier": "T3",
+      "needs": ["FB-017"],
+      "doneWhen": "Plays C and Am arpeggios in 3 shapes",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Arpeggios are the bridge between chords and solos. Playing the chord's notes one at a time is how a solo sounds like it \"knows\" the changes."
+      ]
+    },
+    {
+      "id": "FB-020",
+      "domain": "FB",
+      "name": "Seventh arpeggios (maj7, m7, 7, m7b5)",
+      "tier": "T3",
+      "needs": ["FB-019", "TH-007"],
+      "doneWhen": "Plays each in one position",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-021",
+      "domain": "FB",
+      "name": "Modes in practice: Dorian, Mixolydian, Lydian, Phrygian as colours over a chord",
+      "tier": "T3",
+      "needs": ["FB-015", "TH-014"],
+      "doneWhen": "Plays the colour note of each mode over a drone",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Modes are not new scales to learn. They are the same notes with a different home. Hear them over a drone: that's when they make sense."
+      ]
+    },
+    {
+      "id": "FB-022",
+      "domain": "FB",
+      "name": "Harmonic minor and its \"exotic\" sound; Phrygian dominant",
+      "tier": "T3",
+      "needs": ["FB-016"],
+      "doneWhen": "Plays a harmonic minor phrase over a V7–i",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-023",
+      "domain": "FB",
+      "name": "Mixing major and minor pentatonic in blues",
+      "tier": "T3",
+      "needs": ["FB-011", "FB-013"],
+      "doneWhen": "Solo switches flavours on the IV chord",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "FB-024",
+      "domain": "FB",
+      "name": "Horizontal playing: scales along one or two strings",
+      "tier": "T2",
+      "needs": ["FB-010"],
+      "doneWhen": "Plays a melody on one string",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Players who only think in boxes play vertically. Singers think along a line; play melodies along one string and you'll phrase more like a singer."
+      ]
+    },
+    {
+      "id": "FB-025",
+      "domain": "FB",
+      "name": "Chromatic passing notes and approach notes",
+      "tier": "T3",
+      "needs": ["FB-012", "LX-016"],
+      "doneWhen": "Approaches chord tones from a half step below",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-026",
+      "domain": "FB",
+      "name": "Intervals as shapes on the neck",
+      "tier": "T2",
+      "needs": ["TH-002"],
+      "doneWhen": "Plays any interval from a given root",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-027",
+      "domain": "FB",
+      "name": "Indian scales on the neck: Bhairav-like, Yaman-like (Lydian), Kafi-like (Dorian), Bhairavi-like (Phrygian)",
+      "tier": "T3",
+      "needs": ["FB-021"],
+      "doneWhen": "Plays each scale and a short phrase in it",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Indian scale names here are approximations (thaats/ragas are more than scales: they have rules of movement and emphasis). Use them for flavour and say so; don't claim to teach a raga."
+      ]
+    },
+    {
+      "id": "FB-028",
+      "domain": "FB",
+      "name": "Diminished and whole-tone scales (taste)",
+      "tier": "T4",
+      "needs": ["FB-020"],
+      "doneWhen": "Plays each over the right chord",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "FB-029",
+      "domain": "FB",
+      "name": "Melodic minor and its modes (taste)",
+      "tier": "T4",
+      "needs": ["FB-021"],
+      "doneWhen": "Plays altered scale over a V7",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "TH-001",
+      "domain": "TH",
+      "name": "The musical alphabet A–G, half steps (1 fret) and whole steps (2 frets)",
+      "tier": "T1",
+      "needs": ["FB-002"],
+      "doneWhen": "Counts half/whole steps on one string",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Theory is a map, not a rulebook. It names what your ears already like."
+      ]
+    },
+    {
+      "id": "TH-002",
+      "domain": "TH",
+      "name": "Intervals by sound and shape: root, 3rds, 4th, 5th, octave",
+      "tier": "T2",
+      "needs": ["TH-001"],
+      "doneWhen": "Names 8 of 10 intervals by shape, 6 of 10 by ear",
+      "check": "both",
+      "inJourney": false
+    },
+    {
+      "id": "TH-003",
+      "domain": "TH",
+      "name": "Power chord = root + 5th; why it fits major and minor",
+      "tier": "T1",
+      "needs": ["TH-001"],
+      "doneWhen": "Explains in a sentence",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Power chords have no 3rd, so they're neither major nor minor. That's why they sit under any rock riff and why they survive heavy gain."
+      ]
+    },
+    {
+      "id": "TH-004",
+      "domain": "TH",
+      "name": "Major scale formula W-W-H-W-W-W-H",
+      "tier": "T2",
+      "needs": ["TH-001"],
+      "doneWhen": "Builds G and D major on one string",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "On one string, the major scale is a pattern of fret jumps: 2-2-1-2-2-2-1. Play it on the low E from any fret and you've built a major scale."
+      ]
+    },
+    {
+      "id": "TH-005",
+      "domain": "TH",
+      "name": "Keys and key signatures (sharps/flats in common guitar keys E, A, D, G, C)",
+      "tier": "T2",
+      "needs": ["TH-004"],
+      "doneWhen": "Names the sharps in G, D, A, E",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-006",
+      "domain": "TH",
+      "name": "Triads: major, minor, diminished, augmented (1-3-5 and alterations)",
+      "tier": "T2",
+      "needs": ["TH-004"],
+      "doneWhen": "Spells C, Cm, Cdim, Caug",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-007",
+      "domain": "TH",
+      "name": "Seventh chords: maj7, 7, m7, m7b5, dim7",
+      "tier": "T3",
+      "needs": ["TH-006"],
+      "doneWhen": "Spells each in C",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-008",
+      "domain": "TH",
+      "name": "Extensions and sus: 9, 11, 13, sus2, sus4, add9",
+      "tier": "T3",
+      "needs": ["TH-007"],
+      "doneWhen": "Spells Cadd9, Csus4, C9",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-009",
+      "domain": "TH",
+      "name": "Relative major/minor (G major = E minor notes)",
+      "tier": "T2",
+      "needs": ["TH-005"],
+      "doneWhen": "Names the relative minor of 5 keys",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Same notes, different home. G major and E minor share a key signature; what changes is which note feels like \"home\"."
+      ]
+    },
+    {
+      "id": "TH-010",
+      "domain": "TH",
+      "name": "Harmonised major scale: I ii iii IV V vi vii°",
+      "tier": "T2",
+      "needs": ["TH-006", "TH-004"],
+      "doneWhen": "Lists the chords in G, C, D",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "In any major key, chords 1, 4 and 5 are major, 2, 3 and 6 are minor. Once that sinks in, you'll know which chords to try when learning a song by ear."
+      ]
+    },
+    {
+      "id": "TH-011",
+      "domain": "TH",
+      "name": "Common progressions: I–IV–V, I–V–vi–IV, ii–V–I, vi–IV–I–V, 12-bar blues",
+      "tier": "T2",
+      "needs": ["TH-010"],
+      "doneWhen": "Plays each in 2 keys",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Thousands of pop songs share I–V–vi–IV. Not a cheat: it's a foundation. Learn it in every common key and you can play along to half the radio."
+      ]
+    },
+    {
+      "id": "TH-012",
+      "domain": "TH",
+      "name": "Chord tones vs passing tones; which notes \"land\"",
+      "tier": "T3",
+      "needs": ["TH-006", "FB-019"],
+      "doneWhen": "Names chord tones of the current chord in a backing track",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Over any chord, its three notes are the safe landings. Everything else is a step on the way to them."
+      ]
+    },
+    {
+      "id": "TH-013",
+      "domain": "TH",
+      "name": "Numbers system: talk progressions as numbers, transpose instantly",
+      "tier": "T2",
+      "needs": ["TH-010"],
+      "doneWhen": "Transposes a 4-chord song to a new key in under 1 minute",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Numbers let you talk to other musicians fast: \"it's a 1-5-6-4 in D\". It's how session players chart songs in minutes."
+      ]
+    },
+    {
+      "id": "TH-014",
+      "domain": "TH",
+      "name": "Modes as parent-scale rotations, and as chord-scale colours",
+      "tier": "T3",
+      "needs": ["TH-010"],
+      "doneWhen": "Names the mode for a given chord in a key",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-015",
+      "domain": "TH",
+      "name": "Borrowed chords (bVII, bVI, iv in major)",
+      "tier": "T3",
+      "needs": ["TH-011"],
+      "doneWhen": "Spots a bVII in a rock progression",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-016",
+      "domain": "TH",
+      "name": "Secondary dominants (V/V, V/vi)",
+      "tier": "T4",
+      "needs": ["TH-015"],
+      "doneWhen": "Explains why D7 works in C major",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-017",
+      "domain": "TH",
+      "name": "Cadences: perfect, plagal, deceptive, half",
+      "tier": "T3",
+      "needs": ["TH-011"],
+      "doneWhen": "Labels cadences in 3 progressions",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-018",
+      "domain": "TH",
+      "name": "Blues harmony: dominant 7 on I, IV, V; why the minor pentatonic works over major blues",
+      "tier": "T2",
+      "needs": ["TH-011", "FB-010"],
+      "doneWhen": "Explains the \"clash\" in a sentence",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Minor pentatonic over a major blues clashes on purpose; that rub is the blues. Bend the minor 3rd up a little and the rub turns into the sound."
+      ]
+    },
+    {
+      "id": "TH-019",
+      "domain": "TH",
+      "name": "Key finding: from a chord chart, from the last chord, from the melody",
+      "tier": "T2",
+      "needs": ["TH-010"],
+      "doneWhen": "Finds the key of 5 songs",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "The last chord of a song is usually the key. The chord that feels like \"home\" is usually the key."
+      ]
+    },
+    {
+      "id": "TH-020",
+      "domain": "TH",
+      "name": "Capo maths: shapes vs sounding key",
+      "tier": "T2",
+      "needs": ["GR-021", "TH-013"],
+      "doneWhen": "Converts capo 2 G-shapes to the key of A",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-021",
+      "domain": "TH",
+      "name": "Rhythm theory: time signatures, note values, bars",
+      "tier": "T1",
+      "needs": ["RT-004"],
+      "doneWhen": "Reads 4/4 bar values",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "TH-022",
+      "domain": "TH",
+      "name": "Song form: intro, verse, pre-chorus, chorus, bridge, solo, outro; bars per section",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Maps a song's form by listening",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-023",
+      "domain": "TH",
+      "name": "Modulation and key changes (up a step for the last chorus)",
+      "tier": "T3",
+      "needs": ["TH-019"],
+      "doneWhen": "Spots and plays a key change",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "TH-024",
+      "domain": "TH",
+      "name": "Basic Indian music concepts for guitarists: sa-re-ga-ma as movable do, thaat, tanpura drone, taal cycles (teental 16, keherwa 8, dadra 6)",
+      "tier": "T3",
+      "needs": ["TH-004", "RT-019"],
+      "doneWhen": "Maps sa-re-ga to a major scale from any root; claps keherwa",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Teach Indian concepts with respect for what they are. \"Sa\" is the home note, wherever you put it; a drone on Sa is a superb practice partner for ear and intonation."
+      ]
+    },
+    {
+      "id": "EA-001",
+      "domain": "EA",
+      "name": "Hear \"higher or lower\" between two notes",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "9 of 10",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "EA-002",
+      "domain": "EA",
+      "name": "Hear \"same or different\" between a played note and a reference",
+      "tier": "T1",
+      "needs": ["EA-001"],
+      "doneWhen": "9 of 10",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Your ear grows on its own while you tune. Tune by ear first, then check with the tuner. Over weeks, the \"close enough\" gets closer."
+      ]
+    },
+    {
+      "id": "EA-003",
+      "domain": "EA",
+      "name": "Hear in-tune vs out-of-tune (sharp vs flat)",
+      "tier": "T1",
+      "needs": ["EA-002"],
+      "doneWhen": "Spots a string 15+ cents off, says which way",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-004",
+      "domain": "EA",
+      "name": "Tune by ear: 5th-fret method and harmonics",
+      "tier": "T2",
+      "needs": ["EA-003"],
+      "doneWhen": "Tunes to within ±10 cents without a tuner",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Use harmonics to tune: the 5th-fret harmonic on one string matches the 7th-fret harmonic on the next (except the G to B pair). Listen for the \"wah-wah\" beating to slow down and stop."
+      ]
+    },
+    {
+      "id": "EA-005",
+      "domain": "EA",
+      "name": "Major vs minor chord by ear",
+      "tier": "T1",
+      "needs": ["EA-001"],
+      "doneWhen": "9 of 10",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-006",
+      "domain": "EA",
+      "name": "Find the root / key note of a song by humming it and finding it on the low E",
+      "tier": "T2",
+      "needs": ["EA-002", "FB-002"],
+      "doneWhen": "Finds the key note of 5 songs",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Hum the note the song feels like it's resting on. Find that note on the low E string. You just found the key."
+      ]
+    },
+    {
+      "id": "EA-007",
+      "domain": "EA",
+      "name": "Count bars and hear song sections change",
+      "tier": "T1",
+      "needs": ["RT-003", "TH-022"],
+      "doneWhen": "Counts the bars of a verse",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-008",
+      "domain": "EA",
+      "name": "Hear chord changes happen (even if not which chord)",
+      "tier": "T1",
+      "needs": ["EA-007"],
+      "doneWhen": "Taps on each change in a song",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-009",
+      "domain": "EA",
+      "name": "Identify I, IV, V in a simple song",
+      "tier": "T2",
+      "needs": ["TH-010", "EA-008"],
+      "doneWhen": "Names the chords of 3 three-chord songs",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-010",
+      "domain": "EA",
+      "name": "Learn a simple melody by ear on one string",
+      "tier": "T2",
+      "needs": ["EA-002"],
+      "doneWhen": "Plays a nursery/folk melody by ear",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Learning by ear is a skill, not a gift. Start with songs you can hum. Slow it down, loop one phrase, and it's not magic anymore."
+      ]
+    },
+    {
+      "id": "EA-011",
+      "domain": "EA",
+      "name": "Learn a riff by ear (with slow-down tool)",
+      "tier": "T2",
+      "needs": ["EA-010"],
+      "doneWhen": "Learns a 2-bar riff by ear",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Riffs first: they repeat, they're loud, and the bass often plays them too."
+      ]
+    },
+    {
+      "id": "EA-012",
+      "domain": "EA",
+      "name": "Learn chord progressions by ear (bass note first)",
+      "tier": "T3",
+      "needs": ["EA-009", "EA-006"],
+      "doneWhen": "Works out 3 pop songs' chords",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Find the bass note first. The bass note usually tells you the chord's name; then try major or minor."
+      ]
+    },
+    {
+      "id": "EA-013",
+      "domain": "EA",
+      "name": "Intervals by ear (song references)",
+      "tier": "T2",
+      "needs": ["TH-002"],
+      "doneWhen": "8 of 10",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Use song starts for intervals: a well-known tune's first two notes for each interval. Use songs you know, not someone else's list."
+      ]
+    },
+    {
+      "id": "EA-014",
+      "domain": "EA",
+      "name": "Hear ii, iii, vi chords and the \"money\" changes (vi, bVII, iv)",
+      "tier": "T3",
+      "needs": ["EA-012"],
+      "doneWhen": "Names chords of 3 songs with minor chords",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-015",
+      "domain": "EA",
+      "name": "Hear gain amount, pickup and effects on a recording",
+      "tier": "T2",
+      "needs": ["TN-001"],
+      "doneWhen": "See TN-012",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-016",
+      "domain": "EA",
+      "name": "Transcribe a full solo (slow-down, loop, write in tab)",
+      "tier": "T3",
+      "needs": ["EA-011", "RD-001"],
+      "doneWhen": "Writes out a 16-bar solo",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Transcribing even 8 bars teaches more than a month of tabs. You'll hear phrasing and vibrato details that no tab shows.",
+        "Write it down even if you'll never look at it again. Writing forces precision."
+      ]
+    },
+    {
+      "id": "EA-017",
+      "domain": "EA",
+      "name": "Hear 7th chord types (maj7 vs 7 vs m7)",
+      "tier": "T3",
+      "needs": ["EA-014"],
+      "doneWhen": "8 of 10",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-018",
+      "domain": "EA",
+      "name": "Sing what you play / play what you sing",
+      "tier": "T2",
+      "needs": ["EA-010"],
+      "doneWhen": "Sings and plays a 4-note phrase in unison",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Singing along (even badly) connects your ear to your fingers. It's the fastest way to solo melodically."
+      ]
+    },
+    {
+      "id": "EA-019",
+      "domain": "EA",
+      "name": "Call-and-response by ear: hear a 2-bar phrase, play it back",
+      "tier": "T2",
+      "needs": ["EA-011"],
+      "doneWhen": "Plays back 3 of 5 phrases",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "EA-020",
+      "domain": "EA",
+      "name": "Hear time feel: straight vs swing vs shuffle, half-time",
+      "tier": "T2",
+      "needs": ["RT-011"],
+      "doneWhen": "Labels feel of 5 clips",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "EA-021",
+      "domain": "EA",
+      "name": "Hear the difference between neck/bridge pickup, single coil/humbucker",
+      "tier": "T2",
+      "needs": ["TN-023"],
+      "doneWhen": "8 of 10",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-001",
+      "domain": "RD",
+      "name": "Read tab: lines = strings (thin string on top), numbers = frets",
+      "tier": "T1",
+      "needs": ["FB-001"],
+      "doneWhen": "Plays a 2-bar tab correctly on first read",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Tab looks upside down at first: the top line is the thinnest, highest-sounding string. It's drawn as if you're looking down at the guitar on your lap."
+      ]
+    },
+    {
+      "id": "RD-002",
+      "domain": "RD",
+      "name": "Tab symbols: h, p, /, \\, b, r, ~, x, PM, harm., () ghost",
+      "tier": "T1",
+      "needs": ["RD-001"],
+      "doneWhen": "Names 10 of 11 symbols",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-003",
+      "domain": "RD",
+      "name": "Tab with rhythm (stems/beams under tab)",
+      "tier": "T1",
+      "needs": ["RD-001", "RT-004"],
+      "doneWhen": "Plays a rhythmic tab in time",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Plain tab doesn't show rhythm. Always listen to the song along with the tab."
+      ]
+    },
+    {
+      "id": "RD-004",
+      "domain": "RD",
+      "name": "Chord boxes / chord diagrams",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Plays 5 new chords from diagrams",
+      "check": "mic",
+      "inJourney": true
+    },
+    {
+      "id": "RD-005",
+      "domain": "RD",
+      "name": "Chord charts with slashes and bar lines; repeats, first/second endings",
+      "tier": "T1",
+      "needs": ["RD-004", "RT-003"],
+      "doneWhen": "Plays a 16-bar chart with repeats",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "A chord chart is a map. You don't need to read every bar if you know the form; watch the repeat signs."
+      ]
+    },
+    {
+      "id": "RD-006",
+      "domain": "RD",
+      "name": "Rhythm notation: whole, half, quarter, eighth, rests",
+      "tier": "T1",
+      "needs": ["TH-021"],
+      "doneWhen": "Claps 4 bars correctly",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Learn to read rhythm even if you never read notes. It's the part of notation that every guitarist uses."
+      ]
+    },
+    {
+      "id": "RD-007",
+      "domain": "RD",
+      "name": "Sixteenths, dotted notes, ties, triplets in notation",
+      "tier": "T2",
+      "needs": ["RD-006", "RT-009"],
+      "doneWhen": "Claps 4 bars with 16ths and ties",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RD-008",
+      "domain": "RD",
+      "name": "Lead sheets: melody + chord symbols",
+      "tier": "T3",
+      "needs": ["RD-005", "RD-011"],
+      "doneWhen": "Strums chords from a lead sheet",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-009",
+      "domain": "RD",
+      "name": "Nashville number charts",
+      "tier": "T2",
+      "needs": ["TH-013", "RD-005"],
+      "doneWhen": "Plays a number chart in two keys",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-010",
+      "domain": "RD",
+      "name": "Road map symbols: D.S., D.C., coda, fine",
+      "tier": "T2",
+      "needs": ["RD-005"],
+      "doneWhen": "Follows a chart with D.S. al coda",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-011",
+      "domain": "RD",
+      "name": "Standard notation on the staff: notes in first position",
+      "tier": "T3",
+      "needs": ["FB-006"],
+      "doneWhen": "Reads a simple melody at 60 BPM",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "RD-012",
+      "domain": "RD",
+      "name": "Chord symbol literacy: Cmaj7, C7, Cm7b5, C/E, C5, Csus4, Cadd9",
+      "tier": "T3",
+      "needs": ["TH-008"],
+      "doneWhen": "Explains each",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "RD-013",
+      "domain": "RD",
+      "name": "Write your own tab and charts (to remember and to share)",
+      "tier": "T2",
+      "needs": ["RD-003"],
+      "doneWhen": "Tabs out their own riff with rhythm",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Write your riffs down the day you make them. You will forget the good ones."
+      ]
+    },
+    {
+      "id": "RD-014",
+      "domain": "RD",
+      "name": "Spot bad tabs: wrong rhythm, wrong position, missing notes",
+      "tier": "T2",
+      "needs": ["EA-011", "RD-003"],
+      "doneWhen": "Fixes 2 errors in a provided tab",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "A lot of free tabs online are wrong or simplified. Trust your ear over the tab, and check the position on a live video if you can."
+      ]
+    },
+    {
+      "id": "RD-015",
+      "domain": "RD",
+      "name": "Sight-read simple rhythm charts at a rehearsal",
+      "tier": "T3",
+      "needs": ["RD-007", "RD-010"],
+      "doneWhen": "Plays a new chart first time, no stops",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-001",
+      "domain": "ST",
+      "name": "**Rock rhythm**: power-chord riffs, palm-muted eighths, accents, crunch on the bridge pickup",
+      "tier": "T1",
+      "needs": ["CH-005", "PK-007"],
+      "doneWhen": "Plays a full rock rhythm part at 100 BPM",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Rock rhythm lives in the right hand. Same chords, different accents and mutes, and you've got a different song."
+      ]
+    },
+    {
+      "id": "ST-002",
+      "domain": "ST",
+      "name": "**Classic rock riffing**: riffs mixing single notes, double-stops and open strings (AC/DC, Zeppelin, Deep Purple school)",
+      "tier": "T2",
+      "needs": ["ST-001", "LX-014"],
+      "doneWhen": "Plays 3 original riffs in the style",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Classic rock riffs often use open strings ringing against fretted notes. Let them ring; that's the sound."
+      ]
+    },
+    {
+      "id": "ST-003",
+      "domain": "ST",
+      "name": "**12-bar blues rhythm**: shuffle boogie pattern (5–6 shuffle) on I, IV, V",
+      "tier": "T2",
+      "needs": ["RT-011", "CH-004"],
+      "doneWhen": "2 choruses at 90 BPM in A and E",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "The shuffle is a lazy, rolling feel: long-short, long-short. Say \"hump-ty dump-ty\"."
+      ]
+    },
+    {
+      "id": "ST-004",
+      "domain": "ST",
+      "name": "**Blues lead**: minor pentatonic, bends, vibrato, turnaround licks",
+      "tier": "T2",
+      "needs": ["FB-010", "LX-002", "LX-009"],
+      "doneWhen": "2-chorus solo over a slow blues",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Blues is about a few notes played with total conviction. Bend, hold, vibrato, leave space.",
+        "End your blues phrases where the singer would breathe."
+      ]
+    },
+    {
+      "id": "ST-005",
+      "domain": "ST",
+      "name": "**Blues turnarounds and intros**",
+      "tier": "T2",
+      "needs": ["ST-003"],
+      "doneWhen": "Plays 3 turnarounds in A",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-006",
+      "domain": "ST",
+      "name": "**Punk / pop-punk**: fast downstroked power chords, palm-muted verses, open choruses",
+      "tier": "T2",
+      "needs": ["PK-012", "CH-005"],
+      "doneWhen": "Plays a pop-punk part at 170 BPM",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Pop-punk speed comes from downpicking endurance. Build it over weeks; your forearm will tell you when you're overdoing it."
+      ]
+    },
+    {
+      "id": "ST-007",
+      "domain": "ST",
+      "name": "**Grunge / alt-rock**: drop D riffs, loud-quiet dynamics, fuzz",
+      "tier": "T2",
+      "needs": ["GR-019", "TN-001"],
+      "doneWhen": "Plays a quiet verse/loud chorus switch in Drop D",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Loud-quiet is a dynamic choice, not a pedal. Practise playing quiet with the gain on."
+      ]
+    },
+    {
+      "id": "ST-008",
+      "domain": "ST",
+      "name": "**Metal rhythm**: tight palm mutes, gallops, downpicking, high gain with a gate, drop tunings",
+      "tier": "T2",
+      "needs": ["PK-023", "TN-019"],
+      "doneWhen": "Gallop riff at 140 BPM, no ringing between hits",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Metal's tightness is muting. Every gap between chugs must be dead silent. High gain makes every mistake louder, so slow down.",
+        "Downtuned strings flop; go up a gauge when you drop tune."
+      ]
+    },
+    {
+      "id": "ST-009",
+      "domain": "ST",
+      "name": "**Metal lead**: harmonic minor, legato, tremolo, sweep taste",
+      "tier": "T3",
+      "needs": ["ST-008", "FB-022", "FH-016"],
+      "doneWhen": "8-bar metal solo",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-010",
+      "domain": "ST",
+      "name": "**Indie / jangle**: clean or edge-of-breakup arpeggios, open strings up the neck, chorus/reverb",
+      "tier": "T2",
+      "needs": ["PK-022", "CH-026"],
+      "doneWhen": "Plays a ringing arpeggio part",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Indie parts are often simple shapes higher up the neck with open strings ringing. The magic is in letting notes overlap."
+      ]
+    },
+    {
+      "id": "ST-011",
+      "domain": "ST",
+      "name": "**Funk**: 16th scratch strumming, 9th chords, muted single-note lines, tight clean tone",
+      "tier": "T3",
+      "needs": ["PK-013", "CH-023"],
+      "doneWhen": "8 bars of 16th funk rhythm at 95 BPM",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Funk is about the notes you don't play. Hand moving in 16ths all the time; only some strokes hit. Keep the fretting hand ready to mute instantly.",
+        "Funk tone: clean, bright, neck or middle pickup, compressor if you have one."
+      ]
+    },
+    {
+      "id": "ST-012",
+      "domain": "ST",
+      "name": "**R&B / neo-soul taste**: double-stops, hammer-on embellished triads, Hendrix-style chord fills",
+      "tier": "T3",
+      "needs": ["CH-019", "CH-025"],
+      "doneWhen": "Plays a neo-soul fill pattern",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-013",
+      "domain": "ST",
+      "name": "**Pop rhythm guitar**: clean strums, sus chords, capo parts, staying out of the vocal's way",
+      "tier": "T1",
+      "needs": ["CH-010", "RT-015"],
+      "doneWhen": "Plays a 4-chord pop song in time",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "In pop, the guitar is usually a supporting part. Strum lighter, leave the vocal space, and the song sounds more \"produced\"."
+      ]
+    },
+    {
+      "id": "ST-014",
+      "domain": "ST",
+      "name": "**Country electric**: chicken picking, hybrid picking, double-stop bends, Telecaster twang",
+      "tier": "T3",
+      "needs": ["PK-015", "LX-006"],
+      "doneWhen": "Plays a chicken-picking lick at 90 BPM",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Chicken picking: mute the string with the fretting hand, then pluck it with a finger for that cluck. Hybrid picking makes it possible."
+      ]
+    },
+    {
+      "id": "ST-015",
+      "domain": "ST",
+      "name": "**Reggae / ska**: off-beat \"skank\" chops, muted upstrokes",
+      "tier": "T2",
+      "needs": ["RT-008", "PK-011"],
+      "doneWhen": "Skank for 16 bars, locked to the off-beat",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Reggae: the guitar plays only on the off-beats, short and dry. Let go of the chord right after the hit."
+      ]
+    },
+    {
+      "id": "ST-016",
+      "domain": "ST",
+      "name": "**Surf / rockabilly**: tremolo picking, spring reverb, slapback, travis-ish patterns",
+      "tier": "T3",
+      "needs": ["PK-017", "TN-014"],
+      "doneWhen": "Plays a surf melody with tremolo picking",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-017",
+      "domain": "ST",
+      "name": "**Hard rock / 80s lead**: pentatonic + major, tapping, whammy, harmonics",
+      "tier": "T3",
+      "needs": ["LX-023", "PK-025"],
+      "doneWhen": "8-bar solo using 2 of the techniques",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-018",
+      "domain": "ST",
+      "name": "**Shoegaze / ambient**: volume swells, big reverb/delay, open voicings, whammy",
+      "tier": "T3",
+      "needs": ["PK-026", "TN-014"],
+      "doneWhen": "Builds an ambient pad",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-019",
+      "domain": "ST",
+      "name": "**Jazz taste**: shell voicings, ii–V–I comping, chord tones over changes",
+      "tier": "T4",
+      "needs": ["CH-022", "LX-026"],
+      "doneWhen": "Comps and solos one chorus of a jazz blues",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-020",
+      "domain": "ST",
+      "name": "**Bollywood / Indian film guitar**: clean arpeggio intros, melody lines with slides and grace notes, strummed rhythm in keherwa/dadra feel",
+      "tier": "T2",
+      "needs": ["LX-031", "RT-019"],
+      "doneWhen": "Plays an original film-style intro and strummed verse",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Many film songs open with a clean guitar arpeggio or a melodic hook. Clean tone, a little reverb and chorus, neck pickup.",
+        "Indian film rhythms often sit in 6 (dadra) or 8 (keherwa) with a lilting feel. Count with the tabla pattern, not just a click."
+      ]
+    },
+    {
+      "id": "ST-021",
+      "domain": "ST",
+      "name": "**Indian rock** (Indian Ocean / Parikrama / Euphoria / Rockstar-era film rock school): crunchy riffs mixed with Indian melodic phrasing, drones",
+      "tier": "T2",
+      "needs": ["ST-001", "ST-020"],
+      "doneWhen": "Plays an original riff mixing a power-chord groove and a raga-flavoured line",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Indian rock blends a heavy rhythm groove with melodic lines that slide and ornament. A drone (open D or A string ringing) instantly gives that flavour."
+      ]
+    },
+    {
+      "id": "ST-022",
+      "domain": "ST",
+      "name": "**Sufi rock / qawwali-inspired** guitar: drone-based riffs, repetitive builds, call-and-response with the voice",
+      "tier": "T3",
+      "needs": ["ST-021", "TH-024"],
+      "doneWhen": "Plays a building 16-bar part over a drone",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-023",
+      "domain": "ST",
+      "name": "**Hip-hop / lo-fi guitar loops**: short clean loops, jazzy chords, behind-the-beat feel",
+      "tier": "T3",
+      "needs": ["RT-022", "CH-014"],
+      "doneWhen": "Records a 4-bar loop",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "ST-024",
+      "domain": "ST",
+      "name": "**Prog / math taste**: odd meters, tapping, clean arpeggios",
+      "tier": "T4",
+      "needs": ["RT-020", "PK-025"],
+      "doneWhen": "Plays a 7/8 tapped figure",
+      "check": "mic",
+      "inJourney": false
+    },
+    {
+      "id": "ST-025",
+      "domain": "ST",
+      "name": "**Acoustic-to-electric transfer**: playing campfire songs on electric so they sound good (cleaner, fewer strums, arpeggios)",
+      "tier": "T1",
+      "needs": ["ST-013"],
+      "doneWhen": "Plays an acoustic-style song arranged for electric",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Most people who played acoustic first strum too hard and too often on an electric. Fewer, lighter strums, and let the amp do the work."
+      ]
+    },
+    {
+      "id": "PC-001",
+      "domain": "PC",
+      "name": "Short daily sessions beat long weekly ones (5–25 min)",
+      "tier": "T0",
+      "needs": [],
+      "doneWhen": "Practises 5 of 7 days in week 1 (streak)",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Little and often. Ten minutes every day beats an hour on Sunday, because skills settle overnight."
+      ]
+    },
+    {
+      "id": "PC-002",
+      "domain": "PC",
+      "name": "Keep the guitar out of its case and within reach",
+      "tier": "T0",
+      "needs": ["GR-003"],
+      "doneWhen": "Guitar on a stand where they relax",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "A guitar in its case doesn't get played. Leave it on a stand where you sit. Pick it up while the kettle boils."
+      ]
+    },
+    {
+      "id": "PC-003",
+      "domain": "PC",
+      "name": "Session shape: warm-up, review, new thing, song, cool-down",
+      "tier": "T1",
+      "needs": ["PC-001"],
+      "doneWhen": "Follows the shape without the app for one session",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "PC-004",
+      "domain": "PC",
+      "name": "Slow practice: the slowest tempo you can play it perfectly",
+      "tier": "T1",
+      "needs": ["RT-002"],
+      "doneWhen": "Finds and logs their \"clean tempo\" for a riff",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Slow is not a punishment. If you can't play it slowly, you can't play it fast; you can only play it messy fast.",
+        "\"Practise slow, perform fast\" is backwards half the time: you also need to play at tempo to learn the motion. Slow for accuracy, bursts at tempo for motion (PC-007)."
+      ]
+    },
+    {
+      "id": "PC-005",
+      "domain": "PC",
+      "name": "Tempo ladder: up 4–5 BPM after 3 clean passes, back down on mistakes",
+      "tier": "T1",
+      "needs": ["PC-004"],
+      "doneWhen": "Climbs 20 BPM in a week on one riff",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Three clean passes, then 4–5 BPM up. One mistake, come back down. The tempo number is your honest progress meter."
+      ]
+    },
+    {
+      "id": "PC-006",
+      "domain": "PC",
+      "name": "Loop the hard bit (2 beats either side), not the whole song",
+      "tier": "T1",
+      "needs": ["PC-004"],
+      "doneWhen": "Isolates and fixes one trouble spot",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Most songs are 90% easy and 10% hard. Loop the hard 10%. Playing the whole song from the top every time mostly practises the easy bits."
+      ]
+    },
+    {
+      "id": "PC-007",
+      "domain": "PC",
+      "name": "Burst practice: play the hard bit fast for a short burst, then rest",
+      "tier": "T2",
+      "needs": ["PC-005"],
+      "doneWhen": "Uses bursts on a fast lick",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PC-008",
+      "domain": "PC",
+      "name": "Record yourself and listen back (audio, then video)",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Records one take per week",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Recording yourself is brutal and the best teacher you have. You'll hear timing and buzz you never notice while playing.",
+        "Keep your first recordings. In three months they'll be the best proof you've improved."
+      ]
+    },
+    {
+      "id": "PC-009",
+      "domain": "PC",
+      "name": "Practice log: what, how fast, how it felt",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Logs 10 sessions",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "PC-010",
+      "domain": "PC",
+      "name": "Set specific goals (\"play the chorus at 90 BPM by Sunday\")",
+      "tier": "T1",
+      "needs": ["PC-009"],
+      "doneWhen": "Writes one specific goal per week",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PC-011",
+      "domain": "PC",
+      "name": "Learn a song: listen 5 times, map the form, learn section by section, stitch, play along",
+      "tier": "T1",
+      "needs": ["TH-022"],
+      "doneWhen": "Learns a new song in a week with the method",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Don't start a song on bar 1 and push forward. Learn the chorus first (it repeats), then the verse, then the odd bits."
+      ]
+    },
+    {
+      "id": "PC-012",
+      "domain": "PC",
+      "name": "Play along with the record, not just alone",
+      "tier": "T1",
+      "needs": ["PC-011"],
+      "doneWhen": "Plays a full song with the recording",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Playing along with the record is a different skill from playing alone. The song won't wait for you; that's the point."
+      ]
+    },
+    {
+      "id": "PC-013",
+      "domain": "PC",
+      "name": "Never stop in a take: keep going past mistakes",
+      "tier": "T1",
+      "needs": ["RT-017"],
+      "doneWhen": "Finishes 3 takes without stopping",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Train yourself to keep going through mistakes. On stage nobody hears the mistake; everybody hears you stop."
+      ]
+    },
+    {
+      "id": "PC-014",
+      "domain": "PC",
+      "name": "Mental practice: visualise the shapes and the change away from the guitar",
+      "tier": "T2",
+      "needs": [],
+      "doneWhen": "Uses it for a hard change for a week",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PC-015",
+      "domain": "PC",
+      "name": "Interleave: mix 2–3 skills in a session rather than one block",
+      "tier": "T2",
+      "needs": ["PC-003"],
+      "doneWhen": "Plans a mixed session",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PC-016",
+      "domain": "PC",
+      "name": "Spaced review of old songs and skills",
+      "tier": "T1",
+      "needs": ["PC-011"],
+      "doneWhen": "Plays an old song once a week",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "PC-017",
+      "domain": "PC",
+      "name": "Recognise a plateau and change something (tempo, key, position, style, song)",
+      "tier": "T2",
+      "needs": ["PC-009"],
+      "doneWhen": "Names their plateau and one change to try",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Plateaus are normal, often for weeks. They usually mean your hands are consolidating. Change one variable and keep showing up.",
+        "If you're bored, you'll quit. If you're overwhelmed, you'll quit. Aim for \"a bit too hard\" every day."
+      ]
+    },
+    {
+      "id": "PC-018",
+      "domain": "PC",
+      "name": "Noodling vs practising: keep both, know which you're doing",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Splits a session 15 min focused, rest free",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Noodling is fine; it's how you fall in love with the instrument. Just don't call it practice."
+      ]
+    },
+    {
+      "id": "PC-019",
+      "domain": "PC",
+      "name": "Practise what you can't play yet, not just what feels good",
+      "tier": "T2",
+      "needs": ["PC-018"],
+      "doneWhen": "Spends 50%+ of focused time on unfinished material",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PC-020",
+      "domain": "PC",
+      "name": "Getting back after a break: shorter sessions, re-check, no guilt",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Returns after 3+ days and completes a welcome-back check",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "Missed a week? Pick up where you left off, a little slower. It comes back faster than it went."
+      ]
+    },
+    {
+      "id": "PC-021",
+      "domain": "PC",
+      "name": "Choose songs at the right level (one new skill per song, not five)",
+      "tier": "T2",
+      "needs": ["PC-011"],
+      "doneWhen": "Rates a song's difficulty against their skills",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "A song with five new skills is a wall; a song with one new skill is a step. Pick steps."
+      ]
+    },
+    {
+      "id": "PC-022",
+      "domain": "PC",
+      "name": "Memorise songs (form, chunking, play without the chart)",
+      "tier": "T2",
+      "needs": ["PC-011"],
+      "doneWhen": "Plays 3 songs from memory",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PC-023",
+      "domain": "PC",
+      "name": "Build a repertoire list: songs you can play any time",
+      "tier": "T2",
+      "needs": ["PC-022"],
+      "doneWhen": "Keeps a list of 5+ songs",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PC-024",
+      "domain": "PC",
+      "name": "Practise with backing tracks and drum loops",
+      "tier": "T1",
+      "needs": ["RT-006"],
+      "doneWhen": "Uses a backing track for a session",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PC-025",
+      "domain": "PC",
+      "name": "Use a slow-down / loop tool on recordings",
+      "tier": "T2",
+      "needs": ["EA-011"],
+      "doneWhen": "Slows a solo to 60% and loops it",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "PC-026",
+      "domain": "PC",
+      "name": "Sleep on it: hard things often feel easier the next day",
+      "tier": "T1",
+      "needs": [],
+      "doneWhen": "Notices it once (log note)",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "It's common to fail a change at night and nail it the next morning. Skills settle in sleep; stopping on a \"nearly\" isn't failing."
+      ]
+    },
+    {
+      "id": "PC-027",
+      "domain": "PC",
+      "name": "Busy-day 5-minute session that still counts",
+      "tier": "T0",
+      "needs": ["PC-001"],
+      "doneWhen": "Uses a 5-minute session to keep a streak",
+      "check": "self",
+      "inJourney": true,
+      "notes": [
+        "On busy days, five minutes keeps the habit alive. The habit is worth more than any single session."
+      ]
+    },
+    {
+      "id": "PC-028",
+      "domain": "PC",
+      "name": "Keep a \"wins\" record to see real progress over months",
+      "tier": "T1",
+      "needs": ["PC-008"],
+      "doneWhen": "Compares a take from week 1 to week 6",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "MU-001",
+      "domain": "MU",
+      "name": "Play along with a band track (song mode)",
+      "tier": "T0",
+      "needs": ["RT-002"],
+      "doneWhen": "Plays a riff with the band to the end",
+      "check": "mic",
+      "inJourney": true,
+      "notes": [
+        "Playing with a band track is the moment most people fall in love with the instrument. Do it early, even with one string."
+      ]
+    },
+    {
+      "id": "MU-002",
+      "domain": "MU",
+      "name": "Jam over a one-chord drone with the pentatonic",
+      "tier": "T1",
+      "needs": ["FB-010"],
+      "doneWhen": "Improvises 2 minutes over a drone without stopping",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "You can't play a wrong note in the pentatonic over its drone. That freedom is the best way to start improvising."
+      ]
+    },
+    {
+      "id": "MU-003",
+      "domain": "MU",
+      "name": "Play with another person: count in, agree form, watch for cues",
+      "tier": "T2",
+      "needs": ["RT-006", "TH-022"],
+      "doneWhen": "Plays a song through with another musician",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Playing with someone else is a separate skill. Your timing will feel worse the first time; that's normal."
+      ]
+    },
+    {
+      "id": "MU-004",
+      "domain": "MU",
+      "name": "Rhythm and lead roles: comp under a soloist, then trade",
+      "tier": "T2",
+      "needs": ["MU-003"],
+      "doneWhen": "Comps 2 choruses, then solos 2",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "When someone else is soloing, play less and quieter. Making them sound good is your job."
+      ]
+    },
+    {
+      "id": "MU-005",
+      "domain": "MU",
+      "name": "Trading fours / call-and-response with another player",
+      "tier": "T3",
+      "needs": ["MU-004", "EA-019"],
+      "doneWhen": "Trades 4-bar phrases for 2 choruses",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-006",
+      "domain": "MU",
+      "name": "Rehearsal etiquette: tune quietly, don't noodle between songs, know your parts, volume matches the drummer",
+      "tier": "T2",
+      "needs": ["MU-003"],
+      "doneWhen": "Self-check after a rehearsal",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "The cardinal sin at rehearsal: noodling loudly while others talk. Volume to zero between songs.",
+        "Turn down before you turn up. Most bands are too loud and guitar is usually why."
+      ]
+    },
+    {
+      "id": "MU-007",
+      "domain": "MU",
+      "name": "Two-guitar arrangement: different voicings, registers and rhythms",
+      "tier": "T3",
+      "needs": ["CH-028"],
+      "doneWhen": "Writes a 2-guitar part for a song",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-008",
+      "domain": "MU",
+      "name": "Improvise over a progression (I–IV–V, 12-bar)",
+      "tier": "T2",
+      "needs": ["ST-004"],
+      "doneWhen": "2-chorus improvisation that follows the form",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Follow the chords even if you only change one note. Landing on the right note on the chord change is what makes improvisation sound intentional."
+      ]
+    },
+    {
+      "id": "MU-009",
+      "domain": "MU",
+      "name": "Improvise melodically: motifs, space, rhythm",
+      "tier": "T3",
+      "needs": ["LX-017", "MU-008"],
+      "doneWhen": "Solo with a clear motif that develops",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-010",
+      "domain": "MU",
+      "name": "Write a riff (start from a rhythm, then add notes)",
+      "tier": "T1",
+      "needs": ["CH-005"],
+      "doneWhen": "Writes and records an original 2-bar riff",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Start a riff from a rhythm you can tap on a table. Then put notes on it."
+      ]
+    },
+    {
+      "id": "MU-011",
+      "domain": "MU",
+      "name": "Write a chord progression for a verse and chorus",
+      "tier": "T2",
+      "needs": ["TH-011"],
+      "doneWhen": "Writes an 8-bar verse and chorus",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-012",
+      "domain": "MU",
+      "name": "Song structure for writers: contrast between sections",
+      "tier": "T3",
+      "needs": ["MU-011", "TH-022"],
+      "doneWhen": "Writes a full song form",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-013",
+      "domain": "MU",
+      "name": "Arrange a song for your skill level (simplify without losing the feel)",
+      "tier": "T2",
+      "needs": ["PC-021"],
+      "doneWhen": "Simplifies a part and keeps its identity",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "If a part's too hard, keep the rhythm and simplify the notes. Rhythm is the part people recognise."
+      ]
+    },
+    {
+      "id": "MU-014",
+      "domain": "MU",
+      "name": "Create your own backing track (drum loop + chords recorded)",
+      "tier": "T2",
+      "needs": ["MU-020"],
+      "doneWhen": "Records a 16-bar loop to jam over",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-015",
+      "domain": "MU",
+      "name": "Busking/campfire set: 5 songs in a row",
+      "tier": "T2",
+      "needs": ["PC-023"],
+      "doneWhen": "Plays 5 songs back to back",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-016",
+      "domain": "MU",
+      "name": "Performance prep: run-throughs standing, with mistakes allowed",
+      "tier": "T2",
+      "needs": ["PC-013", "BD-005"],
+      "doneWhen": "Full run standing, no stops",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Practise mistakes: rehearse what you'll do if you lose your place. \"Jump to the next chorus\" is a real professional skill."
+      ]
+    },
+    {
+      "id": "MU-017",
+      "domain": "MU",
+      "name": "Stage nerves: shaky hands plan, breathe, slow down, start with your best song",
+      "tier": "T2",
+      "needs": ["MU-016"],
+      "doneWhen": "Plays for one person or posts one clip",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Shaky hands are adrenaline, not lack of skill. Play your first song slower than you think, breathe out on the count-in."
+      ]
+    },
+    {
+      "id": "MU-018",
+      "domain": "MU",
+      "name": "Perform for someone (family, friend, online)",
+      "tier": "T1",
+      "needs": ["PC-012"],
+      "doneWhen": "Plays a song for someone (log)",
+      "check": "self",
+      "inJourney": true
+    },
+    {
+      "id": "MU-019",
+      "domain": "MU",
+      "name": "Open mic / first gig checklist: gear, set list, timing, tuning between songs",
+      "tier": "T3",
+      "needs": ["MU-016"],
+      "doneWhen": "Plays a 15-min set",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Tune between songs with a pedal tuner on mute; talk while you do it."
+      ]
+    },
+    {
+      "id": "MU-020",
+      "domain": "MU",
+      "name": "Home recording basics: interface, DAW, levels (peaks around −12 to −6 dBFS), latency",
+      "tier": "T2",
+      "needs": ["GR-012"],
+      "doneWhen": "Records a clean take with no clipping",
+      "check": "mic",
+      "inJourney": false,
+      "notes": [
+        "Record quieter than you think. Clipping can't be fixed later; quiet can."
+      ]
+    },
+    {
+      "id": "MU-021",
+      "domain": "MU",
+      "name": "Double-tracking rhythm guitars (two takes, pan left/right)",
+      "tier": "T3",
+      "needs": ["MU-020"],
+      "doneWhen": "Records a tight double-tracked part",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Double-tracked rhythm guitars are why records sound huge. It's two separate takes, not a copy, and the tiny differences are the magic."
+      ]
+    },
+    {
+      "id": "MU-022",
+      "domain": "MU",
+      "name": "Layering: rhythm, lead, ear candy parts",
+      "tier": "T3",
+      "needs": ["MU-021"],
+      "doneWhen": "Records a 3-layer arrangement",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-023",
+      "domain": "MU",
+      "name": "Make a phone video that sounds good (direct audio, framing)",
+      "tier": "T2",
+      "needs": ["MU-020"],
+      "doneWhen": "Posts a clip with clean audio",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-024",
+      "domain": "MU",
+      "name": "Learn from other players: watch hands, ask questions, copy then adapt",
+      "tier": "T2",
+      "needs": [],
+      "doneWhen": "Learns one move from watching another player",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "Watch a good player's picking hand, not their fretting hand. That's where the secrets are."
+      ]
+    },
+    {
+      "id": "MU-025",
+      "domain": "MU",
+      "name": "Find a band or playing partners (online, local, college)",
+      "tier": "T3",
+      "needs": ["MU-003"],
+      "doneWhen": "Has played with someone 3 times",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-026",
+      "domain": "MU",
+      "name": "Session musician mindset: serve the song, take direction, chart fast",
+      "tier": "T4",
+      "needs": ["RD-015", "MU-007"],
+      "doneWhen": "Plays a requested part from a chart and verbal direction",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-027",
+      "domain": "MU",
+      "name": "Jam with a backing track in a style the learner hasn't played",
+      "tier": "T2",
+      "needs": ["MU-008"],
+      "doneWhen": "Jams in a new style for 3 minutes",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-028",
+      "domain": "MU",
+      "name": "Play with Indian instruments/vocalists: following a tanpura drone, a tabla taal, a vocalist's sur",
+      "tier": "T3",
+      "needs": ["TH-024"],
+      "doneWhen": "Plays along with a drone + tabla loop",
+      "check": "self",
+      "inJourney": false,
+      "notes": [
+        "A tanpura drone teaches intonation and bends better than any tuner: the bend sounds \"right\" when it melts into the drone."
+      ]
+    },
+    {
+      "id": "MU-029",
+      "domain": "MU",
+      "name": "Re-create a song's guitar parts as heard on the record (tone + parts)",
+      "tier": "T3",
+      "needs": ["TN-012", "EA-016"],
+      "doneWhen": "Records a parts-accurate cover",
+      "check": "self",
+      "inJourney": false
+    },
+    {
+      "id": "MU-030",
+      "domain": "MU",
+      "name": "Stage moves basics: stand, move with the beat, look up from the neck",
+      "tier": "T3",
+      "needs": ["BD-005"],
+      "doneWhen": "Plays a song looking up 50% of the time",
+      "check": "self",
+      "inJourney": false
+    }
+  ]
+}

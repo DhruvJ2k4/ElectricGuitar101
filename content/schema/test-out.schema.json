@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://electricguitar101.dev/schema/test-out.schema.json",
+  "title": "ElectricGuitar101 test-out",
+  "description": "A check that opens a chapter or a whole phase early (journey plan, section 6; map.md, section 5). Chapter N test-out = any one chapter N-1 song option at Slow plus two checks of chapter N-1's new skills. Phase test-out = the previous phase's stage song at Slow. Tested-out lessons give no XP and no badges; their skills still count as owned. Self-check (no mic) is always allowed and marked self-checked. Files: content/test-outs/<id>.json. Cross-file rules are in content/content.test.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "status",
+    "opens",
+    "minutes",
+    "items",
+    "passRule",
+    "selfCheckAllowed",
+    "awardsXp",
+    "awardsBadges",
+    "onMiss"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^to-(ch[0-9]{2}|phase-[a-z]+)$" },
+    "kind": { "enum": ["chapter", "phase"] },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "opens": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chapter": { "$ref": "common.schema.json#/$defs/chapterNumber" },
+        "phase": { "$ref": "common.schema.json#/$defs/phase" }
+      },
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "minutes": { "type": "number", "minimum": 2, "maximum": 6 },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "chapter", "tier"],
+            "properties": {
+              "type": { "const": "song" },
+              "chapter": {
+                "description": "Any one song option of this chapter",
+                "$ref": "common.schema.json#/$defs/chapterNumber"
+              },
+              "tier": { "$ref": "common.schema.json#/$defs/songTier" }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "lesson", "exerciseRef", "librarySkills"],
+            "properties": {
+              "type": { "const": "skill" },
+              "lesson": { "$ref": "common.schema.json#/$defs/lessonId" },
+              "exerciseRef": {
+                "description": "Exercise id inside that lesson; its check rules apply",
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "librarySkills": {
+                "allOf": [
+                  { "$ref": "common.schema.json#/$defs/librarySkills" },
+                  { "minItems": 1 }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "passRule": { "const": "all-items" },
+    "selfCheckAllowed": { "const": true },
+    "awardsXp": { "const": false },
+    "awardsBadges": { "const": false },
+    "onMiss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["namesSkill", "offersChapter"],
+      "properties": {
+        "namesSkill": { "const": true },
+        "offersChapter": {
+          "description": "Chapter where the slipped skill is taught",
+          "$ref": "common.schema.json#/$defs/chapterNumber"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "chapter" } } },
+      "then": {
+        "properties": {
+          "opens": { "required": ["chapter"] },
+          "items": { "minItems": 3 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "phase" } } },
+      "then": {
+        "properties": {
+          "opens": { "required": ["phase"] },
+          "items": { "maxItems": 1 }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema/access.schema.json",
+  "status": "draft",
+  "free": {
+    "chapters": [1, 2],
+    "librarySongs": [],
+    "librarySongCount": 3,
+    "coachFeedbackInFreeChapters": true
+  },
+  "plans": {
+    "free": {
+      "journey": "free-chapters",
+      "librarySongs": "free-songs",
+      "songTiers": ["slow", "steady"],
+      "feedback": "core",
+      "takes": "none",
+      "rig": "setup-guide",
+      "sideQuests": "daily",
+      "stats": "this-week",
+      "themes": "default",
+      "tools": "all"
+    },
+    "basic": {
+      "journey": "all",
+      "librarySongs": "all",
+      "songTiers": ["slow", "steady", "stage"],
+      "feedback": "core",
+      "takes": "best-take",
+      "rig": "tone-presets",
+      "sideQuests": "daily-shuffle",
+      "stats": "week-and-streaks",
+      "themes": "genres-played",
+      "tools": "all"
+    },
+    "premium": {
+      "journey": "all",
+      "librarySongs": "all",
+      "songTiers": ["slow", "steady", "stage"],
+      "feedback": "coach",
+      "takes": "take-history",
+      "rig": "tone-match",
+      "sideQuests": "daily-shuffle-tier-push",
+      "stats": "full-history",
+      "themes": "all",
+      "tools": "all"
+    }
+  },
+  "paywallMoments": [
+    {
+      "id": "first-offer-taster",
+      "audience": "link-visitors",
+      "after": {
+        "taster": true
+      },
+      "closable": true,
+      "closeLabel": "Start free with your guitar"
+    },
+    {
+      "id": "first-offer-lesson",
+      "audience": "everyone",
+      "after": {
+        "lesson": "L0-01-setup"
+      },
+      "closable": true,
+      "closeLabel": "Keep playing free"
+    },
+    {
+      "id": "placed-offer",
+      "audience": "placed-learners",
+      "after": {
+        "placementSong": true
+      },
+      "closable": true,
+      "closeLabel": "Keep playing free"
+    },
+    {
+      "id": "hard-paywall",
+      "audience": "free-learners",
+      "after": {
+        "lesson": "L1-07-ch2-song-day"
+      },
+      "closable": false,
+      "closeLabel": "Back to free songs"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://electricguitar101.dev/schema/side-quest.schema.json",
+  "title": "ElectricGuitar101 side quest",
+  "description": "A side quest template (journey plan, section 8). One a day on Today, 5-8 minutes, at least 3 playing; keeps the streak and counts as a practice day but never moves the map. Templates live in content/side-quests/<id>.json; the app fills the {placeholders} from the learner's state. 'Fading skill' quests are built from each lesson's noTimeVariant and need no file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "title",
+    "status",
+    "minutes",
+    "playingMinutes",
+    "pickedWhen",
+    "steps",
+    "check",
+    "plan",
+    "keepsStreak",
+    "advancesMap"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "type": {
+      "enum": [
+        "fading-skill",
+        "tier-push",
+        "tone-match",
+        "ear",
+        "jam",
+        "clean-up"
+      ]
+    },
+    "title": {
+      "description": "May hold {song}, {tier}, {skill}, {chapter} placeholders",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 60
+    },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "minutes": { "type": "number", "minimum": 5, "maximum": 8 },
+    "playingMinutes": { "type": "number", "minimum": 3, "maximum": 8 },
+    "pickedWhen": {
+      "description": "What makes the app offer it. Priority order is fixed in the app: skill-due first.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger"],
+      "properties": {
+        "trigger": {
+          "enum": [
+            "skill-due",
+            "open-song-tier",
+            "tone-preset-unlocked",
+            "weekly",
+            "rest-day",
+            "noise-detected"
+          ]
+        },
+        "afterChapter": { "type": "integer", "minimum": 0, "maximum": 20 }
+      }
+    },
+    "librarySkills": { "$ref": "common.schema.json#/$defs/librarySkills" },
+    "steps": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": { "$ref": "common.schema.json#/$defs/shortText" }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "selfCheckAlternative"],
+      "properties": {
+        "mode": {
+          "enum": [
+            "listen-notes",
+            "listen-onsets",
+            "listen-tuning",
+            "listen-tone",
+            "self-check"
+          ]
+        },
+        "selfCheckAlternative": {
+          "$ref": "common.schema.json#/$defs/selfCheck"
+        }
+      }
+    },
+    "plan": {
+      "description": "Lowest plan that gets this quest (pricing study, section 3: extra tier-push quests are Premium).",
+      "$ref": "common.schema.json#/$defs/plan"
+    },
+    "xp": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "keepsStreak": { "const": true },
+    "advancesMap": { "const": false }
+  }
+}

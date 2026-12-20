@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/side-quest.schema.json",
+  "id": "tier-push-extra",
+  "type": "tier-push",
+  "title": "Extra push: {song} at {tier}",
+  "status": "draft",
+  "minutes": 7,
+  "playingMinutes": 6,
+  "pickedWhen": {
+    "trigger": "open-song-tier",
+    "afterChapter": 2
+  },
+  "steps": [
+    "Loop the hardest bar at Slow until it is clean three times.",
+    "Raise the tempo 5 BPM and loop it again.",
+    "One full take at {tier}."
+  ],
+  "check": {
+    "mode": "listen-notes",
+    "selfCheckAlternative": {
+      "instructions": "Loop the hard bar, then one full take.",
+      "questions": [
+        "Was the hard bar clean three times in a row?",
+        "Did you finish the full take?"
+      ],
+      "passRule": "Yes to both."
+    }
+  },
+  "plan": "premium",
+  "xp": 25,
+  "keepsStreak": true,
+  "advancesMap": false
+}
