@@ -5,6 +5,8 @@ import { motion } from "motion/react";
 import { CompassIcon, PlayIcon } from "lucide-react";
 import { CoachMarks, type CoachStep } from "../_components/coach-marks";
 import { GuitarSvg, PICKUPS, activeFor } from "../_components/guitar-svg";
+import { GuitarPhoto } from "../_components/guitar-photo";
+import { Art, FEATHER } from "../_components/art/art";
 import { InfoTip } from "../_components/info-tip";
 import { Knob } from "../_components/knob";
 import { tick } from "../_lib/audio";
@@ -165,6 +167,8 @@ export function RigScreen() {
   const [tour, setTour] = useState(false);
   const flowTimer = useRef(0);
   const flickTimer = useRef(0);
+  const [knobFlash, setKnobFlash] = useState<"volume" | "tone" | null>(null);
+  const flashTimer = useRef(0);
   const latest = useRef(s);
   useEffect(() => {
     latest.current = s;
@@ -209,6 +213,16 @@ export function RigScreen() {
     setFlowing(true);
     window.clearTimeout(flowTimer.current);
     flowTimer.current = window.setTimeout(() => setFlowing(false), what === "riff" ? 3200 : 2200);
+  };
+
+  /** A knob on the photo hands you the real control below. */
+  const focusKnob = (role: "volume" | "tone") => {
+    const el = document.getElementById(`rig-knob-${role}`);
+    el?.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
+    el?.querySelector<HTMLElement>("[role=slider]")?.focus({ preventScroll: true });
+    setKnobFlash(role);
+    window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setKnobFlash(null), 1600);
   };
 
   const applySuggestion = () => {
@@ -287,14 +301,29 @@ export function RigScreen() {
           Guitar
         </h2>
         <div className="relative mx-auto max-w-[980px]" data-tour="guitar">
-          <motion.div key={guitar} initial={reduced ? { opacity: 0 } : { opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
-            <GuitarSvg
-              type={guitar}
-              activePickups={active}
-              selectorPos={posIdx}
-              label={`${g.name} guitar in ${g.finish.toLowerCase()}, ${positions[posIdx].toLowerCase()} pickup${active.length > 1 ? "s" : ""} on`}
-            />
-          </motion.div>
+          <GuitarPhoto
+            type={guitar}
+            crop="full"
+            priority
+            sizes="(min-width: 1024px) 980px, 100vw"
+            activePickups={active}
+            selectorPos={posIdx}
+            onPickup={(i) => flick(Math.min(positions.length - 1, i * 2))}
+            onSwitch={() => flick((posIdx + 1) % positions.length)}
+            onKnob={focusKnob}
+            knobFocus={knobFlash}
+            label={`${g.name} guitar in ${g.finish.toLowerCase()}, ${positions[posIdx].toLowerCase()} pickup${active.length > 1 ? "s" : ""} on`}
+            fallback={
+              <motion.div key={guitar} initial={reduced ? { opacity: 0 } : { opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+                <GuitarSvg
+                  type={guitar}
+                  activePickups={active}
+                  selectorPos={posIdx}
+                  label={`${g.name} guitar in ${g.finish.toLowerCase()}, ${positions[posIdx].toLowerCase()} pickup${active.length > 1 ? "s" : ""} on`}
+                />
+              </motion.div>
+            }
+          />
           <div className="absolute top-0 right-0 sm:top-2 sm:right-2">
             <InfoTip label="Pickups" align="end">
               Little microphones under the strings. Thin ones (single coils) sound bright and glassy. Wide ones (humbuckers) sound thick and
@@ -357,8 +386,12 @@ export function RigScreen() {
           </div>
           <div className="flex items-center justify-center gap-5">
             <div className="flex items-center gap-3" data-tour="guitar-knobs">
-            <Knob label="Volume" value={s.guitarVol} onChange={set("guitarVol")} variant="guitar" size={64} />
-            <Knob label="Tone" value={s.guitarTone} onChange={set("guitarTone")} variant="guitar" size={64} />
+              <div id="rig-knob-volume" className={cn("rounded-2xl transition-shadow", knobFlash === "volume" && "shadow-[0_0_0_2px_var(--g-accent)]")}>
+                <Knob label="Volume" value={s.guitarVol} onChange={set("guitarVol")} variant="guitar" size={64} />
+              </div>
+              <div id="rig-knob-tone" className={cn("rounded-2xl transition-shadow", knobFlash === "tone" && "shadow-[0_0_0_2px_var(--g-accent)]")}>
+                <Knob label="Tone" value={s.guitarTone} onChange={set("guitarTone")} variant="guitar" size={64} />
+              </div>
             </div>
             <div className="flex flex-col gap-2">
               <button type="button" onClick={() => play("chord")} className="btn btn-primary">
@@ -432,6 +465,27 @@ export function RigScreen() {
                 Power on
               </span>
             </div>
+            {/* The amp itself; the panel below is its controls, up close */}
+            <div className="relative h-44 overflow-hidden bg-[#100d0a] sm:h-56">
+              <Art
+                id="amps/practice-amp"
+                alt="A small practice amp with a silver grille"
+                fit="cover"
+                position="50% 40%"
+                sizes="(min-width: 1024px) 680px, 100vw"
+                feather={FEATHER.band}
+                fallback={
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-[#1b1712]"
+                    style={{
+                      backgroundImage:
+                        "repeating-linear-gradient(45deg, rgba(212,190,150,0.16) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(212,190,150,0.12) 0 2px, transparent 2px 5px)",
+                    }}
+                  />
+                }
+              />
+            </div>
             <div className="grid grid-cols-3 gap-y-4 bg-[linear-gradient(180deg,#d9cfbb,#c7bca6)] px-3 py-4 sm:grid-cols-6 [--c-muted:#4a4236] [--c-text:#1a1612] [--knob-accent:#1a1612]">
               <Knob label="Gain" value={s.gain} onChange={set("gain")} size={60} />
               <Knob label="Bass" value={s.bass} onChange={set("bass")} size={60} />
@@ -440,14 +494,6 @@ export function RigScreen() {
               <Knob label="Reverb" value={s.reverb} onChange={set("reverb")} size={60} />
               <Knob label="Volume" value={s.volume} onChange={set("volume")} size={60} detents />
             </div>
-            <div
-              aria-hidden
-              className="h-28 bg-[#1b1712] sm:h-36"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(45deg, rgba(212,190,150,0.16) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(212,190,150,0.12) 0 2px, transparent 2px 5px)",
-              }}
-            />
           </section>
         </div>
       </section>

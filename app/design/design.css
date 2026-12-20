@@ -473,6 +473,25 @@ html:has(.dz) {
 }
 
 /* ---------- Choice cards (onboarding, pickers) ---------- */
+/* Tap targets laid over guitar photos: invisible until hovered or focused. */
+.dz .gp-hot {
+  background: transparent;
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: outline-color 140ms, background-color 140ms;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.dz .gp-hot:hover {
+  outline-color: color-mix(in oklab, var(--g-accent) 70%, transparent);
+  background: color-mix(in oklab, var(--g-accent) 10%, transparent);
+}
+.dz .gp-hot:focus-visible {
+  outline: 3px solid var(--g-accent);
+  outline-offset: 2px;
+}
+
 .dz .choice {
   position: relative;
   border-radius: 20px;

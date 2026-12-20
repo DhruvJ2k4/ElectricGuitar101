@@ -51,7 +51,6 @@ export const PICKUPS: Record<GuitarType, PickupSpec[]> = {
   ],
   superstrat: [
     { x: 566, kind: "hum", cover: "#111", cover2: "accent2" },
-    { x: 612, kind: "single", cover: "#111" },
     { x: 664, kind: "hum", cover: "accent2", cover2: "#111" },
   ],
 };
@@ -86,7 +85,10 @@ const KNOBS: Record<GuitarType, [number, number][]> = {
     [724, 92],
     [758, 88],
   ],
-  superstrat: [[716, 70]],
+  superstrat: [
+    [716, 70],
+    [744, 66],
+  ],
 };
 
 /**
@@ -100,7 +102,7 @@ const flips = (type: GuitarType) => type !== "lp-style";
 export function activeFor(type: GuitarType, pos: number): number[] {
   const five = [[0], [0, 1], [1], [1, 2], [2]];
   const three = [[0], [0, 1], [1]];
-  return (type === "s-style" || type === "superstrat" ? five : three)[pos] ?? [];
+  return (GUITARS[type].selector === 5 ? five : three)[pos] ?? [];
 }
 
 export const GUITAR_VIEW = { w: 820, h: 280 } as const;
@@ -221,7 +223,7 @@ export function GuitarSvg({
   });
 
   const sel = SELECTOR[type];
-  const count = type === "s-style" || type === "superstrat" ? 5 : 3;
+  const count = g.selector;
   const pos = Math.max(0, Math.min(count - 1, selectorPos ?? count - 1));
   const selector =
     sel.kind === "toggle" ? (

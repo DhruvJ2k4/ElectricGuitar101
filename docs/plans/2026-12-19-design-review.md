@@ -142,3 +142,18 @@ place across phases, and which side quests rotate first.
 Open for Dhruv: is 80 BPM right for the onboarding metronome; should hands-free also auto-start the first exercise
 after the warm-up without the "In tune, start" tap; real step lengths (8 minutes of one exercise is long without a
 break: split into rounds?).
+
+## Design v6 pass (2026-12-20, ui-craftsman): photo guitars, amps and picks
+- **Guitar photos are the main visual** on the onboarding guitar step (cards + explainer) and the Rig hero
+  (`_components/guitar-photo.tsx`). Overlays come from `PHOTO_MAP` (pixel coordinates measured on each 1935×1080 photo):
+  active pickups glow and get an outline, the selector shows its position (blade dots / toggle lever), and pickups,
+  switch and knobs are tap targets (tap a pickup = switch to it alone; switch = next position; knobs = on Rig focus the
+  real Volume/Tone knob, on onboarding open inline Volume/Tone knobs that re-voice the strum). The drawn SVG stays as
+  the fallback when a photo is missing.
+- **Black backdrops:** `scripts/art-cutout.py` writes `guitars/<file>-cut.webp` with alpha (border flood fill + soft
+  luminance ramp; closing on the sunburst body); screens prefer it (`Art prefer=`). Other black-backdrop art uses a CSS
+  luminance knockout filter (`eg-knockout`, works inside transformed parents, unlike mix-blend-mode). Amps get an oval
+  feather; pick photos are zoomed to fill the badge and knocked out (tiers 4–5 stay drawn). You page earned badges now
+  use the photo picks.
+- **Amp photos** on the onboarding amp cards and as the Rig amp hero above the knob panel (practice amp).
+- **Superstrat is now HH, 3-way** (the art prompt and photo both show two humbuckers; data said HSH, 5-way).

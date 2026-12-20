@@ -6,21 +6,23 @@ import { CheckIcon, LockIcon } from "lucide-react";
 import { Avatar } from "../_components/avatar";
 import { usePrefersReducedMotion } from "../_lib/hooks";
 import { GUITARS, SAMPLE_GUITAR } from "../_theme";
+import { PickBadge, type PickTier } from "../_components/pick-badge";
 import { cn } from "@/lib/utils";
 
 const guitar = GUITARS[SAMPLE_GUITAR];
 
 type Glyph = "fork" | "first" | "streak" | "riff" | "stage" | "clock" | "mute" | "hum";
 
-const BADGES: { name: string; glyph: Glyph; earned?: string; how: string }[] = [
-  { name: "Six in tune", glyph: "fork", earned: "Day 1, all six strings with the tuner", how: "" },
-  { name: "First lesson", glyph: "first", earned: "Day 1, Setup, 21 playing minutes", how: "" },
-  { name: "Seven days", glyph: "streak", how: "Practise 7 days in a row. Your rest day and the weekly freeze count." },
-  { name: "First riff verified", glyph: "riff", how: "Pass a riff check with the mic listening, or self-check it honestly." },
-  { name: "First stage", glyph: "stage", how: "Clear the Slow tier of your first song stage, around day 10." },
-  { name: "Ten hours", glyph: "clock", how: "Play 10 hours in lessons. Only playing minutes count." },
-  { name: "Clean chug", glyph: "mute", how: "Play palm-muted chugs on the low E that the app hears as clean." },
-  { name: "Hum fixed", glyph: "hum", how: "Find and fix the hum in your rig using the noise check." },
+/** Each badge is a pick; `tier` is its material (see pick-badge.tsx). */
+const BADGES: { name: string; glyph: Glyph; tier: PickTier; earned?: string; how: string }[] = [
+  { name: "Six in tune", glyph: "fork", tier: 1, earned: "Day 1, all six strings with the tuner", how: "" },
+  { name: "First lesson", glyph: "first", tier: 1, earned: "Day 1, Setup, 21 playing minutes", how: "" },
+  { name: "Seven days", glyph: "streak", tier: 2, how: "Practise 7 days in a row. Your rest day and the weekly freeze count." },
+  { name: "First riff verified", glyph: "riff", tier: 2, how: "Pass a riff check with the mic listening, or self-check it honestly." },
+  { name: "First stage", glyph: "stage", tier: 3, how: "Clear the Slow tier of your first song stage, around day 10." },
+  { name: "Ten hours", glyph: "clock", tier: 3, how: "Play 10 hours in lessons. Only playing minutes count." },
+  { name: "Clean chug", glyph: "mute", tier: 2, how: "Play palm-muted chugs on the low E that the app hears as clean." },
+  { name: "Hum fixed", glyph: "hum", tier: 2, how: "Find and fix the hum in your rig using the noise check." },
 ];
 
 // Sample learner on day 3: three days played so far, today still in progress.
@@ -205,23 +207,14 @@ export function YouScreen() {
                       transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.3 + i * 0.08 }}
                       className="relative size-[76px]"
                     >
-                      <svg viewBox="0 0 64 64" className="absolute inset-0 size-full" aria-hidden>
-                        <defs>
-                          <radialGradient id={`pick-${i}`} cx="0.4" cy="0.3" r="0.9">
-                            <stop offset="0" stopColor={guitar.finishStops[0]} />
-                            <stop offset="0.6" stopColor={guitar.finishStops[1]} />
-                            <stop offset="1" stopColor={guitar.finishStops[2]} />
-                          </radialGradient>
-                        </defs>
-                        <path
-                          d={PICK}
-                          fill={earned ? `url(#pick-${i})` : "transparent"}
-                          stroke={earned ? "rgba(255,255,255,0.35)" : "#4a4650"}
-                          strokeWidth="1.5"
-                          strokeDasharray={earned ? undefined : "4 3"}
-                        />
-                      </svg>
-                      <svg viewBox="0 0 24 24" className={cn("absolute top-[16px] left-1/2 size-7 -translate-x-1/2", earned ? "text-[#1a0d06]" : "text-(--c-muted)")} aria-hidden>
+                      {earned ? (
+                        <PickBadge tier={b.tier} photoPx={80} className="absolute inset-y-0 left-1/2 h-full -translate-x-1/2" />
+                      ) : (
+                        <svg viewBox="0 0 64 64" className="absolute inset-0 size-full" aria-hidden>
+                          <path d={PICK} fill="transparent" stroke="#4a4650" strokeWidth="1.5" strokeDasharray="4 3" />
+                        </svg>
+                      )}
+                      <svg viewBox="0 0 24 24" className={cn("absolute top-[18px] left-1/2 size-7 -translate-x-1/2", earned ? "text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.9))]" : "text-(--c-muted)")} aria-hidden>
                         <BadgeGlyph g={b.glyph} />
                       </svg>
                       <span

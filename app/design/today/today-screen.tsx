@@ -81,7 +81,14 @@ export function TodayScreen() {
             className="absolute top-[-10%] right-[-40%] w-[135%] sm:top-[-4%] sm:right-[-14%] sm:w-[100%] lg:top-[10%] lg:right-[-6%] lg:w-[80%]"
           >
             <div className="relative aspect-[820/280]">
-              <Art id={`guitars/${GUITAR_FILES[SAMPLE_GUITAR]}`} fit="contain" sizes="(min-width: 1024px) 60vw, 100vw" fallback={<GuitarSvg type={SAMPLE_GUITAR} />} />
+              <Art
+                id={`guitars/${GUITAR_FILES[SAMPLE_GUITAR]}`}
+                prefer={`guitars/${GUITAR_FILES[SAMPLE_GUITAR]}-cut`}
+                knockout
+                fit="contain"
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                fallback={<GuitarSvg type={SAMPLE_GUITAR} />}
+              />
             </div>
           </motion.div>
           <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(13,11,15,0.96)_28%,rgba(13,11,15,0.7)_52%,transparent_80%)] lg:bg-[linear-gradient(90deg,rgba(13,11,15,0.94)_28%,rgba(13,11,15,0.55)_55%,transparent_85%)]" />

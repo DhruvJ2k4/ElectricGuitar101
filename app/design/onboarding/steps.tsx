@@ -4,16 +4,17 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import { motion } from "motion/react";
 import { CableIcon, CheckIcon, CircleCheckIcon, MicIcon, PlayIcon, PlusSquareIcon, ShareIcon } from "lucide-react";
 import { AmpArt } from "../_components/amp-art";
-import { Art } from "../_components/art/art";
+import { Art, FEATHER } from "../_components/art/art";
 import { Avatar } from "../_components/avatar";
 import { CROPS, GuitarSvg, PICKUPS, SELECTOR, activeFor } from "../_components/guitar-svg";
+import { GuitarPhoto, PHOTO_MAP, photoPct, switchCentre, useGuitarPhoto } from "../_components/guitar-photo";
 import { Knob } from "../_components/knob";
 import { Metronome } from "../_components/metronome";
 import { chime, pluck, stringFreq, tick, uiTick } from "../_lib/audio";
 import { usePrefersReducedMotion } from "../_lib/hooks";
 import { r2 } from "../_lib/music";
 import { playThroughRig, type RigState } from "../_lib/rig-audio";
-import { AMP_FILES, GUITAR_FILES, type AmpType } from "../_theme/art";
+import { AMP_FILES, type AmpType } from "../_theme/art";
 import { GUITARS, GUITAR_ORDER, type GuitarType } from "../_theme";
 import { cn } from "@/lib/utils";
 import type { Answers } from "./onboarding-flow";
@@ -142,15 +143,18 @@ const PICKUP_WORDS: Record<GuitarType, string> = {
   "s-style": "Three thin pickups listen to the strings. Thin ones sound bright and glassy.",
   "t-style": "Two thin pickups listen to the strings. Bright, with a bit of twang.",
   "lp-style": "Two wide pickups listen to the strings. Wide ones sound thick and warm.",
-  superstrat: "Two wide pickups and a thin one: thick or bright from one guitar.",
+  superstrat: "Two wide pickups listen to the strings. Thick and loud, made for riffs with gain.",
 };
 
 export function GuitarStep({ value, onChange }: { value: GuitarType; onChange: (g: GuitarType) => void }) {
   const g = GUITARS[value];
   const count = g.selector;
-  const [focus, setFocus] = useState<"pickups" | "switch">("pickups");
+  const [focus, setFocus] = useState<"pickups" | "switch" | "knobs">("pickups");
   const [pos, setPos] = useState(count - 1);
+  const [knobs, setKnobs] = useState({ guitarVol: 10, guitarTone: 8 });
+  const knobTimer = useRef(0);
   const reduced = usePrefersReducedMotion();
+  const photo = useGuitarPhoto(value);
   const [cx, , cw] = CROPS.half;
   const sel = SELECTOR[value];
   const pk = PICKUPS[value];
@@ -158,27 +162,52 @@ export function GuitarStep({ value, onChange }: { value: GuitarType; onChange: (
   const switchTop = sel.y < 140;
   const pctX = (x: number) => `${r2(((x - cx) / cw) * 100)}%`;
   const posNames = count === 5 ? ["neck", "neck and middle", "middle", "middle and bridge", "bridge"] : ["neck", "both", "bridge"];
+  // Photo callouts: where the pickups and the switch are on this guitar's photo.
+  const pm = PHOTO_MAP[value];
+  const [swX, swY] = switchCentre(value);
+  const pkX = pm.pickups.reduce((s, p) => s + p.x, 0) / pm.pickups.length;
+  const pkY = pm.pickups[0].y;
+  const pkH = Math.max(...pm.pickups.map((p) => p.h));
+  const photoSwitchTop = swY < pkY;
+  const sw = photoPct("body", swX, swY);
+  const pkTop = photoPct("body", pkX, pkY - pkH / 2 - 8);
+  const pkBot = photoPct("body", pkX, pkY + pkH / 2 + 8);
+  const rig = (p: number, k = knobs) => ({ ...CLEAN, ...k, ...guitarVoice(value, p) });
 
   const choose = (id: GuitarType) => {
     onChange(id);
     const p = GUITARS[id].selector - 1;
     setPos(p);
     setFocus("pickups");
-    playThroughRig({ ...CLEAN, ...guitarVoice(id, p) }, "chord");
+    playThroughRig({ ...CLEAN, ...knobs, ...guitarVoice(id, p) }, "chord");
   };
   const flick = () => {
     const next = (pos + 1) % count;
     setPos(next);
     setFocus("switch");
     tick(0.22);
-    playThroughRig({ ...CLEAN, ...guitarVoice(value, next) }, "chord");
+    playThroughRig(rig(next), "chord");
   };
   const showPickups = () => {
     setFocus("pickups");
-    playThroughRig({ ...CLEAN, ...guitarVoice(value, pos) }, "note");
+    playThroughRig(rig(pos), "note");
+  };
+  /** Tapping one pickup on the photo moves the switch to that pickup alone. */
+  const soloPickup = (i: number) => {
+    const next = Math.min(count - 1, i * 2);
+    setPos(next);
+    setFocus("switch");
+    tick(0.22);
+    playThroughRig(rig(next), "note");
+  };
+  const setKnob = (k: "guitarVol" | "guitarTone", v: number) => {
+    const nextK = { ...knobs, [k]: v };
+    setKnobs(nextK);
+    window.clearTimeout(knobTimer.current);
+    knobTimer.current = window.setTimeout(() => playThroughRig(rig(pos, nextK), "note"), 160);
   };
 
-  const label = (kind: "pickups" | "switch", top: boolean, x: number, text: string, onClick: () => void) => (
+  const label = (kind: "pickups" | "switch", top: boolean, x: string, text: string, onClick: () => void) => (
     <button
       type="button"
       onClick={onClick}
@@ -188,7 +217,7 @@ export function GuitarStep({ value, onChange }: { value: GuitarType; onChange: (
         top ? "top-0" : "bottom-0",
         focus === kind ? "border-(--g-accent) bg-(--g-accent) text-[#140a00]" : "border-(--c-rule-strong) bg-(--c-ink)/70 text-(--c-text) hover:border-(--c-muted)",
       )}
-      style={{ left: pctX(x) }}
+      style={{ left: x }}
     >
       {text}
     </button>
@@ -206,16 +235,59 @@ export function GuitarStep({ value, onChange }: { value: GuitarType; onChange: (
           <div role="radiogroup" aria-label="Guitar body" className="grid flex-1 grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
             {GUITAR_ORDER.map((id, i) => (
               <button key={id} type="button" {...radio(GUITAR_ORDER, value, choose, id, i)} className="choice flex flex-col items-center gap-1 p-2 pb-2.5 sm:p-3">
-                <span className="relative block aspect-[360/268] w-full">
-                  <Art id={`guitars/${GUITAR_FILES[id]}`} fit="contain" sizes="200px" fallback={<GuitarSvg type={id} crop="body" label="" />} />
-                </span>
+                <GuitarPhoto
+                  type={id}
+                  crop="card"
+                  sizes="(min-width: 1024px) 180px, 40vw"
+                  fallback={
+                    <span className="relative block aspect-[360/268] w-full">
+                      <GuitarSvg type={id} crop="body" label="" />
+                    </span>
+                  }
+                />
                 <span className="text-[14px] font-semibold sm:text-[15px]">{GUITARS[id].name}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Explained on the guitar itself */}
+        {/* Explained on the guitar itself: the photo, with its real pickups, switch and knobs */}
+        {photo ? (
+          <div className="relative mx-auto mt-3 max-w-[560px] py-12 sm:mt-4">
+            <GuitarPhoto
+              type={value}
+              crop="body"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              activePickups={focus === "pickups" ? pm.pickups.map((_, k) => k) : activeFor(value, pos)}
+              selectorPos={pos}
+              onPickup={soloPickup}
+              onSwitch={flick}
+              onKnob={() => setFocus((f) => (f === "knobs" ? "pickups" : "knobs"))}
+              knobsFocusable
+              knobFocus={focus === "knobs"}
+              label={`${g.name} guitar in ${g.finish.toLowerCase()}, ${posNames[pos]} pickup${activeFor(value, pos).length > 1 ? "s" : ""} on`}
+              fallback={null}
+            >
+              {/* leader lines from the callouts to the parts */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute w-0 border-l-[1.5px] border-dashed border-(--g-accent)"
+                style={
+                  photoSwitchTop
+                    ? { left: `${pkBot.x}%`, top: `${pkBot.y}%`, bottom: "-4px" }
+                    : { left: `${pkTop.x}%`, top: "-4px", height: `calc(${pkTop.y}% + 4px)` }
+                }
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute w-0 border-l-[1.5px] border-dashed border-(--g-accent)"
+                style={photoSwitchTop ? { left: `${sw.x}%`, top: "-4px", height: `calc(${sw.y}% - 18px)` } : { left: `${sw.x}%`, top: `calc(${sw.y}% + 22px)`, bottom: "-4px" }}
+              />
+            </GuitarPhoto>
+            {label("pickups", !photoSwitchTop, `${pkTop.x}%`, "Pickups", showPickups)}
+            {label("switch", photoSwitchTop, `${sw.x}%`, "Switch", flick)}
+          </div>
+        ) : (
         <div className="relative mx-auto mt-3 max-w-[560px] py-12 sm:mt-4">
           <div className="relative">
             <GuitarSvg
@@ -231,11 +303,22 @@ export function GuitarStep({ value, onChange }: { value: GuitarType; onChange: (
               <line x1={sel.x} y1={switchTop ? -20 : 300} x2={sel.x} y2={switchTop ? sel.y - 10 : sel.y + 10} stroke="var(--g-accent)" strokeWidth="1.5" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
             </svg>
           </div>
-          {label("pickups", !switchTop, pickX, "Pickups", showPickups)}
-          {label("switch", switchTop, sel.x, "Switch", flick)}
+          {label("pickups", !switchTop, pctX(pickX), "Pickups", showPickups)}
+          {label("switch", switchTop, pctX(sel.x), "Switch", flick)}
         </div>
+        )}
+        {focus === "knobs" && (
+          <div role="group" aria-label="Guitar knobs" className="mx-auto mb-2 flex max-w-[560px] items-center justify-center gap-6">
+            <Knob label="Volume" value={knobs.guitarVol} onChange={(v) => setKnob("guitarVol", v)} variant="guitar" size={60} />
+            <Knob label="Tone" value={knobs.guitarTone} onChange={(v) => setKnob("guitarTone", v)} variant="guitar" size={60} />
+          </div>
+        )}
         <motion.p key={`${value}-${focus}-${pos}`} initial={{ opacity: 0, y: reduced ? 0 : 4 }} animate={{ opacity: 1, y: 0 }} className="mx-auto min-h-[3.2em] max-w-[560px] text-[16px] leading-snug sm:text-[17px]" aria-live="polite">
-          {focus === "pickups" ? PICKUP_WORDS[value] : `The switch picks which pickup listens. Now: ${posNames[pos]}. Toward the neck is warm, toward the bridge is bright.`}
+          {focus === "pickups"
+            ? PICKUP_WORDS[value]
+            : focus === "knobs"
+              ? "Volume and tone on the guitar itself. Keep volume on 10 for lessons; rolling tone down takes the edge off."
+              : `The switch picks which pickup listens. Now: ${posNames[pos]}. Toward the neck is warm, toward the bridge is bright.`}
         </motion.p>
       </div>
 
@@ -302,7 +385,7 @@ export function AmpStep({ value, guitar, onChange }: { value: AmpType | null; gu
             className="choice flex flex-col items-stretch gap-2 p-3 text-left sm:p-4"
           >
             <span className="relative block aspect-[200/170] w-full">
-              <Art id={`amps/${id}`} fit="contain" sizes="260px" fallback={<AmpArt type={id} />} />
+              <Art id={`amps/${id}`} fit="contain" sizes="(min-width: 1024px) 260px, 45vw" feather={FEATHER.oval} fallback={<AmpArt type={id} />} />
             </span>
             <span className="flex min-h-[2.6em] items-start justify-between gap-2 text-[15px] leading-tight font-semibold sm:text-[16px]">
               {AMPS[id].name}
