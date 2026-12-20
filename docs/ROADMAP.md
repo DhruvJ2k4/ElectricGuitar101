@@ -92,7 +92,7 @@ PR #5 (content schemas), PR #6 (song arrangements).
 |---|---|---|
 | #7 | `feat/lesson-player-tuner` | Lesson player + tuner hi-fi design |
 | #8 | `feat/tuner-real-guitar` | Tuner tested on real recordings, Beginner check lab tab |
-| next | `feat/roadmap-w1-real` | This roadmap update |
+| #9 | `feat/roadmap-w1-real` | This roadmap update |
 
 `feat/art-pack` keeps getting daily art and comes in as its own small PR later.
 
