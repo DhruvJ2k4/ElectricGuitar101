@@ -1,189 +1,216 @@
 {
-  "$schema": "../schema/arrangement.schema.json",
+  "$schema": "../schema/song.schema.json",
   "id": "saadda-haq-intro-one-string",
   "title": "Saadda Haq intro (one string)",
   "artist": "A. R. Rahman",
-  "route": "hindi",
   "licence": "unlicensed-dev-only",
-  "fit": "simplified",
+  "verifyNote": "One-string free Library version. Ear check pending. Dev builds only.",
+  "route": "hindi",
   "gain": 1,
-  "use": {
-    "kind": "library",
-    "free": true,
+  "fit": "simplified",
+  "status": "draft",
+  "genres": ["bollywood-rock"],
+  "city": "Delhi",
+  "vibe": "North Campus, rebellion starting to simmer",
+  "journey": {
     "readyAfterChapter": 1
   },
+  "prereqs": {
+    "librarySkills": [
+      "FH-001",
+      "FH-003",
+      "FH-005",
+      "RT-002",
+      "PK-002",
+      "MU-001"
+    ]
+  },
   "original": {
-    "key": "G minor",
     "bpm": 100,
+    "key": "Gm",
     "tuning": "standard"
   },
-  "arranged": {
-    "key": "G minor",
-    "transposeSemitones": 0,
-    "stageBpm": 100,
+  "tonePreset": {
+    "pickup": "bridge",
+    "gain": 7,
+    "bass": 7,
+    "mid": 5,
+    "treble": 6,
+    "reverb": 2,
+    "note": "Angry and loud. Bridge pickup, gain high."
+  },
+  "sections": [
+    {
+      "id": "riff",
+      "order": 1,
+      "label": "G to F, chugging eighths, slide home"
+    }
+  ],
+  "arrangementStatus": "draft",
+  "arrangement": {
+    "bpm": 100,
     "timeSignature": "4/4",
     "tuning": "standard",
     "tiers": {
       "slow": 0.6,
       "steady": 0.8,
       "stage": 1
-    }
-  },
-  "confidence": "medium",
-  "sourceNote": "Intro harmony Gm-F (guitartabsexplorer chord sheet): roots G (fret 3) and F (fret 1) on the low E. Rhythm and tempo from memory; ear check. Power-chord version is Chapter 3.",
-  "tone": {
-    "pickup": "bridge",
-    "ampGain": 7,
-    "bass": 7,
-    "mid": 5,
-    "treble": 6,
-    "reverb": 2,
-    "why": "Angry and loud. Bridge pickup, gain high."
-  },
-  "parts": [
-    {
-      "id": "riff",
-      "label": "G to F, chugging eighths, slide home",
-      "bars": 2,
-      "notes": [
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 0,
-          "duration": 0.5,
-          "accent": true
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 0.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 1,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 1.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 2,
-          "duration": 0.5,
-          "accent": true
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 2.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 5,
-          "beat": 3,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 3.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 4,
-          "duration": 0.5,
-          "accent": true
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 4.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 5.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 6,
-          "duration": 0.5,
-          "accent": true
-        },
-        {
-          "string": 6,
-          "fret": 1,
-          "beat": 6.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 7,
-          "duration": 1,
-          "technique": "slide-up"
-        }
-      ]
-    }
-  ],
-  "band": {
-    "drums": "Rock beat with tom hits on the accents",
-    "bass": "Locks to your roots",
-    "guitar2": "G5 and F5 power chords on your accents",
-    "chords": ["Gm", "F"]
-  },
-  "form": [
-    {
-      "section": "count-in",
-      "part": null,
-      "repeats": 1,
-      "bars": 1,
-      "layers": ["click", "drums"]
     },
-    {
-      "section": "intro",
-      "part": "riff",
-      "repeats": 2,
-      "layers": ["drums"]
+    "key": "Gm",
+    "transposeSemitones": 0,
+    "confidence": "medium",
+    "sourceNote": "Intro is Gm-F (guitartabsexplorer chord sheet): roots G (fret 3) and F (fret 1) on the low E. Rhythm and tempo from memory. Power chords come in Ch 3.",
+    "parts": [
+      {
+        "id": "riff",
+        "section": "riff",
+        "label": "G to F, chugging eighths, slide home",
+        "bars": 2,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 0,
+            "duration": 0.5,
+            "accent": true
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 1,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 2,
+            "duration": 0.5,
+            "accent": true
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 2.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 3,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 3.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 4,
+            "duration": 0.5,
+            "accent": true
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 5.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 6,
+            "duration": 0.5,
+            "accent": true
+          },
+          {
+            "string": 6,
+            "fret": 1,
+            "beat": 6.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 7,
+            "duration": 1,
+            "technique": "slide-up"
+          }
+        ]
+      }
+    ],
+    "form": ["riff", "riff", "riff", "riff", "riff"],
+    "run": [
+      {
+        "section": "count-in",
+        "part": null,
+        "repeats": 1,
+        "bars": 1,
+        "layers": ["click", "drums"]
+      },
+      {
+        "section": "intro",
+        "part": "riff",
+        "repeats": 2,
+        "layers": ["drums"]
+      },
+      {
+        "section": "riff",
+        "part": "riff",
+        "repeats": 3,
+        "layers": ["drums", "bass", "guitar2"],
+        "cue": "Power chords on your accents"
+      },
+      {
+        "section": "outro",
+        "part": null,
+        "repeats": 1,
+        "bars": 1,
+        "layers": ["drums", "bass", "guitar2"],
+        "cue": "Final hit"
+      }
+    ],
+    "band": {
+      "drums": "Rock beat with tom hits on the accents",
+      "bass": "Locks to your roots",
+      "guitar2": "G5 and F5 power chords on your accents",
+      "chords": ["Gm", "F"]
     },
-    {
-      "section": "riff",
-      "part": "riff",
-      "repeats": 3,
-      "layers": ["drums", "bass", "guitar2"],
-      "cue": "Power chords on your accents"
-    },
-    {
-      "section": "outro",
-      "part": null,
-      "repeats": 1,
-      "bars": 1,
-      "layers": ["drums", "bass", "guitar2"],
-      "cue": "Final hit"
+    "bigMoments": [
+      "Power chords land on every accent you play",
+      "Slide home to G sets off the next pass"
+    ],
+    "backing": {
+      "drums": true,
+      "bass": true,
+      "keys": false,
+      "countInBars": 1
     }
-  ],
-  "bigMoments": [
-    "Power chords land on every accent you play",
-    "Slide home to G sets off the next pass"
-  ],
-  "status": "draft",
-  "earCheck": "pending"
+  }
 }

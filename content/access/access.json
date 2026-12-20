@@ -3,7 +3,11 @@
   "status": "draft",
   "free": {
     "chapters": [1, 2],
-    "librarySongs": [],
+    "librarySongs": [
+      "smoke-on-the-water-one-string",
+      "saadda-haq-intro-one-string",
+      "iron-man-one-string"
+    ],
     "librarySongCount": 3,
     "coachFeedbackInFreeChapters": true
   },

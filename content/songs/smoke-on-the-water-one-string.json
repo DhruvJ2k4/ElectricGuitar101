@@ -1,166 +1,193 @@
 {
-  "$schema": "../schema/arrangement.schema.json",
+  "$schema": "../schema/song.schema.json",
   "id": "smoke-on-the-water-one-string",
   "title": "Smoke on the Water (one string)",
   "artist": "Deep Purple",
-  "route": "western",
   "licence": "unlicensed-dev-only",
-  "fit": "simplified",
+  "verifyNote": "One-string free Library version. Ear check pending. Dev builds only.",
+  "route": "western",
   "gain": 1,
-  "use": {
-    "kind": "library",
-    "free": true,
+  "fit": "simplified",
+  "status": "draft",
+  "genres": ["classic-rock"],
+  "city": "Montreux",
+  "vibe": "Smoke over the lake, fire on the water",
+  "journey": {
     "readyAfterChapter": 1
   },
+  "prereqs": {
+    "librarySkills": [
+      "FH-001",
+      "FH-003",
+      "FH-005",
+      "RT-002",
+      "PK-002",
+      "MU-001"
+    ]
+  },
   "original": {
-    "key": "G minor",
     "bpm": 112,
+    "key": "Gm",
     "tuning": "standard"
   },
-  "arranged": {
-    "key": "E minor",
-    "transposeSemitones": -3,
-    "stageBpm": 112,
+  "tonePreset": {
+    "pickup": "bridge",
+    "gain": 6,
+    "bass": 6,
+    "mid": 7,
+    "treble": 5,
+    "reverb": 2,
+    "note": "Classic-rock crunch. Bridge pickup, mids up."
+  },
+  "sections": [
+    {
+      "id": "riff",
+      "order": 1,
+      "label": "The whole riff on the low E"
+    }
+  ],
+  "arrangementStatus": "draft",
+  "arrangement": {
+    "bpm": 112,
     "timeSignature": "4/4",
     "tuning": "standard",
     "tiers": {
       "slow": 0.6,
       "steady": 0.8,
       "stage": 1
-    }
-  },
-  "confidence": "high",
-  "sourceNote": "The classic one-string version (0 3 5, 0 3 6 5, 0 3 5 3 0) moved to the low E. The full power-chord version is Chapter 3.",
-  "tone": {
-    "pickup": "bridge",
-    "ampGain": 6,
-    "bass": 6,
-    "mid": 7,
-    "treble": 5,
-    "reverb": 2,
-    "why": "Classic-rock crunch. Bridge pickup, mids up."
-  },
-  "parts": [
-    {
-      "id": "riff",
-      "label": "The whole riff on the low E",
-      "bars": 4,
-      "notes": [
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 0,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 1,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 5,
-          "beat": 2,
-          "duration": 1.5
-        },
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 4,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 5,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 6,
-          "beat": 6,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 5,
-          "beat": 6.5,
-          "duration": 1.5
-        },
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 8,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 9,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 5,
-          "beat": 10,
-          "duration": 1.5
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 11.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 12,
-          "duration": 4
-        }
-      ]
-    }
-  ],
-  "band": {
-    "drums": "Hi-hat alone, then the full beat",
-    "bass": "Eighth-note pulse on E",
-    "guitar2": "Doubles your riff a fourth below: the real power-chord sound",
-    "chords": ["Em", "Em", "Em", "Em"]
-  },
-  "form": [
-    {
-      "section": "count-in",
-      "part": null,
-      "repeats": 1,
-      "bars": 1,
-      "layers": ["click"]
     },
-    {
-      "section": "intro",
-      "part": "riff",
-      "repeats": 1,
-      "layers": [],
-      "cue": "Alone"
+    "key": "Em",
+    "transposeSemitones": -3,
+    "confidence": "high",
+    "sourceNote": "The classic one-string version (0 3 5, 0 3 6 5, 0 3 5 3 0) moved to the low E. The full power-chord version is Chapter 3.",
+    "parts": [
+      {
+        "id": "riff",
+        "section": "riff",
+        "label": "The whole riff on the low E",
+        "bars": 4,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 1,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 2,
+            "duration": 1.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 5,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 6,
+            "beat": 6,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 6.5,
+            "duration": 1.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 8,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 9,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 10,
+            "duration": 1.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 11.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 12,
+            "duration": 4
+          }
+        ]
+      }
+    ],
+    "form": ["riff", "riff", "riff", "riff"],
+    "run": [
+      {
+        "section": "count-in",
+        "part": null,
+        "repeats": 1,
+        "bars": 1,
+        "layers": ["click"]
+      },
+      {
+        "section": "intro",
+        "part": "riff",
+        "repeats": 1,
+        "layers": [],
+        "cue": "Alone"
+      },
+      {
+        "section": "riff",
+        "part": "riff",
+        "repeats": 1,
+        "layers": ["drums"],
+        "cue": "Hi-hat"
+      },
+      {
+        "section": "riff",
+        "part": "riff",
+        "repeats": 2,
+        "layers": ["drums", "bass", "guitar2"],
+        "cue": "Full band"
+      }
+    ],
+    "band": {
+      "drums": "Hi-hat alone, then the full beat",
+      "bass": "Eighth-note pulse on E",
+      "guitar2": "Doubles your riff a fourth below: the real power-chord sound",
+      "chords": ["Em", "Em", "Em", "Em"]
     },
-    {
-      "section": "riff",
-      "part": "riff",
-      "repeats": 1,
-      "layers": ["drums"],
-      "cue": "Hi-hat"
-    },
-    {
-      "section": "riff",
-      "part": "riff",
-      "repeats": 2,
-      "layers": ["drums", "bass", "guitar2"],
-      "cue": "Full band"
+    "bigMoments": [
+      "The second guitar plays a fourth under you, so it sounds like the record's power chords",
+      "Riff alone, then hi-hat, then the whole band: the record's own build"
+    ],
+    "backing": {
+      "drums": true,
+      "bass": true,
+      "keys": false,
+      "countInBars": 1
     }
-  ],
-  "bigMoments": [
-    "The second guitar plays a fourth under you, so it sounds like the record's power chords",
-    "Riff alone, then hi-hat, then the whole band: the record's own build"
-  ],
-  "status": "draft",
-  "earCheck": "pending"
+  }
 }

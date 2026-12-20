@@ -1,198 +1,225 @@
 {
-  "$schema": "../schema/arrangement.schema.json",
+  "$schema": "../schema/song.schema.json",
   "id": "iron-man-one-string",
   "title": "Iron Man (one string)",
   "artist": "Black Sabbath",
-  "route": "western",
   "licence": "unlicensed-dev-only",
-  "fit": "simplified",
+  "verifyNote": "One-string free Library version. Ear check pending. Dev builds only.",
+  "route": "western",
   "gain": 1,
-  "use": {
-    "kind": "library",
-    "free": true,
+  "fit": "simplified",
+  "status": "draft",
+  "genres": ["heavy-metal"],
+  "city": "Birmingham",
+  "vibe": "Foundry sparks, heavy metal born",
+  "journey": {
     "readyAfterChapter": 1
   },
+  "prereqs": {
+    "librarySkills": [
+      "FH-001",
+      "FH-003",
+      "FH-005",
+      "RT-002",
+      "PK-002",
+      "MU-001"
+    ]
+  },
   "original": {
-    "key": "B minor",
     "bpm": 76,
+    "key": "Bm",
     "tuning": "standard"
   },
-  "arranged": {
-    "key": "E minor",
-    "transposeSemitones": 5,
-    "stageBpm": 76,
+  "tonePreset": {
+    "pickup": "bridge",
+    "gain": 7,
+    "bass": 8,
+    "mid": 4,
+    "treble": 4,
+    "reverb": 2,
+    "note": "Heavy and dark. Bridge pickup, gain high, bass up, mids down."
+  },
+  "sections": [
+    {
+      "id": "riff",
+      "order": 1,
+      "label": "The whole riff, slide up and back"
+    }
+  ],
+  "arrangementStatus": "draft",
+  "arrangement": {
+    "bpm": 76,
     "timeSignature": "4/4",
     "tuning": "standard",
     "tiers": {
       "slow": 0.75,
       "steady": 0.9,
       "stage": 1
-    }
-  },
-  "confidence": "high",
-  "sourceNote": "Riff B D D E E G F# G F# G F# G D D E E, moved to E so it runs 0-8 on the low E with a slide up and back. Power-chord version is Chapter 5.",
-  "tone": {
-    "pickup": "bridge",
-    "ampGain": 7,
-    "bass": 8,
-    "mid": 4,
-    "treble": 4,
-    "reverb": 2,
-    "why": "Heavy and dark. Bridge pickup, gain high, bass up, mids down."
-  },
-  "parts": [
-    {
-      "id": "riff",
-      "label": "The whole riff, slide up and back",
-      "bars": 4,
-      "notes": [
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 0,
-          "duration": 2
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 2,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 3,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 5,
-          "beat": 4,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 5,
-          "beat": 5,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 8,
-          "beat": 6,
-          "duration": 0.5,
-          "technique": "slide-up"
-        },
-        {
-          "string": 6,
-          "fret": 7,
-          "beat": 6.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 8,
-          "beat": 7,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 7,
-          "beat": 7.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 8,
-          "beat": 8,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 7,
-          "beat": 8.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 8,
-          "beat": 9,
-          "duration": 1
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 10,
-          "duration": 0.5,
-          "technique": "slide-down"
-        },
-        {
-          "string": 6,
-          "fret": 3,
-          "beat": 10.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 5,
-          "beat": 11,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 5,
-          "beat": 11.5,
-          "duration": 0.5
-        },
-        {
-          "string": 6,
-          "fret": 0,
-          "beat": 12,
-          "duration": 4
-        }
-      ]
-    }
-  ],
-  "band": {
-    "drums": "Slow heavy half-time, crash on every bar",
-    "bass": "Doubles the riff an octave down",
-    "guitar2": "Power chords on every note",
-    "chords": ["E5 G5", "A5 C5 B5", "C5 B5 G5 A5", "E5"]
-  },
-  "form": [
-    {
-      "section": "count-in",
-      "part": null,
-      "repeats": 1,
-      "bars": 1,
-      "layers": ["click"]
     },
-    {
-      "section": "intro",
-      "part": null,
-      "repeats": 1,
-      "bars": 2,
-      "layers": ["guitar2"],
-      "cue": "One huge feedback note"
+    "key": "Em",
+    "transposeSemitones": 5,
+    "confidence": "high",
+    "sourceNote": "Riff B D D E E G F# G F# G F# G D D E E, moved to E so it runs 0-8 on the low E with a slide up and back. Power-chord version is Chapter 5.",
+    "parts": [
+      {
+        "id": "riff",
+        "section": "riff",
+        "label": "The whole riff, slide up and back",
+        "bars": 4,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0,
+            "duration": 2
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 2,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 3,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 4,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 5,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 8,
+            "beat": 6,
+            "duration": 0.5,
+            "technique": "slide-up"
+          },
+          {
+            "string": 6,
+            "fret": 7,
+            "beat": 6.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 8,
+            "beat": 7,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 7,
+            "beat": 7.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 8,
+            "beat": 8,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 7,
+            "beat": 8.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 8,
+            "beat": 9,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 10,
+            "duration": 0.5,
+            "technique": "slide-down"
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 10.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 11,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 11.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 12,
+            "duration": 4
+          }
+        ]
+      }
+    ],
+    "form": ["riff", "riff", "riff"],
+    "run": [
+      {
+        "section": "count-in",
+        "part": null,
+        "repeats": 1,
+        "bars": 1,
+        "layers": ["click"]
+      },
+      {
+        "section": "intro",
+        "part": null,
+        "repeats": 1,
+        "bars": 2,
+        "layers": ["guitar2"],
+        "cue": "One huge feedback note"
+      },
+      {
+        "section": "riff",
+        "part": "riff",
+        "repeats": 1,
+        "layers": ["drums"]
+      },
+      {
+        "section": "riff",
+        "part": "riff",
+        "repeats": 2,
+        "layers": ["drums", "bass", "guitar2"],
+        "cue": "Everything heavy"
+      }
+    ],
+    "band": {
+      "drums": "Slow heavy half-time, crash on every bar",
+      "bass": "Doubles the riff an octave down",
+      "guitar2": "Power chords on every note",
+      "chords": ["E5 G5", "A5 C5 B5", "C5 B5 G5 A5", "E5"]
     },
-    {
-      "section": "riff",
-      "part": "riff",
-      "repeats": 1,
-      "layers": ["drums"]
-    },
-    {
-      "section": "riff",
-      "part": "riff",
-      "repeats": 2,
-      "layers": ["drums", "bass", "guitar2"],
-      "cue": "Everything heavy"
+    "bigMoments": [
+      "Feedback-drone intro before your first note",
+      "Bass and power chords stack under each of your notes"
+    ],
+    "backing": {
+      "drums": true,
+      "bass": true,
+      "keys": false,
+      "countInBars": 1
     }
-  ],
-  "bigMoments": [
-    "Feedback-drone intro before your first note",
-    "Bass and power chords stack under each of your notes"
-  ],
-  "status": "draft",
-  "earCheck": "pending"
+  }
 }

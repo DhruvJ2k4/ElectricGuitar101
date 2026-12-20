@@ -209,6 +209,91 @@
             "countInBars": { "type": "integer", "minimum": 0, "maximum": 2 }
           }
         },
+        "key": {
+          "description": "Key as arranged (may differ from the recording so it fits the strings taught)",
+          "type": "string",
+          "pattern": "^[A-G](#|b)?m?$"
+        },
+        "transposeSemitones": {
+          "description": "Arranged key minus the recording's key; the backing moves with it",
+          "type": "integer",
+          "minimum": -11,
+          "maximum": 11
+        },
+        "confidence": {
+          "description": "high = checked against a tab; medium = shape known, details to confirm; placeholder = rhythm and range only, pitches must be set by ear before anyone plays it",
+          "enum": ["high", "medium", "placeholder"]
+        },
+        "sourceNote": { "$ref": "common.schema.json#/$defs/shortText" },
+        "band": {
+          "description": "What our own backing band plays under the learner (W4). Rendered on device, never the recording.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["drums", "bass", "guitar2", "chords"],
+          "properties": {
+            "drums": { "$ref": "common.schema.json#/$defs/shortText" },
+            "bass": { "$ref": "common.schema.json#/$defs/shortText" },
+            "guitar2": { "$ref": "common.schema.json#/$defs/shortText" },
+            "extra": { "$ref": "common.schema.json#/$defs/shortText" },
+            "chords": {
+              "description": "Harmony under one pass of the full part, one entry per bar",
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1, "maxLength": 12 }
+            }
+          }
+        },
+        "run": {
+          "description": "The song-day run with the band, top to bottom (W4). part null = band only. form must equal the run's parts, each repeated.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["section", "part", "repeats", "layers"],
+            "properties": {
+              "section": {
+                "enum": [
+                  "count-in",
+                  "intro",
+                  "riff",
+                  "verse",
+                  "chorus",
+                  "break",
+                  "outro"
+                ]
+              },
+              "part": {
+                "anyOf": [
+                  { "$ref": "common.schema.json#/$defs/slug" },
+                  { "type": "null" }
+                ]
+              },
+              "repeats": { "type": "integer", "minimum": 1, "maximum": 8 },
+              "bars": {
+                "description": "Band-only sections only",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "layers": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "enum": ["click", "drums", "bass", "guitar2", "extra"]
+                }
+              },
+              "cue": { "type": "string", "maxLength": 80 }
+            }
+          }
+        },
+        "bigMoments": {
+          "description": "What makes a two-skill part sound like the record. At most three.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "$ref": "common.schema.json#/$defs/shortText" }
+        },
         "earCheckedBy": { "type": "string", "minLength": 1 },
         "earCheckedOn": { "$ref": "common.schema.json#/$defs/date" },
         "notes": {

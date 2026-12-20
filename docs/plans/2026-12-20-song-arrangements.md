@@ -1,6 +1,6 @@
 # W4 · Bedroom song arrangements
 
-Status: draft, 2026-12-20. Branch `feat/song-arrangements` (stacked on `feat/chapter-1-lessons`).
+Status: draft, 2026-12-20. Branch `feat/song-arrangements` (PR #6), stacked on `feat/content-schemas` (PR #5).
 
 ## Goal
 Make the first week sound like a record after two or three skills. Dhruv's ask: Ch 1-2 short, simple, and a
@@ -8,13 +8,16 @@ Make the first week sound like a record after two or three skills. Dhruv's ask: 
 form do the rest.
 
 ## What's in the branch
-- `content/schema/arrangement.schema.json`: one file per song. Parts (tab notes, same note shape as lessons),
-  pieces (which lesson teaches which part), band backing, song form, tone preset, "big moments", confidence and
-  ear-check flags.
-- `content/songs/*.json`: 9 arrangements.
-- `content/songs/songs.test.ts`: checks every part against the skills its lesson has taught (strings, frets,
-  slides; frets above 5 only by slide in Ch 1), pieces match the chapter files, notes fit their bars, no gaps
-  shorter than an eighth, and each song-day run lasts 40 s to 2 min at Slow.
+- Arrangements live in the W2 song files, `content/songs/<id>.json`, field `arrangement`, with
+  `arrangementStatus: "draft"`. Parts carry tab notes (lesson note shape); each part's `section` is the song piece
+  (`piece-1`...) its lesson builds.
+- `content/schema/song.schema.json` gains optional arrangement fields: `key`, `transposeSemitones`, `confidence`,
+  `sourceNote`, `band` (what our backing plays), `run` (the song-day run with band layers; `form` = its parts
+  repeated) and `bigMoments`. The song's `tonePreset` is tuned per song.
+- Three new song files for the free Library riffs, listed in `content/access/access.json` `free.librarySongs`.
+- `content/songs/arrangements.test.ts`: every part stays inside the skills its lesson has taught (strings, frets,
+  slides; in Ch 1 frets above 5 only by slide), the run matches the form, no gaps shorter than an eighth, and each
+  song-day run lasts 40 s to 2 min at Slow. `content/content.test.ts` already checks bars and form ids.
 
 ## The 9 songs
 
