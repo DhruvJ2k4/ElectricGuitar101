@@ -65,10 +65,11 @@ Shape: **phases → chapters → lessons** (`docs/plans/2026-12-19-journey-and-r
 13. Accounts and progress sync (Supabase); works offline once installed (PWA).
 
 ## Non-goals (MVP)
-Acoustic track · Chapters 6–13 (days 34–90) beyond a preview (the map shows them; test-outs still open them once content exists) · social
-features, leaderboards · teacher feedback · native apps · languages other than English · payments
-and paywall · recognition of every chord shape (other chords use self-checks) · real-song
-licensing (real songs are dev-only until Dhruv decides).
+Acoustic track · Chapters 6–13 (days 29–85) beyond a preview (the map shows them; test-outs still open them once content exists) · social
+features, leaderboards · teacher feedback · native apps · languages other than English · taking real
+payments (the MVP shows the paywall from `docs/business/pricing-study.md` but doesn't charge) · recognition of every chord shape (other chords use self-checks) · real-song
+licensing (Dhruv, 2026-12-20: lessons are built on the picked real songs and used in the private beta;
+licensing is settled by Dhruv before public launch).
 
 ## Anti-goals (a failure even if it "works")
 Fake progress (XP for opening the app), invented testimonials or stats, hype ("learn in 7 days"),

@@ -64,8 +64,9 @@ export const GUITARS: Record<GuitarType, GuitarAccent> = {
     accent: "#00F0FF",
     accent2: "#FF2E88",
     finishStops: ["#7DF8FF", "#00F0FF", "#00A9C0", "#003A44"],
-    pickups: "HSH",
-    selector: 5,
+    // Two humbuckers, 3-way (neck, both, bridge), per the art prompt and photo.
+    pickups: "HH",
+    selector: 3,
   },
 };
 

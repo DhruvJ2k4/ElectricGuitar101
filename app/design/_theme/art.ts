@@ -10,6 +10,9 @@ import type { WorldId } from "./worlds";
  * - Wide (16:9) or square art: `public/art/<section>/<file>.webp`
  * - Optional phone version (9:16) for wide scenes: `public/art/<section>/<file>-tall.webp`
  *   If only one of the two exists, it is used at every size.
+ * - Guitars: run `python3 -I scripts/art-cutout.py` after dropping a new photo. It writes
+ *   `<file>-cut.webp` with the black studio background removed; screens prefer it.
+ *   Without it they fall back to the original with a CSS luminance knockout.
  * The design layout scans `public/art` on the server (at build time in production,
  * per request in dev), so a new file shows up on the next build or reload.
  */
@@ -80,21 +83,37 @@ export type Outfit = (typeof OUTFITS)[number];
 
 export const BADGE_FILES = ["pick-t1-celluloid", "pick-t2-wood", "pick-t3-stone", "pick-t4-metal", "pick-t5-tube"] as const;
 
-/** One scene per journey city (chapter stop). Slugs match `city.slug` in _data/journey.ts. */
+/**
+ * One scene per journey stop (city or neighbourhood), both routes. Slugs match
+ * `city.slug` in _data/journey.ts and section 8 of docs/brand/art-prompts.md.
+ */
 export const CITY_FILES = [
+  // Western route
   "detroit",
-  "seattle",
+  "aberdeen",
   "montreux",
-  "london-mod",
+  "north-london",
   "birmingham",
-  "phoenix",
-  "andover",
-  "los-angeles",
-  "mumbai",
-  "delhi-nizamuddin",
-  "london-psych",
+  "joshua-tree",
   "new-york",
-  "delhi-homecoming",
+  "santa-fe",
+  "bay-area",
+  "liverpool",
+  "london-soho",
+  "cambridge",
+  "seattle",
+  // Hindi route (Ch 6–7 share the Western stop)
+  "goa",
+  "mussoorie",
+  "delhi-north-campus",
+  "mumbai-bandra",
+  "sydney",
+  "udaipur",
+  "mumbai-marine-drive",
+  "shimla",
+  "delhi-old-delhi",
+  "seoul",
+  "delhi-big-stage",
 ] as const;
 export type CityFile = (typeof CITY_FILES)[number];
 
@@ -108,6 +127,7 @@ export type ArtId =
   | `covers/${(typeof COVER_FILES)[number]}`
   | `guitars/${GuitarFile}`
   | `guitars/${GuitarFile}-controls`
+  | `guitars/${GuitarFile}-cut`
   | `amps/${AmpType}`
   | `avatar/${Outfit}-${GuitarType}`
   | `badges/${(typeof BADGE_FILES)[number]}`
@@ -121,7 +141,8 @@ function buildRegistry(): Record<ArtId, ArtSlot> {
   }
   for (const file of COVER_FILES) r[`covers/${file}`] = square("covers", file, "");
   for (const file of Object.values(GUITAR_FILES)) {
-    r[`guitars/${file}`] = { section: "guitars", file, shape: "wide", width: 1920, height: 1080, alt: "" };
+    r[`guitars/${file}`] = { section: "guitars", file, shape: "wide", width: 1935, height: 1080, alt: "" };
+    r[`guitars/${file}-cut`] = { section: "guitars", file: `${file}-cut`, shape: "wide", width: 1935, height: 1080, alt: "" };
     r[`guitars/${file}-controls`] = { section: "guitars", file: `${file}-controls`, shape: "wide", width: 1920, height: 1080, alt: "" };
   }
   for (const file of AMP_FILES) r[`amps/${file}`] = { section: "amps", file, shape: "square", width: 1200, height: 1200, alt: "" };
