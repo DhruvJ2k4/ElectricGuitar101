@@ -373,7 +373,9 @@ describe("schemas reject what they should", () => {
   const accept = (name: string, data: unknown) => expectValid(name, data);
 
   it("song: arrangement required once drafted; ear check needs who and when", () => {
-    reject("song", { ...song, arrangementStatus: "draft" });
+    const bare = { ...song };
+    delete bare.arrangement;
+    reject("song", { ...bare, arrangementStatus: "draft" });
     const arrangement = {
       bpm: 120,
       timeSignature: "4/4",

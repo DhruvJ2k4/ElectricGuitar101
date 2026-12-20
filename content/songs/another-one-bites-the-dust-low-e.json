@@ -26,14 +26,19 @@
       "MU-001"
     ]
   },
+  "original": {
+    "bpm": 110,
+    "key": "Em",
+    "tuning": "standard"
+  },
   "tonePreset": {
-    "pickup": "bridge",
+    "pickup": "neck",
     "gain": 3,
-    "bass": 6,
-    "mid": 5,
-    "treble": 6,
-    "reverb": 2,
-    "note": "A little crunch, same as song mode in the lessons. W4 tunes it per song."
+    "bass": 7,
+    "mid": 6,
+    "treble": 3,
+    "reverb": 1,
+    "note": "Round and punchy so it feels like the bass. Neck pickup, a touch of grit."
   },
   "sections": [
     {
@@ -61,5 +66,388 @@
       "lesson": "L1-06-ch1-song-day"
     }
   ],
-  "arrangementStatus": "needed"
+  "arrangementStatus": "draft",
+  "arrangement": {
+    "bpm": 110,
+    "timeSignature": "4/4",
+    "tuning": "standard",
+    "tiers": {
+      "slow": 0.6,
+      "steady": 0.8,
+      "stage": 1
+    },
+    "key": "Em",
+    "transposeSemitones": 0,
+    "confidence": "medium",
+    "sourceNote": "Bass line E E E, E E E G E A in its own key, same pitch as the bass on the guitar's low E. Rhythm evened to eighths for week 1; the answer phrase is arranged.",
+    "parts": [
+      {
+        "id": "main",
+        "section": "piece-1",
+        "label": "The main phrase: frets 0, 3 and 5",
+        "bars": 2,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 1,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 3,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 3.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 5.5,
+            "duration": 1.5
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "section": "piece-2",
+        "label": "The answer phrase, with its stops",
+        "bars": 1,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 1,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 3,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 3.5,
+            "duration": 0.5
+          }
+        ]
+      },
+      {
+        "id": "slide",
+        "section": "piece-3",
+        "label": "Main phrase with the A slid into",
+        "bars": 2,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 1,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 3,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 3.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 5.5,
+            "duration": 1.5,
+            "technique": "slide-up"
+          }
+        ]
+      },
+      {
+        "id": "full",
+        "section": "piece-4",
+        "label": "Main, answer, main with the slide",
+        "bars": 5,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 0.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 1,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 3,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 3.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 5.5,
+            "duration": 1.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 8,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 8.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 9,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 11,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 11.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 12,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 12.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 13,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 15,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 15.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 16,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 16.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 17,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 17.5,
+            "duration": 1.5,
+            "technique": "slide-up"
+          }
+        ]
+      }
+    ],
+    "form": ["main", "main", "full", "full", "main", "main"],
+    "run": [
+      {
+        "section": "count-in",
+        "part": null,
+        "repeats": 1,
+        "bars": 1,
+        "layers": ["click", "drums"]
+      },
+      {
+        "section": "intro",
+        "part": "main",
+        "repeats": 2,
+        "layers": ["drums"],
+        "cue": "Claps come in"
+      },
+      {
+        "section": "riff",
+        "part": "full",
+        "repeats": 2,
+        "layers": ["drums", "guitar2"],
+        "cue": "Groove on the off-beats"
+      },
+      {
+        "section": "break",
+        "part": null,
+        "repeats": 1,
+        "bars": 1,
+        "layers": ["extra"],
+        "cue": "Everything stops"
+      },
+      {
+        "section": "outro",
+        "part": "main",
+        "repeats": 2,
+        "layers": ["drums", "guitar2", "extra"],
+        "cue": "Stomp it out"
+      }
+    ],
+    "band": {
+      "drums": "Four-on-the-floor kick with handclaps on 2 and 4",
+      "bass": "Silent: you are the bass",
+      "guitar2": "Funky muted chord scratches on the off-beats",
+      "extra": "Reverse-cymbal swell into the last pass",
+      "chords": ["Em", "Em", "Em A", "Em", "Em"]
+    },
+    "bigMoments": [
+      "Claps on 2 and 4 make one string sound like a stadium",
+      "One-bar full stop, then you bring the band back",
+      "You are the only bass in the mix"
+    ],
+    "backing": {
+      "drums": true,
+      "bass": false,
+      "keys": true,
+      "countInBars": 1
+    }
+  }
 }

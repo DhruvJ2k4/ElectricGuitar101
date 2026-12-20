@@ -26,14 +26,18 @@
       "MU-001"
     ]
   },
+  "original": {
+    "bpm": 128,
+    "tuning": "standard"
+  },
   "tonePreset": {
     "pickup": "bridge",
-    "gain": 3,
+    "gain": 6,
     "bass": 6,
-    "mid": 5,
+    "mid": 6,
     "treble": 6,
-    "reverb": 2,
-    "note": "A little crunch, same as song mode in the lessons. W4 tunes it per song."
+    "reverb": 3,
+    "note": "Bright, revving crunch for the bike-chase energy. Bridge pickup."
   },
   "sections": [
     {
@@ -61,5 +65,409 @@
       "lesson": "L1-06-ch1-song-day"
     }
   ],
-  "arrangementStatus": "needed"
+  "arrangementStatus": "draft",
+  "arrangement": {
+    "bpm": 128,
+    "timeSignature": "4/4",
+    "tuning": "standard",
+    "tiers": {
+      "slow": 0.6,
+      "steady": 0.8,
+      "stage": 1
+    },
+    "key": "Em",
+    "confidence": "placeholder",
+    "sourceNote": "No reliable tab found. Rhythm follows the lyric (DHOOM ma-cha-le x2, DHOOM); pitches and key to set by ear before the Ch 1 test. Fallback: Chak De India.",
+    "parts": [
+      {
+        "id": "line1",
+        "section": "piece-1",
+        "label": "First line of the hook",
+        "bars": 2,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 0,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 1,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 2,
+            "duration": 1.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 4,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 5.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 6,
+            "duration": 1.5
+          }
+        ]
+      },
+      {
+        "id": "line2",
+        "section": "piece-2",
+        "label": "Second line, with the gaps",
+        "bars": 2,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 0,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 1,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 2,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 3,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 4,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 4.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 5,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 6,
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "id": "peak",
+        "section": "piece-3",
+        "label": "The hook's high note as a slide",
+        "bars": 2,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 0,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 1,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 2,
+            "duration": 1.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 4,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 5.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 7,
+            "beat": 6,
+            "duration": 2,
+            "technique": "slide-up"
+          }
+        ]
+      },
+      {
+        "id": "full",
+        "section": "piece-4",
+        "label": "Whole hook",
+        "bars": 6,
+        "notes": [
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 0,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 1,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 1.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 2,
+            "duration": 1.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 4,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 5.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 6,
+            "duration": 1.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 8,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 9,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 9.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 10,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 11,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 12,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 12.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 13,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 14,
+            "duration": 2
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 16,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 17,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 17.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 0,
+            "beat": 18,
+            "duration": 1.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 20,
+            "duration": 1
+          },
+          {
+            "string": 6,
+            "fret": 3,
+            "beat": 21,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 5,
+            "beat": 21.5,
+            "duration": 0.5
+          },
+          {
+            "string": 6,
+            "fret": 7,
+            "beat": 22,
+            "duration": 2,
+            "technique": "slide-up"
+          }
+        ]
+      }
+    ],
+    "form": ["line1", "line1", "full", "full", "peak", "peak"],
+    "run": [
+      {
+        "section": "count-in",
+        "part": null,
+        "repeats": 1,
+        "bars": 1,
+        "layers": ["click", "drums"]
+      },
+      {
+        "section": "intro",
+        "part": "line1",
+        "repeats": 2,
+        "layers": ["drums", "bass"]
+      },
+      {
+        "section": "chorus",
+        "part": "full",
+        "repeats": 2,
+        "layers": ["drums", "bass", "guitar2"],
+        "cue": "Dhol fill, then go"
+      },
+      {
+        "section": "break",
+        "part": null,
+        "repeats": 1,
+        "bars": 2,
+        "layers": ["extra"],
+        "cue": "Engine revs"
+      },
+      {
+        "section": "outro",
+        "part": "peak",
+        "repeats": 2,
+        "layers": ["drums", "bass", "guitar2", "extra"]
+      }
+    ],
+    "band": {
+      "drums": "Driving dance-rock beat, dhol fill into each hook",
+      "bass": "Synth bass pumping eighths on the root",
+      "guitar2": "Power chords on the downbeats",
+      "extra": "Engine-rev riser into the last pass",
+      "chords": ["Em", "Em", "C D", "Em", "Em", "C D"]
+    },
+    "bigMoments": [
+      "Dhol fill kicks off every hook",
+      "Engine-rev riser before the last pass",
+      "Slide to the high note on the final DHOOM"
+    ],
+    "backing": {
+      "drums": true,
+      "bass": true,
+      "keys": true,
+      "countInBars": 1
+    }
+  }
 }
