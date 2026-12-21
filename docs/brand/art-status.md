@@ -8,8 +8,8 @@ Conversion: Lanczos resize to 1920 px wide, WebP quality 82. Textures are tiling
 
 | Section | Done | Source | Notes |
 |---|---|---|---|
-| worlds | 5/5 | Canva AI (bombay-fuzz, arena, iron), Figma AI / Gemini (juke-joint, fuzz-zine) | bombay-fuzz cropped to remove a "MUSIC" sign; arena amps carry fake script badges, check |
-| onboarding | 7/7 | Figma AI / Gemini | `tune` shows an acoustic-style headstock |
+| worlds | 5/5 | Pexels real photos | |
+| onboarding | 7/7 | Pexels real photos, except `rhythm` (still AI) | |
 | guitars | 4/4 + 0/4 controls | Figma AI / Gemini | headstocks on s-style, t-style and lp-style read close to real brands' shapes, review before public use |
 | amps | 4/4 | Figma AI / Gemini | tube-combo has a small made-up script mark on the panel, retouch or regenerate |
 | avatar | 0/16 | | daily Figma run (about 10 a day) |
