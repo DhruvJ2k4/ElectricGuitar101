@@ -1,5 +1,6 @@
 "use client";
 
+import { useBase } from "../_lib/base";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -256,6 +257,7 @@ function LessonDots({ chapter, progress }: { chapter: Chapter; progress: Progres
 }
 
 function CitySheet({ chapter, progress, route, onClose }: { chapter: Chapter | null; progress: Progress; route: Route; onClose: () => void }) {
+  const base = useBase();
   const [shown, setShown] = useState<Chapter | null>(chapter);
   if (chapter && chapter !== shown) setShown(chapter);
   const c = chapter ?? shown;
@@ -329,18 +331,18 @@ function CitySheet({ chapter, progress, route, onClose }: { chapter: Chapter | n
           <div className="flex flex-col gap-2">
             {state === "ahead" ? (
               <>
-                <Link href="/design/lesson" className="btn btn-primary min-h-12 text-[16px]">
+                <Link href={`${base}/lesson`} className="btn btn-primary min-h-12 text-[16px]">
                   Test out
                 </Link>
                 <p className="text-[14px] leading-snug text-(--c-muted)">
                   About 4 minutes: {prevSong ? <span className="text-(--c-text)">{prevSong.title}</span> : "the last song"} at Slow tempo, plus two quick checks.
                 </p>
-                <Link href="/design/lesson" className="btn btn-quiet min-h-11 text-[15px]">
+                <Link href={`${base}/lesson`} className="btn btn-quiet min-h-11 text-[15px]">
                   Start from lesson 1
                 </Link>
               </>
             ) : (
-              <Link href="/design/lesson" className="btn btn-primary min-h-12 text-[16px]">
+              <Link href={`${base}/lesson`} className="btn btn-primary min-h-12 text-[16px]">
                 <PlayIcon aria-hidden className="size-4 fill-current" />
                 {state === "done" ? "Play the song again" : onLesson ? "Continue" : "Play the song"}
               </Link>
@@ -353,6 +355,7 @@ function CitySheet({ chapter, progress, route, onClose }: { chapter: Chapter | n
 }
 
 function SideQuests({ className }: { className?: string }) {
+  const base = useBase();
   return (
     <section id="side-quests" aria-labelledby="quests-title" className={cn("scroll-mt-20", className)}>
       <div className="flex items-baseline justify-between gap-3">
@@ -366,7 +369,7 @@ function SideQuests({ className }: { className?: string }) {
         {SIDE_QUESTS.map((q) => (
           <li key={q.title} className="w-[272px] shrink-0 snap-start xl:w-auto">
             <Link
-              href="/design/lesson"
+              href={`${base}/lesson`}
               className="group flex min-h-[76px] items-center gap-3 rounded-2xl border border-(--c-rule) bg-(--c-tolex)/75 p-3 pr-4 hover:border-(--c-rule-strong)"
             >
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-(--c-rule-strong) text-(--g-accent) transition-colors group-hover:border-(--g-accent)">
@@ -437,15 +440,23 @@ function initialProgress(param: string | null): Progress {
   return SAMPLE_PROGRESS;
 }
 
-export function JourneyScreen() {
+export function JourneyScreen({
+  progress: realProgress,
+  route: realRoute,
+  onRouteChange,
+}: { progress?: Progress; route?: Route; onRouteChange?: (r: Route) => void } = {}) {
+  const base = useBase();
   const params = useSearchParams();
-  const [progress, setProgress] = useState<Progress>(() => initialProgress(params.get("ch")));
+  const [demoProgress, setProgress] = useState<Progress>(() => initialProgress(params.get("ch")));
+  const progress = realProgress ?? demoProgress;
   const [from, setFrom] = useState(0);
   const [open, setOpen] = useState<Chapter | null>(() => {
     const c = Number(params.get("open"));
     return Number.isInteger(c) && c >= 1 && c <= CHAPTERS.length ? CHAPTERS[c - 1] : null;
   });
-  const [route, setRoute] = useState<Route>(() => (params.get("route") === "hindi" ? "hindi" : "western"));
+  const [demoRoute, setDemoRoute] = useState<Route>(() => (params.get("route") === "hindi" ? "hindi" : "western"));
+  const route = realRoute ?? demoRoute;
+  const setRoute = (r: Route) => (onRouteChange ? onRouteChange(r) : setDemoRoute(r));
   const current = CHAPTERS[progress.chapter - 1];
   const phase = phaseOf(current);
   const onSongDay = progress.lesson >= current.lessons.length;
@@ -462,7 +473,7 @@ export function JourneyScreen() {
               </p>
             </div>
             <RouteToggle route={route} onChange={setRoute} />
-            <Link href="/design/lesson" className="btn btn-primary min-h-12 px-6 text-[16px]">
+            <Link href={`${base}/lesson`} className="btn btn-primary min-h-12 px-6 text-[16px]">
               <PlayIcon aria-hidden className="size-4 fill-current" />
               {onSongDay ? "Play the song" : `Continue lesson ${progress.lesson + 1}`}
             </Link>
@@ -479,7 +490,7 @@ export function JourneyScreen() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-(--c-rule) pt-4 text-[14px] text-(--c-muted)">
+          {!realProgress && <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-(--c-rule) pt-4 text-[14px] text-(--c-muted)">
             <label htmlFor="route-demo">Concept preview: put the learner in</label>
             <select
               id="route-demo"
@@ -497,7 +508,7 @@ export function JourneyScreen() {
                 </option>
               ))}
             </select>
-          </div>
+          </div>}
         </div>
 
         <aside className="hidden xl:block">

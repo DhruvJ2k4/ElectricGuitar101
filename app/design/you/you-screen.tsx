@@ -1,5 +1,6 @@
 "use client";
 
+import { useBase } from "../_lib/base";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { CheckIcon, LockIcon } from "lucide-react";
@@ -67,6 +68,7 @@ function BadgeGlyph({ g }: { g: Glyph }) {
 const PICK = "M32 60 C24 52 6 34 6 18 C6 8 16 4 32 4 C48 4 58 8 58 18 C58 34 40 52 32 60 Z";
 
 export function YouScreen() {
+  const base = useBase();
   const reduced = usePrefersReducedMotion();
   const max = 30;
   const goal = 15;
@@ -109,7 +111,7 @@ export function YouScreen() {
           </dl>
           <p className="mt-4 text-[14px] text-(--c-muted)">
             Your player wears the gear you told us about. Stage outfits unlock with song stages, never with money.{" "}
-            <Link href="/design/rig" className="inline-flex min-h-11 items-center font-semibold text-(--g-accent) hover:underline">
+            <Link href={`${base}/rig`} className="inline-flex min-h-11 items-center font-semibold text-(--g-accent) hover:underline">
               Change guitar on Rig
             </Link>
           </p>

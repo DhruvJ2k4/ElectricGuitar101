@@ -1,6 +1,8 @@
 "use client";
 
+import { useBase } from "../_lib/base";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { ChevronRightIcon, PlayIcon } from "lucide-react";
 import { Art } from "../_components/art/art";
@@ -14,18 +16,20 @@ import { GUITARS, SAMPLE_GUITAR } from "../_theme";
 
 const guitar = GUITARS[SAMPLE_GUITAR];
 // Sample week for a learner on day 3. Sunday is their rest day.
-const WEEK = ["done", "done", "today", "next", "next", "next", "rest"] as const;
+type DayMark = "done" | "today" | "next" | "rest";
+const WEEK: DayMark[] = ["done", "done", "today", "next", "next", "next", "rest"];
 const STREAK = 2;
 
 /** Streak as one compact element: a 7-segment meter plus the number. */
-function StreakMeter() {
+function StreakMeter({ streak = STREAK, week = WEEK }: { streak?: number; week?: DayMark[] }) {
+  const base = useBase();
   return (
     <Link
-      href="/design/you"
+      href={`${base}/you`}
       className="flex min-h-11 items-center gap-2.5 rounded-full border border-(--c-rule) bg-(--c-tolex)/70 py-1.5 pr-4 pl-3 hover:border-(--c-rule-strong)"
     >
       <span aria-hidden className="flex h-5 items-end gap-[3px]">
-        {WEEK.map((s, i) => (
+        {week.map((s, i) => (
           <span
             key={i}
             className="w-[4px] rounded-full"
@@ -37,25 +41,37 @@ function StreakMeter() {
         ))}
       </span>
       <span className="text-[14px] whitespace-nowrap">
-        <span className="t-mono text-[16px] font-semibold">{STREAK}</span> day streak
+        <span className="t-mono text-[16px] font-semibold">{streak}</span> day streak
       </span>
     </Link>
   );
 }
 
-export function TodayScreen() {
+export interface TodayProps {
+  /** The real app's next lesson; the preview shows the sample learner. */
+  lesson?: { title: string; minutes: number };
+  chapterN?: number;
+  index?: number;
+  streak?: number;
+  week?: DayMark[];
+  greeting?: string;
+  /** Replaces the lesson card when the free chapters are done. */
+  doneCard?: ReactNode;
+}
+
+export function TodayScreen({ lesson = CURRENT.lesson, chapterN = CURRENT.chapter.n, index = CURRENT.index, streak, week, greeting = "Good evening.", doneCard }: TodayProps = {}) {
+  const base = useBase();
   const reduced = usePrefersReducedMotion();
   const quest = SIDE_QUESTS[0];
-  const { lesson, chapter, index } = CURRENT;
 
   return (
     <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-4 pt-5 pb-8 sm:px-6 lg:px-10 lg:pt-10">
       <div className="mb-5 flex items-center justify-between gap-3 lg:mb-7">
-        <h1 className="t-display text-[34px] sm:text-[56px]">Good evening.</h1>
+        <h1 className="t-display text-[34px] sm:text-[56px]">{greeting}</h1>
         <div className="flex items-center gap-2">
-          <StreakMeter />
+          <StreakMeter streak={streak} week={week} />
           <Link
-            href="/design/you"
+            href={`${base}/you`}
             aria-label={`Your profile: ${guitar.name}, ${guitar.finish.toLowerCase()}`}
             className="hidden size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_30%,#2b2730,#0d0c10)] ring-2 ring-(--g-accent) sm:flex"
           >
@@ -65,6 +81,7 @@ export function TodayScreen() {
       </div>
 
       {/* The one thing on this screen */}
+      {doneCard ?? (
       <section
         aria-labelledby="lesson-title"
         className="relative isolate flex min-h-[390px] flex-col justify-end overflow-hidden rounded-[28px] border border-(--c-rule) bg-[linear-gradient(160deg,#15111a_0%,#0d0b0f_45%,#120c0a_100%)] p-6 sm:min-h-[480px] sm:p-9 lg:min-h-[max(540px,calc(100dvh-250px))] lg:p-12"
@@ -96,14 +113,14 @@ export function TodayScreen() {
         </div>
 
         <p className="text-[15px] text-(--c-muted)">
-          Chapter {chapter.n}, lesson {index + 1}
+          Chapter {chapterN}, lesson {index + 1}
         </p>
         <h2 id="lesson-title" className="t-display mt-2 max-w-[12ch] text-[46px] sm:text-[68px] lg:text-[80px]">
           {lesson.title}
         </h2>
         <div className="mt-7 flex flex-wrap items-center gap-5">
           <Link
-            href="/design/lesson"
+            href={`${base}/lesson`}
             className="btn btn-primary min-h-15 px-8 text-[19px]"
           >
             <PlayIcon aria-hidden className="size-5 fill-current" />
@@ -115,10 +132,11 @@ export function TodayScreen() {
           </p>
         </div>
       </section>
+      )}
 
       <div className="mt-3 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <Link
-          href="/design/journey#side-quests"
+          href={`${base}/journey#side-quests`}
           className="group flex min-h-12 min-w-0 items-center gap-3 rounded-full sm:flex-1 border border-(--c-rule) bg-(--c-tolex)/60 py-2 pr-3 pl-4 text-[15px] hover:border-(--c-rule-strong) sm:max-w-[460px]"
         >
           <span className="flex min-w-0 flex-1 flex-col leading-tight sm:flex-row sm:items-baseline sm:gap-3">

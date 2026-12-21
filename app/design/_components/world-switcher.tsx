@@ -1,5 +1,6 @@
 "use client";
 
+import { useBase } from "../_lib/base";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -12,6 +13,7 @@ import { WorldTitle } from "./world-title";
 import { cn } from "@/lib/utils";
 
 export function WorldSwitcher() {
+  const base = useBase();
   const [active, setActive] = useState<WorldId>("bombay-fuzz");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const w = WORLDS[active];
@@ -91,7 +93,7 @@ export function WorldSwitcher() {
               <WorldTitle world={active} className="text-[64px] sm:text-[88px]" />
               <p className="max-w-[44ch] text-[17px] leading-relaxed text-(--w-ink)/90">{w.blurb}</p>
               <Link
-                href={`/design/library/${active}`}
+                href={`${base}/library/${active}`}
                 className="btn btn-primary mt-2 self-start"
                 style={{ ["--btn-bg" as string]: "var(--w-accent)", ["--btn-fg" as string]: "var(--w-on-accent)" }}
               >

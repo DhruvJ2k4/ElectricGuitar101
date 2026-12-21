@@ -1,5 +1,6 @@
 "use client";
 
+import { useBase } from "../_lib/base";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -54,7 +55,8 @@ const INITIAL: Answers = {
   customDays: [true, true, true, true, true, false, false],
 };
 
-export function OnboardingFlow() {
+export function OnboardingFlow({ onDone }: { onDone?: (a: Answers) => void } = {}) {
+  const base = useBase();
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1);
   const [a, setA] = useState<Answers>(INITIAL);
@@ -184,9 +186,11 @@ export function OnboardingFlow() {
           ) : (
             <Wordmark className="pl-1" />
           )}
-          <Link href="/design" className="inline-flex min-h-11 items-center px-3 text-[13px] text-(--c-muted) hover:text-(--c-text)">
-            Concept preview
-          </Link>
+          {base && (
+            <Link href="/design" className="inline-flex min-h-11 items-center px-3 text-[13px] text-(--c-muted) hover:text-(--c-text)">
+              Concept preview
+            </Link>
+          )}
         </div>
       </header>
 
@@ -223,11 +227,11 @@ export function OnboardingFlow() {
           )}
           {step === "ready" ? (
             <div className="flex w-full max-w-[420px] flex-col items-stretch gap-2">
-              <Link href="/design/lesson?first=1" className="btn btn-primary min-h-14 text-[18px]">
+              <Link href={`${base}/lesson?first=1`} onClick={() => onDone?.(a)} className="btn btn-primary min-h-14 text-[18px]">
                 <PlayIcon aria-hidden className="size-5 fill-current" />
                 Start lesson 1
               </Link>
-              <Link href="/design/today" className="btn min-h-12 text-[16px] text-(--c-muted) hover:text-(--c-text)">
+              <Link href={`${base}/today`} onClick={() => onDone?.(a)} className="btn min-h-12 text-[16px] text-(--c-muted) hover:text-(--c-text)">
                 <HouseIcon aria-hidden className="size-4" />
                 Not now, take me home
               </Link>
