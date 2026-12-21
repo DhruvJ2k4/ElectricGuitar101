@@ -46,3 +46,20 @@ Each file is centre-cropped to 1920x1080 WebP. Originals are in the project file
 | `onboarding/listen.webp` | https://www.pexels.com/photo/13095455/ |
 | `onboarding/tune.webp` | https://www.pexels.com/photo/41498/ |
 | `onboarding/ready.webp` | https://www.pexels.com/photo/18671362/ |
+
+| Gear (logos blurred where present) | |
+|---|---|
+| `guitars/s-style-sunburst.webp` | https://www.pexels.com/photo/15855032/ |
+| `guitars/lp-style-goldtop.webp` | https://www.pexels.com/photo/229033/ |
+| `guitars/superstrat-neon.webp` | https://www.pexels.com/photo/39479367/ (headstock logo blurred) |
+| `amps/practice-amp.webp` | https://www.pexels.com/photo/16613391/ (brand badge and model text blurred) |
+| `amps/tube-combo.webp` | https://www.pexels.com/photo/10866261/ (front badge blurred) |
+| `amps/modelling-amp.webp` | https://www.pexels.com/photo/5050597/ (brand logo blurred) |
+| `amps/headphone-rig.webp` | https://www.pexels.com/photo/7802299/ |
+| `badges/pick-t1-celluloid.webp` | https://www.pexels.com/photo/3801990/ |
+| `badges/pick-t2-wood.webp` | https://www.pexels.com/photo/20293594/ |
+| `badges/pick-t3-stone.webp` | https://www.pexels.com/photo/14140017/ |
+| `badges/pick-t4-metal.webp` | https://www.pexels.com/photo/15019154/ |
+| `badges/pick-t5-tube.webp` | https://www.pexels.com/photo/24560931/ |
+
+Still AI: `guitars/t-style-butterscotch` (no logo-free real one found yet), `badges/tube/*` (bespoke scenes), `onboarding/rhythm`.
