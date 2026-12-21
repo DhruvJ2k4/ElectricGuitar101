@@ -8,7 +8,8 @@ interface and gives honest, specific feedback. Global audience, self-taught lear
 Why: Fender has said ~90% of new guitarists quit within a year, mostly over time and slow
 progress. Our job is to keep people playing. Every decision should serve that.
 
-**Status:** Phase 0 (planning). No production app code until Dhruv approves the plan.
+**Status:** Phase 1 (build). Gate 2 approved and production code is a go (Dhruv, 2026-12-21):
+lesson player + showable MVP first. Gates 3 (UX + brand) and 4 (audio) close in parallel.
 New sessions start by reading the newest file in `docs/plans/`.
 
 ## Principles (priority order)
