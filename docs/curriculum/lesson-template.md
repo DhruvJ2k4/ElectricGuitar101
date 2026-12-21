@@ -10,6 +10,13 @@ hard-code lesson content.
   requires both when `status` is `reviewed`). An agent never sets them.
 - If a reviewed lesson's content changes, it goes back to `draft`.
 
+## Skill library links
+- Every skill slug in `newSkill` / `skills` maps to library ids in
+  `content/library/lesson-skills.json`. Together, a lesson's library ids must cover each one's
+  library prerequisites by that lesson's day (`content/library/library.test.ts`).
+- The new skill's library ids need at least one teacher's note: the lesson player shows one as the
+  **teacher's whisper card**.
+
 ## Shape and timing
 
 | # | Section (`type`) | Target | Allowed | Hands on guitar? |

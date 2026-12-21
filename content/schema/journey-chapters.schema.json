@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://electricguitar101.dev/schema/journey-chapters.schema.json",
+  "title": "Journey skill plan",
+  "description": "Planned skill library ids per chapter for chapters not yet written as lessons, plus Foundation skills the app teaches through features. Drives the ★ (inJourney) in docs/library and the gap report (scripts/library-coverage.mjs). Checked by content/library/library.test.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["chapters", "appFeatures"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "chapters": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[1-9][0-9]?$" },
+      "additionalProperties": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": { "$ref": "common.schema.json#/$defs/librarySkillId" }
+      }
+    },
+    "appFeatures": {
+      "type": "object",
+      "properties": { "$comment": { "type": "string" } },
+      "patternProperties": { "^[A-Z]{2}-[0-9]{3}$": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false
+    }
+  }
+}
