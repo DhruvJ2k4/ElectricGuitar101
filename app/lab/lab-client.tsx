@@ -7,11 +7,13 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { centsBetween, midiToFreq, nearestNote, noteName, STANDARD } from "./_dsp/notes";
 import { LabAudio, type Calibration, type ChunkEvent, type LatencyInfo } from "./_lib/lab-audio";
+import { Needle, type TunerReading } from "./_dsp/tuner";
 import { NoteTracker, type Alg, type TrackedNote } from "./_lib/note-tracker";
 import type { PowerChordResult } from "./_dsp/chord";
 
-type Tab = "beginner" | "setup" | "tuner" | "notes" | "chords" | "timing" | "latency" | "report";
+type Tab = "selftest" | "beginner" | "setup" | "tuner" | "notes" | "chords" | "timing" | "latency" | "report";
 const TABS: { id: Tab; label: string }[] = [
+  { id: "selftest", label: "Self-test" },
   { id: "beginner", label: "Beginner check" },
   { id: "setup", label: "1 · Setup" },
   { id: "tuner", label: "2 · Tuner" },
@@ -34,6 +36,7 @@ export type LabLog = {
   loopback: Loopback[];
   tuner: { alg: Alg; string: string; cents: number; spreadCents: number }[];
   beginner: BeginnerReading[];
+  selfTest: SelfTestResult[];
 };
 
 const fmt = (v: number | null | undefined, d = 0, unit = "") =>
@@ -122,14 +125,14 @@ function useLive<T>(lab: LabAudio, running: boolean, reduce: (e: ChunkEvent, pre
 
 export function LabClient() {
   const lab = useMemo(() => new LabAudio(), []);
-  const [tab, setTab] = useState<Tab>("beginner");
+  const [tab, setTab] = useState<Tab>("selftest");
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [deviceId, setDeviceId] = useState<string>("");
   const [calib, setCalib] = useState<Calibration | null>(null);
   const [alg, setAlg] = useState<Alg>("mpm");
-  const [log, setLog] = useState<LabLog>({ notes: [], chords: [], timing: [], loopback: [], tuner: [], beginner: [] });
+  const [log, setLog] = useState<LabLog>({ notes: [], chords: [], timing: [], loopback: [], tuner: [], beginner: [], selfTest: [] });
   const inputLatency = log.loopback.at(-1)?.inputEstimateMs ?? null;
 
   useEffect(() => () => void lab.stop(), [lab]);
@@ -201,6 +204,7 @@ export function LabClient() {
         )}
 
         <div role="tabpanel">
+          {tab === "selftest" && <SelfTestPanel lab={lab} running={running} results={log.selfTest} onResults={(r) => setLog((l) => ({ ...l, selfTest: r }))} />}
           {tab === "beginner" && <BeginnerPanel lab={lab} running={running}
             readings={log.beginner} onReading={(r) => setLog((l) => ({ ...l, beginner: [...l.beginner.filter((x) => x.string !== r.string), r] }))}
             onReset={() => setLog((l) => ({ ...l, beginner: [] }))} />}
@@ -208,7 +212,7 @@ export function LabClient() {
             <SetupPanel lab={lab} running={running} devices={devices} deviceId={deviceId}
               onDevice={(id) => { setDeviceId(id); start(id); }} calib={calib} onCalib={setCalib} />
           )}
-          {tab === "tuner" && <TunerPanel lab={lab} running={running} alg={alg} setAlg={setAlg}
+          {tab === "tuner" && <TunerPanel lab={lab} running={running}
             onSave={(t) => setLog((l) => ({ ...l, tuner: [...l.tuner, t] }))} />}
           {tab === "notes" && <NotesPanel lab={lab} running={running} alg={alg} setAlg={setAlg}
             attempts={log.notes} onAttempt={(a) => setLog((l) => ({ ...l, notes: [...l.notes, a] }))} />}
@@ -229,6 +233,15 @@ export function LabClient() {
 
 type BeginnerReading = { string: number; target: string; heard: string; cents: number; wobbleCents: number; agrees: boolean };
 
+/** Tuner mode on while a panel that needs it is open. */
+function useTunerMode(lab: LabAudio, on: boolean) {
+  useEffect(() => {
+    if (!on) return;
+    lab.setTunerMode(true);
+    return () => lab.setTunerMode(false);
+  }, [lab, on]);
+}
+
 /** Thickest string first, the way a beginner tunes. */
 const BEGINNER_ORDER = [...STANDARD];
 
@@ -243,40 +256,35 @@ function BeginnerPanel({ lab, running, readings, onReading, onReset }: {
   const tRef = useLatest(target);
   const cbRef = useLatest(onReading);
   const doneRef = useLatest(done);
+  useTunerMode(lab, running);
 
   useEffect(() => {
     if (!running) return;
-    let vals: number[] = [];
-    let quiet = 0;
-    let last = 0;
+    let smooth: number[] = [];
+    let raw: number[] = [];
     let armed = false; // only a fresh pluck counts, never the last string still ringing
+    let last = 0;
     return lab.subscribe((e) => {
       if (doneRef.current) return;
-      if (e.onsets.length) { armed = true; vals = []; quiet = 0; }
-      if (!armed) return;
-      for (const f of e.pitches) {
-        const r = f.mpm;
-        if (!r || r.confidence < 0.8) {
-          if (++quiet > 40) vals = []; // ~0.2 s of nothing: start over
-          continue;
-        }
-        quiet = 0;
-        vals.push(r.freq);
-      }
-      // Skip the first ~80 ms of each pluck: the attack is sharp on every guitar.
-      const usable = vals.slice(15);
+      if (e.onsets.length) { armed = true; smooth = []; raw = []; }
+      const r = e.tuner;
+      if (!armed || !r) return;
+      if (r.state === "reading" && r.freq) {
+        smooth.push(r.freq);
+        if (r.raw) raw.push(r.raw);
+      } else if (r.state === "idle") { smooth = []; raw = []; }
       const now = performance.now();
-      if (now - last > 50) { setHold(Math.min(1, usable.length / 90)); last = now; }
-      if (usable.length >= 90) { // ~0.5 s of steady ringing
+      if (now - last > 50) { setHold(Math.min(1, smooth.length / 50)); last = now; }
+      if (smooth.length >= 50) { // 1 s of settled tuner readings (after the 250 ms pluck spike)
         const t = tRef.current;
-        const sorted = [...usable].sort((a, b) => a - b);
-        const med = sorted[Math.floor(sorted.length / 2)];
+        const s = [...smooth].sort((a, b) => a - b);
+        const med = s[Math.floor(s.length / 2)];
+        const rs = [...raw].sort((a, b) => a - b);
+        const wob = rs.length > 5 ? centsBetween(rs[Math.floor(rs.length * 0.9)], rs[Math.floor(rs.length * 0.1)]) : 0;
         const cents = centsBetween(med, t.freq);
-        const lo = centsBetween(sorted[Math.floor(sorted.length * 0.1)], med);
-        const hi = centsBetween(sorted[Math.floor(sorted.length * 0.9)], med);
         const heard = nearestNote(med).name;
-        cbRef.current({ string: t.string, target: t.name, heard, cents, wobbleCents: hi - lo, agrees: heard === t.name && Math.abs(cents) <= 5 });
-        vals = [];
+        cbRef.current({ string: t.string, target: t.name, heard, cents, wobbleCents: wob, agrees: heard === t.name && Math.abs(cents) <= 5 });
+        smooth = []; raw = [];
         armed = false;
         setHold(0);
         setIdx((i) => i + 1);
@@ -290,17 +298,17 @@ function BeginnerPanel({ lab, running, readings, onReading, onReset }: {
       <div className="rounded-xl border border-zinc-800 p-5 text-sm text-zinc-300">
         <p className="font-medium text-zinc-100">No playing skills needed. About 3 minutes.</p>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-zinc-400">
-          <li>Tune all six strings with the tuner you already use (a clip-on, or an app like GuitarTuna). Then close that app.</li>
-          <li>Tap “Start listening” here. Put the phone near the amp, or plug into your interface.</li>
-          <li>Pluck each open string below, without pressing any fret, and let it ring until the bar fills.</li>
+          <li>Run the Self-test tab once first: it checks this lab’s ear without the guitar.</li>
+          <li>Tune with the tuner you trust. A clip-on is best, because you can keep it on while you do this. In GuitarTuna, turn on <strong className="text-zinc-200">Pro accuracy</strong> in Settings first: without it, a string up to ~10 cents off can still look fine.</li>
+          <li>Tap “Start listening”, then pluck each open string firmly, once, and let it ring until the bar fills (about 1.5 seconds).</li>
         </ol>
-        <p className="mt-2 text-zinc-500">Your guitar is in tune by your own tuner, so this lab should read every string as in tune. If it doesn’t, that tells us something is off in our listening.</p>
+        <p className="mt-2 text-zinc-500">The first quarter-second after each pluck is skipped: every string rings a little sharp right after a hard pluck, then settles.</p>
       </div>
 
       {!done ? (
         <div className="grid gap-4 rounded-xl border border-zinc-800 p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center">
           <div>
-            <div className="text-xs uppercase tracking-wider text-zinc-500">Pluck string {target.string} of 6 · open</div>
+            <div className="text-xs uppercase tracking-wider text-zinc-500">Pluck string {target.string} · open</div>
             <div className="text-6xl font-semibold text-zinc-50">{target.name.replace(/\d/, "")}<span className="align-top text-2xl text-zinc-500">{target.name.match(/\d/)?.[0]}</span></div>
             <div className="mt-1 text-zinc-400">{target.string === 6 ? "the thickest string, nearest your face" : target.string === 1 ? "the thinnest string, nearest the floor" : `${7 - target.string} strings down from the thickest`}</div>
           </div>
@@ -316,24 +324,109 @@ function BeginnerPanel({ lab, running, readings, onReading, onReset }: {
         </div>
       ) : (
         <div className="rounded-xl border border-zinc-800 p-6">
-          <div className="text-3xl font-semibold"><Verdict ok={agreeing === readings.length && readings.length === 6}>{agreeing} of {readings.length} strings agree with your tuner</Verdict></div>
-          <p className="mt-2 text-sm text-zinc-400">Copy the report from the Report tab and paste it in the project thread. Say which tuner you used.</p>
+          <div className="text-3xl font-semibold"><Verdict ok={agreeing === readings.length && readings.length === 6}>{agreeing} of {readings.length} strings within 5 cents</Verdict></div>
+          <p className="mt-2 text-sm text-zinc-400">Copy the report from the Report tab and paste it in the project thread. Say which tuner you used, and whether Pro accuracy was on.</p>
           <div className="mt-3"><Button kind="ghost" onClick={() => { onReset(); setIdx(0); }}>Do it again</Button></div>
         </div>
       )}
 
       {!!readings.length && (
         <table className="w-full text-left text-sm">
-          <thead className="text-xs uppercase tracking-wider text-zinc-500"><tr><th className="py-2">String</th><th>Heard</th><th>Off by</th><th>Steadiness</th><th>Agrees?</th></tr></thead>
+          <thead className="text-xs uppercase tracking-wider text-zinc-500"><tr><th className="py-2">String</th><th>Heard</th><th>Off by</th><th>Steadiness</th><th>Within 5 ¢?</th></tr></thead>
           <tbody className="font-mono">
             {[...readings].sort((a, b) => b.string - a.string).map((r) => (
               <tr key={r.string} className="border-t border-zinc-900">
                 <td className="py-1.5">{r.string} · {r.target}</td><td>{r.heard}</td><td>{signed(r.cents, 1)} ¢</td>
-                <td>{r.wobbleCents.toFixed(1)} ¢</td><td><Verdict ok={r.agrees}>{r.agrees ? "yes" : "no"}</Verdict></td>
+                <td>{r.wobbleCents.toFixed(1)} ¢</td><td><Verdict ok={r.agrees}>{r.agrees ? "yes" : Math.abs(r.cents) <= 12 ? "close" : "no"}</Verdict></td>
               </tr>
             ))}
           </tbody>
         </table>
+      )}
+    </section>
+  );
+}
+
+/* ───────────────────────── Self-test ───────────────────────── */
+
+type SelfTestResult = { tone: string; hz: number; heardHz: number | null; errorCents: number | null; ok: boolean };
+
+const SELF_TONES = [
+  { tone: "A4", hz: 440 },
+  { tone: "E4", hz: midiToFreq(64) },
+  { tone: "B3", hz: midiToFreq(59) },
+  { tone: "G3", hz: midiToFreq(55) },
+  { tone: "D3", hz: midiToFreq(50) },
+  { tone: "A2", hz: midiToFreq(45) },
+];
+
+/** A guitar-ish tone (fundamental + overtones) so small phone speakers still carry the low ones. */
+function playTone(ctx: AudioContext, hz: number, at: number, dur: number) {
+  const real = new Float32Array(9), imag = new Float32Array(9);
+  for (let h = 1; h < 9; h++) imag[h] = 1 / h;
+  const osc = ctx.createOscillator();
+  osc.setPeriodicWave(ctx.createPeriodicWave(real, imag));
+  osc.frequency.value = hz;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(0.5, at + 0.01);
+  g.gain.setValueAtTime(0.5, at + dur - 0.05);
+  g.gain.linearRampToValueAtTime(0, at + dur);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(at);
+  osc.stop(at + dur + 0.05);
+}
+
+function SelfTestPanel({ lab, running, results, onResults }: {
+  lab: LabAudio; running: boolean; results: SelfTestResult[]; onResults: (r: SelfTestResult[]) => void;
+}) {
+  const [busy, setBusy] = useState<string | null>(null);
+  useTunerMode(lab, running);
+  const run = async () => {
+    const ctx = lab.ctx;
+    if (!ctx) return;
+    const out: SelfTestResult[] = [];
+    for (const t of SELF_TONES) {
+      setBusy(t.tone);
+      const heard: number[] = [];
+      const at = ctx.currentTime + 0.2;
+      const off = lab.subscribe((e) => {
+        if (e.tuner?.state === "reading" && e.tuner.freq && ctx.currentTime > at + 0.8 && ctx.currentTime < at + 2.3) heard.push(e.tuner.freq);
+      });
+      playTone(ctx, t.hz, at, 2.4);
+      await new Promise((r) => setTimeout(r, 3000));
+      off();
+      const s = heard.sort((a, b) => a - b);
+      const med = s.length >= 10 ? s[Math.floor(s.length / 2)] : null;
+      const err = med ? centsBetween(med, t.hz) : null;
+      out.push({ tone: t.tone, hz: t.hz, heardHz: med, errorCents: err, ok: err != null && Math.abs(err) <= 1.5 });
+    }
+    setBusy(null);
+    onResults(out);
+  };
+  return (
+    <section className="grid gap-6">
+      <div className="rounded-xl border border-zinc-800 p-5 text-sm text-zinc-400">
+        <p className="font-medium text-zinc-100">Checks the lab’s ear without the guitar. About 20 seconds.</p>
+        <p className="mt-2">The phone plays six notes from its own speaker at exact pitches and listens to itself. Speaker and mic share one clock, so a working tuner must read every note within ±1.5 cents. Unplug headphones, turn the volume to about half, and keep the room quiet.</p>
+        <p className="mt-2">If this passes and the guitar check doesn’t, the difference is in the guitar or the other tuner, not in how we listen.</p>
+        <div className="mt-4"><Button disabled={!running || !!busy} onClick={run}>{busy ? `Playing ${busy}…` : "Run self-test"}</Button></div>
+      </div>
+      {!!results.length && (
+        <>
+          <div className="text-2xl font-semibold"><Verdict ok={results.every((r) => r.ok)}>{results.filter((r) => r.ok).length} of {results.length} tones read within ±1.5 cents</Verdict></div>
+          <table className="w-full text-left text-sm">
+            <thead className="text-xs uppercase tracking-wider text-zinc-500"><tr><th className="py-2">Tone</th><th>Played</th><th>Heard</th><th>Error</th></tr></thead>
+            <tbody className="font-mono">
+              {results.map((r) => (
+                <tr key={r.tone} className="border-t border-zinc-900">
+                  <td className="py-1.5">{r.tone}</td><td>{r.hz.toFixed(2)} Hz</td><td>{fmt(r.heardHz, 2, " Hz")}</td>
+                  <td><Verdict ok={r.ok}>{r.errorCents != null ? `${signed(r.errorCents, 1)} ¢` : "not heard"}</Verdict></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
       )}
     </section>
   );
@@ -412,6 +505,83 @@ function SetupPanel({ lab, running, devices, deviceId, onDevice, calib, onCalib 
 
 /* ───────────────────────── Tuner ───────────────────────── */
 
+function TunerPanel({ lab, running, onSave }: {
+  lab: LabAudio; running: boolean;
+  onSave: (t: LabLog["tuner"][number]) => void;
+}) {
+  useTunerMode(lab, running);
+  const [r, setR] = useState<TunerReading | null>(null);
+  const needleRef = useRef<SVGGElement>(null);
+  const target = r?.cents != null ? Math.max(-50, Math.min(50, r.cents)) : 0;
+  const targetRef = useLatest(target);
+  useEffect(() => {
+    if (!running) return;
+    let latest: TunerReading | null = null;
+    const off = lab.subscribe((e) => { if (e.tuner) latest = e.tuner; });
+    const id = setInterval(() => latest && setR(latest), 50);
+    return () => { off(); clearInterval(id); };
+  }, [lab, running]);
+  // Damped needle, animated outside React: follows the reading, never flicks.
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const n = new Needle(reduce ? 30 : 9);
+    let raf = 0, last = performance.now();
+    const loop = (now: number) => {
+      const x = n.step(targetRef.current, (now - last) / 1000);
+      last = now;
+      if (needleRef.current) needleRef.current.style.transform = `rotate(${x * 1.6}deg)`;
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [targetRef]);
+
+  const string = r?.freq ? STANDARD.reduce((a, b) => (Math.abs(centsBetween(r.freq!, b.freq)) < Math.abs(centsBetween(r.freq!, a.freq)) ? b : a)) : null;
+  const shown = r && r.cents != null ? Math.round(r.cents) : null;
+  const status = !running ? "Start listening first" : !r || r.state === "idle" ? "Pluck one open string" : r.state === "settling" ? "Settling…" : null;
+
+  return (
+    <section className="grid gap-6">
+      <div className="grid place-items-center rounded-xl border border-zinc-800 px-4 py-8">
+        <div className={"text-[clamp(4rem,18vw,9rem)] font-semibold leading-none tabular-nums " + (r?.state === "hold" ? "text-zinc-400" : "text-zinc-50")} aria-live="polite">
+          {r?.note ? r.note.replace(/\d/, "") : "–"}
+          <span className="align-top text-[0.35em] text-zinc-500">{r?.note ? r.note.match(/\d+/)?.[0] : ""}</span>
+        </div>
+        <svg viewBox="-110 -100 220 110" className="mt-4 w-full max-w-md" aria-hidden>
+          <path d="M -8.4 -90.6 A 91 91 0 0 1 8.4 -90.6" stroke="#6ee7b7" strokeWidth={6} fill="none" opacity={0.5} />
+          {Array.from({ length: 21 }, (_, i) => -50 + i * 5).map((c) => {
+            const a = (c * 1.6 * Math.PI) / 180;
+            const r1 = c % 25 === 0 ? 78 : 84;
+            return <line key={c} x1={Math.sin(a) * r1} y1={-Math.cos(a) * r1} x2={Math.sin(a) * 92} y2={-Math.cos(a) * 92} stroke={c === 0 ? "#fbbf24" : "#52525b"} strokeWidth={c % 25 === 0 ? 2 : 1} />;
+          })}
+          <g ref={needleRef}>
+            <line x1={0} y1={0} x2={0} y2={-88} stroke={r?.inTune ? "#6ee7b7" : "#fafafa"} strokeWidth={3} strokeLinecap="round" opacity={r && r.state !== "idle" ? 1 : 0.25} />
+          </g>
+          <circle r={5} fill="#fafafa" />
+        </svg>
+        <div className="mt-2 font-mono text-2xl tabular-nums">
+          {status ? <span className="text-zinc-500">{status}</span> : shown != null && (
+            <Verdict ok={r!.inTune ? true : Math.abs(shown) <= 3 ? null : false}>{r!.inTune ? "In tune" : Math.abs(shown) <= 3 ? `${signed(shown, 0)} cents · almost, hold it` : `${signed(shown, 0)} cents · ${shown < 0 ? "flat, tighten" : "sharp, loosen"}`}</Verdict>
+          )}
+        </div>
+        {r?.state === "hold" && <p className="mt-1 text-sm text-zinc-500">Holding the last reading. Pluck again to update.</p>}
+      </div>
+      <div className="flex flex-wrap gap-6">
+        <Stat label="Pitch" value={fmt(r?.freq, 2, " Hz")} />
+        <Stat label="Nearest string" value={string ? `${string.string} · ${string.name}` : "–"} />
+        <Stat label="In-tune zone" value="±3 ¢" hint="green after 0.3 s inside; turns off past ±5 ¢" />
+        <Stat label="Listening window" value="85 ms" hint="first 250 ms after a pluck skipped" />
+      </div>
+      <div className="rounded-xl border border-zinc-800 p-5 text-sm text-zinc-400">
+        <p><strong className="text-zinc-200">Accuracy check:</strong> tune a string with a clip-on (or GuitarTuna with Pro accuracy on), pluck it here, and save. Within ±3 ¢ of your reference passes.</p>
+        <div className="mt-3"><Button kind="ghost" disabled={!r?.freq || !string || r.state !== "reading"} onClick={() => r?.freq && string && onSave({ alg: "mpm", string: string.name, cents: centsBetween(r.freq, string.freq), spreadCents: NaN })}>Save this reading</Button></div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── Notes ───────────────────────── */
+
 function AlgSwitch({ alg, setAlg }: { alg: Alg; setAlg: (a: Alg) => void }) {
   return (
     <div className="flex gap-2" role="group" aria-label="Pitch detector">
@@ -420,78 +590,6 @@ function AlgSwitch({ alg, setAlg }: { alg: Alg; setAlg: (a: Alg) => void }) {
     </div>
   );
 }
-
-function TunerPanel({ lab, running, alg, setAlg, onSave }: {
-  lab: LabAudio; running: boolean; alg: Alg; setAlg: (a: Alg) => void;
-  onSave: (t: LabLog["tuner"][number]) => void;
-}) {
-  const live = useLive(
-    lab, running,
-    (e, p) => {
-      let { yin, mpm, hist } = p;
-      for (const f of e.pitches) {
-        if (f.yin) yin = f.yin.freq;
-        if (f.mpm) mpm = f.mpm.freq;
-        const v = f[alg];
-        hist = v ? [...hist.slice(-14), v.freq] : hist.length && !f.yin && !f.mpm ? [] : hist;
-      }
-      return { yin, mpm, hist };
-    },
-    { yin: null as number | null, mpm: null as number | null, hist: [] as number[] },
-  );
-  const med = live.hist.length >= 3 ? [...live.hist].sort((a, b) => a - b)[Math.floor(live.hist.length / 2)] : null;
-  const n = med ? nearestNote(med) : null;
-  const string = med ? STANDARD.reduce((a, b) => (Math.abs(centsBetween(med, b.freq)) < Math.abs(centsBetween(med, a.freq)) ? b : a)) : null;
-  const centsToString = med && string ? centsBetween(med, string.freq) : null;
-  const spread = live.hist.length >= 5 ? (() => {
-    const c = live.hist.map((f) => centsBetween(f, live.hist[0]));
-    return Math.max(...c) - Math.min(...c);
-  })() : null;
-  const inTune = n ? Math.abs(n.cents) <= 3 : false;
-  const deg = n ? Math.max(-50, Math.min(50, n.cents)) * 1.6 : 0;
-
-  return (
-    <section className="grid gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <AlgSwitch alg={alg} setAlg={setAlg} />
-        <p className="text-sm text-zinc-500">Pluck one open string and let it ring.</p>
-      </div>
-      <div className="grid place-items-center rounded-xl border border-zinc-800 px-4 py-8">
-        <div className="text-[clamp(4rem,18vw,9rem)] font-semibold leading-none text-zinc-50 tabular-nums" aria-live="polite">
-          {n ? n.name.replace(/\d/, "") : "–"}
-          <span className="align-top text-[0.35em] text-zinc-500">{n ? n.name.match(/\d+/)?.[0] : ""}</span>
-        </div>
-        <svg viewBox="-110 -100 220 110" className="mt-4 w-full max-w-md" aria-hidden>
-          {Array.from({ length: 21 }, (_, i) => -50 + i * 5).map((c) => {
-            const a = (c * 1.6 * Math.PI) / 180;
-            const r1 = c % 25 === 0 ? 78 : 84;
-            return <line key={c} x1={Math.sin(a) * r1} y1={-Math.cos(a) * r1} x2={Math.sin(a) * 92} y2={-Math.cos(a) * 92} stroke={c === 0 ? "#fbbf24" : "#52525b"} strokeWidth={c % 25 === 0 ? 2 : 1} />;
-          })}
-          <g style={{ transform: `rotate(${deg}deg)`, transition: "transform 80ms linear" }}>
-            <line x1={0} y1={0} x2={0} y2={-88} stroke={inTune ? "#6ee7b7" : "#fafafa"} strokeWidth={3} strokeLinecap="round" />
-          </g>
-          <circle r={5} fill="#fafafa" />
-        </svg>
-        <div className="mt-2 font-mono text-2xl tabular-nums">
-          {n ? <Verdict ok={inTune}>{signed(n.cents, 0)} cents{inTune ? " · in tune" : n.cents < 0 ? " · flat, tighten" : " · sharp, loosen"}</Verdict> : <span className="text-zinc-600">listening…</span>}
-        </div>
-      </div>
-      <div className="flex flex-wrap gap-6">
-        <Stat label="MPM" value={fmt(live.mpm, 2, " Hz")} />
-        <Stat label="YIN" value={fmt(live.yin, 2, " Hz")} />
-        <Stat label="MPM vs YIN" value={live.mpm && live.yin ? `${signed(centsBetween(live.mpm, live.yin), 1)} ¢` : "–"} />
-        <Stat label="Wobble (last 15)" value={spread != null ? `${spread.toFixed(1)} ¢` : "–"} hint="steady tuners stay under ~3 ¢" />
-        <Stat label="Nearest string" value={string ? `${string.string} · ${string.name}` : "–"} hint={centsToString != null ? `${signed(centsToString, 0)} ¢` : undefined} />
-      </div>
-      <div className="rounded-xl border border-zinc-800 p-5 text-sm text-zinc-400">
-        <p><strong className="text-zinc-200">Accuracy check:</strong> tune a string with a clip-on or phone tuner you trust, pluck it here, and save. A reading within ±3 ¢ of your reference passes.</p>
-        <div className="mt-3"><Button kind="ghost" disabled={!med || !string} onClick={() => med && string && onSave({ alg, string: string.name, cents: centsBetween(med, string.freq), spreadCents: spread ?? NaN })}>Save this reading</Button></div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────────────────────── Notes ───────────────────────── */
 
 const NOTE_TARGETS = STANDARD.flatMap((s) => [0, 3, 5, 7, 12].map((fret) => ({ label: `String ${s.string} fret ${fret}`, midi: s.midi + fret })));
 
@@ -515,7 +613,9 @@ function NotesPanel({ lab, running, alg, setAlg, attempts, onAttempt }: {
       setLast(a);
       onAttemptRef.current(a);
     });
-    return lab.subscribe((e) => tracker.feed(e.onsets, e.pitches));
+    lab.setYin(alg === "yin");
+    const off = lab.subscribe((e) => tracker.feed(e.onsets, e.pitches));
+    return () => { off(); lab.setYin(false); };
   }, [lab, running, alg, targetRef, onAttemptRef]);
 
   const recent = attempts.slice(-8).reverse();
@@ -809,7 +909,7 @@ function ReportPanel({ lab, log, calib, devices, deviceId }: {
   const report = useMemo(() => {
     const s = lab.settings;
     return JSON.stringify({
-      lab: "W1 listening lab v1",
+      lab: "W1 listening lab v2 (tuner mode)",
       at: new Date().toISOString(),
       browser: typeof navigator !== "undefined" ? navigator.userAgent : "",
       input: devices.find((d) => d.deviceId === deviceId)?.label ?? null,

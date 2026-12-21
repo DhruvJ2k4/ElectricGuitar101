@@ -15,6 +15,56 @@ amp, phone and (if he has one) audio interface. That takes about 15 minutes.
 - Code: `app/lab/` (throwaway, not production), worklet in `public/lab/capture-worklet.js`.
 - Offline numbers: `docs/audio/w1-bench.json`. Re-run: `BENCH=1 npx vitest run app/lab/_dsp/bench.test.ts`.
 
+## Update 2026-12-20 (2): Dhruv's first rig report, and tuner mode
+
+**His report** (Android phone mic, call processing off as requested, beginner check after tuning
+with GuitarTuna): 3 of 6 strings within 5 ¢ (A2 −1.6, G3 +0.4, E4 +2.0); 3 outside (E2 −12.5,
+D3 −10.4, B3 +7.5). The needle "jumped left and right". Phone CPU: 2.6 ms per 5.3 ms chunk
+(about 10× slower than the server benchmark). Delivery 4.4 ms, paint 12 ms, browser-reported
+input delay 40 ms: about 60 ms pick-to-screen on this phone, over the 50 ms target.
+
+**What was wrong on our side**
+1. The needle showed an 80 ms median of 29 ms readings: too twitchy for a tuner. Good tuners
+   listen longer and damp the display.
+2. The beginner check measured from 80 ms after the pluck, inside the sharp spike every string
+   has right after a hard pluck (big swings stretch the string; pitch falls as it rings,
+   see CCRMA, "Tension modulation").
+3. Each tab ran YIN and McLeod side by side, which costs a phone twice the CPU.
+
+**What may not be our side.** All three disagreements are 7 to 13 ¢. GuitarTuna without
+"Pro accuracy" shows coarse 1–10 ¢ steps ([Yousician support](https://support.yousician.com/hc/en-us/articles/360014361998-Settings-tab));
+Pro accuracy is ±1 ¢. A string 10 ¢ off can look tuned in the normal mode. Two of the three
+read flat, which the pluck spike can't cause (it reads sharp). We can't tell which tuner was
+right from this report alone, so the lab now has a self-test that removes the guitar from the question.
+
+**Changes (lab v2)**
+- **Tuner mode** (`app/lab/_dsp/tuner.ts`): 85 ms window, new reading every 20 ms, first 250 ms
+  after a pluck skipped, clarity ≥ 0.9, a jump of more than 40 ¢ only counts if 4 readings in a row
+  agree, median of the last 9 readings then light smoothing, critically damped needle
+  (no overshoot), in-tune zone ±3 ¢ entered after 0.3 s and left past ±5 ¢, last reading held when
+  the string fades. Only runs while a tuner-type tab is open.
+- **Beginner check** now uses tuner mode and 1 s of settled readings; says "close" for 5–12 ¢;
+  asks for GuitarTuna Pro accuracy or a clip-on.
+- **Self-test tab** (new first tab): the phone plays six notes at exact pitches through its own
+  speaker and listens; same clock, so a working tuner must read each within ±1.5 ¢. If this passes and the
+  guitar check doesn't, the gap is in the guitar or the other tuner.
+- YIN now runs only when the Notes tab asks for it, halving per-chunk CPU.
+
+**Measured**
+- Synthetic phone-like plucks (15 ¢ sharp attack settling over 150 ms, weak fundamental, hum,
+  hiss), all six strings at 0, −12 and +8 ¢: settles within 1.5 ¢ of the truth, reading spread under 2 ¢,
+  in-tune only when truly within 3 ¢ (`tuner.test.ts`).
+- Headless browser, fake mic playing that file with A2 at −12 ¢ and B3 at +8 ¢: beginner check read
+  −11.7 and +8.3, the other four within ±0.4 ¢; the tuner held −12/−13 steadily instead of jumping.
+- Real recordings (GuitarSet mic, 112 sustained single notes): the reading's spread over each note
+  fell from 7.9 ¢ to 5.1 ¢, so the needle is about 35% steadier, before the needle damping, which steadies
+  it further on screen. Cost: the reading follows a drifting note a little later, so its median offset from the note's average
+  rose from 1.2 to 2.0 ¢. These are pros' notes with vibrato; an open string is steadier
+  (`docs/audio/w1-tuner-steadiness.json`).
+
+**Next from Dhruv:** run Self-test, then the Beginner check with GuitarTuna Pro accuracy on (or a
+clip-on left on the headstock), and paste the report.
+
 ## Update 2026-12-20: checked on real guitars, plus a beginner test
 
 Dhruv's point: the first lab assumed the tester can already play, and synthetic sounds may hide

@@ -4,7 +4,17 @@
 // benchmark proves the code paths; Dhruv's rig test proves the real thing.
 // Throwaway lab code, not production.
 
-export type Pluck = { freq: number; at: number; dur?: number; amp?: number };
+export type Pluck = {
+  freq: number;
+  at: number;
+  dur?: number;
+  amp?: number;
+  /** Pitch starts this many cents sharp and settles (real strings do this after a hard pluck). */
+  glideCents?: number;
+  glideMs?: number;
+  /** 0..1: how much of the fundamental survives (phone mics roll off the low end). */
+  fundamental?: number;
+};
 
 export type SynthOptions = {
   sampleRate?: number;
@@ -41,14 +51,17 @@ export function synthGuitar(plucks: Pluck[], o: SynthOptions): Float32Array {
       const fh = p.freq * h * Math.sqrt(1 + B * h * h);
       if (fh > nyq * 0.9) break;
       // pluck near the bridge: brighter, partial amplitudes fall ~1/h
-      const a = (amp / h) * (0.6 + 0.4 * Math.abs(Math.sin((Math.PI * h) / 7)));
+      const a = (amp / h) * (0.6 + 0.4 * Math.abs(Math.sin((Math.PI * h) / 7))) * (h === 1 ? (p.fundamental ?? 1) : 1);
       const decay = 1.2 + 0.35 * h; // higher partials die faster
       const ph = rand() * 2 * Math.PI;
       const w = (2 * Math.PI * fh) / sr;
+      const g = p.glideCents ?? 0, gt = (p.glideMs ?? 150) / 1000;
+      let phase = ph;
       for (let i = 0; i < len; i++) {
         const t = i / sr;
         const attack = Math.min(1, i / (0.002 * sr));
-        out[start + i] += a * attack * Math.exp(-decay * t) * Math.sin(w * i + ph);
+        phase += g ? w * Math.pow(2, (g * Math.exp(-t / gt)) / 1200) : w;
+        out[start + i] += a * attack * Math.exp(-decay * t) * Math.sin(phase);
       }
     }
     // pick noise: 3 ms burst

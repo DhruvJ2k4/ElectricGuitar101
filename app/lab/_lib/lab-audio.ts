@@ -5,8 +5,9 @@
 import { detectPowerChord, type PowerChordResult } from "../_dsp/chord";
 import { ListeningEngine, type PitchFrame } from "../_dsp/engine";
 import type { Onset } from "../_dsp/onset";
+import { TunerTracker, type TunerReading } from "../_dsp/tuner";
 
-export type ChunkEvent = { onsets: Onset[]; pitches: PitchFrame[]; peak: number; rmsDb: number };
+export type ChunkEvent = { onsets: Onset[]; pitches: PitchFrame[]; peak: number; rmsDb: number; tuner: TunerReading | null };
 export type Listener = (e: ChunkEvent) => void;
 
 export type Calibration = { noiseDb: number; humDb: number; humHz: 50 | 60; gateDb: number };
@@ -62,6 +63,10 @@ export class LabAudio {
   private cpu: number[] = [];
   private paint: number[] = [];
   private paintPending = false;
+  tuner: TunerTracker | null = null;
+  /** Tuner mode costs CPU: only the tabs that show it switch it on. */
+  tunerOn = false;
+  private pendingDec: Float32Array[] = [];
 
   get running() {
     return !!this.ctx && this.ctx.state === "running";
@@ -95,7 +100,10 @@ export class LabAudio {
     this.dec = new Float32Array(Math.round((sr / 2) * RING_SECONDS));
     this.rawPos = this.decPos = 0;
     this.engine = new ListeningEngine({ sampleRate: sr, gateDb: -60 });
+    this.engine.runYin = false;
+    this.tuner = new TunerTracker({ sampleRate: sr / 2 });
     this.engine.onDecimated = (d) => {
+      if (this.tunerOn) this.pendingDec.push(d);
       for (let i = 0; i < d.length; i++) {
         this.dec[this.decPos] = d[i];
         this.decPos = (this.decPos + 1) % this.dec.length;
@@ -121,6 +129,13 @@ export class LabAudio {
     this.node = null;
   }
 
+  setTunerMode(on: boolean) {
+    this.tunerOn = on;
+  }
+  setYin(on: boolean) {
+    if (this.engine) this.engine.runYin = on;
+  }
+
   subscribe(l: Listener) {
     this.listeners.add(l);
     return () => void this.listeners.delete(l);
@@ -140,6 +155,12 @@ export class LabAudio {
       e += v * v;
     }
     const r = this.engine.process(samples, start);
+    let tuner: TunerReading | null = null;
+    if (this.tuner && this.tunerOn) {
+      if (r.onsets.length) this.tuner.pluck();
+      for (const d of this.pendingDec) tuner = this.tuner.feed(d) ?? tuner;
+    }
+    this.pendingDec = [];
     const t1 = performance.now();
     this.cpu.push(t1 - t0);
     const end = start + samples.length;
@@ -155,7 +176,7 @@ export class LabAudio {
         this.paintPending = false;
       });
     }
-    const ev: ChunkEvent = { ...r, peak, rmsDb: 10 * Math.log10(e / samples.length + 1e-12) };
+    const ev: ChunkEvent = { ...r, peak, rmsDb: 10 * Math.log10(e / samples.length + 1e-12), tuner };
     this.listeners.forEach((l) => l(ev));
   }
 
