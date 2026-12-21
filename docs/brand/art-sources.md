@@ -32,3 +32,17 @@ Each file is centre-cropped to 1920x1080 WebP. Originals are in the project file
 | `cities/delhi-old-delhi.webp` | https://www.pexels.com/photo/15828296/ |
 | `cities/seoul.webp` | https://www.pexels.com/photo/11232383/ |
 | `cities/delhi-big-stage.webp` | https://www.pexels.com/photo/1763067/ |
+
+| Worlds and onboarding | |
+|---|---|
+| `worlds/bombay-fuzz.webp` | https://www.pexels.com/photo/31797242/ |
+| `worlds/arena.webp` | https://www.pexels.com/photo/17815566/ |
+| `worlds/iron.webp` | https://www.pexels.com/photo/14251843/ |
+| `worlds/juke-joint.webp` | https://www.pexels.com/photo/37670360/ |
+| `worlds/fuzz-zine.webp` | https://www.pexels.com/photo/4122135/ |
+| `onboarding/welcome.webp` | https://www.pexels.com/photo/18759183/ |
+| `onboarding/guitar-pick.webp` | https://www.pexels.com/photo/65718/ |
+| `onboarding/amp-pick.webp` | https://www.pexels.com/photo/8197270/ |
+| `onboarding/listen.webp` | https://www.pexels.com/photo/13095455/ |
+| `onboarding/tune.webp` | https://www.pexels.com/photo/41498/ |
+| `onboarding/ready.webp` | https://www.pexels.com/photo/18671362/ |
