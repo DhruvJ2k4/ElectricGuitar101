@@ -1,0 +1,34 @@
+# Art sources (real photos)
+
+Dhruv (2026-12-21): use real photos found online instead of AI generation. Source: Pexels
+(free for commercial use, no attribution required, can't sell unaltered copies; avoid identifiable people and
+brands as endorsements). Licence: https://www.pexels.com/license/
+
+Each file is centre-cropped to 1920x1080 WebP. Originals are in the project files under `art/originals/pexels/`.
+
+| File | Pexels photo |
+|---|---|
+| `cities/detroit.webp` | https://www.pexels.com/photo/9089389/ |
+| `cities/aberdeen.webp` | https://www.pexels.com/photo/30315841/ |
+| `cities/montreux.webp` | https://www.pexels.com/photo/33417940/ |
+| `cities/north-london.webp` | https://www.pexels.com/photo/41466831/ |
+| `cities/birmingham.webp` | https://www.pexels.com/photo/36398125/ |
+| `cities/joshua-tree.webp` | https://www.pexels.com/photo/32899460/ |
+| `cities/new-york.webp` | https://www.pexels.com/photo/1943411/ |
+| `cities/santa-fe.webp` | https://www.pexels.com/photo/19789209/ |
+| `cities/bay-area.webp` | https://www.pexels.com/photo/4870641/ |
+| `cities/liverpool.webp` | https://www.pexels.com/photo/28640150/ |
+| `cities/london-soho.webp` | https://www.pexels.com/photo/15510029/ |
+| `cities/cambridge.webp` | https://www.pexels.com/photo/27489605/ |
+| `cities/seattle.webp` | https://www.pexels.com/photo/12560346/ |
+| `cities/goa.webp` | https://www.pexels.com/photo/35916766/ |
+| `cities/mussoorie.webp` | https://www.pexels.com/photo/20097255/ |
+| `cities/delhi-north-campus.webp` | https://www.pexels.com/photo/39762842/ |
+| `cities/mumbai-bandra.webp` | https://www.pexels.com/photo/18048286/ |
+| `cities/sydney.webp` | https://www.pexels.com/photo/25139560/ |
+| `cities/udaipur.webp` | https://www.pexels.com/photo/33658452/ |
+| `cities/mumbai-marine-drive.webp` | https://www.pexels.com/photo/5414582/ |
+| `cities/shimla.webp` | https://www.pexels.com/photo/3574440/ |
+| `cities/delhi-old-delhi.webp` | https://www.pexels.com/photo/15828296/ |
+| `cities/seoul.webp` | https://www.pexels.com/photo/11232383/ |
+| `cities/delhi-big-stage.webp` | https://www.pexels.com/photo/1763067/ |
