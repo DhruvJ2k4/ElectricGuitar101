@@ -28,7 +28,7 @@ import { WorldCanvas } from "../_components/world-canvas/world-canvas";
 import { playBandBeat, setBandLevel } from "../_lib/band";
 import { centsOff, startListening, stopListening, subscribe } from "../_lib/listen";
 import { mulberry32 } from "../_lib/music";
-import { SAMPLE_RUN, runAt } from "../_data/song-run";
+import { SAMPLE_RUN, runAt, type RunSection } from "../_data/song-run";
 import { SAMPLE_GUITAR } from "../_theme/guitars";
 import { WORLDS, type WorldId } from "../_theme/worlds";
 import { Knob } from "../_components/knob";
@@ -39,7 +39,7 @@ import { LessonReady } from "./lesson-ready";
 import { QuickNote } from "../_components/quick-note";
 import { Sheet } from "../_components/sheet";
 import { CURRENT } from "../_data/journey";
-import { LESSON, SECTION_LABEL, exerciseFor, type Section } from "../_data/lesson";
+import { LESSON as DEFAULT_LESSON, SECTION_LABEL, exerciseFor, type Lesson, type Section } from "../_data/lesson";
 import { audibleNow, audioNow, click, pluck, stringFreq, uiTick } from "../_lib/audio";
 import { BeatClock } from "../_lib/clock";
 import { usePrefersReducedMotion } from "../_lib/hooks";
@@ -68,9 +68,27 @@ import { cn } from "@/lib/utils";
 
 type Ev = { time: number; spb: number; kind: "count"; n: number } | { time: number; spb: number; kind: "beat"; pos: number; done: number } | { time: number; spb: number; kind: "end" };
 
-// The log section is retired in the design UI; its prompt became the Quick note.
-const sections = LESSON.sections.filter((s) => s.type !== "log");
-const nextLesson = CURRENT.chapter.lessons[CURRENT.index + 1];
+const defaultNext = CURRENT.chapter.lessons[CURRENT.index + 1];
+
+/** What the real app passes in; the design preview uses the sample lesson and journey. */
+export interface LessonPlayerProps {
+  lesson?: Lesson;
+  /** e.g. "Lesson 2" */
+  lessonLabel?: string;
+  /** One line on what comes next, shown at the lesson end. */
+  nextLabel?: string;
+  nextPick?: { tier: 1 | 2 | 3 | 4 | 5; name: string; how: string };
+  /** Song run for song mode (from the song file's arrangement). */
+  run?: RunSection[];
+  closeHref?: string;
+  rigHref?: string;
+  nextHref?: string;
+  /** Show the pick reveal instead of the quiet end. */
+  earned?: { tier: 1 | 2 | 3 | 4 | 5; name: string };
+  firstLesson?: boolean;
+  /** Called once when the learner finishes the lesson. */
+  onFinish?: (r: { minutes: number; xp: number; passed: boolean }) => void;
+}
 const COUNT_LABEL = ["Ready", "3", "2", "1"];
 const TIP_BARS = 4;
 const BREATHER_S = 12;
@@ -90,10 +108,7 @@ const CLEAN_WITHIN = 0.06;
 type Expected = { time: number; beat: number; freq: number };
 type ListenMode = "off" | "mic" | "demo";
 
-/** The part shown in the ready-screen demo: today's new skill, else the first exercise. */
-const demoSection = sections.find((s) => s.type === "new-skill" && s.exercise) ?? sections.find((s) => s.exercise);
-
-function rigFor(section: Section) {
+function rigFor(section: Section, LESSON: Lesson) {
   const pickup = section.rigCallouts?.find((c) => c.control === "pickup-selector");
   const gain = section.rigCallouts?.find((c) => c.control === "amp-gain") ?? LESSON.rigNotes.find((c) => c.control === "amp-gain");
   const vol = LESSON.rigNotes.find((c) => c.control === "guitar-volume");
@@ -101,8 +116,8 @@ function rigFor(section: Section) {
 }
 
 /** How many times through the part this step asks for. */
-function passesFor(section: Section, fast: boolean) {
-  const ex = exerciseFor(section);
+function passesFor(section: Section, fast: boolean, lesson: Lesson) {
+  const ex = exerciseFor(section, lesson);
   if (!ex) return 0;
   if (section.type === "check") return fast ? 2 : 4; // "Low E Stomp, 4 times"
   if (fast) return 2;
@@ -115,8 +130,8 @@ function passesFor(section: Section, fast: boolean) {
  * Rounds for a step (v7): the content can set `rounds`; otherwise any playing step of
  * 6 minutes or more splits into rounds of about 2 minutes, at most 4. The check never does.
  */
-function roundsFor(section: Section) {
-  if (!exerciseFor(section) || section.type === "check") return 1;
+function roundsFor(section: Section, lesson: Lesson) {
+  if (!exerciseFor(section, lesson) || section.type === "check") return 1;
   if (section.rounds) return section.rounds;
   if (section.minutes < 6) return 1;
   return Math.max(2, Math.min(4, Math.round(section.minutes / 2)));
@@ -127,15 +142,31 @@ function clockText(seconds: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-function initialStep(param: string | null) {
+function initialStep(param: string | null, count: number) {
   const n = Number(param);
-  return Number.isInteger(n) && n >= 1 && n <= sections.length ? n - 1 : 0;
+  return Number.isInteger(n) && n >= 1 && n <= count ? n - 1 : 0;
 }
 
-export function LessonPlayer() {
+export function LessonPlayer({
+  lesson: LESSON = DEFAULT_LESSON,
+  lessonLabel = `Lesson ${CURRENT.index + 1}`,
+  nextLabel = defaultNext ? `Lesson ${CURRENT.index + 2}, ${defaultNext.title}` : `Song day, ${CURRENT.chapter.song.title}`,
+  nextPick = { tier: 1, name: "First song", how: `play ${CURRENT.chapter.song.title} at Slow tempo` },
+  run = SAMPLE_RUN,
+  closeHref = "/design/today",
+  rigHref = "/design/rig",
+  nextHref,
+  earned: earnedPick,
+  firstLesson: firstLessonProp,
+  onFinish,
+}: LessonPlayerProps = {}) {
   const params = useSearchParams();
   const fast = params.get("fast") === "1";
-  const [step, setStep] = useState(() => initialStep(params.get("step")));
+  // The log section is retired in the design UI; its prompt became the Quick note.
+  const [sections] = useState(() => LESSON.sections.filter((s) => s.type !== "log"));
+  /** The part shown in the ready-screen demo: today's new skill, else the first exercise. */
+  const demoSection = sections.find((s) => s.type === "new-skill" && s.exercise) ?? sections.find((s) => s.exercise);
+  const [step, setStep] = useState(() => initialStep(params.get("step"), sections.length));
   const [status, setStatus] = useState<"idle" | "running" | "paused" | "breather" | "complete">("idle");
   const [handsFree, setHandsFree] = useState(true);
   const [speed, setSpeed] = useState(100);
@@ -148,12 +179,19 @@ export function LessonPlayer() {
   const [verdict, setVerdict] = useState<"pass" | "again" | null>(null);
   // Demo: ?end=1 opens the lesson end directly; ?earned=1 means this lesson earned a new pick.
   const [finished, setFinished] = useState(() => params.get("end") === "1");
-  const earned = params.get("earned") === "1";
+  const finishedOnce = useRef(false);
+  const finish = () => {
+    setFinished(true);
+    if (finishedOnce.current) return;
+    finishedOnce.current = true;
+    onFinish?.({ minutes: LESSON.playingMinutes, xp: LESSON.playingMinutes * 10, passed: verdict !== "again" });
+  };
+  const earned = !!earnedPick || params.get("earned") === "1";
   const [rigOpen, setRigOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
   const [arrivedAuto, setArrivedAuto] = useState(false);
   const reduced = usePrefersReducedMotion();
-  const firstLesson = params.get("first") === "1";
+  const firstLesson = firstLessonProp ?? params.get("first") === "1";
   // v7: open on the ready screen, unless a demo link jumps to a step or the end.
   const [ready, setReady] = useState(() => !params.get("step") && params.get("end") !== "1" && params.get("ready") !== "0");
   const [round, setRound] = useState(0);
@@ -173,13 +211,13 @@ export function LessonPlayer() {
   const [micNote, setMicNote] = useState<string | null>(null);
 
   const section = sections[step];
-  const exercise = exerciseFor(section);
+  const exercise = exerciseFor(section, LESSON);
   const target = section.tempoBpm ?? 60;
   const bpm = Math.round((target * speed) / 100);
   const totalBeats = exercise ? exercise.bars * 4 : 8;
-  const passes = passesFor(section, fast);
+  const passes = passesFor(section, fast, LESSON);
   // Hands-free off loops one step until Next, so rounds only apply hands-free.
-  const rounds = handsFree ? roundsFor(section) : 1;
+  const rounds = handsFree ? roundsFor(section, LESSON) : 1;
   const roundNow = Math.min(round, rounds - 1);
   const roundPasses = Math.ceil(passes / rounds);
   /** Beats in one run of the clock: the whole step, or one round of it. */
@@ -288,7 +326,7 @@ export function LessonPlayer() {
           if (L.songMode) {
             const barStart = pos - (pos % 4);
             const lead = ex.notes.find((n) => n.beat >= barStart && n.beat < barStart + 4) ?? ex.notes[0];
-            const sec = runAt(SAMPLE_RUN, Math.floor(played / L.totalBeats)).section;
+            const sec = runAt(run, Math.floor(played / L.totalBeats)).section;
             playBandBeat(b.time, b.secondsPerBeat, pos, stringFreq(lead.string, lead.fret) / 2, {
               drums: sec.layers.includes("drums"),
               bass: sec.layers.includes("bass"),
@@ -360,8 +398,8 @@ export function LessonPlayer() {
       setVerdict(null);
       setRound(0);
       setWarmEpoch((e) => e + 1);
-      setLoop({ a: 0, b: (exerciseFor(sections[next])?.bars ?? 2) * 4, on: false });
-      autoStart.current = !!opts.auto && !!exerciseFor(sections[next]);
+      setLoop({ a: 0, b: (exerciseFor(sections[next], LESSON)?.bars ?? 2) * 4, on: false });
+      autoStart.current = !!opts.auto && !!exerciseFor(sections[next], LESSON);
       setArrivedAuto(!!opts.auto);
     },
     [step, halt],
@@ -500,10 +538,10 @@ export function LessonPlayer() {
         if (lastDone !== ev.done) {
           lastDone = ev.done;
           if (live.current.songMode) {
-            const r = runAt(SAMPLE_RUN, Math.floor((ev.done - 1) / live.current.totalBeats)).index;
+            const r = runAt(run, Math.floor((ev.done - 1) / live.current.totalBeats)).index;
             if (r !== lastRun) {
               // Landing after a stop is the big moment: one light sweep.
-              if (lastRun >= 0 && SAMPLE_RUN[lastRun].stop) setSweep((k) => k + 1);
+              if (lastRun >= 0 && run[lastRun].stop) setSweep((k) => k + 1);
               setRunIdx((lastRun = r));
             }
           }
@@ -605,7 +643,7 @@ export function LessonPlayer() {
     if (!v) setSpeed(50);
   };
 
-  const rig = rigFor(section);
+  const rig = rigFor(section, LESSON);
   const stepFrac = exercise
     ? (roundNow + (status === "breather" ? 1 : Math.min(1, done / Math.max(1, plannedBeats)))) / rounds
     : warmLeft !== null
@@ -639,7 +677,7 @@ export function LessonPlayer() {
             <motion.div className="h-full origin-left bg-(--g-accent)" initial={false} animate={{ scaleX: progress }} transition={{ duration: reduced ? 0 : 0.45, ease }} />
           </div>
           <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-2 px-2 sm:px-4 lg:px-8">
-            <Link href="/design/today" aria-label="Close lesson, back to Today" title="Close lesson" className="btn btn-icon shrink-0 text-(--c-text)">
+            <Link href={closeHref} aria-label="Close lesson, back to Today" title="Close lesson" className="btn btn-icon shrink-0 text-(--c-text)">
               <XIcon aria-hidden className="size-6" />
             </Link>
             <p className="min-w-0 flex-1 truncate text-[15px] font-semibold">{LESSON.title}</p>
@@ -686,12 +724,12 @@ export function LessonPlayer() {
 
         {ready && demoSection ? (
           <LessonReady
-            exercise={exerciseFor(demoSection)!}
+            exercise={exerciseFor(demoSection, LESSON)!}
             bpm={demoSection.tempoBpm ?? 60}
-            lessonLabel={`Lesson ${CURRENT.index + 1}`}
+            lessonLabel={lessonLabel}
             minutes={LESSON.durationMinutes}
             outline={sections.map((s) => {
-              const r = roundsFor(s);
+              const r = roundsFor(s, LESSON);
               return { label: SECTION_LABEL[s.type], minutes: s.minutes, note: s.type === "warmup" ? "tune up" : r > 1 ? `${r} rounds with breathers` : undefined };
             })}
             reduced={reduced}
@@ -756,7 +794,7 @@ export function LessonPlayer() {
               <div aria-hidden className="absolute inset-0 -z-10 bg-[#0c0b0e]">
                 {songMode && (
                   <>
-                    <WorldCanvas world={SONG_WORLD} className={cn("absolute inset-0 size-full transition-opacity duration-300", SAMPLE_RUN[runIdx].stop && status === "running" ? "opacity-10" : "opacity-70")} />
+                    <WorldCanvas world={SONG_WORLD} className={cn("absolute inset-0 size-full transition-opacity duration-300", run[runIdx].stop && status === "running" ? "opacity-10" : "opacity-70")} />
                     <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,8,11,0.35),rgba(9,8,11,0.82)_38%,rgba(9,8,11,0.82)_70%,rgba(9,8,11,0.5))]" />
                   </>
                 )}
@@ -784,7 +822,7 @@ export function LessonPlayer() {
                 </div>
               </div>
 
-              {songMode && <SongRun index={runIdx} started={status !== "idle"} />}
+              {songMode && <SongRun run={run} index={runIdx} started={status !== "idle"} />}
 
               <div className={cn("relative my-auto w-full py-1", awaitingCheck && "max-sm:hidden")}>
                 <StageTab exercise={exercise} activeBeat={activeBeat} reduced={reduced} loop={loop} handleRef={tabRef} fretStrip={!songMode} />
@@ -1106,7 +1144,7 @@ export function LessonPlayer() {
                     </span>
                   </p>
                   {verdict === "pass" ? (
-                    <button type="button" onClick={() => setFinished(true)} className="btn btn-primary min-h-14 shrink-0 px-8 text-[17px]">
+                    <button type="button" onClick={finish} className="btn btn-primary min-h-14 shrink-0 px-8 text-[17px]">
                       Finish lesson
                     </button>
                   ) : (
@@ -1162,7 +1200,7 @@ export function LessonPlayer() {
             </button>
             <QuickNote lessonId={LESSON.id} className="min-w-0 flex-1 [&>div]:w-full [&>div]:max-w-[520px]" />
             {last ? (
-              <button type="button" onClick={() => setFinished(true)} className={cn("btn mt-0.5 shrink-0 px-5", verdict === "pass" ? "btn-primary" : "btn-quiet")}>
+              <button type="button" onClick={finish} className={cn("btn mt-0.5 shrink-0 px-5", verdict === "pass" ? "btn-primary" : "btn-quiet")}>
                 Finish
               </button>
             ) : (
@@ -1217,22 +1255,23 @@ export function LessonPlayer() {
             <h3 className="text-[15px] font-semibold">Normal on day {LESSON.day}</h3>
             <p className="mt-1 text-[15px] leading-relaxed text-(--c-muted)">{LESSON.whatsNormal.today}</p>
           </div>
-          <Link href="/design/rig" className="btn btn-quiet mt-5">
+          <Link href={rigHref} className="btn btn-quiet mt-5">
             Match it on your rig
           </Link>
         </Sheet>
       </div>
 
       {/* Only a real unlock gets the reveal; every other lesson ends quietly. */}
-      <PickReveal open={finished && earned} lessonId={LESSON.id} tier={1} name="First frets" minutes={LESSON.playingMinutes} firstLesson={firstLesson} onClose={() => setFinished(false)} />
+      <PickReveal open={finished && earned} lessonId={LESSON.id} tier={earnedPick?.tier ?? 1} name={earnedPick?.name ?? "First frets"} doneHref={nextHref ?? closeHref} minutes={LESSON.playingMinutes} firstLesson={firstLesson} onClose={() => setFinished(false)} />
       <LessonComplete
         open={finished && !earned}
         lessonId={LESSON.id}
-        lessonLabel={`Lesson ${CURRENT.index + 1}`}
+        lessonLabel={lessonLabel}
         minutes={LESSON.playingMinutes}
         xp={LESSON.playingMinutes * 10}
-        next={nextLesson ? `Lesson ${CURRENT.index + 2}, ${nextLesson.title}` : `Song day, ${CURRENT.chapter.song.title}`}
-        nextPick={{ tier: 1, name: "First song", how: `play ${CURRENT.chapter.song.title} at Slow tempo` }}
+        next={nextLabel}
+        nextPick={nextPick}
+        nextHref={nextHref}
         firstLesson={firstLesson}
         onClose={() => setFinished(false)}
       />
@@ -1289,13 +1328,13 @@ function RoundDots({ rounds, current, breather }: { rounds: number; current: num
  * Song mode's run strip: the sections of the play-through, the one playing lit,
  * and its cue line. A stop (the band drops out) is called out before it lands.
  */
-function SongRun({ index, started }: { index: number; started: boolean }) {
-  const now = SAMPLE_RUN[index];
-  const next = SAMPLE_RUN[index + 1];
+function SongRun({ run, index, started }: { run: RunSection[]; index: number; started: boolean }) {
+  const now = run[index];
+  const next = run[index + 1];
   return (
     <div className="flex flex-col gap-1.5">
       <ol aria-label="Song run" className="flex gap-1">
-        {SAMPLE_RUN.map((s, i) => (
+        {run.map((s, i) => (
           <li key={s.section} style={{ flexGrow: s.repeats }} className="flex min-w-0 basis-0 flex-col gap-1" aria-current={started && i === index ? "step" : undefined}>
             <span
               className={cn(
@@ -1310,7 +1349,7 @@ function SongRun({ index, started }: { index: number; started: boolean }) {
         ))}
       </ol>
       <p aria-live="polite" className={cn("text-[15px] font-semibold sm:text-[17px]", now.stop && started && "text-(--g-accent)")}>
-        {started ? now.cue : `${SAMPLE_RUN.length} sections with the band`}
+        {started ? now.cue : `${run.length} sections with the band`}
         {started && next?.stop && <span className="ml-2 text-[13px] font-normal text-(--c-muted)">Up next: the band stops</span>}
       </p>
     </div>

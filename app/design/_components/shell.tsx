@@ -14,15 +14,16 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BackdropStrings } from "./backdrop-strings";
+import { useBase } from "../_lib/base";
 
-const NAV = [
-  { href: "/design/today", label: "Today", Icon: HouseIcon, phone: true },
-  { href: "/design/journey", label: "Journey", Icon: MapIcon, phone: true },
-  { href: "/design/library", label: "Library", Icon: LibraryBigIcon, phone: true },
-  { href: "/design/lesson", label: "Lesson", Icon: Music4Icon, phone: false },
-  { href: "/design/tuner", label: "Tuner", Icon: GaugeIcon, phone: true },
-  { href: "/design/rig", label: "Rig", Icon: SlidersVerticalIcon, phone: true },
-  { href: "/design/you", label: "You", Icon: CircleUserRoundIcon, phone: true },
+const NAV_ITEMS = [
+  { path: "/today", label: "Today", Icon: HouseIcon, phone: true },
+  { path: "/journey", label: "Journey", Icon: MapIcon, phone: true },
+  { path: "/library", label: "Library", Icon: LibraryBigIcon, phone: true },
+  { path: "/lesson", label: "Lesson", Icon: Music4Icon, phone: false },
+  { path: "/tuner", label: "Tuner", Icon: GaugeIcon, phone: true },
+  { path: "/rig", label: "Rig", Icon: SlidersVerticalIcon, phone: true },
+  { path: "/you", label: "You", Icon: CircleUserRoundIcon, phone: true },
 ] as const;
 
 export function Wordmark({ className }: { className?: string }) {
@@ -58,9 +59,16 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
+/** Real-app screens that run full screen, without the nav. */
+const BARE_APP = ["/", "/start", "/taster", "/paywall", "/signin"];
+
 export function DesignShell({ children }: { children: ReactNode }) {
+  const base = useBase();
   const pathname = usePathname() ?? "/design";
-  const bare = pathname === "/design" || pathname.startsWith("/design/lesson") || pathname.startsWith("/design/onboarding");
+  const NAV = NAV_ITEMS.map((n) => ({ ...n, href: base + n.path }));
+  const home = base || "/today";
+  const sub = base ? pathname.slice(base.length) || "/" : pathname;
+  const bare = (base ? sub === "/" : BARE_APP.includes(sub)) || sub.startsWith("/lesson") || sub.startsWith("/onboarding") || sub.startsWith("/start");
 
   return (
     <>
@@ -70,7 +78,7 @@ export function DesignShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      {!pathname.startsWith("/design/lesson") && !pathname.startsWith("/design/onboarding") && <BackdropStrings />}
+      {!sub.startsWith("/lesson") && !sub.startsWith("/onboarding") && !sub.startsWith("/start") && <BackdropStrings />}
 
       {!bare && (
         <>
@@ -79,7 +87,7 @@ export function DesignShell({ children }: { children: ReactNode }) {
             aria-label="Main"
             className="fixed inset-y-0 left-0 z-30 hidden w-[232px] flex-col border-r border-(--c-rule) bg-[linear-gradient(180deg,#131116,#0b0a0d)] px-3 py-5 lg:flex"
           >
-            <Link href="/design" className="mb-8 flex min-h-11 items-center px-3">
+            <Link href={home} className="mb-8 flex min-h-11 items-center px-3">
               <Wordmark />
               <span className="sr-only"> (working name), all screens</span>
             </Link>
@@ -106,7 +114,7 @@ export function DesignShell({ children }: { children: ReactNode }) {
                 );
               })}
             </ul>
-            <div className="mt-auto flex flex-col gap-1 border-t border-(--c-rule) pt-4">
+            {base && <div className="mt-auto flex flex-col gap-1 border-t border-(--c-rule) pt-4">
               <PreviewTag />
               <Link
                 href="/wireframes"
@@ -114,16 +122,16 @@ export function DesignShell({ children }: { children: ReactNode }) {
               >
                 Low-fi wireframes
               </Link>
-            </div>
+            </div>}
           </nav>
 
           {/* Phone top bar */}
           <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/[0.06] bg-[rgba(9,8,11,0.72)] pr-1 pl-4 backdrop-blur-md lg:hidden">
-            <Link href="/design" className="flex min-h-11 items-center">
+            <Link href={home} className="flex min-h-11 items-center">
               <Wordmark />
               <span className="sr-only"> (working name), all screens</span>
             </Link>
-            <PreviewTag />
+            {base ? <PreviewTag /> : <span className="t-mono px-3 text-[12px] text-(--c-muted)">Beta</span>}
           </header>
         </>
       )}

@@ -63,10 +63,10 @@ export const SECTION_LABEL: Record<Section["type"], string> = {
 };
 
 /** Exercise shown for a section; the check reuses the exercise it references. */
-export function exerciseFor(section: Section): Exercise | undefined {
+export function exerciseFor(section: Section, lesson: Lesson = LESSON): Exercise | undefined {
   if (section.exercise) return section.exercise;
   if (section.type === "check") {
-    return LESSON.sections.find((s) => s.exercise?.id === LESSON.check.exerciseRef)?.exercise;
+    return lesson.sections.find((s) => s.exercise?.id === lesson.check.exerciseRef)?.exercise;
   }
   return undefined;
 }

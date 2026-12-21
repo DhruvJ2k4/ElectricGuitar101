@@ -1,5 +1,6 @@
 "use client";
 
+import { useBase } from "../../_lib/base";
 import Link from "next/link";
 import { useState } from "react";
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, CircleIcon, PlayIcon } from "lucide-react";
@@ -37,6 +38,7 @@ function coverFor(world: WorldId, song?: Song) {
 }
 
 export function PlaylistView({ world }: { world: WorldId }) {
+  const base = useBase();
   const w = WORLDS[world];
   const songs = LIBRARY[world];
   const ready = songs.filter((s) => s.licence !== "candidate");
@@ -56,7 +58,7 @@ export function PlaylistView({ world }: { world: WorldId }) {
       <p className="sr-only">Background: {w.backgroundLabel}.</p>
 
       <div className="mx-auto w-full max-w-[1240px] px-4 pt-3 pb-12 sm:px-6 lg:px-10 lg:pt-6">
-        <Link href="/design/library" className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[15px] text-(--w-muted) hover:text-(--w-ink)">
+        <Link href={`${base}/library`} className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[15px] text-(--w-muted) hover:text-(--w-ink)">
           <ChevronLeftIcon aria-hidden className="size-4" />
           Library
         </Link>
@@ -72,7 +74,7 @@ export function PlaylistView({ world }: { world: WorldId }) {
             <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3">
               {first && (
                 <Link
-                  href="/design/lesson"
+                  href={`${base}/lesson`}
                   className="btn btn-primary min-h-14 gap-2.5 px-6 text-[17px]"
                   style={{ ["--btn-bg" as string]: "var(--w-accent)", ["--btn-fg" as string]: "var(--w-on-accent)" }}
                 >
@@ -149,7 +151,7 @@ export function PlaylistView({ world }: { world: WorldId }) {
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-[60ch] text-[13px] text-(--w-muted)">Songs marked not cleared yet are listed by title only until their parts are checked and licensed.</p>
-          <Link href={`/design/library/${next}`} className="btn btn-quiet shrink-0 border-(--w-ink)/25 bg-transparent text-(--w-ink)">
+          <Link href={`${base}/library/${next}`} className="btn btn-quiet shrink-0 border-(--w-ink)/25 bg-transparent text-(--w-ink)">
             Next world: {WORLDS[next].name}
           </Link>
         </div>
@@ -161,6 +163,7 @@ export function PlaylistView({ world }: { world: WorldId }) {
 }
 
 function SongSheet({ world, song, onClose }: { world: WorldId; song: Song | null; onClose: () => void }) {
+  const base = useBase();
   const w = WORLDS[world];
   const [shown, setShown] = useState<Song | null>(song);
   // Keep the last song on screen while the sheet animates closed.
@@ -240,7 +243,7 @@ function SongSheet({ world, song, onClose }: { world: WorldId; song: Song | null
               </section>
               <div className="flex flex-col gap-2">
                 <Link
-                  href="/design/lesson"
+                  href={`${base}/lesson`}
                   className="btn btn-primary min-h-13 text-[16px]"
                   style={{ ["--btn-bg" as string]: "var(--w-accent)", ["--btn-fg" as string]: "var(--w-on-accent)" }}
                 >

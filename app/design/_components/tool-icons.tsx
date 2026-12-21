@@ -1,5 +1,6 @@
 "use client";
 
+import { useBase } from "../_lib/base";
 import Link from "next/link";
 import { useState } from "react";
 import { GaugeIcon, RepeatIcon } from "lucide-react";
@@ -12,6 +13,7 @@ import { cn } from "@/lib/utils";
  * scheduled click), looper (needs the mic, so it says so).
  */
 export function ToolIcons({ className }: { className?: string }) {
+  const base = useBase();
   const [looperNote, setLooperNote] = useState(false);
   const metro = useMetronome(60);
   const playing = metro.playing;
@@ -21,7 +23,7 @@ export function ToolIcons({ className }: { className?: string }) {
 
   return (
     <div className={cn("relative flex shrink-0 items-center gap-1.5 sm:gap-2", className)} role="group" aria-label="Tools">
-      <Link href="/design/tuner" aria-label="Tuner" title="Tuner" className={item}>
+      <Link href={`${base}/tuner`} aria-label="Tuner" title="Tuner" className={item}>
         <GaugeIcon aria-hidden className="size-5" />
       </Link>
       <button type="button" onClick={toggle} aria-pressed={playing} aria-label={playing ? "Stop metronome, 60 BPM" : "Metronome, 60 BPM"} title="Metronome" className={cn(item, playing && "border-(--g-accent)")}>
