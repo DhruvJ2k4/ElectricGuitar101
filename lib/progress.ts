@@ -92,6 +92,17 @@ export function completeLesson(id: string, minutes: number, xp: number) {
   }));
 }
 
+/** Current progress outside React. */
+export function getProgress(): ProgressState {
+  return read();
+}
+
+/** Listen for any progress write (used by sync). */
+export function onProgressChange(cb: () => void) {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+}
+
 export function resetProgress() {
   write(INITIAL);
 }

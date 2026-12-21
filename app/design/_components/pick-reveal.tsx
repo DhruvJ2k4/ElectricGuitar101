@@ -1,5 +1,7 @@
 "use client";
 
+import { useBase } from "../_lib/base";
+import { authEnabled, signInWithGoogle } from "@/lib/supabase";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -167,6 +169,9 @@ export function SaveProgress({
   const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => ref.current?.focus(), []);
+  // In the real app: Google only for the beta, live once Supabase keys are set.
+  const live = useBase() === "";
+  const google = () => (live && authEnabled ? void signInWithGoogle(doneHref) : setNote("Google"));
   return (
     <motion.div
       initial={{ opacity: 0, y: reduced ? 0 : 14 }}
@@ -180,7 +185,7 @@ export function SaveProgress({
       </h2>
       <p className="mt-3 text-[16px] text-(--c-muted)">So your {pick ? "pick, streak" : "streak"} and lesson 2 are here tomorrow.</p>
       <div className="mt-7 flex w-full flex-col gap-3">
-        <button
+        {!live && <button
           type="button"
           onClick={() => setNote("Apple")}
           className="btn min-h-13 w-full bg-white text-[16px] text-black hover:bg-white/90"
@@ -189,10 +194,10 @@ export function SaveProgress({
             <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
           </svg>
           Continue with Apple
-        </button>
+        </button>}
         <button
           type="button"
-          onClick={() => setNote("Google")}
+          onClick={google}
           className="btn min-h-13 w-full border border-(--c-rule-strong) bg-(--c-tolex-2) text-[16px] text-(--c-text) hover:border-(--c-muted)"
         >
           <svg aria-hidden viewBox="0 0 48 48" className="size-5">
@@ -205,7 +210,7 @@ export function SaveProgress({
         </button>
       </div>
       <p role="status" className="mt-3 min-h-6 text-[14px] text-(--c-muted)">
-        {note ? `Concept preview: ${note} sign-in isn't connected yet.` : ""}
+        {note ? (live ? `${note} sign-in is coming in the next build. Your lessons are saved on this device.` : `Concept preview: ${note} sign-in isn't connected yet.`) : ""}
       </p>
       <Link href={doneHref} onClick={onClose} className="mt-2 inline-flex min-h-11 items-center px-3 text-[15px] text-(--c-muted) underline-offset-4 hover:text-(--c-text) hover:underline">
         Not now
