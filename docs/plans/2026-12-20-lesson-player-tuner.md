@@ -1,6 +1,6 @@
 # Lesson player + tuner, hi-fi design (W12, design v8)
 
-Date: 2026-12-20 · Status: built on the design preview, waiting for Dhruv's review · Branch: `feat/lesson-player-tuner`
+Date: 2026-12-20 · Status: merged (PR #7); batch W12-1 answered, all ★ · Branch: `feat/lesson-player-tuner`
 Builds on: design v7 (`feat/design-v2`: ready screen, hands-free, rounds, 60 BPM). Feeds W5 (production player) and W14 (tuner).
 
 ## Batch W12-1 (asked 2026-12-20, ★ = built while waiting)
@@ -13,7 +13,7 @@ Builds on: design v7 (`feat/design-v2`: ready screen, hands-free, rounds, 60 BPM
 | 5 | Song mode with the band | A: stage shifts into the song's genre world, drums + bass, one band volume |
 | 6 | Background while playing | B: calm moving light while you play, energy (a light sweep) at round ends and when the band lands |
 
-Dhruv's answers go here when they arrive; anything he changes is a follow-up on this branch.
+**Answered 2026-12-21: Dhruv picked all ★ (1A, 2A, 3A, 4A, 5A, 6B).** The built design stands as is.
 
 ## What changed
 
