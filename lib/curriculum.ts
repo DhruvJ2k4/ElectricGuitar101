@@ -23,7 +23,6 @@ import sSeven from "@/content/songs/seven-nation-army-low-e.json";
 import sSmoke from "@/content/songs/smoke-on-the-water-one-string.json";
 import access from "@/content/access/access.json";
 import type { Lesson } from "@/app/design/_data/lesson";
-import type { BandLayer, RunSection } from "@/app/design/_data/song-run";
 
 export type Route = "western" | "hindi";
 
@@ -50,20 +49,13 @@ const LESSONS: Record<string, Lesson> = Object.fromEntries(
   [L0_01, L1_01, L1_02, L1_03, L1_05, L1_06, L1_07].map((l) => [l.id, l as unknown as Lesson]),
 );
 
-interface RawRun {
-  section: string;
-  part?: string | null;
-  repeats: number;
-  layers: string[];
-  cue?: string;
-}
 interface SongFile {
   id: string;
   title: string;
   artist?: string;
   route?: string;
   genres?: string[];
-  arrangement?: { bpm?: number; run?: RawRun[] };
+  arrangement?: { bpm?: number };
 }
 export const SONGS: Record<string, SongFile> = Object.fromEntries(
   [sAnother, sComeAs, sDhoom, sIron, sPehla, sGunn, sSaadda, sSeven, sSmoke].map((s) => [s.id, s as unknown as SongFile]),
@@ -96,31 +88,10 @@ export function planItem(id: string): PlanItem | undefined {
   return PLAN.find((p) => p.id === id);
 }
 
-/** The chapter song for a route (first option on that route, else the first). */
-export function chapterSong(chapter: ChapterData, route: Route, picked?: string): SongOption {
-  return chapter.songOptions.find((o) => o.id === picked) ?? chapter.songOptions.find((o) => o.route === route) ?? chapter.songOptions[0];
-}
-
-const BAND: BandLayer[] = ["drums", "bass", "guitar2", "extra"];
-
-/** Song-mode run from a song file's arrangement, in the player's shape. */
-export function runFor(songId: string): RunSection[] | undefined {
-  const raw = SONGS[songId]?.arrangement?.run;
-  if (!raw?.length) return undefined;
-  const run = raw
-    .filter((r) => r.section !== "count-in")
-    .map((r) => {
-      const layers = r.layers.filter((x): x is BandLayer => (BAND as string[]).includes(x));
-      const stop = r.part == null;
-      return {
-        section: r.section.charAt(0).toUpperCase() + r.section.slice(1),
-        repeats: Math.max(1, r.repeats),
-        layers,
-        cue: r.cue,
-        ...(stop ? { stop: true } : {}),
-      } satisfies RunSection;
-    });
-  return run.length ? run : undefined;
+/** What song day really plays today: the tune in its "apply" step, not the famous song the chapter is built around. */
+export function songDayTune(chapter: ChapterData): string {
+  const tune = LESSONS[chapter.songDay].sections.find((x) => x.type === "apply")?.exercise?.name ?? chapter.title;
+  return tune.split(",")[0];
 }
 
 export const FREE_LIBRARY_SONGS: string[] = access.free.librarySongs;

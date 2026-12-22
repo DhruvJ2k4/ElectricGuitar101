@@ -20,7 +20,7 @@ export interface RunSection {
 
 export const SAMPLE_RUN: RunSection[] = [
   { section: "Intro", repeats: 1, layers: ["drums"], kickOnly: true, cue: "Just you and the kick" },
-  { section: "Riff", repeats: 2, layers: ["drums", "bass"], cue: "Bass doubles you" },
+  { section: "Riff", repeats: 2, layers: ["drums", "bass"], cue: "Bass comes in" },
   { section: "Break", repeats: 1, layers: [], cue: "Band drops out. Keep going", stop: true },
   { section: "Outro", repeats: 2, layers: ["drums", "bass", "extra"], cue: "Everyone lands with you" },
 ];

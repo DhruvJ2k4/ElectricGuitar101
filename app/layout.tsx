@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ElectricGuitar101 (working name)",
+  title: "ElectricGuitar101",
   description: "Learn electric guitar with realistic daily lessons.",
 };
 

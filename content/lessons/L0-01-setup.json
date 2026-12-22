@@ -90,8 +90,8 @@
         "Watch the tab: the bottom line is the thickest string, the number is the fret. 0 means open.",
         "Press fret 3 with your first finger, fingertip just behind the metal fret. Pick it. Then fret 5 with your third finger.",
         "Play the riff slowly with the click at 60. Downstrokes only. Keep going even if a note buzzes.",
-        "Now song mode: a little Gain, and the band comes in. Play the opening of your Chapter 1 song with them.",
-        "Four times with the band. That's you, playing a real song, on day one."
+        "Now song mode: a little Gain, and the band comes in. Play the same riff with them.",
+        "Keep it going with the band. That's you, playing with a band, on day one."
       ],
       "exercise": {
         "id": "first-riff-low-e",
@@ -201,11 +201,6 @@
       "control": "amp-power",
       "setting": "Switching off: amp Volume down, power off, then unplug",
       "why": "Same pop, other direction."
-    },
-    {
-      "control": "other",
-      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
-      "why": "Lessons should name the knobs the learner actually has."
     }
   ],
   "whatsNormal": {

@@ -91,7 +91,7 @@
       "tempoBpm": 60,
       "steps": [
         "Low E Stomp with the click at 60, downstrokes. Fret 3 uses finger 3, fret 2 uses finger 2.",
-        "Twice through clean. Then song mode: the band comes in for your song's next piece.",
+        "Clean first. Then song mode: a little Gain, and the band comes in under the same riff.",
         "Four times with the band without stopping. Mistakes are fine, keep going."
       ],
       "exercise": {
@@ -142,12 +142,7 @@
   ],
   "rigNotes": [
     { "control": "amp-gain", "setting": "Low, clean", "why": "Clean shows buzz and timing honestly." },
-    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
-    {
-      "control": "other",
-      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
-      "why": "Lessons should name the knobs the learner actually has."
-    }
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." }
   ],
   "whatsNormal": {
     "today": "Your fingertips will feel sore and some notes will buzz. Both are normal on day 3.",

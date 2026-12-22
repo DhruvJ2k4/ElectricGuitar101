@@ -110,8 +110,8 @@
       "steps": [
         "Learn bar 1 slowly without the click: E, E-G, A, G-F sharp. Pairs are down-up.",
         "Then bar 2: E, E-G, B, A. The last two notes are on the A string. Join both bars at 60, 4 times.",
-        "Song mode: the band comes in for your song's next piece, the part that crosses to the A string.",
-        "Four times with the band. Back to clean for the check."
+        "Song mode: a little Gain, and the band comes in under the whole riff.",
+        "Stay with the band. Back to clean for the check."
       ],
       "exercise": {
         "id": "monsoon-riff",
@@ -173,11 +173,6 @@
       "control": "guitar-volume",
       "setting": "Full (10). Roll it down when you stop, to cut hum",
       "why": "First noise-control habit: quiet guitar when you're not playing."
-    },
-    {
-      "control": "other",
-      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
-      "why": "Lessons should name the knobs the learner actually has."
     }
   ],
   "whatsNormal": {

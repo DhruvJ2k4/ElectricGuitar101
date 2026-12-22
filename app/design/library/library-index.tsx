@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { Art } from "../_components/art/art";
 import { WorldCanvas } from "../_components/world-canvas/world-canvas";
@@ -21,8 +20,8 @@ function countLine(songs: Song[]) {
   return `${songs.length} songs, ${own} ready to play`;
 }
 
-/** Library index, shared by /design/library and the real app (base ""). */
-export function LibraryIndex({ base, top }: { base: string; top?: ReactNode }) {
+/** Library index for the /design preview. The real app only lists songs that play. */
+export function LibraryIndex({ base }: { base: string }) {
   const firstStage = WORLD_ORDER.flatMap((id) =>
     LIBRARY[id].filter((s) => s.rung === "riff").map((s) => ({ ...s, world: id })),
   );
@@ -36,7 +35,6 @@ export function LibraryIndex({ base, top }: { base: string; top?: ReactNode }) {
         </p>
       </div>
 
-      {top}
       <ul className="grid gap-3 lg:grid-cols-4 lg:gap-4">
         {WORLD_ORDER.map((id) => {
           const w = WORLDS[id];
