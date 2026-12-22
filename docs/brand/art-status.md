@@ -9,14 +9,14 @@ Conversion: Lanczos resize to 1920 px wide, WebP quality 82. Textures are tiling
 | Section | Done | Source | Notes |
 |---|---|---|---|
 | worlds | 5/5 | Pexels real photos | |
-| onboarding | 7/7 | Pexels real photos, except `rhythm` (still AI) | |
+| onboarding | 7/7 | Pexels real photos | |
 | guitars | 4/4 + 0/4 controls | Figma AI / Gemini | headstocks on s-style, t-style and lp-style read close to real brands' shapes, review before public use |
 | amps | 4/4 | Figma AI / Gemini | tube-combo has a small made-up script mark on the panel, retouch or regenerate |
-| avatar | 0/16 | | daily Figma run (about 10 a day) |
+| avatar | 4 (one per outfit) | Pexels backlit silhouettes, guitar-agnostic | design thread maps outfit -> file |
 | badges | 5/5 + 4/4 tube | Figma AI / Gemini | tube set in `badges/tube/` (no slot in art.ts yet); t4/t5 and tube made in the realistic style |
 | cities | 24/24 | Pexels real photos (see art-sources.md) | replaced the AI city scenes |
-| covers | 0/6 | | daily Figma run (about 10 a day) |
-| metronome | 0 (onboarding `rhythm` doubles for now) | | no slot in art.ts yet |
+| covers | 6/6 | Pexels real photos | |
+| metronome | onboarding `rhythm` is a real metronome photo | | no separate slot in art.ts |
 | textures | grain, grain-soft | drawn in code | use with `mix-blend-mode: overlay`, `background-repeat: repeat` |
 
 Tall (9:16) versions: none yet; the app uses the wide file at every size until they exist.

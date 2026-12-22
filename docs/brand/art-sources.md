@@ -40,7 +40,8 @@ Each file is centre-cropped to 1920x1080 WebP. Originals are in the project file
 | `worlds/iron.webp` | https://www.pexels.com/photo/14251843/ |
 | `worlds/juke-joint.webp` | https://www.pexels.com/photo/37670360/ |
 | `worlds/fuzz-zine.webp` | https://www.pexels.com/photo/4122135/ |
-| `onboarding/welcome.webp` | https://www.pexels.com/photo/18759183/ |
+| `onboarding/welcome.webp` | https://www.pexels.com/photo/18759183/ (recropped to the guitar body, amp badge blurred) |
+| `onboarding/rhythm.webp` | https://www.pexels.com/photo/7220729/ |
 | `onboarding/guitar-pick.webp` | https://www.pexels.com/photo/65718/ |
 | `onboarding/amp-pick.webp` | https://www.pexels.com/photo/8197270/ |
 | `onboarding/listen.webp` | https://www.pexels.com/photo/13095455/ |
@@ -62,4 +63,20 @@ Each file is centre-cropped to 1920x1080 WebP. Originals are in the project file
 | `badges/pick-t4-metal.webp` | https://www.pexels.com/photo/15019154/ |
 | `badges/pick-t5-tube.webp` | https://www.pexels.com/photo/24560931/ |
 
-Still AI: `guitars/t-style-butterscotch` (no logo-free real one found yet), `badges/tube/*` (bespoke scenes), `onboarding/rhythm`.
+| Day 3 (2026-12-22) | |
+|---|---|
+| `worlds/bombay-fuzz.webp` | https://www.pexels.com/photo/33645614/ (Indian monsoon street at night, shop sign blurred) |
+| `covers/cover-film-rock.webp` | https://www.pexels.com/photo/19374140/ |
+| `covers/cover-stadium-chant.webp` | https://www.pexels.com/photo/976866/ |
+| `covers/cover-riff-classic.webp` | https://www.pexels.com/photo/761543/ |
+| `covers/cover-desert-strum.webp` | https://www.pexels.com/photo/1899236/ |
+| `covers/cover-original-monsoon-riff.webp` | https://www.pexels.com/photo/23835109/ |
+| `covers/cover-boss-song.webp` | https://www.pexels.com/photo/2263435/ |
+| `avatar/street-hoodie.webp` | https://www.pexels.com/photo/333850/ |
+| `avatar/leather-jacket.webp` | https://www.pexels.com/photo/15129809/ |
+| `avatar/kurta-and-boots.webp` | https://www.pexels.com/photo/14757781/ |
+| `avatar/stage-shirt.webp` | https://www.pexels.com/photo/30091200/ |
+
+Avatars are one backlit silhouette per outfit (1080x1440), not per guitar type: real photos can't match 16 outfit x guitar combos.
+
+Still AI: `guitars/t-style-butterscotch` (no flat-on, logo-free Tele found yet), `badges/tube/*` (bespoke scenes). The design thread keeps the AI guitar cut-outs and AI pick badges until real photos in the drop-in framing turn up.
