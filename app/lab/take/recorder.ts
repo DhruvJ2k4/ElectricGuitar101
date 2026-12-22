@@ -40,7 +40,7 @@ export type RecordOptions = {
   deviceId?: string;
   /** Let the device subtract its own speaker sound. */
   echoRemoval: boolean;
-  /** Seconds since the backing started, from the audio clock. Called on every frame. */
+  /** Seconds of backing heard so far, as far as the browser reports its output delay. Called on every frame. */
   onTime: (seconds: number) => void;
   signal: AbortSignal;
 };
@@ -113,7 +113,7 @@ export async function recordTake(o: RecordOptions): Promise<RawTake> {
     player.start(startTime);
 
     const tick = () => {
-      o.onTime(running.currentTime - startTime);
+      o.onTime(running.currentTime - (running.outputLatency || 0) - startTime);
       raf = requestAnimationFrame(tick);
     };
     tick();

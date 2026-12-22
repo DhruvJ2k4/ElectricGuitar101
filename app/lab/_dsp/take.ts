@@ -24,7 +24,7 @@ export type TakeAnalysis = {
   bandDb: number;
   /** Loud-frame level of the hit in the solo section, room taken off. null = nothing rang out over the room. */
   guitarDb: number | null;
-  /** guitarDb minus the loud-frame level of the band section. null with guitarDb. */
+  /** guitarDb minus the loud-frame level of the band section. null without a guitar, or when no band was heard. */
   guitarOverBandDb: number | null;
   /**
    * What subtracting the known band achieves, both measured on a band-only bar the filter
@@ -483,7 +483,7 @@ export function analyseTake(
       roomDb: toDb(meanPower(rec, 0.1 * sr, at("quiet").end)),
       bandDb: toDb(meanPower(rec, at("band").start + edge, handsOff)),
       guitarDb,
-      guitarOverBandDb: guitarDb == null ? null : guitarDb - toDb(bandPower),
+      guitarOverBandDb: guitarDb == null || lag == null ? null : guitarDb - toDb(bandPower),
       removal,
       guitarKeptDb,
       peak,

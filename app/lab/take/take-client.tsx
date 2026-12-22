@@ -16,8 +16,8 @@ type Version = "raw" | "cleaned" | "mix";
 const TESTS: { id: TestId; title: string; setup: string; echoRemoval: boolean; headphones: boolean }[] = [
   { id: "speaker", title: "Speaker", setup: "Nothing plugged in. Volume as loud as you’d want for playing along.", echoRemoval: false, headphones: false },
   { id: "speaker-echo", title: "Speaker, with the device’s own echo removal", setup: "Same again. Keep the volume and the amp where they were.", echoRemoval: true, headphones: false },
-  { id: "wired", title: "Wired headphones", setup: "Plug them in first. Skip this if you have none.", echoRemoval: false, headphones: true },
-  { id: "bluetooth", title: "Bluetooth headphones", setup: "Connect them first. Skip this if you have none.", echoRemoval: false, headphones: true },
+  { id: "wired", title: "Wired headphones", setup: "Plug them in first, and leave this device by the amp. Skip this if you have none.", echoRemoval: false, headphones: true },
+  { id: "bluetooth", title: "Bluetooth headphones", setup: "Connect them first, and leave this device by the amp. Skip this if you have none.", echoRemoval: false, headphones: true },
 ];
 
 const VERSION_NAME: Record<Version, string> = { raw: "As recorded", cleaned: "Band taken out", mix: "With a clean band" };
@@ -38,17 +38,26 @@ type Takes = Partial<Record<TestId, Take>>;
 const db = (v: number) => Math.pow(10, v / 20);
 const round = (v: number) => Math.round(v * 10) / 10;
 
-function versionsOf(t: Take, headphones: boolean): Version[] {
+/** No measurable band and a recording barely louder than the room: the device took the band out itself. */
+const bandGone = (t: Take) => t.analysis.delayMs == null && t.analysis.bandDb - t.analysis.roomDb < 6;
+
+/** A mic on the learner's head hears them, not the amp. Call quality gives a headset mic away too. */
+const headsetMic = (t: Take) => /bluetooth|headset|headphone|earpiece|airpods|buds|hands-?free/i.test(t.mic) || t.sampleRate <= 24000;
+
+function versionsOf(t: Take, test: { headphones: boolean; echoRemoval: boolean }): Version[] {
   if (t.cleaned) return ["mix", "cleaned", "raw"];
   // With band sound left in the recording, adding a second band would only double it.
-  return headphones && t.analysis.delayMs == null ? ["mix", "raw"] : ["raw"];
+  return (test.headphones && t.analysis.delayMs == null) || (test.echoRemoval && bandGone(t)) ? ["mix", "raw"] : ["raw"];
 }
 
 function renderVersion(t: Take, v: Version): Float32Array {
   const guitar = v === "raw" ? t.rec : (t.cleaned ?? t.rec);
   // Bring a quiet mic up to a normal level, but never by more than 40 dB.
   const level = t.analysis.guitarDb ?? 20 * Math.log10(t.analysis.peak + 1e-6) - 12;
-  const guitarGain = db(Math.min(40, -16 - level) + t.guitarTrimDb);
+  // Leftover band can be louder than the guitar, so the whole buffer's peak sets the ceiling.
+  let peak = 1e-6;
+  for (const s of guitar) peak = Math.max(peak, Math.abs(s));
+  const guitarGain = Math.min(db(Math.min(40, -16 - level) + t.guitarTrimDb), 0.9 / peak);
   return mixTake(guitar, t.band, {
     shiftMs: v === "mix" ? t.shiftMs : 0,
     guitarGain,
@@ -59,11 +68,11 @@ function renderVersion(t: Take, v: Version): Float32Array {
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
-function Button({ children, onClick, disabled, solid }: {
-  children: React.ReactNode; onClick: () => void; disabled?: boolean; solid?: boolean;
+function Button({ children, onClick, disabled, solid, autoFocus }: {
+  children: React.ReactNode; onClick: () => void; disabled?: boolean; solid?: boolean; autoFocus?: boolean;
 }) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled}
+    <button type="button" onClick={onClick} disabled={disabled} autoFocus={autoFocus}
       className={`min-h-11 rounded-md px-4 text-base font-medium disabled:opacity-40 ${focus} ` +
         (solid ? "bg-white text-black hover:bg-zinc-200" : "border border-zinc-600 text-white hover:border-zinc-300")}>
       {children}
@@ -115,7 +124,7 @@ function Stage({ beat, onStop }: { beat: number; onStop: () => void }) {
   const inBar = waiting ? -1 : beat % 4;
   const playing = section.id === "play" || section.id === "solo";
   return (
-    <div role="dialog" aria-modal="true" aria-label="Recording" className="fixed inset-0 z-10 flex flex-col justify-between bg-black p-5 text-white">
+    <div role="dialog" aria-modal="true" aria-label="Recording" onKeyDown={(e) => e.key === "Escape" && onStop()} className="fixed inset-0 z-10 flex flex-col justify-between bg-black p-5 text-white">
       <div aria-live="assertive">
         <p className="text-[clamp(3.5rem,17vmin,11rem)] font-bold leading-none tracking-tight">{waiting ? "Ready" : c.big}</p>
         <p className="mt-3 text-[clamp(1.4rem,5vmin,3rem)] leading-tight text-zinc-300">{waiting ? "Hands off the strings" : c.small}</p>
@@ -128,25 +137,28 @@ function Stage({ beat, onStop }: { beat: number; onStop: () => void }) {
           </div>
         ))}
       </div>
-      <div><Button onClick={onStop}>Stop</Button></div>
+      <div><Button autoFocus onClick={onStop}>Stop</Button></div>
     </div>
   );
 }
 
 /* ───────────────────────── One finished take ───────────────────────── */
 
-function Numbers({ t, headphones }: { t: Take; headphones: boolean }) {
+function Numbers({ t, test }: { t: Take; test: (typeof TESTS)[number] }) {
   const a = t.analysis;
   const lines: string[] = [];
+  if (headsetMic(t)) lines.push(`This was recorded by “${t.mic}”, which looks like a headset mic, not the one by the amp. Pick this device’s own mic at the top of the page and record again.`);
   lines.push(a.delayMs != null
-    ? `Measured delay: ${Math.round(a.delayMs)} ms, from the band leaving the device to the mic hearing it.`
-    : headphones
+    ? `Measured delay: ${Math.round(a.delayMs)} ms, from the app playing the band to the mic recording it.`
+    : test.headphones
       ? "Delay: can’t be measured with headphones, because the mic doesn’t hear the band. Set it by ear below."
-      : "Delay: not measured. The mic couldn’t pick out the band well enough.");
+      : test.echoRemoval && bandGone(t)
+        ? "The band is barely in this recording, so the device’s echo removal probably took it out. That also means the delay has to be set by ear."
+        : "Delay: not measured. The mic couldn’t pick out the band well enough.");
   if (a.guitarDb == null) lines.push("The mic didn’t hear a guitar when the band stopped. Turn the amp up or move closer, then record again.");
   else if (a.delayMs != null && a.guitarOverBandDb != null) {
     const d = Math.round(a.guitarOverBandDb);
-    lines.push(d >= 0 ? `In the recording your guitar is ${d} dB louder than the band.` : `In the recording your guitar is ${-d} dB quieter than the band.`);
+    lines.push(d >= 0 ? `Your last hit, after the band stopped, was ${d} dB louder than the band.` : `Your last hit, after the band stopped, was ${-d} dB quieter than the band.`);
   }
   if (a.removal) lines.push(`We could take ${Math.round(a.removal.bandCutDb)} dB of the band back out.`);
   if (a.guitarDb != null && a.guitarKeptDb != null && a.guitarKeptDb < -6)
@@ -168,11 +180,11 @@ function Slider({ label, value, shown, min, max, step, onChange }: {
   );
 }
 
-function TakeResult({ t, headphones, playing, onPlay, onStop, onChange }: {
-  t: Take; headphones: boolean; playing: Version | null;
+function TakeResult({ t, test, playing, onPlay, onStop, onChange }: {
+  t: Take; test: (typeof TESTS)[number]; playing: Version | null;
   onPlay: (v: Version) => void; onStop: () => void; onChange: (p: Partial<Take>) => void;
 }) {
-  const versions = versionsOf(t, headphones);
+  const versions = versionsOf(t, test);
   return (
     <div className="mt-4 grid gap-5">
       <div className="flex flex-wrap gap-2">
@@ -182,7 +194,7 @@ function TakeResult({ t, headphones, playing, onPlay, onStop, onChange }: {
           </Button>
         ))}
       </div>
-      <Numbers t={t} headphones={headphones} />
+      <Numbers t={t} test={test} />
       <div className="grid gap-2 sm:grid-cols-2 sm:gap-6">
         <Slider label="Your guitar’s volume" value={t.guitarTrimDb} shown={`${t.guitarTrimDb > 0 ? "+" : ""}${t.guitarTrimDb} dB`} min={-12} max={12} step={1}
           onChange={(guitarTrimDb) => onChange({ guitarTrimDb })} />
@@ -216,7 +228,7 @@ function buildReport(takes: Takes) {
         ears: { best: t.best ?? null, clarity: t.clarity ?? null, bandTooQuiet: t.dropped ?? null },
       }];
     }),
-  }, (_k, v) => (typeof v === "number" ? round(v) : v), 1);
+  }, (k, v) => (typeof v !== "number" ? v : k === "peak" || k === "clippedPct" ? Number(v.toPrecision(3)) : round(v)), 1);
 }
 
 /** Keep the screen on: phones dim after 30 seconds and a take lasts 31. */
@@ -231,6 +243,7 @@ async function keepAwake() {
 function explain(e: unknown) {
   if (e instanceof Error && e.name === "NotAllowedError") return "The browser blocked the microphone. Allow it for this site, then try again.";
   if (e instanceof Error && e.name === "NotFoundError") return "No microphone found on this device.";
+  if (e instanceof Error && e.name === "OverconstrainedError") return "The microphone you picked is gone. I’ve switched back to the browser’s choice, so try again.";
   return `That take didn’t work: ${e instanceof Error ? e.message : String(e)}. Try again.`;
 }
 
@@ -245,6 +258,14 @@ export function TakeClient() {
   const [report, setReport] = useState<{ text: string; copied: boolean } | null>(null);
   const abort = useRef<AbortController | null>(null);
   const player = useMemo(() => new TakePlayer(), []);
+
+  useEffect(() => {
+    const md = navigator.mediaDevices;
+    if (!md) return;
+    const refresh = () => void listMics().then(setMics, () => {});
+    md.addEventListener("devicechange", refresh);
+    return () => md.removeEventListener("devicechange", refresh);
+  }, []);
 
   useEffect(() => () => {
     abort.current?.abort();
@@ -265,6 +286,7 @@ export function TakeClient() {
     setBusy({ id: test.id, what: "Starting" });
     const ac = new AbortController();
     abort.current = ac;
+    const opener = document.activeElement;
     const lock = await keepAwake();
     try {
       const raw = await recordTake({
@@ -288,10 +310,13 @@ export function TakeClient() {
         return { ...all, [test.id]: { ...raw, ...result, shiftMs, shiftMeasured: measured != null, guitarTrimDb: 0 } };
       });
     } catch (e) {
+      if (e instanceof Error && e.name === "OverconstrainedError") setDeviceId("");
       if (!ac.signal.aborted) setError({ id: test.id, text: explain(e) });
     } finally {
       setBeat(null);
       setBusy(null);
+      // The button is disabled until the next paint, and can't take focus before that.
+      requestAnimationFrame(() => opener instanceof HTMLElement && opener.focus());
       await lock?.release().catch(() => {});
     }
   };
@@ -361,7 +386,7 @@ export function TakeClient() {
                 </div>
                 {error?.id === test.id && <p role="alert" className="mt-3 text-base text-white"><strong>Stopped.</strong> {error.text}</p>}
                 {t && !mine && (
-                  <TakeResult t={t} headphones={test.headphones} playing={playing?.id === test.id ? playing.v : null}
+                  <TakeResult t={t} test={test} playing={playing?.id === test.id ? playing.v : null}
                     onPlay={(v) => play(test.id, v, t)} onStop={stopPlaying} onChange={(p) => change(test.id, p)} />
                 )}
               </li>
