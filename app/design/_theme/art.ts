@@ -17,7 +17,15 @@ import type { WorldId } from "./worlds";
  * per request in dev), so a new file shows up on the next build or reload.
  */
 
-export type ArtSection = "worlds" | "covers" | "guitars" | "amps" | "avatar" | "badges" | "onboarding" | "cities";
+export type ArtSection =
+  | "worlds"
+  | "covers"
+  | "guitars"
+  | "amps"
+  | "avatar"
+  | "badges"
+  | "onboarding"
+  | "cities";
 export type ArtShape = "wide" | "square" | "portrait";
 
 interface ArtSlot {
@@ -75,13 +83,29 @@ export const GUITAR_FILES = {
   superstrat: "superstrat-neon",
 } as const satisfies Record<GuitarType, string>;
 
-export const AMP_FILES = ["practice-amp", "modelling-amp", "headphone-rig", "tube-combo"] as const;
+export const AMP_FILES = [
+  "practice-amp",
+  "modelling-amp",
+  "headphone-rig",
+  "tube-combo",
+] as const;
 export type AmpType = (typeof AMP_FILES)[number];
 
-export const OUTFITS = ["street-hoodie", "leather-jacket", "kurta-and-boots", "stage-shirt"] as const;
+export const OUTFITS = [
+  "street-hoodie",
+  "leather-jacket",
+  "kurta-and-boots",
+  "stage-shirt",
+] as const;
 export type Outfit = (typeof OUTFITS)[number];
 
-export const BADGE_FILES = ["pick-t1-celluloid", "pick-t2-wood", "pick-t3-stone", "pick-t4-metal", "pick-t5-tube"] as const;
+export const BADGE_FILES = [
+  "pick-t1-celluloid",
+  "pick-t2-wood",
+  "pick-t3-stone",
+  "pick-t4-metal",
+  "pick-t5-tube",
+] as const;
 
 /**
  * One scene per journey stop (city or neighbourhood), both routes. Slugs match
@@ -117,7 +141,15 @@ export const CITY_FILES = [
 ] as const;
 export type CityFile = (typeof CITY_FILES)[number];
 
-export const ONBOARDING_FILES = ["welcome", "guitar-pick", "amp-pick", "listen", "tune", "rhythm", "ready"] as const;
+export const ONBOARDING_FILES = [
+  "welcome",
+  "guitar-pick",
+  "amp-pick",
+  "listen",
+  "tune",
+  "rhythm",
+  "ready",
+] as const;
 export type OnboardingArt = (typeof ONBOARDING_FILES)[number];
 
 type GuitarFile = (typeof GUITAR_FILES)[GuitarType];
@@ -139,20 +171,59 @@ function buildRegistry(): Record<ArtId, ArtSlot> {
   for (const [id, file] of Object.entries(WORLD_FILES)) {
     r[`worlds/${id as WorldId}`] = wide("worlds", file);
   }
-  for (const file of COVER_FILES) r[`covers/${file}`] = square("covers", file, "");
+  for (const file of COVER_FILES)
+    r[`covers/${file}`] = square("covers", file, "");
   for (const file of Object.values(GUITAR_FILES)) {
-    r[`guitars/${file}`] = { section: "guitars", file, shape: "wide", width: 1935, height: 1080, alt: "" };
-    r[`guitars/${file}-cut`] = { section: "guitars", file: `${file}-cut`, shape: "wide", width: 1935, height: 1080, alt: "" };
-    r[`guitars/${file}-controls`] = { section: "guitars", file: `${file}-controls`, shape: "wide", width: 1920, height: 1080, alt: "" };
+    r[`guitars/${file}`] = {
+      section: "guitars",
+      file,
+      shape: "wide",
+      width: 1935,
+      height: 1080,
+      alt: "",
+    };
+    r[`guitars/${file}-cut`] = {
+      section: "guitars",
+      file: `${file}-cut`,
+      shape: "wide",
+      width: 1935,
+      height: 1080,
+      alt: "",
+    };
+    r[`guitars/${file}-controls`] = {
+      section: "guitars",
+      file: `${file}-controls`,
+      shape: "wide",
+      width: 1920,
+      height: 1080,
+      alt: "",
+    };
   }
-  for (const file of AMP_FILES) r[`amps/${file}`] = { section: "amps", file, shape: "square", width: 1200, height: 1200, alt: "" };
+  for (const file of AMP_FILES)
+    r[`amps/${file}`] = {
+      section: "amps",
+      file,
+      shape: "square",
+      width: 1200,
+      height: 1200,
+      alt: "",
+    };
   for (const outfit of OUTFITS) {
     for (const g of Object.keys(GUITAR_FILES) as GuitarType[]) {
-      r[`avatar/${outfit}-${g}`] = { section: "avatar", file: `${outfit}-${g}`, shape: "portrait", width: 1080, height: 1440, alt: "" };
+      r[`avatar/${outfit}-${g}`] = {
+        section: "avatar",
+        file: outfit, // one photo per outfit for now
+        shape: "portrait",
+        width: 1080,
+        height: 1440,
+        alt: "",
+      };
     }
   }
-  for (const file of BADGE_FILES) r[`badges/${file}`] = square("badges", file, "");
-  for (const file of ONBOARDING_FILES) r[`onboarding/${file}`] = wide("onboarding", file);
+  for (const file of BADGE_FILES)
+    r[`badges/${file}`] = square("badges", file, "");
+  for (const file of ONBOARDING_FILES)
+    r[`onboarding/${file}`] = wide("onboarding", file);
   for (const file of CITY_FILES) r[`cities/${file}`] = wide("cities", file);
   return r as Record<ArtId, ArtSlot>;
 }
