@@ -43,12 +43,12 @@
     },
     {
       "type": "review",
-      "title": "Your Chapter 1 song, once",
+      "title": "Ode to Joy, once",
       "minutes": 3,
       "playing": true,
       "tempoBpm": 60,
       "steps": [
-        "Your Chapter 1 song once with the band, song mode on. A victory lap.",
+        "Ode to Joy once from memory, slowly. A victory lap.",
         "Then the Reach Riff once at 60, to check the slide still lands."
       ]
     },
@@ -102,8 +102,8 @@
       "tempoBpm": 60,
       "steps": [
         "Same Low E Stomp, but every note twice: down-up. Rest your picking palm lightly near the bridge.",
-        "Twice clean. Then song mode: the band starts your new Chapter 2 song. Play its opening, down-up.",
-        "Four times with the band. Keep the hand moving down-up even when the note changes."
+        "Clean first. Then song mode: a little Gain, and the band comes in. Same part, down-up.",
+        "Stay with the band. Keep the hand moving down-up even when the note changes."
       ],
       "exercise": {
         "id": "low-e-stomp-doubled",
@@ -180,12 +180,7 @@
   ],
   "rigNotes": [
     { "control": "amp-gain", "setting": "Low, clean", "why": "Uneven picking is easy to hear on a clean sound." },
-    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
-    {
-      "control": "other",
-      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
-      "why": "Lessons should name the knobs the learner actually has."
-    }
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." }
   ],
   "whatsNormal": {
     "today": "Upstrokes will feel clumsy and quieter than downstrokes. The pick may catch or slip in your fingers.",

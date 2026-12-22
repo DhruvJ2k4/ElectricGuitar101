@@ -5,23 +5,30 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckIcon, XIcon } from "lucide-react";
 import access from "@/content/access/access.json";
+import { FREE_LIBRARY_SONGS, SONGS } from "@/lib/curriculum";
 import { PRICES, guessRegion, money, type Region, type Tier } from "@/lib/pricing";
 import { updateProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
 /** Where each entry point lands when the offer is closed (access.json paywallMoments). */
 const MOMENTS: Record<string, { id: string; href: string; title: string }> = {
-  taster: { id: "first-offer-taster", href: "/start", title: "Like that? There's a whole stage of it." },
+  taster: { id: "first-offer-taster", href: "/start", title: "Like that? Try it on your guitar." },
   lesson1: { id: "first-offer-lesson", href: "/today", title: "Day one, done." },
-  wall: { id: "hard-paywall", href: "/library", title: "The Garage is next." },
-  song: { id: "hard-paywall", href: "/library", title: "This song is in the full plan." },
+  wall: { id: "hard-paywall", href: "/library", title: "That's the Bedroom." },
+  song: { id: "hard-paywall", href: "/library", title: "This song is in the paid plan." },
 };
 
-// Plan lines: one honest line per thing that differs (wording is a placeholder for Dhruv's review).
+const paidSongs = Object.keys(SONGS).filter((id) => !FREE_LIBRARY_SONGS.includes(id)).length;
+
+/**
+ * Plan lines: only what a buyer could open today. A plan with nothing of its own
+ * isn't shown, so Premium stays off the page until one of its features exists.
+ */
 const LINES: Record<Tier, string[]> = {
-  basic: ["The whole journey, Bedroom to Stage", "Every Library song, all three tempos", "Your best take saved per song", "Tone presets for your amp"],
-  premium: ["Everything in Basic", "Coach feedback on every note you play", "Every take kept, so you can hear progress", "Match the tone of a song on your rig"],
+  basic: [`${paidSongs} more songs, part by part, then with drums and bass`],
+  premium: [],
 };
+const PLANS = (Object.keys(LINES) as Tier[]).filter((t) => LINES[t].length > 0);
 
 export function Paywall() {
   const params = useSearchParams();
@@ -55,7 +62,7 @@ export function Paywall() {
         <div className="flex flex-col gap-3">
           <h1 className="t-display text-[44px] sm:text-[72px]">{m.title}</h1>
           <p className="max-w-[50ch] text-[17px] text-(--c-muted)">
-            Founding price while seats last. Yearly is a one-time pass with a full refund in the first 7 days.
+            You can&apos;t buy a plan yet: payments are off, and nothing here will charge you. This is what the paid plan has today.
           </p>
         </div>
 
@@ -77,23 +84,17 @@ export function Paywall() {
           ))}
         </div>
 
-        <ul className="grid gap-4 md:grid-cols-2">
-          {(["basic", "premium"] as Tier[]).map((t) => {
+        <ul className={cn("grid gap-4", PLANS.length > 1 ? "md:grid-cols-2" : "max-w-[520px]")}>
+          {PLANS.map((t) => {
             const f = P.founding[t];
-            const r = P.regular[t];
             const now = yearly ? f.yearly : f.monthly;
-            const was = yearly ? r.yearly : r.monthly;
             const smart = t === "basic";
             return (
               <li key={t} className={cn("flex flex-col gap-5 rounded-[24px] border p-6 sm:p-8", smart ? "border-(--g-accent) bg-(--c-tolex)/80" : "border-(--c-rule) bg-(--c-tolex)/50")}>
-                <div className="flex items-baseline justify-between gap-3">
-                  <h2 className="t-head text-[26px]">{t === "basic" ? "Basic" : "Premium"}</h2>
-                  {smart && <span className="rounded-full border border-(--g-accent) px-3 py-1 text-[13px] font-semibold text-(--g-accent)">Most learners pick this</span>}
-                </div>
+                <h2 className="t-head text-[26px]">{t === "basic" ? "Basic" : "Premium"}</h2>
                 <p className="flex items-baseline gap-2">
                   <span className="t-mono text-[44px] leading-none font-semibold">{money(region, now)}</span>
                   <span className="text-[15px] text-(--c-muted)">/{yearly ? "year" : "month"}</span>
-                  <s className="ml-1 text-[15px] text-(--c-muted)">{money(region, was)}</s>
                 </p>
                 <ul className="flex flex-col gap-2.5">
                   {LINES[t].map((l) => (
@@ -113,7 +114,7 @@ export function Paywall() {
 
         {chosen && (
           <p role="status" className="rounded-[18px] border border-(--c-rule) p-4 text-[15px]">
-            Payments aren&apos;t switched on yet, so nothing was charged. You&apos;re early: this preview is for testing the flow.
+            Payments aren&apos;t switched on yet, so nothing was charged.
           </p>
         )}
 

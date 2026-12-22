@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeftIcon, CircleCheckIcon, HouseIcon, PlayIcon } from "lucide-react";
 import { PluckStrings } from "../_components/pluck-strings";
 import { Wordmark } from "../_components/shell";
+import { authEnabled } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "../_lib/hooks";
 import { guitarVars, type GuitarType } from "../_theme";
@@ -15,8 +16,14 @@ import { StepBackdrop } from "./backdrops";
 import { AmpStep, GuitarStep, HomeStep, LevelStep, ListenStep, RhythmStep, TuneStep, type Level } from "./steps";
 
 // Placement is handled later by test-outs on the journey, never in onboarding (Dhruv, round 3).
-const STEPS = ["welcome", "level", "guitar", "amp", "listen", "tune", "rhythm", "home", "ready"] as const;
-type Step = (typeof STEPS)[number];
+const ALL_STEPS = ["welcome", "level", "guitar", "amp", "listen", "tune", "rhythm", "home", "ready"] as const;
+type Step = (typeof ALL_STEPS)[number];
+
+/**
+ * Preview only. "Listen" promises note feedback that isn't trustworthy yet, "tune"
+ * says "In tune" about an on-screen peg, and "home" promises reminders that don't exist.
+ */
+const PREVIEW_ONLY = new Set<Step>(["listen", "tune", "home"]);
 
 /** Single-question steps: tapping an answer moves on, so there is no Continue button. */
 const TAP_ADVANCE = new Set<Step>(["level", "listen"]);
@@ -57,6 +64,7 @@ const INITIAL: Answers = {
 
 export function OnboardingFlow({ onDone }: { onDone?: (a: Answers) => void } = {}) {
   const base = useBase();
+  const STEPS = base ? ALL_STEPS : ALL_STEPS.filter((s) => !PREVIEW_ONLY.has(s));
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1);
   const [a, setA] = useState<Answers>(INITIAL);
@@ -220,7 +228,7 @@ export function OnboardingFlow({ onDone }: { onDone?: (a: Answers) => void } = {
       {/* One primary action, always in the same place */}
       <footer className="sticky bottom-0 z-20 shrink-0 bg-[linear-gradient(0deg,rgba(6,5,8,0.95)_40%,transparent)] pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className={cn("mx-auto flex max-w-[1240px] items-center gap-3 px-4 sm:px-6 lg:px-10", step === "ready" ? "justify-center" : "justify-end")}>
-          {step === "welcome" && (
+          {step === "welcome" && (base || authEnabled) && (
             <span className="mr-auto hidden text-[14px] text-(--c-muted) sm:inline">
               Been here before? <span className="text-(--c-text)">Sign in after lesson 1.</span>
             </span>

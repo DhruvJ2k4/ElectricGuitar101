@@ -30,7 +30,7 @@
       "minutes": 2.5,
       "playing": true,
       "steps": [
-        "Tune all six strings. The tuner shows only a tick when each string is in. No steps today.",
+        "Tune all six strings. Take each one until the tuner says it's in tune.",
         "Then the Reach Riff once at 60 to wake the hand up."
       ]
     },
@@ -40,8 +40,8 @@
       "minutes": 4,
       "playing": true,
       "steps": [
-        "Each piece of your song once with the band: opening, second phrase, reach.",
-        "Don't fix anything yet. Just notice which piece feels shakiest."
+        "Each riff from this week, once from memory: First riff, Low E Stomp, Reach Riff.",
+        "Don't fix anything yet. Just notice which one feels shakiest."
       ]
     },
     {
@@ -50,21 +50,21 @@
       "minutes": 7,
       "playing": true,
       "steps": [
-        "Play the two pieces that join most awkwardly, back to back, 4 times.",
+        "Play the two riffs that join most awkwardly, back to back, 4 times.",
         "Now the rule for today: whatever happens, keep going. Miss a note? Come back in on the next beat.",
-        "The band won't stop for you, and that's the point. Find beat 1 and jump back in.",
-        "Run the whole song once at Slow with the backing track. Count the bars out loud if you get lost."
+        "A band won't stop for you, and that's the point. Find beat 1 and jump back in.",
+        "Now all three riffs in a row, slowly. Count the bars out loud if you get lost."
       ]
     },
     {
       "type": "apply",
-      "title": "Run it, then hear yourself",
+      "title": "Ode to Joy, with the band",
       "minutes": 4,
       "playing": true,
       "steps": [
-        "Three full runs with the band, song mode on. Short shake-out between runs.",
-        "The app plays your best run back, mixed with the band. Listen. That's you.",
-        "The take stays on your phone unless you choose to share it."
+        "Song mode on: Ode to Joy on your thickest string, with the band.",
+        "Miss a note? Keep going, and come back in on the next beat.",
+        "Shake out your hand if it gets tight. Pause any time."
       ],
       "songPiece": { "order": 4, "label": "The whole song at Slow, start to finish, with the backing track." },
       "exercise": {
@@ -119,10 +119,10 @@
     },
     {
       "type": "check",
-      "title": "Slow tier: play it through",
+      "title": "Play it through on your own",
       "minutes": 2,
       "playing": true,
-      "steps": ["After the two-bar count-in, play your song once through at Slow with the band."]
+      "steps": ["Play Ode to Joy once through from memory, slowly, without stopping."]
     },
     {
       "type": "log",
@@ -145,12 +145,7 @@
       "setting": "Loud enough to hear yourself over the backing track, no louder",
       "why": "If you can't hear yourself you can't tell whether you're on the beat."
     },
-    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
-    {
-      "control": "other",
-      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
-      "why": "Lessons should name the knobs the learner actually has."
-    }
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." }
   ],
   "whatsNormal": {
     "today": "You'll miss notes in the full run, and the backing track will feel fast even at Slow. Getting through is the win.",

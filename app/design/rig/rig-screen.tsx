@@ -69,7 +69,7 @@ const TOUR: CoachStep[] = [
   {
     target: "suggest",
     title: "Set it for me",
-    body: "Each lesson has its own settings. One tap matches them here, then copy them onto your real amp.",
+    body: "One tap sets a clean lesson sound here. Then copy it onto your real amp.",
   },
 ];
 
@@ -159,10 +159,10 @@ function Pedal({
   );
 }
 
-export function RigScreen() {
-  const [guitar, setGuitar] = useState<GuitarType>(SAMPLE_GUITAR);
+export function RigScreen({ initialGuitar = SAMPLE_GUITAR }: { initialGuitar?: GuitarType } = {}) {
+  const [guitar, setGuitar] = useState<GuitarType>(initialGuitar);
   const [s, setS] = useState<RigState>(DEFAULT);
-  const [posIdx, setPosIdx] = useState(4);
+  const [posIdx, setPosIdx] = useState(POSITIONS[GUITARS[initialGuitar].selector].length - 1);
   const [flowing, setFlowing] = useState(false);
   const [tour, setTour] = useState(false);
   const flowTimer = useRef(0);
@@ -502,7 +502,7 @@ export function RigScreen() {
       <section aria-labelledby="suggest-title" data-tour="suggest" className="panel mt-8 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 id="suggest-title" className="t-head text-[20px]">
-            Lesson L1-01 suggests
+            A clean sound for lessons
           </h2>
           <p className="mt-1 text-[15px] text-(--c-muted)">Clean, pedals off, bridge pickup, volume on 10.</p>
         </div>

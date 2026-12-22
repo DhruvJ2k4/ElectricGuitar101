@@ -5,6 +5,7 @@ import { CheckIcon, EarIcon, MicIcon, Volume2Icon } from "lucide-react";
 import { audioUnlocked, chime, pluck, STANDARD_TUNING, uiTick } from "../_lib/audio";
 import { centsOff, micState, onMicState, startListening, subscribe } from "../_lib/listen";
 import type { GuitarType } from "../_theme/guitars";
+import { useBase } from "../_lib/base";
 import { cn } from "@/lib/utils";
 
 /**
@@ -17,11 +18,12 @@ import { cn } from "@/lib/utils";
  *   Tuner screen only.
  * - The string is found automatically from what you pluck. Each string gets a tick
  *   once it holds in tune for a moment; all six = `onAllTuned`.
- * - Three sources: mic (real, on device), demo (simulated turning, for the preview)
+ * - Starts silent: nothing on the meter until the mic is on and hears a string.
+ * - Sources: mic (real, on device), demo (simulated turning, /design preview only)
  *   and by ear (the no-mic path: hear the reference, say when it matches).
  */
 
-export type TunerSource = "mic" | "demo" | "ear";
+export type TunerSource = "off" | "mic" | "demo" | "ear";
 const IN_TUNE = 4; // cents
 const HOLD_S = 0.7;
 /** Strings low to high: index 0 = low E (string 6). */
@@ -40,7 +42,8 @@ export function HeadstockTuner({
   onAllTuned?: () => void;
   strobe?: boolean;
 }) {
-  const [source, setSource] = useState<TunerSource>(() => (micState() === "on" ? "mic" : "demo"));
+  const preview = useBase() === "/design";
+  const [source, setSource] = useState<TunerSource>(() => (micState() === "on" ? "mic" : preview ? "demo" : "off"));
   const [active, setActive] = useState(0);
   const [tuned, setTuned] = useState<boolean[]>(() => Array(6).fill(false));
   const [cents, setCents] = useState<number | null>(null);
@@ -216,6 +219,8 @@ export function HeadstockTuner({
   const target = STANDARD_TUNING[active];
   const label = allDone
     ? "All six in tune"
+    : source === "off"
+      ? "Turn on your mic, then pluck a string"
     : source === "ear"
       ? `Play your ${NAMES[active]} with the reference`
       : dir === null
@@ -261,7 +266,7 @@ export function HeadstockTuner({
             {allDone ? <CheckIcon aria-hidden className="size-[0.8em]" strokeWidth={3} /> : target.name}
             {!allDone && <sub className="t-mono align-baseline text-[0.24em] text-(--c-muted)">{target.octave}</sub>}
           </span>
-          {!allDone && source !== "ear" && (
+          {!allDone && source !== "ear" && source !== "off" && (
             <span className="flex flex-col pb-1 sm:pb-2">
               <span ref={centsEl} className="t-mono text-[30px] leading-none font-semibold sm:text-[46px]">
                 –
@@ -297,7 +302,7 @@ export function HeadstockTuner({
           ))}
         </div>
 
-        {/* Source: mic, demo or by ear (the no-mic path) */}
+        {/* Source: mic or by ear (the no-mic path); demo in the preview */}
         {!allDone && (
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
             {source === "ear" ? (
@@ -312,10 +317,10 @@ export function HeadstockTuner({
                   Sounds the same
                 </button>
               </>
-            ) : source === "demo" ? (
+            ) : source !== "mic" ? (
               <>
-                <span className="rounded-full border border-(--c-rule-strong) px-3 py-1 text-[12px] text-(--c-muted)">Demo: simulated pitch</span>
-                <button type="button" onClick={useMic} disabled={mic === "asking"} className="btn btn-quiet px-4">
+                {source === "demo" && <span className="rounded-full border border-(--c-rule-strong) px-3 py-1 text-[12px] text-(--c-muted)">Demo: simulated pitch</span>}
+                <button type="button" onClick={useMic} disabled={mic === "asking"} className={cn("btn px-4", source === "off" ? "btn-primary" : "btn-quiet")}>
                   <MicIcon aria-hidden className="size-4" />
                   {mic === "denied" ? "Mic blocked, try again" : mic === "asking" ? "Asking…" : "Use my mic"}
                 </button>

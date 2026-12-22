@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { RigScreen } from "../../design/rig/rig-screen";
+import { LearnerRig } from "../_components/learner-screens";
 
 export const metadata: Metadata = { title: "Rig" };
 
 export default function Page() {
-  return <RigScreen />;
+  return <LearnerRig />;
 }

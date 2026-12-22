@@ -65,7 +65,8 @@ const BARE_APP = ["/", "/start", "/taster", "/paywall", "/signin"];
 export function DesignShell({ children }: { children: ReactNode }) {
   const base = useBase();
   const pathname = usePathname() ?? "/design";
-  const NAV = NAV_ITEMS.map((n) => ({ ...n, href: base + n.path }));
+  // The You page is a sample learner, so only the preview shows it.
+  const NAV = NAV_ITEMS.filter((n) => base || n.path !== "/you").map((n) => ({ ...n, href: base + n.path }));
   const home = base || "/today";
   const sub = base ? pathname.slice(base.length) || "/" : pathname;
   const bare = (base ? sub === "/" : BARE_APP.includes(sub)) || sub.startsWith("/lesson") || sub.startsWith("/onboarding") || sub.startsWith("/start");
@@ -89,7 +90,7 @@ export function DesignShell({ children }: { children: ReactNode }) {
           >
             <Link href={home} className="mb-8 flex min-h-11 items-center px-3">
               <Wordmark />
-              <span className="sr-only"> (working name), all screens</span>
+              <span className="sr-only">{base ? " (working name), all screens" : ", home"}</span>
             </Link>
             <ul className="flex flex-col gap-1">
               {NAV.map(({ href, label, Icon }) => {
@@ -129,7 +130,7 @@ export function DesignShell({ children }: { children: ReactNode }) {
           <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/[0.06] bg-[rgba(9,8,11,0.72)] pr-1 pl-4 backdrop-blur-md lg:hidden">
             <Link href={home} className="flex min-h-11 items-center">
               <Wordmark />
-              <span className="sr-only"> (working name), all screens</span>
+              <span className="sr-only">{base ? " (working name), all screens" : ", home"}</span>
             </Link>
             {base ? <PreviewTag /> : <span className="t-mono px-3 text-[12px] text-(--c-muted)">Beta</span>}
           </header>
@@ -147,7 +148,7 @@ export function DesignShell({ children }: { children: ReactNode }) {
           aria-label="Main"
           className="fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.08] bg-[rgba(9,8,11,0.86)] pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
         >
-          <ul className="grid grid-cols-6">
+          <ul className={cn("grid", base ? "grid-cols-6" : "grid-cols-5")}>
             {NAV.filter((n) => n.phone).map(({ href, label, Icon }) => {
               const active = isActive(pathname, href);
               return (

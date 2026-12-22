@@ -5,6 +5,7 @@
  * sign-in and Supabase land (W7). One small store, read with useProgress().
  */
 import { useSyncExternalStore } from "react";
+import { GUITARS, SAMPLE_GUITAR, type GuitarType } from "@/app/design/_theme/guitars";
 import { PLAN, type Route } from "./curriculum";
 
 export type Plan = "free" | "basic" | "premium";
@@ -21,7 +22,7 @@ export interface ProgressState {
   completed: string[];
   minutes: number;
   xp: number;
-  /** Local dates (YYYY-MM-DD) with at least one finished lesson. */
+  /** Local dates (YYYY-MM-DD) with at least one lesson really played. */
   days: string[];
   plan: Plan;
   tasterDone: boolean;
@@ -130,6 +131,11 @@ export function useProgress(): ProgressState {
 /** The next lesson to play, or null once the free chapters are done. */
 export function nextLesson(p: ProgressState) {
   return PLAN.find((l) => !p.completed.includes(l.id)) ?? null;
+}
+
+/** The guitar picked in setup, or an S-style until there is one. */
+export function learnerGuitar(p: ProgressState): GuitarType {
+  return p.guitar && p.guitar in GUITARS ? (p.guitar as GuitarType) : SAMPLE_GUITAR;
 }
 
 /** Days in a row up to today (or yesterday, so the streak survives until tonight). */

@@ -3,8 +3,8 @@
 import { Suspense, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { LessonPlayer } from "../../design/lesson/lesson-player";
-import { FREE_LIBRARY_SONGS, runFor, songLesson } from "@/lib/curriculum";
-import { completeLesson, useProgress } from "@/lib/progress";
+import { FREE_LIBRARY_SONGS, songLesson } from "@/lib/curriculum";
+import { completeLesson, learnerGuitar, useProgress } from "@/lib/progress";
 
 export function SongRoute({ id }: { id: string }) {
   const p = useProgress();
@@ -22,8 +22,8 @@ export function SongRoute({ id }: { id: string }) {
         lesson={lesson}
         lessonLabel="Library song"
         nextLabel="Back to the Library"
-        nextPick={{ tier: 1, name: "First song", how: "finish a free song at Slow" }}
-        run={runFor(id)}
+        nextPick={null}
+        guitar={learnerGuitar(p)}
         closeHref="/library"
         rigHref="/rig"
         nextHref="/library"

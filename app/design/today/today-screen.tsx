@@ -12,9 +12,9 @@ import { ToolIcons } from "../_components/tool-icons";
 import { CURRENT, SIDE_QUESTS } from "../_data/journey";
 import { usePrefersReducedMotion } from "../_lib/hooks";
 import { GUITAR_FILES } from "../_theme/art";
-import { GUITARS, SAMPLE_GUITAR } from "../_theme";
+import { GUITARS, SAMPLE_GUITAR, type GuitarType } from "../_theme";
+import { cn } from "@/lib/utils";
 
-const guitar = GUITARS[SAMPLE_GUITAR];
 // Sample week for a learner on day 3. Sunday is their rest day.
 type DayMark = "done" | "today" | "next" | "rest";
 const WEEK: DayMark[] = ["done", "done", "today", "next", "next", "next", "rest"];
@@ -23,11 +23,9 @@ const STREAK = 2;
 /** Streak as one compact element: a 7-segment meter plus the number. */
 function StreakMeter({ streak = STREAK, week = WEEK }: { streak?: number; week?: DayMark[] }) {
   const base = useBase();
-  return (
-    <Link
-      href={`${base}/you`}
-      className="flex min-h-11 items-center gap-2.5 rounded-full border border-(--c-rule) bg-(--c-tolex)/70 py-1.5 pr-4 pl-3 hover:border-(--c-rule-strong)"
-    >
+  const className = "flex min-h-11 items-center gap-2.5 rounded-full border border-(--c-rule) bg-(--c-tolex)/70 py-1.5 pr-4 pl-3";
+  const meter = (
+    <>
       <span aria-hidden className="flex h-5 items-end gap-[3px]">
         {week.map((s, i) => (
           <span
@@ -43,7 +41,15 @@ function StreakMeter({ streak = STREAK, week = WEEK }: { streak?: number; week?:
       <span className="text-[14px] whitespace-nowrap">
         <span className="t-mono text-[16px] font-semibold">{streak}</span> day streak
       </span>
+    </>
+  );
+  // The You page behind it is a sample learner, so the real app only shows the meter.
+  return base ? (
+    <Link href={`${base}/you`} className={cn(className, "hover:border-(--c-rule-strong)")}>
+      {meter}
     </Link>
+  ) : (
+    <div className={className}>{meter}</div>
   );
 }
 
@@ -55,14 +61,17 @@ export interface TodayProps {
   streak?: number;
   week?: DayMark[];
   greeting?: string;
+  /** The learner's own guitar. */
+  guitar?: GuitarType;
   /** Replaces the lesson card when the free chapters are done. */
   doneCard?: ReactNode;
 }
 
-export function TodayScreen({ lesson = CURRENT.lesson, chapterN = CURRENT.chapter.n, index = CURRENT.index, streak, week, greeting = "Good evening.", doneCard }: TodayProps = {}) {
+export function TodayScreen({ lesson = CURRENT.lesson, chapterN = CURRENT.chapter.n, index = CURRENT.index, streak, week, greeting = "Good evening.", doneCard, guitar: guitarId = SAMPLE_GUITAR }: TodayProps = {}) {
   const base = useBase();
   const reduced = usePrefersReducedMotion();
   const quest = SIDE_QUESTS[0];
+  const guitar = GUITARS[guitarId];
 
   return (
     <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-4 pt-5 pb-8 sm:px-6 lg:px-10 lg:pt-10">
@@ -70,13 +79,13 @@ export function TodayScreen({ lesson = CURRENT.lesson, chapterN = CURRENT.chapte
         <h1 className="t-display text-[34px] sm:text-[56px]">{greeting}</h1>
         <div className="flex items-center gap-2">
           <StreakMeter streak={streak} week={week} />
-          <Link
+          {base && <Link
             href={`${base}/you`}
             aria-label={`Your profile: ${guitar.name}, ${guitar.finish.toLowerCase()}`}
             className="hidden size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_30%,#2b2730,#0d0c10)] ring-2 ring-(--g-accent) sm:flex"
           >
             <Avatar guitar={SAMPLE_GUITAR} variant="bust" className="size-12" />
-          </Link>
+          </Link>}
         </div>
       </div>
 
@@ -99,12 +108,12 @@ export function TodayScreen({ lesson = CURRENT.lesson, chapterN = CURRENT.chapte
           >
             <div className="relative aspect-[820/280]">
               <Art
-                id={`guitars/${GUITAR_FILES[SAMPLE_GUITAR]}`}
-                prefer={`guitars/${GUITAR_FILES[SAMPLE_GUITAR]}-cut`}
+                id={`guitars/${GUITAR_FILES[guitarId]}`}
+                prefer={`guitars/${GUITAR_FILES[guitarId]}-cut`}
                 knockout
                 fit="contain"
                 sizes="(min-width: 1024px) 60vw, 100vw"
-                fallback={<GuitarSvg type={SAMPLE_GUITAR} />}
+                fallback={<GuitarSvg type={guitarId} />}
               />
             </div>
           </motion.div>
@@ -135,7 +144,8 @@ export function TodayScreen({ lesson = CURRENT.lesson, chapterN = CURRENT.chapte
       )}
 
       <div className="mt-3 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-        <Link
+        {/* Side quests aren't built: they all open the next lesson. Preview only. */}
+        {base && <Link
           href={`${base}/journey#side-quests`}
           className="group flex min-h-12 min-w-0 items-center gap-3 rounded-full sm:flex-1 border border-(--c-rule) bg-(--c-tolex)/60 py-2 pr-3 pl-4 text-[15px] hover:border-(--c-rule-strong) sm:max-w-[460px]"
         >
@@ -145,7 +155,7 @@ export function TodayScreen({ lesson = CURRENT.lesson, chapterN = CURRENT.chapte
           </span>
           <span className="t-mono text-[14px] text-(--c-muted)">{quest.minutes} min</span>
           <ChevronRightIcon aria-hidden className="size-4 text-(--c-muted) transition-transform group-hover:translate-x-0.5" />
-        </Link>
+        </Link>}
         <ToolIcons />
       </div>
     </div>
