@@ -29,7 +29,8 @@ export function ToolIcons({ className }: { className?: string }) {
       <button type="button" onClick={toggle} aria-pressed={playing} aria-label={playing ? "Stop metronome, 60 BPM" : "Metronome, 60 BPM"} title="Metronome" className={cn(item, playing && "border-(--g-accent)")}>
         <Pendulum clock={metro.clock} running={playing} bpm={60} variant="icon" className="h-[26px] w-auto" />
       </button>
-      <button
+      {/* No looper yet, so only the preview shows its button. */}
+      {base && <button
         type="button"
         onClick={() => setLooperNote((v) => !v)}
         aria-expanded={looperNote}
@@ -39,7 +40,7 @@ export function ToolIcons({ className }: { className?: string }) {
         className={item}
       >
         <RepeatIcon aria-hidden className="size-5" />
-      </button>
+      </button>}
       {looperNote && (
         <p id="looper-note" role="status" className="absolute right-0 bottom-full mb-2 w-[220px] rounded-2xl border border-(--c-rule-strong) bg-(--c-tolex-2) p-3 text-[14px] shadow-xl">
           The looper records through your mic. It arrives with the audio build.

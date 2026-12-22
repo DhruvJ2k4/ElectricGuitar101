@@ -23,6 +23,7 @@ import {
 } from "../_data/journey";
 import { uiTick } from "../_lib/audio";
 import { usePrefersReducedMotion } from "../_lib/hooks";
+import { CHAPTERS as BUILT, songDayTune } from "@/lib/curriculum";
 import { cn } from "@/lib/utils";
 import { CityScene } from "./city-scene";
 import { tallLayout, wideLayout, type Band, type RouteLayout, type Stop } from "./route-layout";
@@ -67,10 +68,13 @@ function BandBack({ band }: { band: Band }) {
 }
 
 function CityStop({ stop, layout, progress, route, onOpen }: { stop: Stop; layout: RouteLayout; progress: Progress; route: Route; onOpen: (c: Chapter) => void }) {
+  const base = useBase();
   const reduced = usePrefersReducedMotion();
   const c = stop.chapter;
   const state = chapterState(c, progress);
   const here = stopOf(c, route);
+  /** The real app only has the first chapters; the stop after them is a plan, not a place to be. */
+  const built = !!base || builtTune(c.n) !== null;
   return (
     <li className="absolute w-[136px] -translate-x-1/2 -translate-y-8 @min-[600px]:-translate-y-9" style={{ left: `${(stop.x / layout.w) * 100}%`, top: stop.y }}>
       <button
@@ -117,17 +121,17 @@ function CityStop({ stop, layout, progress, route, onOpen }: { stop: Stop; layou
           )}
           {state === "current" && (
             <span aria-hidden className="absolute -top-8 left-1/2 -translate-x-1/2 rounded-full bg-(--c-text) px-2.5 py-0.5 text-[12px] font-semibold whitespace-nowrap text-(--c-ink)">
-              You&apos;re here
+              {built ? "You're here" : "Not built yet"}
             </span>
           )}
         </span>
         <span className="flex flex-col items-center">
           <span className="t-head text-[16px] leading-tight">{here.city.name}</span>
           <span className="line-clamp-2 text-[13px] leading-snug text-(--c-muted) group-hover:text-(--c-text)">{here.song.title}</span>
-          {here.shared && <span className="mt-0.5 text-[12px] text-(--c-muted)">shared stop</span>}
+          {base && here.shared && <span className="mt-0.5 text-[12px] text-(--c-muted)">shared stop</span>}
         </span>
         <span className="sr-only">
-          , chapter {c.n}, {c.title}. {state === "done" ? "Cleared." : state === "current" ? `You're here, lesson ${Math.min(progress.lesson + 1, c.lessons.length)} of ${c.lessons.length}.` : "Ahead."}
+          , chapter {c.n}, {c.title}. {!built ? "Planned, not built yet." : state === "done" ? "Cleared." : state === "current" ? `You're here, lesson ${Math.min(progress.lesson + 1, c.lessons.length)} of ${c.lessons.length}.` : "Ahead."}
         </span>
       </button>
     </li>
@@ -256,6 +260,12 @@ function LessonDots({ chapter, progress }: { chapter: Chapter; progress: Progres
   );
 }
 
+/** The tune this chapter's song day plays in the app today, or null if the chapter isn't built. */
+function builtTune(n: number): string | null {
+  const c = BUILT.find((x) => x.number === n);
+  return c ? songDayTune(c) : null;
+}
+
 function CitySheet({ chapter, progress, route, onClose }: { chapter: Chapter | null; progress: Progress; route: Route; onClose: () => void }) {
   const base = useBase();
   const [shown, setShown] = useState<Chapter | null>(chapter);
@@ -266,6 +276,7 @@ function CitySheet({ chapter, progress, route, onClose }: { chapter: Chapter | n
   const onLesson = c && state === "current" ? c.lessons[progress.lesson] : null;
   const here = c ? stopOf(c, route) : null;
   const prevSong = prev ? stopOf(prev, route).song : null;
+  const tune = c ? builtTune(c.n) : null;
   return (
     <Sheet
       open={!!chapter}
@@ -301,8 +312,13 @@ function CitySheet({ chapter, progress, route, onClose }: { chapter: Chapter | n
                 {here.song.arranged && " · arranged for guitar"}
               </p>
               <p className="mt-1 text-[14px] text-(--c-muted)">{here.city.vibe}</p>
-              {here.shared && <p className="mt-1.5 text-[13px] leading-snug text-(--c-muted)">No Hindi pick fits this chapter&apos;s chords yet, so the Hindi route shares this Western stop.</p>}
-              {here.song.licence === "unlicensed-dev-only" && (
+              {base && here.shared && <p className="mt-1.5 text-[13px] leading-snug text-(--c-muted)">No Hindi pick fits this chapter&apos;s chords yet, so the Hindi route shares this Western stop.</p>}
+              {!base && (
+                <p className="mt-1.5 text-[14px] leading-snug">
+                  {tune ? `This is the chapter's theme song. For now, song day plays ${tune}.` : "Planned, not built yet."}
+                </p>
+              )}
+              {base && here.song.licence === "unlicensed-dev-only" && (
                 <p className="mt-1.5 flex items-start gap-1.5 text-[13px] leading-snug text-(--c-muted)">
                   <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full border border-(--c-muted)" />
                   Not licensed yet, dev builds only. Fallback: {c.fallback}
@@ -311,10 +327,10 @@ function CitySheet({ chapter, progress, route, onClose }: { chapter: Chapter | n
             </div>
           </div>
 
-          <div className="flex flex-col gap-2">
+          {(base || tune) && <div className="flex flex-col gap-2">
             <LessonDots chapter={c} progress={progress} />
             <p className="text-[15px] text-(--c-muted)">
-              {state === "done" && "Cleared. The song's Steady and Stage tiers stay open."}
+              {state === "done" && (base ? "Cleared. The song's Steady and Stage tiers stay open." : "Done.")}
               {state === "current" &&
                 (onLesson ? (
                   <>
@@ -322,14 +338,21 @@ function CitySheet({ chapter, progress, route, onClose }: { chapter: Chapter | n
                     <span className="t-mono">{onLesson.minutes} min</span>
                   </>
                 ) : (
-                  "Song day: play it at Slow tempo to reach the next city."
+                  base ? "Song day: play it at Slow tempo to reach the next city." : `Song day: play ${tune} with the band.`
                 ))}
-              {state === "ahead" && `${c.lessons.length} lessons, then the song.`}
+              {state === "ahead" && `${c.lessons.length} lessons, then ${base ? "the song" : "song day"}.`}
             </p>
-          </div>
+          </div>}
 
           <div className="flex flex-col gap-2">
-            {state === "ahead" ? (
+            {!base ? (
+              state === "current" && tune && (
+                <Link href="/lesson" className="btn btn-primary min-h-12 text-[16px]">
+                  <PlayIcon aria-hidden className="size-4 fill-current" />
+                  {onLesson ? "Continue" : "Start song day"}
+                </Link>
+              )
+            ) : state === "ahead" ? (
               <>
                 <Link href={`${base}/lesson`} className="btn btn-primary min-h-12 text-[16px]">
                   Test out
@@ -463,7 +486,7 @@ export function JourneyScreen({
 
   return (
     <div className="w-full px-4 pt-5 pb-16 sm:px-6 lg:px-8 lg:pt-8">
-      <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_300px] xl:gap-10">
+      <div className={cn("grid gap-8", base && "xl:grid-cols-[minmax(0,1fr)_300px] xl:gap-10")}>
         <div className="min-w-0">
           <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
             <div>
@@ -471,15 +494,26 @@ export function JourneyScreen({
               <p className="mt-1 text-[16px] text-(--c-muted)">
                 {phase.title} · on the road to <span className="font-semibold text-(--c-text)">{stopOf(current, route).city.name}</span>
               </p>
+              {!base && (
+                <p className="mt-1 max-w-[52ch] text-[14px] text-(--c-muted)">
+                  Chapters 1 to {BUILT.length} are ready to play. The rest of the map is the plan, not built yet.
+                </p>
+              )}
             </div>
             <RouteToggle route={route} onChange={setRoute} />
-            <Link href={`${base}/lesson`} className="btn btn-primary min-h-12 px-6 text-[16px]">
-              <PlayIcon aria-hidden className="size-4 fill-current" />
-              {onSongDay ? "Play the song" : `Continue lesson ${progress.lesson + 1}`}
-            </Link>
+            {base || builtTune(current.n) ? (
+              <Link href={`${base}/lesson`} className="btn btn-primary min-h-12 px-6 text-[16px]">
+                <PlayIcon aria-hidden className="size-4 fill-current" />
+                {onSongDay ? (base ? "Play the song" : "Start song day") : `Continue lesson ${progress.lesson + 1}`}
+              </Link>
+            ) : (
+              <Link href="/library" className="btn btn-primary min-h-12 px-6 text-[16px]">
+                Play a free song
+              </Link>
+            )}
           </header>
 
-          <SideQuests className="mb-8 xl:hidden" />
+          {base && <SideQuests className="mb-8 xl:hidden" />}
 
           <div className="@container">
             <div className="@min-[600px]:hidden">
@@ -511,11 +545,11 @@ export function JourneyScreen({
           </div>}
         </div>
 
-        <aside className="hidden xl:block">
+        {base && <aside className="hidden xl:block">
           <div className="sticky top-8 flex flex-col gap-6">
             <SideQuests />
           </div>
-        </aside>
+        </aside>}
       </div>
 
       <CitySheet chapter={open} progress={progress} route={route} onClose={() => setOpen(null)} />

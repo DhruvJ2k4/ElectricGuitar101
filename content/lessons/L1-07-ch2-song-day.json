@@ -30,18 +30,18 @@
       "minutes": 2.5,
       "playing": true,
       "steps": [
-        "Tune all six strings. The tuner shows only a tick when each one is in.",
+        "Tune all six strings. Take each one until the tuner says it's in tune.",
         "Down-up eighths on open string 6 for 4 bars at 60."
       ]
     },
     {
       "type": "review",
-      "title": "Both pieces, then the Chapter 1 song",
+      "title": "Monsoon Riff, then Ode to Joy",
       "minutes": 4,
       "playing": true,
       "steps": [
-        "Your Chapter 2 song's two pieces once each with the band.",
-        "Then your Chapter 1 song once. Hear how far you've come in a week."
+        "Monsoon Riff from memory: bar 1, then bar 2, then both.",
+        "Then Ode to Joy once. Notice what feels easier than it did."
       ]
     },
     {
@@ -50,21 +50,21 @@
       "minutes": 6,
       "playing": true,
       "steps": [
-        "The band counts in: 1, 2, 3, 4. Your first note lands on the next 1, not before.",
+        "A band counts in: 1, 2, 3, 4. Your first note lands on the next 1, not before.",
         "Try just the first bar, four times. Count the count-in out loud.",
-        "Lost? Stop playing, keep counting, and come back in on the next 1. The band keeps going.",
-        "Now join the two pieces with the band, twice."
+        "Lost? Stop playing, keep counting, and come back in on the next 1. A band keeps going.",
+        "Now count yourself in and play both bars, twice."
       ]
     },
     {
       "type": "apply",
-      "title": "Run it, then hear yourself",
+      "title": "Monsoon Riff, with the band",
       "minutes": 4,
       "playing": true,
       "steps": [
-        "Three full runs with the band, song mode on.",
-        "The app plays your best run back, mixed with the band. That's the Bedroom done.",
-        "The take stays on your phone unless you choose to share it."
+        "Song mode on: the whole Monsoon Riff with the band.",
+        "Miss a note? Keep going, and come back in on the next 1.",
+        "Shake out your hand if it gets tight. Pause any time."
       ],
       "songPiece": { "order": 3, "label": "The whole riff with the band at Slow, start to finish." },
       "rigCallouts": [
@@ -100,10 +100,10 @@
     },
     {
       "type": "check",
-      "title": "Slow tier: play it through",
+      "title": "Play it through on your own",
       "minutes": 2,
       "playing": true,
-      "steps": ["After the count-in, play your song once through at Slow with the band."]
+      "steps": ["Count yourself in, then play the Monsoon Riff twice from memory without stopping."]
     },
     {
       "type": "log",
@@ -126,12 +126,7 @@
       "setting": "Loud enough to hear yourself over the band, no louder",
       "why": "If you can't hear yourself you can't tell whether you're on the beat."
     },
-    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." },
-    {
-      "control": "other",
-      "setting": "Personalise once docs/gear.md is filled in: use the learner's own knob labels",
-      "why": "Lessons should name the knobs the learner actually has."
-    }
+    { "control": "guitar-volume", "setting": "Full (10)", "why": "Reference sound." }
   ],
   "whatsNormal": {
     "today": "Coming in on time after the count-in feels rushed, and crossing to the A string will slip in the full run.",

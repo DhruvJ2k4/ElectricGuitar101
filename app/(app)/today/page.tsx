@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { TodayScreen } from "../../design/today/today-screen";
-import { nextLesson, streak, useClientNow, useProgress } from "@/lib/progress";
+import { learnerGuitar, nextLesson, streak, useClientNow, useProgress } from "@/lib/progress";
+
+/** Nothing marked until the learner's own days have loaded. */
+const NO_WEEK = Array.from({ length: 7 }, () => "next" as const);
 
 function weekMarks(days: string[], now: Date) {
   const monday = new Date(now);
@@ -33,18 +36,19 @@ export default function TodayPage() {
       chapterN={next?.chapter.number}
       index={next?.index}
       streak={now ? streak(p, now) : 0}
-      week={now ? weekMarks(p.days, now) : undefined}
+      week={now ? weekMarks(p.days, now) : NO_WEEK}
+      guitar={learnerGuitar(p)}
       doneCard={
         next ? undefined : (
           <section className="flex min-h-[390px] flex-col justify-end rounded-[28px] border border-(--c-rule) bg-[linear-gradient(160deg,#15111a_0%,#0d0b0f_45%,#120c0a_100%)] p-6 sm:p-12">
             <p className="text-[15px] text-(--c-muted)">Bedroom, done</p>
-            <h2 className="t-display mt-2 max-w-[14ch] text-[46px] sm:text-[72px]">You played two songs.</h2>
+            <h2 className="t-display mt-2 max-w-[14ch] text-[46px] sm:text-[72px]">Seven lessons in.</h2>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/paywall?from=wall" className="btn btn-primary min-h-14 px-8 text-[18px]">
-                Go to the Garage
+              <Link href="/library" className="btn btn-primary min-h-14 px-8 text-[18px]">
+                Play a free song
               </Link>
-              <Link href="/library" className="btn btn-quiet min-h-14 px-6 text-[16px]">
-                Free songs
+              <Link href="/paywall?from=wall" className="btn btn-quiet min-h-14 px-6 text-[16px]">
+                See the paid plan
               </Link>
             </div>
           </section>

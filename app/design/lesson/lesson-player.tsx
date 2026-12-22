@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -29,20 +29,24 @@ import { playBandBeat, setBandLevel } from "../_lib/band";
 import { centsOff, startListening, stopListening, subscribe } from "../_lib/listen";
 import { mulberry32 } from "../_lib/music";
 import { SAMPLE_RUN, runAt, type RunSection } from "../_data/song-run";
-import { SAMPLE_GUITAR } from "../_theme/guitars";
+import { SAMPLE_GUITAR, type GuitarType } from "../_theme/guitars";
 import { WORLDS, type WorldId } from "../_theme/worlds";
 import { Knob } from "../_components/knob";
 import { LessonComplete } from "../_components/lesson-complete";
 import { Pendulum } from "../_components/metronome";
 import { PickReveal } from "../_components/pick-reveal";
 import { LessonReady } from "./lesson-ready";
+import { LessonUncounted } from "./lesson-uncounted";
+import { rigFor } from "./rig-for";
 import { QuickNote } from "../_components/quick-note";
 import { Sheet } from "../_components/sheet";
 import { CURRENT } from "../_data/journey";
 import { LESSON as DEFAULT_LESSON, SECTION_LABEL, exerciseFor, type Lesson, type Section } from "../_data/lesson";
 import { audibleNow, audioNow, click, pluck, stringFreq, uiTick } from "../_lib/audio";
 import { BeatClock } from "../_lib/clock";
+import { useBase } from "../_lib/base";
 import { usePrefersReducedMotion } from "../_lib/hooks";
+import { NO_CREDIT, ranLongEnough, sessionCredit, type SessionCredit } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
 /**
@@ -75,19 +79,23 @@ export interface LessonPlayerProps {
   lesson?: Lesson;
   /** e.g. "Lesson 2" */
   lessonLabel?: string;
-  /** One line on what comes next, shown at the lesson end. */
-  nextLabel?: string;
-  nextPick?: { tier: 1 | 2 | 3 | 4 | 5; name: string; how: string };
+  /** One line on what comes next, shown at the lesson end. Null = nothing built after this. */
+  nextLabel?: string | null;
+  nextPick?: { tier: 1 | 2 | 3 | 4 | 5; name: string; how: string } | null;
   /** Song run for song mode (from the song file's arrangement). */
   run?: RunSection[];
   closeHref?: string;
   rigHref?: string;
   nextHref?: string;
+  /** Lets someone who didn't play this one open the next lesson anyway. */
+  skipHref?: string;
   /** Show the pick reveal instead of the quiet end. */
   earned?: { tier: 1 | 2 | 3 | 4 | 5; name: string };
   firstLesson?: boolean;
-  /** Called once when the learner finishes the lesson. */
-  onFinish?: (r: { minutes: number; xp: number; passed: boolean }) => void;
+  /** The learner's own guitar, for the tuner's headstock. */
+  guitar?: GuitarType;
+  /** Called once, when the learner finishes a lesson they really played. */
+  onFinish?: (r: { minutes: number; xp: number }) => void;
 }
 const COUNT_LABEL = ["Ready", "3", "2", "1"];
 const TIP_BARS = 4;
@@ -107,13 +115,6 @@ const JUDGE_WINDOW = 0.18;
 const CLEAN_WITHIN = 0.06;
 type Expected = { time: number; beat: number; freq: number };
 type ListenMode = "off" | "mic" | "demo";
-
-function rigFor(section: Section, LESSON: Lesson) {
-  const pickup = section.rigCallouts?.find((c) => c.control === "pickup-selector");
-  const gain = section.rigCallouts?.find((c) => c.control === "amp-gain") ?? LESSON.rigNotes.find((c) => c.control === "amp-gain");
-  const vol = LESSON.rigNotes.find((c) => c.control === "guitar-volume");
-  return { pickup, gain, vol };
-}
 
 /** How many times through the part this step asks for. */
 function passesFor(section: Section, fast: boolean, lesson: Lesson) {
@@ -147,7 +148,18 @@ function initialStep(param: string | null, count: number) {
   return Number.isInteger(n) && n >= 1 && n <= count ? n - 1 : 0;
 }
 
-export function LessonPlayer({
+/**
+ * Next keeps a visited lesson alive in the background. Once a lesson has ended, leaving it
+ * starts the next visit fresh; a lesson left half way still picks up where it was.
+ */
+export function LessonPlayer(props: LessonPlayerProps = {}) {
+  const [visit, setVisit] = useState(0);
+  const onLeaveEnded = useCallback(() => setVisit((v) => v + 1), []);
+  return <LessonSession key={visit} {...props} onLeaveEnded={onLeaveEnded} />;
+}
+
+function LessonSession({
+  onLeaveEnded,
   lesson: LESSON = DEFAULT_LESSON,
   lessonLabel = `Lesson ${CURRENT.index + 1}`,
   nextLabel = defaultNext ? `Lesson ${CURRENT.index + 2}, ${defaultNext.title}` : `Song day, ${CURRENT.chapter.song.title}`,
@@ -156,11 +168,16 @@ export function LessonPlayer({
   closeHref = "/design/today",
   rigHref = "/design/rig",
   nextHref,
+  skipHref,
   earned: earnedPick,
   firstLesson: firstLessonProp,
   onFinish,
-}: LessonPlayerProps = {}) {
-  const params = useSearchParams();
+  guitar = SAMPLE_GUITAR,
+}: LessonPlayerProps & { onLeaveEnded: () => void }) {
+  const search = useSearchParams();
+  // In the real app nothing is simulated: the demo links below only work in the /design preview.
+  const inApp = useBase() === "";
+  const params = inApp ? new URLSearchParams() : search;
   const fast = params.get("fast") === "1";
   // The log section is retired in the design UI; its prompt became the Quick note.
   const [sections] = useState(() => LESSON.sections.filter((s) => s.type !== "log"));
@@ -178,15 +195,33 @@ export function LessonPlayer({
   const [tip, setTip] = useState(0);
   const [verdict, setVerdict] = useState<"pass" | "again" | null>(null);
   // Demo: ?end=1 opens the lesson end directly; ?earned=1 means this lesson earned a new pick.
-  const [finished, setFinished] = useState(() => params.get("end") === "1");
-  const finishedOnce = useRef(false);
-  const finish = () => {
-    setFinished(true);
-    if (finishedOnce.current) return;
-    finishedOnce.current = true;
-    onFinish?.({ minutes: LESSON.playingMinutes, xp: LESSON.playingMinutes * 10, passed: verdict !== "again" });
-  };
-  const earned = !!earnedPick || params.get("earned") === "1";
+  // "ask" = did you play along, "none" = nothing counted, "done" = the lesson end.
+  const [ending, setEnding] = useState<"ask" | "none" | "done" | null>(() => (params.get("end") === "1" ? "done" : null));
+  const finished = ending !== null;
+  const closeEnd = useCallback(() => {
+    setEnding(null);
+    // The player behind was inert: hand focus back once it isn't.
+    window.setTimeout(() => document.getElementById("step-title")?.focus(), 60);
+  }, []);
+  const preview: SessionCredit = { counted: true, minutes: LESSON.playingMinutes, xp: LESSON.playingMinutes * 10, pick: true };
+  const [credit, setCredit] = useState<SessionCredit>(inApp ? NO_CREDIT : preview);
+  // A counted lesson has ended even if its end screen was closed again before leaving.
+  const ended = finished || (inApp && credit.counted);
+  const endedRef = useRef(ended);
+  useLayoutEffect(() => {
+    endedRef.current = ended;
+  }, [ended]);
+  useLayoutEffect(
+    () => () => {
+      if (endedRef.current) onLeaveEnded();
+    },
+    [onLeaveEnded],
+  );
+  /** What really ran: seconds with the click on, seconds on the tuner, beats of the main part. */
+  const ran = useRef({ played: 0, tune: 0, partBeats: 0 });
+  /** The pick on offer when the lesson opened; finishing it must not take the reveal away. */
+  const [pickOnOffer] = useState(earnedPick);
+  const earned = (!!pickOnOffer && credit.pick) || params.get("earned") === "1";
   const [rigOpen, setRigOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
   const [arrivedAuto, setArrivedAuto] = useState(false);
@@ -206,7 +241,8 @@ export function LessonPlayer({
   const [score, setScore] = useState({ clean: 0, total: 0 });
   const [lastScore, setLastScore] = useState<{ clean: number; total: number } | null>(null);
   const [sweep, setSweep] = useState(0);
-  const [allTuned, setAllTuned] = useState(false);
+  /** The step whose tuner has all six strings in tune. */
+  const [tunedStep, setTunedStep] = useState<number | null>(null);
   const [runIdx, setRunIdx] = useState(0);
   const [micNote, setMicNote] = useState<string | null>(null);
 
@@ -253,9 +289,9 @@ export function LessonPlayer({
   const doneRef = useRef(0);
   const autoStart = useRef(false);
   const tipsLen = section.steps.length;
-  const live = useRef({ bpm, guide, loop, exercise, totalBeats, plannedBeats, handsFree, tipsLen, listen, songMode });
+  const live = useRef({ bpm, guide, loop, exercise, totalBeats, plannedBeats, handsFree, tipsLen, listen, songMode, mainPart: section.type === "apply" });
   useEffect(() => {
-    live.current = { bpm, guide, loop, exercise, totalBeats, plannedBeats, handsFree, tipsLen, listen, songMode };
+    live.current = { bpm, guide, loop, exercise, totalBeats, plannedBeats, handsFree, tipsLen, listen, songMode, mainPart: section.type === "apply" };
   });
 
   // Mic listening: keep the last few seconds of pick attacks and pitch frames.
@@ -344,7 +380,7 @@ export function LessonPlayer({
       },
     );
     if (clock.current.start()) setStatus("running");
-  }, []);
+  }, [run]);
 
   const pause = useCallback(() => {
     halt();
@@ -399,10 +435,11 @@ export function LessonPlayer({
       setRound(0);
       setWarmEpoch((e) => e + 1);
       setLoop({ a: 0, b: (exerciseFor(sections[next], LESSON)?.bars ?? 2) * 4, on: false });
+      setTunedStep(null);
       autoStart.current = !!opts.auto && !!exerciseFor(sections[next], LESSON);
       setArrivedAuto(!!opts.auto);
     },
-    [step, halt],
+    [step, halt, sections, LESSON],
   );
 
   // Auto-advance: the next step starts itself once it has rendered.
@@ -418,8 +455,11 @@ export function LessonPlayer({
     if (!warmRunning || warmLeft === null || warmKey === null) return;
     const ends = performance.now() + warmLeft * 1000;
     let lastTip = -1;
+    let lastLeft = warmLeft;
     const id = window.setInterval(() => {
       const left = Math.max(0, (ends - performance.now()) / 1000);
+      ran.current.tune += Math.min(1, lastLeft - left); // a sleeping tab doesn't count
+      lastLeft = left;
       setWarm({ key: warmKey, left: Math.ceil(left), running: true });
       // Tips turn over through the warm-up so nobody has to tap for the next one.
       const t = Math.min(tipsLen - 1, Math.floor((1 - left / warmTotal) * tipsLen));
@@ -536,7 +576,12 @@ export function LessonPlayer({
         tabRef.current?.setPos(ev.pos + frac);
         if (lastBeat !== ev.pos) setActiveBeat((lastBeat = ev.pos));
         if (lastDone !== ev.done) {
+          // A slow phone can draw less than one frame a beat, so count the beats in between too.
+          // A bar is the most: after a longer gap the screen was asleep.
+          const beats = lastDone < 0 ? 1 : Math.min(4, Math.max(1, ev.done - lastDone));
           lastDone = ev.done;
+          ran.current.played += beats * ev.spb;
+          if (live.current.mainPart && !live.current.loop.on) ran.current.partBeats += beats;
           if (live.current.songMode) {
             const r = runAt(run, Math.floor((ev.done - 1) / live.current.totalBeats)).index;
             if (r !== lastRun) {
@@ -557,7 +602,7 @@ export function LessonPlayer({
     };
     raf = requestAnimationFrame(loopFn);
     return () => cancelAnimationFrame(raf);
-  }, [status, reduced, stepComplete, judge]);
+  }, [status, reduced, stepComplete, judge, run]);
 
   useEffect(() => () => clock.current?.stop(), []);
 
@@ -576,14 +621,14 @@ export function LessonPlayer({
     setMicNote(ok ? null : "Mic blocked or missing. The self-check still works; allow the mic in the browser to get note marks.");
   }, []);
 
-  /** Inline tuner: all six in tune → the review counts itself in (hands-free). */
-  const tunedOnce = useRef(false);
-  const onAllTuned = useCallback(() => {
-    if (tunedOnce.current) return;
-    tunedOnce.current = true;
-    setAllTuned(true);
-    if (handsFree) window.setTimeout(() => goto(step + 1, { auto: true }), 1600);
-  }, [handsFree, goto, step]);
+  /** Inline tuner: all six in tune → the next part counts itself in (hands-free). */
+  const onAllTuned = useCallback(() => setTunedStep(step), [step]);
+  const allTuned = tunedStep === step;
+  useEffect(() => {
+    if (!allTuned || !handsFree || last || finished) return;
+    const id = window.setTimeout(() => goto(step + 1, { auto: true }), 1600);
+    return () => window.clearTimeout(id);
+  }, [allTuned, handsFree, last, finished, goto, step]);
 
   const nudgeSpeed = useCallback((d: number) => setSpeed((s) => Math.max(50, Math.min(100, s + d))), []);
 
@@ -613,6 +658,7 @@ export function LessonPlayer({
     // Stop Space from also "clicking" a focused button on keyup.
     const onKeyUp = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
+      if (t.closest("dialog, [role='dialog']")) return;
       if (e.key === " " && !t.closest("input, textarea, select")) e.preventDefault();
     };
     window.addEventListener("keydown", onKey);
@@ -643,6 +689,31 @@ export function LessonPlayer({
     if (!v) setSpeed(50);
   };
 
+  const settle = (saidPlayed: boolean) => {
+    const main = sections.find((s) => s.type === "apply" && s.exercise)?.exercise;
+    const c = sessionCredit({
+      playedSeconds: ran.current.played,
+      tuneSeconds: ran.current.tune,
+      partPasses: main ? Math.floor(ran.current.partBeats / (main.bars * 4)) : 0,
+      saidPlayed,
+      plannedMinutes: LESSON.playingMinutes,
+    });
+    setCredit(c);
+    setEnding(c.counted ? "done" : "none");
+    if (c.counted) onFinish?.({ minutes: c.minutes, xp: c.xp });
+  };
+
+  const finish = () => {
+    if (clock.current?.running) pause();
+    else if (status === "breather") setStatus("paused");
+    if (warmRunning) toggleWarm();
+    // The preview always shows the end; a lesson already counted isn't counted twice.
+    if (!inApp || credit.counted) setEnding("done");
+    else if (verdict === "pass") settle(true);
+    else if (ranLongEnough({ playedSeconds: ran.current.played })) setEnding("ask");
+    else settle(false);
+  };
+
   const rig = rigFor(section, LESSON);
   const stepFrac = exercise
     ? (roundNow + (status === "breather" ? 1 : Math.min(1, done / Math.max(1, plannedBeats)))) / rounds
@@ -650,7 +721,7 @@ export function LessonPlayer({
       ? 1 - warmLeft / warmTotal
       : 0;
   const progress = ready ? 0 : Math.min(1, (step + stepFrac) / sections.length);
-  const rigSummary = `Gain 2${rig.pickup ? ", bridge" : ""}`;
+  const rigSummary = `Gain ${rig.gainValue}${rig.position === "any" ? "" : `, ${rig.position}`}`;
   const ease = [0.22, 1, 0.36, 1] as const;
   const playing = status === "running";
   /** Time left in this run (one round when the step has rounds). */
@@ -994,7 +1065,8 @@ export function LessonPlayer({
                   </span>
                 </div>
                 <div className="ml-auto flex items-center gap-1.5 sm:ml-0">
-                  <button
+                  {/* Hidden from learners until it can tell a note from the app's own click. */}
+                  {!inApp && <button
                     type="button"
                     aria-pressed={listen !== "off"}
                     aria-label={listen === "off" ? "Listen: mark each note as you play" : listen === "mic" ? "Listening with your mic. Turn off" : "Listening demo. Turn off"}
@@ -1004,7 +1076,7 @@ export function LessonPlayer({
                   >
                     <MicIcon aria-hidden className="size-4 sm:size-3.5" />
                     <span className="hidden sm:inline">{listen === "demo" ? "Listen · demo" : "Listen"}</span>
-                  </button>
+                  </button>}
                   {section.type === "apply" ? (
                     <span className="flex items-center gap-2">
                       <button type="button" aria-pressed={songMode} aria-label="Band" title="Band" onClick={() => (uiTick(), setBandOff((v) => !v))} className="btn btn-quiet px-3 text-[13px] max-sm:w-11 max-sm:px-0">
@@ -1083,11 +1155,11 @@ export function LessonPlayer({
               <div aria-hidden className="absolute inset-0 -z-10 bg-[#0c0b0e]">
                 <div className="stage-light" />
               </div>
-              <HeadstockTuner guitar={SAMPLE_GUITAR} variant="inline" reduced={reduced} onAllTuned={onAllTuned} />
+              <HeadstockTuner key={step} guitar={guitar} variant="inline" reduced={reduced} onAllTuned={onAllTuned} />
               <div className="flex w-full max-w-[640px] flex-wrap items-center justify-center gap-2 border-t border-white/[0.06] pt-3">
                 {warmLeft !== null && (
                   <p className="t-mono mr-auto text-[14px] text-(--c-muted)" aria-hidden>
-                    {allTuned ? "starting…" : warmRunning ? `${clockText(warmLeft)} left` : "paused"}
+                    {allTuned && handsFree && !last ? "starting…" : warmRunning ? `${clockText(warmLeft)} left` : "paused"}
                   </p>
                 )}
                 <p className="sr-only" aria-live="polite">
@@ -1099,9 +1171,9 @@ export function LessonPlayer({
                     {warmRunning ? "Pause" : "Resume"}
                   </button>
                 )}
-                <button type="button" onClick={() => goto(step + 1, { auto: handsFree })} className="btn btn-primary px-6">
-                  <PlayIcon aria-hidden className="size-4 fill-current" />
-                  {handsFree ? "Tuned, start now" : "In tune, start"}
+                <button type="button" onClick={last ? finish : () => goto(step + 1, { auto: handsFree })} className="btn btn-primary px-6">
+                  {!last && <PlayIcon aria-hidden className="size-4 fill-current" />}
+                  {last ? "Finish lesson" : /tune/i.test(section.title) ? "Tuned, start now" : "Next part"}
                 </button>
               </div>
             </section>
@@ -1226,12 +1298,12 @@ export function LessonPlayer({
           }
         >
           <div className="grid grid-cols-3 gap-2 py-3">
-            <Knob label="Gain" value={2} readOnly valueText="Low, 2" size={72} />
+            <Knob label="Gain" value={rig.gainValue} readOnly valueText={`About ${rig.gainValue}`} size={72} />
             <Knob label="Guitar vol" value={10} readOnly valueText="Full, 10" size={72} />
             <div className="flex flex-col items-center gap-1">
-              <PickupMini position={rig.pickup ? "bridge" : "any"} />
+              <PickupMini position={rig.position} />
               <span className="text-[12px] font-semibold">Pickup</span>
-              <span className="t-mono text-[12px] text-(--c-muted)">{rig.pickup ? "Bridge" : "Any"}</span>
+              <span className="t-mono text-[12px] text-(--c-muted)">{{ neck: "Neck", bridge: "Bridge", any: "Any" }[rig.position]}</span>
             </div>
           </div>
           <ul className="flex flex-col gap-3 border-t border-(--c-rule) pt-4 text-[15px] leading-snug">
@@ -1262,33 +1334,34 @@ export function LessonPlayer({
       </div>
 
       {/* Only a real unlock gets the reveal; every other lesson ends quietly. */}
-      <PickReveal open={finished && earned} lessonId={LESSON.id} tier={earnedPick?.tier ?? 1} name={earnedPick?.name ?? "First frets"} doneHref={nextHref ?? closeHref} minutes={LESSON.playingMinutes} firstLesson={firstLesson} onClose={() => setFinished(false)} />
+      <PickReveal open={ending === "done" && earned} lessonId={LESSON.id} tier={pickOnOffer?.tier ?? 1} name={pickOnOffer?.name ?? "First frets"} doneHref={nextHref ?? closeHref} minutes={credit.minutes} firstLesson={firstLesson} onClose={closeEnd} />
       <LessonComplete
-        open={finished && !earned}
+        open={ending === "done" && !earned}
         lessonId={LESSON.id}
         lessonLabel={lessonLabel}
-        minutes={LESSON.playingMinutes}
-        xp={LESSON.playingMinutes * 10}
-        next={nextLabel}
-        nextPick={nextPick}
+        minutes={credit.minutes}
+        xp={credit.xp}
+        next={nextLabel ?? undefined}
+        nextPick={nextPick ?? undefined}
         nextHref={nextHref}
         firstLesson={firstLesson}
-        onClose={() => setFinished(false)}
+        onClose={closeEnd}
       />
+      <LessonUncounted stage={ending === "ask" || ending === "none" ? ending : null} onAnswer={settle} onClose={closeEnd} closeHref={closeHref} skipHref={skipHref} />
     </>
   );
 }
 
 /** Small 5-way blade switch showing the suggested position. */
-function PickupMini({ position }: { position: "bridge" | "any" }) {
+function PickupMini({ position }: { position: "neck" | "bridge" | "any" }) {
   return (
-    <svg viewBox="0 0 72 72" className="size-[72px]" role="img" aria-label={position === "bridge" ? "Pickup selector on bridge" : "Any pickup position"}>
+    <svg viewBox="0 0 72 72" className="size-[72px]" role="img" aria-label={position === "any" ? "Any pickup position" : `Pickup selector on ${position}`}>
       <rect x="30" y="6" width="12" height="60" rx="6" fill="#0b0b0d" stroke="#3a3640" />
       {[0, 1, 2, 3, 4].map((i) => (
         <circle key={i} cx="36" cy={14 + i * 11} r="1.6" fill="#55505c" />
       ))}
-      {position === "bridge" ? (
-        <g>
+      {position !== "any" ? (
+        <g transform={position === "neck" ? "rotate(180 36 36)" : undefined}>
           <line x1="36" y1="36" x2="36" y2="58" stroke="#c9ced6" strokeWidth="3" />
           <rect x="26" y="52" width="20" height="12" rx="6" fill="var(--g-accent)" />
         </g>

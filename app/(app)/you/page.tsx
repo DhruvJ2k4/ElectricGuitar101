@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { YouScreen } from "../../design/you/you-screen";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "You" };
-
+/** The You page only had a sample learner on it. It's off until it can show real numbers. */
 export default function Page() {
-  return <YouScreen />;
+  redirect("/today");
 }

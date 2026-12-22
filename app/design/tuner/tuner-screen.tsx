@@ -5,7 +5,7 @@ import { RotateCcwIcon } from "lucide-react";
 import { HeadstockTuner } from "../_components/headstock-tuner";
 import { uiTick } from "../_lib/audio";
 import { usePrefersReducedMotion } from "../_lib/hooks";
-import { SAMPLE_GUITAR } from "../_theme/guitars";
+import { SAMPLE_GUITAR, type GuitarType } from "../_theme/guitars";
 import { cn } from "@/lib/utils";
 
 type Mode = "needle" | "strobe";
@@ -14,9 +14,9 @@ type Mode = "needle" | "strobe";
  * Tuner (v8): the learner's own headstock with the peg to turn lit up, one big
  * number under a needle, the string found from what you pluck. Strobe is an
  * advanced switch. Same component as the lesson warm-up, so tuning looks the same
- * everywhere. Mic is optional: demo and "Tune by ear" work without one.
+ * everywhere. Mic is optional: "Tune by ear" works without one.
  */
-export function TunerScreen() {
+export function TunerScreen({ guitar = SAMPLE_GUITAR }: { guitar?: GuitarType } = {}) {
   const [mode, setMode] = useState<Mode>("needle");
   const [run, setRun] = useState(0);
   const reduced = usePrefersReducedMotion();
@@ -64,7 +64,7 @@ export function TunerScreen() {
       </div>
 
       <div className="flex flex-1 items-center">
-        <HeadstockTuner key={run} guitar={SAMPLE_GUITAR} variant="full" reduced={reduced} strobe={mode === "strobe"} />
+        <HeadstockTuner key={run} guitar={guitar} variant="full" reduced={reduced} strobe={mode === "strobe"} />
       </div>
 
       <p className="mt-8 max-w-[62ch] text-[14px] leading-relaxed text-(--c-muted)">

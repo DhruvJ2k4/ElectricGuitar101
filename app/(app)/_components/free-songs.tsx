@@ -1,16 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { PlayIcon } from "lucide-react";
 import { FREE_LIBRARY_SONGS, SONGS } from "@/lib/curriculum";
+import { useProgress } from "@/lib/progress";
 
-/** The 3 Library songs anyone can play, any time (access.json). */
+/** The songs this learner can open: the 3 free ones (access.json), or all of them on a paid plan. */
 export function FreeSongs() {
+  const { plan } = useProgress();
+  const ids = plan === "free" ? FREE_LIBRARY_SONGS : Object.keys(SONGS);
   return (
     <section aria-labelledby="free-songs" className="mb-10">
       <h2 id="free-songs" className="t-head mb-3 text-[22px]">
-        Free to play now
+        {plan === "free" ? "Free to play now" : "Songs you can play"}
       </h2>
-      <ul className="grid gap-3 sm:grid-cols-3">
-        {FREE_LIBRARY_SONGS.map((id) => {
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {ids.map((id) => {
           const s = SONGS[id];
           return (
             <li key={id}>

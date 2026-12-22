@@ -372,7 +372,7 @@ const AMPS: Record<AmpType, { name: string; tone: Partial<RigState> }> = {
 export function AmpStep({ value, guitar, onChange }: { value: AmpType | null; guitar: GuitarType; onChange: (a: AmpType) => void }) {
   return (
     <div className="lg:max-w-[1080px]">
-      <Title sub="Pick the closest. You can change it later in Rig.">What do you plug into?</Title>
+      <Title sub="Pick the closest.">What do you plug into?</Title>
       <div role="radiogroup" aria-label="Amp type" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {AMP_FILES.map((id, i) => (
           <button

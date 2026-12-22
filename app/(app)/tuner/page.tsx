@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { TunerScreen } from "../../design/tuner/tuner-screen";
+import { LearnerTuner } from "../_components/learner-screens";
 
 export const metadata: Metadata = { title: "Tuner" };
 
 export default function Page() {
-  return <TunerScreen />;
+  return <LearnerTuner />;
 }
