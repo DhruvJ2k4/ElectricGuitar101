@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { safeNext } from "@/lib/safe-next";
 import { supabase } from "@/lib/supabase";
 import { startSync } from "@/lib/sync";
 
@@ -14,7 +15,7 @@ export function AuthCallback() {
   useEffect(() => {
     const sb = supabase();
     const code = params.get("code");
-    const next = params.get("next")?.startsWith("/") ? params.get("next")! : "/today";
+    const next = safeNext(params.get("next"));
     if (!sb || !code) {
       router.replace(next);
       return;

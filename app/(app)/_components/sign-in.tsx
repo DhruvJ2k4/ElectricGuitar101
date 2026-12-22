@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useProgress } from "@/lib/progress";
+import { safeNext } from "@/lib/safe-next";
 import { authEnabled, signInWithGoogle, signOut } from "@/lib/supabase";
 
 /** Google only for the beta (Apple before launch). */
 export function SignIn() {
   const p = useProgress();
-  const next = useSearchParams().get("next") ?? "/today";
+  const next = safeNext(useSearchParams().get("next"));
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-1 flex-col justify-center gap-6 px-5">
       <h1 className="t-display text-[44px] sm:text-[60px]">{p.signedIn ? "You're signed in." : "Save your progress"}</h1>
@@ -17,14 +18,14 @@ export function SignIn() {
           ? "Your lessons follow you to any device you sign in on."
           : authEnabled
             ? "Sign in so your lessons, streak and songs follow you between phone and laptop."
-            : "Google sign-in is coming in the next build. For now your lessons are saved on this device."}
+            : "Your lessons are saved on this device. You can't sign in yet."}
       </p>
       {p.signedIn ? (
         <button type="button" onClick={() => void signOut()} className="btn btn-quiet min-h-13 self-start px-6">
           Sign out
         </button>
-      ) : (
-        <button type="button" disabled={!authEnabled} onClick={() => void signInWithGoogle(next)} className="btn btn-primary min-h-14 text-[17px] disabled:opacity-50">
+      ) : authEnabled ? (
+        <button type="button" onClick={() => void signInWithGoogle(next)} className="btn btn-primary min-h-14 text-[17px]">
           <svg aria-hidden viewBox="0 0 48 48" className="size-5">
             <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
             <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
@@ -33,7 +34,7 @@ export function SignIn() {
           </svg>
           Continue with Google
         </button>
-      )}
+      ) : null}
       <Link href="/today" className="btn min-h-12 text-(--c-muted)">
         Back to Today
       </Link>
