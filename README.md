@@ -1,10 +1,12 @@
 <p><img src=".github/readme/banner.svg" width="100%" alt="ElectricGuitar101, with a moving guitar string drawn out of the app's own pitch code"></p>
 
-I'm building an electric guitar teacher that listens. You play into your phone or laptop, and it marks each note: clean, early, late, wrong fret, or missed. The sound never leaves your device.
+# ElectricGuitar101
 
-[Try it](#try-this-first) &nbsp; [How it hears a note](#how-it-hears-a-note) &nbsp; [How often it's right](#how-often-its-right) &nbsp; [What's missing](#what-it-cant-do-yet)
+**Your A string is 13 cents flat. Which way do you turn the peg?**
 
-**December 2026: early build.** The tuner and the first lessons work. Nobody has learned guitar with it yet.
+I’m building a browser guitar teacher that listens through your phone or laptop. The tuner turns the pitch estimate into a direction. In a lesson, a separate detector checks when you played each note. Audio stays on your device.
+
+**[Pluck a sample string](https://dhruvj2k4.github.io/work/guitar/)** · [Run the app](#try-this-first) · [Compare the detectors](#how-often-its-right)
 
 <p><img src=".github/readme/tuner.jpg" width="100%" alt="The tuner screen. It has heard an A string that is 13 cents flat and says: Tighten a little"></p>
 
@@ -15,9 +17,9 @@ I'm building an electric guitar teacher that listens. You play into your phone o
 You need Node 22 and, ideally, a guitar. A voice works for the tuner too.
 
 ```bash
-git clone https://github.com/DhruvJ2k4/electricguitar101.git
-cd electricguitar101
-npm install
+git clone https://github.com/DhruvJ2k4/ElectricGuitar101.git
+cd ElectricGuitar101
+npm ci
 npm run dev
 ```
 
@@ -48,15 +50,15 @@ In a lesson it also has to know *when* you played. A separate detector hears the
 
 ## How often it's right
 
-I scored the detectors on 180 solo recordings of real guitarists from [GuitarSet](https://zenodo.org/records/3371780), about 253,000 moments where exactly one string is ringing. `pitchy` is a well-known open source library, given the same 29 ms of sound.
+I scored the detectors on 180 solo recordings of real guitarists from [GuitarSet](https://zenodo.org/records/3371780), 252,991 eligible single-string frames per input. A frame counts as correct when the pitch estimate is within 50 cents of the reference. `pitchy` is a well-known open source library, given the same 29 ms of sound.
 
-| | Right note, plugged in | Right note, room mic | Usual error, plugged in |
+| | Pickup | Room mic | Usual error, plugged in |
 |---|---|---|---|
-| **My McLeod** (used in the app) | 96.2% | 93.0% | 0.6 cents |
-| My YIN | 95.5% | 92.0% | 0.9 cents |
+| **McLeod** (used in the app) | 96.2% | 93.0% | 0.6 cents |
+| YIN | 95.5% | 92.0% | 0.9 cents |
 | pitchy | 95.7% | 91.7% | 0.6 cents |
 
-A cent is a hundredth of the step between two frets. The raw results are in [`docs/audio`](docs/audio), and [`scripts/audio-eval`](scripts/audio-eval) shows how to run the same test yourself.
+A cent is a hundredth of the step between two frets. The percentages measure frame-level pitch agreement. The raw results are in [`docs/audio`](docs/audio), and [`scripts/audio-eval`](scripts/audio-eval) shows how to run the same test yourself.
 
 <details>
 <summary>What a lesson looks like</summary>
@@ -64,26 +66,22 @@ A cent is a hundredth of the step between two frets. The raw results are in [`do
 <p><img src=".github/readme/lesson.jpg" width="100%" alt="A lesson screen from the app"></p>
 </details>
 
-## What it can't do yet
+## The steadiness tradeoff
 
-- The numbers above come from recordings. I haven't tested it on many phones, amps and rooms yet.
-- The listening code started as a lab test, and it still says so at the top of the file.
-- It marks one note at a time. Chords are still an experiment in the lab.
-- There are seven lessons, and they are drafts.
-- The app isn't hosted anywhere yet, so you have to run it yourself.
+A needle can move too much even when the detector hears the right note. On **112 sustained mic notes**, tuner mode brought the median spread of the display down from 7.9 to 5.1 cents. Median error rose from 1.2 to 2.0 cents.
+
+[See the measurements](docs/audio/w1-tuner-steadiness.json) and [the comparison code](app/lab/_dsp/tuner-real.test.ts). The next user question is which display helps beginners tune faster.
+
+The current lesson player works one note at a time. The seven draft lessons and chord experiments are available in the local build. The portfolio link opens the pitch experiment.
 
 ## Working on it
 
 ```bash
-npm test          # 374 tests
+npm test
 npm run typecheck
 npm run build
 ```
 
 Built with Next.js, React, TypeScript and the browser's own audio tools. [`docs/plans`](docs/plans) has the plan, and [`docs/design-toolkit.md`](docs/design-toolkit.md) explains the look.
 
-There's no licence file yet, so please ask before you reuse any of it.
-
----
-
-More by dhruv: [ASL live words](https://github.com/DhruvJ2k4/ASL_liveWordsRecognition_webSockets) reads signs from a webcam, and [KnowledgeGraph-RAG](https://github.com/DhruvJ2k4/KnowledgeGraph-RAG) answers questions about your PDFs.
+Please ask before reusing this code.
