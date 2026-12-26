@@ -8,9 +8,9 @@ I’m building a browser guitar teacher that listens through your phone or lapto
 
 **[Strum the source code](https://dhruvj2k4.github.io/#open)** · [Try the tuner](https://dhruvj2k4.github.io/work/guitar/) · [Run the app](#try-this-first) · [Compare the detectors](#how-often-its-right)
 
-<p><img src=".github/readme/tuner.jpg" width="100%" alt="The tuner screen. It has heard an A string that is 13 cents flat and says: Tighten a little"></p>
+[![Interactive tuner showing the A string 13 cents flat, with the needle to the left of the target](.github/readme/peg.jpg)](https://dhruvj2k4.github.io/work/guitar/)
 
-<p><sub>The real tuner, hearing a test tone I made slightly flat.</sub></p>
+[Turn the simulated peg](https://dhruvj2k4.github.io/work/guitar/) to bring the A string to 110 Hz. You can also [match the waveform](https://dhruvj2k4.github.io/work/guitar/#slide) or [see the tuner in the app](.github/readme/tuner.jpg).
 
 ### What you hear in the illustration
 
