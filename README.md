@@ -1,4 +1,4 @@
-<p><img src=".github/readme/banner.svg" width="100%" alt="ElectricGuitar101, with a moving guitar string drawn out of the app's own pitch code"></p>
+<p><a href="https://dhruvj2k4.github.io/#open"><img src=".github/readme/banner.svg" width="100%" alt="ElectricGuitar101, with a moving guitar string drawn out of the app's own pitch code"></a></p>
 
 # ElectricGuitar101
 
@@ -6,11 +6,15 @@
 
 I’m building a browser guitar teacher that listens through your phone or laptop. The tuner turns the pitch estimate into a direction. In a lesson, a separate detector checks when you played each note. Audio stays on your device.
 
-**[Pluck a sample string](https://dhruvj2k4.github.io/work/guitar/)** · [Run the app](#try-this-first) · [Compare the detectors](#how-often-its-right)
+**[Strum the source code](https://dhruvj2k4.github.io/#open)** · [Try the tuner](https://dhruvj2k4.github.io/work/guitar/) · [Run the app](#try-this-first) · [Compare the detectors](#how-often-its-right)
 
 <p><img src=".github/readme/tuner.jpg" width="100%" alt="The tuner screen. It has heard an A string that is 13 cents flat and says: Tighten a little"></p>
 
 <p><sub>The real tuner, hearing a test tone I made slightly flat.</sub></p>
+
+### What you hear in the illustration
+
+Drag across the strings to play a chord or press farther up the neck to change the pitch. The page synthesizes each pluck and runs YIN on the samples. The characters that draw the strings come from the pitch detector. [See the renderer](https://github.com/DhruvJ2k4/DhruvJ2k4.github.io/blob/main/press/fret.js).
 
 ## Try this first
 
